@@ -1,0 +1,10 @@
+.optical-lab{font: .95rem var(--font-ui);width:100%;text-align:center}
+.optical-lab svg{display:block;width:100%;background:#faf8f1;border-radius:14px;direction:ltr;fill:#273451;font:600 17px var(--font-ui)}
+.optical-lab .draggable{touch-action:none;cursor:crosshair}
+.optical-lab output{display:block;font-weight:700;color:var(--hand);margin:.55rem 0}
+.optical-lab label{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;align-items:center;gap:.5em;text-align:start;min-height:36px}
+.optical-lab input{width:100%;accent-color:var(--accent)}
+.optical-lab p{margin:.3em 0}
+.optical-lab bdi{font-variant-numeric:tabular-nums}
+.lab-tools{display:flex;gap:.4em;justify-content:center;flex-wrap:wrap;margin-top:.5em}
+.lab-tools .btn{font-size:.86rem;padding:.25em .6em}

@@ -1,0 +1,15 @@
+---
+const colors=['#d44d32','#e77b27','#e6ae26','#49a16e','#008899','#3f6cbd','#8045ad'];
+---
+<svg viewBox="0 0 500 300" role="img" aria-label="אלומת אור לבן מתפצלת לצבעי הקשת במנסרת זכוכית">
+ <defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".15"/></pattern>
+  <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#c9f1f3" stop-opacity=".84"/><stop offset="1" stop-color="#409fae" stop-opacity=".12"/></linearGradient>
+ </defs>
+ <rect width="500" height="300" fill="url(#grid)" rx="24"/>
+ <path d="M125 248L250 32L375 248Z" fill="url(#glass)" stroke="#22818c" stroke-width="2.8"/>
+ <path d="M19 216L192 132" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+ <path d="M19 216L192 132" stroke="white" stroke-width="4" stroke-linecap="round"/>
+ {colors.map((c,i)=><path d={`M192 132 L${304+i*1.16} ${125+i*2} L488 ${181+i*15}`} stroke={c} stroke-width="3" fill="none" stroke-linecap="round"/>)}
+ <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 5" opacity=".58"><path d="M119 90L265 174M244 166L371 93"/></g>
+</svg>

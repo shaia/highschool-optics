@@ -1,0 +1,147 @@
+lesson: "3.1"
+practice:
+  - id: W-3.1-01
+    objectives:
+      - OBJ-3.1-1
+    qualitative: true
+    level: basic
+    prompt: קרן מקבילה לאנך עוברת מאוויר למים. לאיזה צד היא סוטה?
+    answer: היא ממשיכה ישר.
+    solution:
+      - kind: reasoning
+        text: המערכת סימטרית סביב האנך ואין כיוון צדדי מועדף.
+      - kind: result
+        text: היא ממשיכה ישר.
+  - id: W-3.1-02
+    objectives:
+      - OBJ-3.1-1
+    qualitative: true
+    level: basic
+    prompt: מה משותף לקרן פוגעת ולקרן מוחזרת בגבול מישורי?
+    answer: הזוויות שלהן לאנך שוות.
+    solution:
+      - kind: reasoning
+        text: שתי הקרניים באותו תווך וסימטריות ביחס לאנך במישור הפגיעה.
+      - kind: result
+        text: הזוויות שלהן לאנך שוות.
+  - id: W-3.1-03
+    objectives:
+      - OBJ-3.1-1
+    qualitative: true
+    level: basic
+    prompt: קרן יוצאת ממים לאוויר בזווית קטנה לאנך. האם היא מתקרבת לאנך?
+    answer: היא מתרחקת מהאנך.
+    solution:
+      - kind: reasoning
+        text: המהירות גדלה ביציאה מן המים לאוויר והזווית גדלה.
+      - kind: result
+        text: היא מתרחקת מהאנך.
+  - id: W-3.1-04
+    objectives:
+      - OBJ-3.1-2
+    qualitative: false
+    level: mid
+    prompt: זווית הקרן הפוגעת למשטח 14 מעלות. מצאו את זווית ההחזרה לאנך.
+    answer: 76 מעלות.
+    solution:
+      - kind: reasoning
+        text: מחסרים 14 מ־90 ומשתמשים בשוויון הזוויות בהחזרה.
+      - kind: result
+        text: 76 מעלות.
+  - id: W-3.1-05
+    objectives:
+      - OBJ-3.1-2
+    qualitative: false
+    level: mid
+    prompt: הזווית בין הזרוע למקור לזרוע ההחזרה היא 116 מעלות. מה זווית הפגיעה?
+    answer: 58 מעלות.
+    solution:
+      - kind: reasoning
+        text: האנך חוצה את הזווית בין הזרועות. מחלקים 116 בשתיים.
+      - kind: result
+        text: 58 מעלות.
+  - id: W-3.1-06
+    objectives:
+      - OBJ-3.1-2
+    qualitative: false
+    level: mid
+    prompt: מגיעים 240 מיליוואט. 12 מוחזרים ואין בליעה. מצאו את אחוז ההעברה.
+    answer: 95 אחוזים.
+    solution:
+      - kind: reasoning
+        text: ההספק העובר 228 מיליוואט. מחלקים ב־240 ומכפילים במאה.
+      - kind: result
+        text: 95 אחוזים.
+  - id: W-3.1-07
+    objectives:
+      - OBJ-3.1-2
+    qualitative: false
+    level: mid
+    prompt: ההספק העובר 72 מיליוואט וההעברה 80 אחוזים. מצאו את ההספק הנכנס.
+    answer: 90 מיליוואט.
+    solution:
+      - kind: reasoning
+        text: ההספק היוצא הוא 0.8 מהנכנס ולכן מחלקים 72 ב־0.8.
+      - kind: result
+        text: 90 מיליוואט.
+  - id: W-3.1-08
+    objectives:
+      - OBJ-3.1-3
+    qualitative: false
+    level: bagrut
+    prompt: בגרף הספק עובר מול פוגע מופיעות הנקודות 20 ו־18, 60 ו־54 במיליוואט בהתאמה. מה אחוז ההחזרה ללא בליעה?
+    answer: 10 אחוזים.
+    solution:
+      - kind: reasoning
+        text: השיפוע הוא 36 חלקי 40 כלומר 0.9. מחסרים מאחת.
+      - kind: result
+        text: 10 אחוזים.
+  - id: W-3.1-09
+    objectives:
+      - OBJ-3.1-3
+    qualitative: false
+    level: bagrut
+    prompt: ממשק מחזיר 7 אחוזים ובולע 3 אחוזים. אלומה של 2 ואט פוגעת במשך 5 שניות. כמה אנרגיה עוברת?
+    answer: 9 ג׳ול.
+    solution:
+      - kind: reasoning
+        text: האנרגיה הנכנסת היא 10 ג׳ול. נותרו להעברה 90 אחוזים.
+      - kind: result
+        text: 9 ג׳ול.
+  - id: W-3.1-10
+    objectives:
+      - OBJ-3.1-3
+    qualitative: false
+    level: bagrut
+    prompt: כל פאה בלוח מעבירה 96 אחוזים. נמדדו 46.08 מיליוואט באלומה הישירה אחרי שתי פאות. מה נכנס?
+    answer: 50 מיליוואט.
+    solution:
+      - kind: reasoning
+        text: החלק העובר ישירות הוא 0.96 בריבוע. מחלקים 46.08 ב־0.9216.
+      - kind: result
+        text: 50 מיליוואט.
+challenge:
+  - id: W-3.1-c1
+    objectives:
+      - OBJ-3.1-3
+    stars: 1
+    prompt: שתי פאות מעבירות כל אחת 80 אחוזים ומחזירות את היתר. מתוך ואט אחד, כמה יוצא קדימה במעבר ישיר ובמסלול עם שתי
+      החזרות פנימיות יחד? הזניחו התאבכות.
+    answer: 0.6656 ואט.
+    solution:
+      - kind: reasoning
+        text: המעבר הישיר נותן 0.64 ואט. במסלול הנוסף מכפילים את אותה תוצאה בשני גורמי החזרה של 0.2 ומקבלים 0.0256 ואט.
+      - kind: result
+        text: 0.6656 ואט.
+  - id: W-3.1-c2
+    objectives:
+      - OBJ-3.1-3
+    stars: 2
+    prompt: שני לוחות זהים מעבירים יחד 64 אחוזים במעבר ישיר. הוסיפו לוח שלישי וההעברה הכוללת ירדה ל־48 אחוזים. השוו את
+      הלוחות בהנחת הפסדים בלתי תלויים.
+    answer: כל אחד מהראשונים מעביר 80 אחוזים. השלישי מעביר 75 אחוזים.
+    solution:
+      - kind: reasoning
+        text: שורש 0.64 נותן 0.8 לכל אחד מהראשונים. את העברת השלישי מוצאים מחלוקת 0.48 ב־0.64.
+      - kind: result
+        text: כל אחד מהראשונים מעביר 80 אחוזים. השלישי מעביר 75 אחוזים.

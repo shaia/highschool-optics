@@ -1,0 +1,147 @@
+lesson: "3.6"
+practice:
+  - id: W-3.6-01
+    objectives:
+      - OBJ-3.6-1
+    qualitative: true
+    level: basic
+    prompt: מדוע אלומה חד־צבעית אינה יוצרת קשת במנסרה רגילה?
+    answer: מתקבל צבע אחד מוסט.
+    solution:
+      - kind: reasoning
+        text: קיים רכיב תדירות יחיד ולכן אין טווח של מקדמים לאותה אלומה.
+      - kind: result
+        text: מתקבל צבע אחד מוסט.
+  - id: W-3.6-02
+    objectives:
+      - OBJ-3.6-1
+    qualitative: true
+    level: basic
+    prompt: מדוע נדרשת מעטפת בעלת מקדם נמוך מהליבה להולכה בהחזרה מלאה?
+    answer: רק בסדר זה קיימת זווית גבול מתאימה.
+    solution:
+      - kind: reasoning
+        text: הפגיעה בדופן מתחילה בליבה והמעבר צריך להיות למקדם נמוך יותר.
+      - kind: result
+        text: רק בסדר זה קיימת זווית גבול מתאימה.
+  - id: W-3.6-03
+    objectives:
+      - OBJ-3.6-1
+    qualitative: true
+    level: basic
+    prompt: האם שתי פאות מקבילות באוויר נותנות אותה הפרדה זוויתית כמו מנסרה?
+    answer: לא, הצבעים יוצאים במקביל.
+    solution:
+      - kind: reasoning
+        text: לכל צבע חוק סנל בפאה השנייה מבטל את שינוי הכיוון בפאה הראשונה. יכולה להישאר הסטה רוחבית.
+      - kind: result
+        text: לא, הצבעים יוצאים במקביל.
+  - id: W-3.6-04
+    objectives:
+      - OBJ-3.6-2
+    qualitative: false
+    level: mid
+    prompt: זווית הראש 60 מעלות וזוויות הכניסה והיציאה 45 מעלות כל אחת. מה הסטייה?
+    answer: 30 מעלות.
+    solution:
+      - kind: reasoning
+        text: מחברים 45 ועוד 45 ומפחיתים 60.
+      - kind: result
+        text: 30 מעלות.
+  - id: W-3.6-05
+    objectives:
+      - OBJ-3.6-2
+    qualitative: false
+    level: mid
+    prompt: במנסרה זוויות השבירה הפנימיות ביחס לשני האנכים הן 19 ו־33 מעלות. מה זווית הראש?
+    answer: 52 מעלות.
+    solution:
+      - kind: reasoning
+        text: הסכום של הזוויות הפנימיות שווה לזווית הראש.
+      - kind: result
+        text: 52 מעלות.
+  - id: W-3.6-06
+    objectives:
+      - OBJ-3.6-2
+    qualitative: false
+    level: mid
+    prompt: קרן בסיב ישר במישור הציר יוצרת 12 מעלות לציר. מה זווית הפגיעה בדופן?
+    answer: 78 מעלות.
+    solution:
+      - kind: reasoning
+        text: האנך לדופן ניצב לציר. מחסרים 12 מתשעים.
+      - kind: result
+        text: 78 מעלות.
+  - id: W-3.6-07
+    objectives:
+      - OBJ-3.6-2
+    qualitative: false
+    level: mid
+    prompt: קרן עוברת 25 מטרים בדרך מזוגזגת בסיב. קוסינוס הזווית לציר הוא 0.96. מה אורך הסיב הישר?
+    answer: 24 מטרים.
+    solution:
+      - kind: reasoning
+        text: מסכמים את ההיטלים של כל קטע בכיוון הציר ומכפילים 25 ב־0.96.
+      - kind: result
+        text: 24 מטרים.
+  - id: W-3.6-08
+    objectives:
+      - OBJ-3.6-3
+    qualitative: false
+    level: bagrut
+    prompt: היחס בין מקדם המעטפת לליבה 0.96. מצאו את זווית הגבול ואת הגבול העליון לזווית הקרן לציר במישור הציר.
+    answer: כ־73.74 מעלות לאנך. הזווית לציר צריכה להיות קטנה מכ־16.26 מעלות.
+    solution:
+      - kind: reasoning
+        text: סינוס הפוך של 0.96 נותן 73.74 מעלות. משלימים לתשעים כדי לקבל את הגבול ביחס לציר.
+      - kind: result
+        text: כ־73.74 מעלות לאנך. הזווית לציר צריכה להיות קטנה מכ־16.26 מעלות.
+  - id: W-3.6-09
+    objectives:
+      - OBJ-3.6-3
+    qualitative: false
+    level: bagrut
+    prompt: שני צבעים יוצאים מאותה נקודה בזוויות 20 ו־21 מעלות לאנך למסך שמרחקו האנכי 3 מטרים. מה ההפרדה?
+    answer: כ־5.97 ס״מ.
+    solution:
+      - kind: reasoning
+        text: מחסרים את שני הטנגנסים ומכפילים בשלוש. מתקבל כ־0.05968 מטר.
+      - kind: result
+        text: כ־5.97 ס״מ.
+  - id: W-3.6-10
+    objectives:
+      - OBJ-3.6-3
+    qualitative: false
+    level: bagrut
+    prompt: גרף דרך קרן מול אורך צירי בסיב ישר נותן שיפוע 1.02. מה הזווית לציר?
+    answer: כ־11.36 מעלות.
+    solution:
+      - kind: reasoning
+        text: היחס הוא אחד חלקי קוסינוס הזווית. מחשבים קוסינוס הפוך של אחד חלקי 1.02.
+      - kind: result
+        text: כ־11.36 מעלות.
+challenge:
+  - id: W-3.6-c1
+    objectives:
+      - OBJ-3.6-3
+    stars: 1
+    prompt: במנסרה סימטרית באוויר זווית הראש 60 מעלות. הקרן עוברת במסלול סימטרי והסטייה 40 מעלות. מה המקדם?
+    answer: כ־1.532.
+    solution:
+      - kind: reasoning
+        text: שתי זוויות הכניסה והיציאה החיצוניות שוות ולכן כל אחת 50 מעלות. בפנים כל זווית היא 30 מעלות. מחלקים סינוס 50 בסינוס
+          30.
+      - kind: result
+        text: כ־1.532.
+  - id: W-3.6-c2
+    objectives:
+      - OBJ-3.6-3
+    stars: 2
+    prompt: בסיב ישר בן 120 מטרים מהירות האור בליבה 200 מיליון מטר בשנייה. קרן אחת צירית והאחרת עם קוסינוס 0.96 לציר. מה
+      האיחור ביניהן אם שתיהן מונחות בסיב?
+    answer: 25 ננו־שניות.
+    solution:
+      - kind: reasoning
+        text: הקרן השנייה עוברת 120 חלקי 0.96 כלומר 125 מטרים. מחלקים את חמשת המטרים הנוספים במהירות בליבה.
+      - kind: result
+        text: 25 ננו־שניות.

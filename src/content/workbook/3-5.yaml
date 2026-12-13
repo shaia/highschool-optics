@@ -1,0 +1,146 @@
+lesson: "3.5"
+practice:
+  - id: W-3.5-01
+    objectives:
+      - OBJ-3.5-1
+    qualitative: true
+    level: basic
+    prompt: האם מקדמים שווים מאפשרים החזרה פנימית מלאה בזווית פגיעה כלשהי?
+    answer: לא.
+    solution:
+      - kind: reasoning
+        text: באותו מקדם אין זווית גבול קטנה מתשעים מעלות.
+      - kind: result
+        text: לא.
+  - id: W-3.5-02
+    objectives:
+      - OBJ-3.5-1
+    qualitative: true
+    level: basic
+    prompt: בהגדלת המקדם החיצוני כל עוד הוא נמוך מהפנימי מה יקרה לזווית הגבול?
+    answer: הזווית תגדל.
+    solution:
+      - kind: reasoning
+        text: היחס החיצוני לפנימי גדל והסינוס עולה עם הזווית בתחום הנדון.
+      - kind: result
+        text: הזווית תגדל.
+  - id: W-3.5-03
+    objectives:
+      - OBJ-3.5-1
+    qualitative: true
+    level: basic
+    prompt: קרן בגבול יוצרת זווית שבירה ישרה. האם התיאור מציין פגיעה ניצבת?
+    answer: לא, הקרן הגבולית משיקה לממשק.
+    solution:
+      - kind: reasoning
+        text: הזווית הישרה שייכת לקרן השבורה ביחס לאנך.
+      - kind: result
+        text: לא, הקרן הגבולית משיקה לממשק.
+  - id: W-3.5-04
+    objectives:
+      - OBJ-3.5-2
+    qualitative: false
+    level: mid
+    prompt: מצאו זווית גבול ממקדם שורש שתיים לאוויר.
+    answer: 45 מעלות.
+    solution:
+      - kind: reasoning
+        text: סינוס הגבול הוא אחד חלקי שורש שתיים.
+      - kind: result
+        text: 45 מעלות.
+  - id: W-3.5-05
+    objectives:
+      - OBJ-3.5-2
+    qualitative: false
+    level: mid
+    prompt: סינוס זווית הגבול ביציאה אל חומר במקדם 1.2 הוא 0.75. מה המקדם הפנימי?
+    answer: 1.6.
+    solution:
+      - kind: reasoning
+        text: מחלקים את המקדם החיצוני בסינוס הגבול.
+      - kind: result
+        text: 1.6.
+  - id: W-3.5-06
+    objectives:
+      - OBJ-3.5-2
+    qualitative: false
+    level: mid
+    prompt: מקדם פנימי 1.8 וסינוס הגבול 0.8. מה המקדם החיצוני?
+    answer: 1.44.
+    solution:
+      - kind: reasoning
+        text: מבודדים את המקדם החיצוני ומכפילים 1.8 ב־0.8.
+      - kind: result
+        text: 1.44.
+  - id: W-3.5-07
+    objectives:
+      - OBJ-3.5-2
+    qualitative: false
+    level: mid
+    prompt: קרן במים במקדם ארבעה שלישים פוגעת באוויר בזווית 35 מעלות למשטח. האם תצא?
+    answer: מתרחשת החזרה מלאה.
+    solution:
+      - kind: reasoning
+        text: הזווית לאנך היא 55 מעלות. היא גדולה מזווית הגבול כ־48.59 מעלות.
+      - kind: result
+        text: מתרחשת החזרה מלאה.
+  - id: W-3.5-08
+    objectives:
+      - OBJ-3.5-3
+    qualitative: false
+    level: bagrut
+    prompt: בגרף סינוס הגבול מול המקדם החיצוני מתקבל שיפוע 0.625. חשבו את המקדם הפנימי ואת זווית הגבול לאוויר.
+    answer: 1.6 וכ־38.68 מעלות.
+    solution:
+      - kind: reasoning
+        text: השיפוע הוא ההופכי של המקדם הפנימי. עבור אוויר מחשבים סינוס הפוך של 0.625.
+      - kind: result
+        text: 1.6 וכ־38.68 מעלות.
+  - id: W-3.5-09
+    objectives:
+      - OBJ-3.5-3
+    qualitative: false
+    level: bagrut
+    prompt: במעבר מחומר במקדם 1.5 לאוויר נמדדה זווית 42 מעלות באי־ודאות של חצי מעלה. האם מובטחת החזרה מלאה?
+    answer: אין ודאות, נדרשת מדידה מדויקת יותר.
+    solution:
+      - kind: reasoning
+        text: תחום המדידה בין 41.5 ל־42.5 מעלות מכיל את זווית הגבול 41.81 מעלות.
+      - kind: result
+        text: אין ודאות, נדרשת מדידה מדויקת יותר.
+  - id: W-3.5-10
+    objectives:
+      - OBJ-3.5-3
+    qualitative: false
+    level: bagrut
+    prompt: מקור בעומק 2 מטרים בחומר שמקדמו שורש שתיים מול אוויר. מה שטח דיסקת היציאה?
+    answer: ארבעה פאי מטרים רבועים.
+    solution:
+      - kind: reasoning
+        text: זווית הגבול 45 מעלות ולכן הרדיוס שווה לעומק. השטח הוא פאי כפול ריבוע הרדיוס.
+      - kind: result
+        text: ארבעה פאי מטרים רבועים.
+challenge:
+  - id: W-3.5-c1
+    objectives:
+      - OBJ-3.5-3
+    stars: 1
+    prompt: מנסרה ישרת זווית ושוות שוקיים באוויר מקבלת קרן בניצב לאחת השוקיים. מה התנאי למקדם להחזרה מלאה ביתר?
+    answer: המקדם חייב להיות גדול ממש משורש שתיים.
+    solution:
+      - kind: reasoning
+        text: אין סטייה בכניסה. הזווית לאנך ביתר 45 מעלות ולכן סינוס 45 חייב לעלות על אחד חלקי המקדם.
+      - kind: result
+        text: המקדם חייב להיות גדול ממש משורש שתיים.
+  - id: W-3.5-c2
+    objectives:
+      - OBJ-3.5-3
+    stars: 2
+    prompt: פגיעה בזווית 50 מעלות מתוך חומר במקדם 1.7. באילו מקדמים חיצוניים מאחת ומעלה יש החזרה מלאה? האם החלפה מאוויר למים
+      במקדם ארבעה שלישים תשנה את התוצאה?
+    answer: מאחת ועד פחות מכ־1.3023. באוויר יש החזרה מלאה ובמים אין.
+    solution:
+      - kind: reasoning
+        text: מכפילים 1.7 בסינוס 50 ומקבלים כ־1.3023. נדרשת אי־שוויוניות חדה כי בשוויון מתקבל מצב גבולי.
+      - kind: result
+        text: מאחת ועד פחות מכ־1.3023. באוויר יש החזרה מלאה ובמים אין.

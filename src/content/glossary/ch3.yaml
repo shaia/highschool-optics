@@ -1,0 +1,45 @@
+- id: normal
+  term: אנך
+  en: Normal
+  definition: ישר המאונך למשטח בנקודת הפגיעה. ממנו מודדים את הזוויות.
+  lesson: "3.1"
+- id: refraction
+  term: שבירה
+  en: Refraction
+  definition: מעבר גל בין תווכים בעלי מהירויות שונות. בפגיעה אלכסונית כיוון ההתקדמות משתנה.
+  lesson: "3.1"
+- id: index
+  term: מקדם שבירה
+  en: Refractive index
+  definition: היחס בין מהירות האור בריק למהירות המופע שלו בחומר בתדירות נתונה.
+  lesson: "3.2"
+- id: snell
+  term: חוק סנל
+  en: Snell’s law
+  definition: מכפלת מקדם השבירה בסינוס הזווית לאנך שווה משני צדי הגבול עבור קרן עוברת.
+  lesson: "3.3"
+- id: virtual
+  term: דמות מדומה
+  en: Virtual image
+  definition: מקום מפגש של המשכים לאחור של קרניים מתבדרות.
+  lesson: "3.4"
+- id: critical
+  term: זווית גבול
+  en: Critical angle
+  definition: זווית הפגיעה שעבורה זווית השבירה מגיעה לתשעים מעלות במעבר למקדם נמוך יותר.
+  lesson: "3.5"
+- id: tir
+  term: החזרה פנימית מלאה
+  en: Total internal reflection
+  definition: החזרת האור בממשק שקוף למקדם נמוך יותר כאשר זווית הפגיעה גדולה מזווית הגבול.
+  lesson: "3.5"
+- id: dispersion
+  term: נפיצה
+  en: Dispersion
+  definition: תלות מקדם השבירה בתדירות האור שגורמת להפרדת צבעים במנסרה.
+  lesson: "3.6"
+- id: fiber
+  term: סיב אופטי
+  en: Optical fiber
+  definition: מוליך אור ובו ליבה מוקפת במעטפת שמקדם השבירה שלה נמוך יותר.
+  lesson: "3.6"

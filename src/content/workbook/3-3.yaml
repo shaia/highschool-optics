@@ -1,0 +1,148 @@
+lesson: "3.3"
+practice:
+  - id: W-3.3-01
+    objectives:
+      - OBJ-3.3-1
+    qualitative: true
+    level: basic
+    prompt: באיזה צד של משוואת סנל רושמים את החומר העליון?
+    answer: לפי כיוון האור, אין צד קבוע לחומר העליון.
+    solution:
+      - kind: reasoning
+        text: המספור נקבע לפי מסלול האור. אם האור נע מלמטה למעלה החומר העליון הוא השני.
+      - kind: result
+        text: לפי כיוון האור, אין צד קבוע לחומר העליון.
+  - id: W-3.3-02
+    objectives:
+      - OBJ-3.3-1
+    qualitative: true
+    level: basic
+    prompt: האם מקדמים שווים יכולים לתת שינוי כיוון בממשק?
+    answer: לא, זווית המעבר שווה לזווית הפגיעה.
+    solution:
+      - kind: reasoning
+        text: המקדמים מצטמצמים ושני הסינוסים שווים בתחום שבין אפס לתשעים מעלות.
+      - kind: result
+        text: לא, זווית המעבר שווה לזווית הפגיעה.
+  - id: W-3.3-03
+    objectives:
+      - OBJ-3.3-1
+    qualitative: true
+    level: basic
+    prompt: מדוע קשה להסיק מקדם ממדידה בפגיעה ניצבת?
+    answer: אי אפשר לקבוע יחס מקדמים ממדידה זו בלבד.
+    solution:
+      - kind: reasoning
+        text: שני הסינוסים אפס. כל זוג מקדמים מקיים את המשוואה במקרה זה.
+      - kind: result
+        text: אי אפשר לקבוע יחס מקדמים ממדידה זו בלבד.
+  - id: W-3.3-04
+    objectives:
+      - OBJ-3.3-2
+    qualitative: false
+    level: mid
+    prompt: סינוס הפגיעה 0.6 במעבר מאוויר לחומר במקדם 1.2. מצאו את הזווית השבורה.
+    answer: 30 מעלות.
+    solution:
+      - kind: reasoning
+        text: מחלקים 0.6 ב־1.2 ומקבלים 0.5. מחשבים סינוס הפוך.
+      - kind: result
+        text: 30 מעלות.
+  - id: W-3.3-05
+    objectives:
+      - OBJ-3.3-2
+    qualitative: false
+    level: mid
+    prompt: אור עובר ממקדם 1.5 למקדם 1.2 בזווית 30 מעלות. מצאו את זווית השבירה.
+    answer: כ־38.68 מעלות.
+    solution:
+      - kind: reasoning
+        text: סינוס השבירה הוא 1.5 כפול 0.5 חלקי 1.2 כלומר 0.625.
+      - kind: result
+        text: כ־38.68 מעלות.
+  - id: W-3.3-06
+    objectives:
+      - OBJ-3.3-2
+    qualitative: false
+    level: mid
+    prompt: בכניסה מאוויר לחומר שמקדמו 1.4 זווית השבירה 30 מעלות. מה זווית הפגיעה?
+    answer: כ־44.43 מעלות.
+    solution:
+      - kind: reasoning
+        text: סינוס הפגיעה שווה 1.4 כפול 0.5. מפעילים סינוס הפוך על 0.7.
+      - kind: result
+        text: כ־44.43 מעלות.
+  - id: W-3.3-07
+    objectives:
+      - OBJ-3.3-2
+    qualitative: false
+    level: mid
+    prompt: סינוס הפגיעה במים שמקדמם ארבעה שלישים הוא 0.6. סינוס השבירה בחומר אחר הוא 0.5. מצאו את מקדמו.
+    answer: 1.6.
+    solution:
+      - kind: reasoning
+        text: מכפילים ארבעה שלישים ב־0.6 ומחלקים ב־0.5.
+      - kind: result
+        text: 1.6.
+  - id: W-3.3-08
+    objectives:
+      - OBJ-3.3-3
+    qualitative: false
+    level: bagrut
+    prompt: בגרף סינוס שבירה מול סינוס פגיעה מתקבל שיפוע 0.75. המקדם הראשון 1.2. מצאו את השני.
+    answer: 1.6.
+    solution:
+      - kind: reasoning
+        text: השיפוע הוא הראשון חלקי השני. מחלקים 1.2 ב־0.75.
+      - kind: result
+        text: 1.6.
+  - id: W-3.3-09
+    objectives:
+      - OBJ-3.3-3
+    qualitative: false
+    level: bagrut
+    prompt: קרן מגיעה מאוויר בזווית 60 מעלות למשטח נוזל שמקדמו 1.25. מצאו את הזווית למשטח בנוזל.
+    answer: כ־66.42 מעלות למשטח.
+    solution:
+      - kind: reasoning
+        text: הפגיעה לאנך 30 מעלות. סינוס השבירה 0.4 ולכן הזווית לאנך כ־23.58 מעלות. מחסרים מתשעים.
+      - kind: result
+        text: כ־66.42 מעלות למשטח.
+  - id: W-3.3-10
+    objectives:
+      - OBJ-3.3-3
+    qualitative: false
+    level: bagrut
+    prompt: קרן חוצה שכבה בעובי 8 ס״מ בזווית שבירה 30 מעלות. מצאו את ההתקדמות במקביל לממשק בתוך השכבה.
+    answer: כ־4.62 ס״מ.
+    solution:
+      - kind: reasoning
+        text: במשולש שנוצר העובי צמוד לזווית. כופלים 8 בטנגנס 30.
+      - kind: result
+        text: כ־4.62 ס״מ.
+challenge:
+  - id: W-3.3-c1
+    objectives:
+      - OBJ-3.3-3
+    stars: 1
+    prompt: קרן עוברת מאוויר דרך זכוכית במקדם 1.6 אל נוזל במקדם 1.2 דרך פאות מקבילות. סינוס הפגיעה 0.9. מצאו את שני הסינוסים
+      הבאים.
+    answer: בזכוכית 0.5625 ובנוזל 0.75.
+    solution:
+      - kind: reasoning
+        text: בפאה הראשונה מחלקים 0.9 ב־1.6. בפאה השנייה המכפלה של 1.6 בסינוס הפנימי חוזרת להיות 0.9 ולכן מחלקים ב־1.2.
+      - kind: result
+        text: בזכוכית 0.5625 ובנוזל 0.75.
+  - id: W-3.3-c2
+    objectives:
+      - OBJ-3.3-3
+    stars: 2
+    prompt: קרן נכנסת מאוויר ללוח שמקדמו 1.5 ועוביו 6 ס״מ בזווית 45 מעלות. מה ההפרש לאורך פאת היציאה בין נקודת היציאה לבין
+      פגיעת ההמשך הישר ללא שבירה?
+    answer: כ־2.79 ס״מ לאורך הפאה.
+    solution:
+      - kind: reasoning
+        text: ללא שבירה ההתקדמות האופקית 6 ס״מ. בתוך הלוח הסינוס הוא שורש שתיים חלקי שלוש, לכן הטנגנס הוא שורש של שתיים חלקי
+          שבע. מחסרים מ־6 את מכפלתו ב־6.
+      - kind: result
+        text: כ־2.79 ס״מ לאורך הפאה.

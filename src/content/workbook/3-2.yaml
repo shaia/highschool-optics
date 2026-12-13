@@ -1,0 +1,148 @@
+lesson: "3.2"
+practice:
+  - id: W-3.2-01
+    objectives:
+      - OBJ-3.2-1
+    qualitative: true
+    level: basic
+    prompt: האם למקדם השבירה יחידות זמן?
+    answer: המקדם חסר יחידות.
+    solution:
+      - kind: reasoning
+        text: הוא מנה של שתי מהירויות הנמדדות באותן יחידות.
+      - kind: result
+        text: המקדם חסר יחידות.
+  - id: W-3.2-02
+    objectives:
+      - OBJ-3.2-1
+    qualitative: true
+    level: basic
+    prompt: בתווך א המקדם גבוה יותר מתווך ב באותו צבע. באיזה מהם אורך הגל גדול יותר?
+    answer: בתווך ב.
+    solution:
+      - kind: reasoning
+        text: המהירות גדולה יותר במקדם הנמוך. התדירות נשארת קבועה ולכן גם אורך הגל גדול שם.
+      - kind: result
+        text: בתווך ב.
+  - id: W-3.2-03
+    objectives:
+      - OBJ-3.2-1
+    qualitative: true
+    level: basic
+    prompt: האם אור איטי יותר בחומר מעיד בהכרח על בליעה חזקה יותר?
+    answer: אי אפשר להסיק זאת מהמהירות.
+    solution:
+      - kind: reasoning
+        text: המקדם מתאר את מהירות המופע. כדי לדעת כמה אור אובד דרוש מידע על בליעה.
+      - kind: result
+        text: אי אפשר להסיק זאת מהמהירות.
+  - id: W-3.2-04
+    objectives:
+      - OBJ-3.2-2
+    qualitative: false
+    level: mid
+    prompt: מהירות בריק 300 מיליון מטר בשנייה ובחומר 180 מיליון. חשבו את המקדם.
+    answer: כ־1.67.
+    solution:
+      - kind: reasoning
+        text: מחלקים 300 ב־180 ומצמצמים את היחידות.
+      - kind: result
+        text: כ־1.67.
+  - id: W-3.2-05
+    objectives:
+      - OBJ-3.2-2
+    qualitative: false
+    level: mid
+    prompt: האור עובר 45 ס״מ ב־2 ננו־שניות. מה המקדם אם בריק הוא עובר 30 ס״מ בננו־שנייה?
+    answer: ארבעה שלישים.
+    solution:
+      - kind: reasoning
+        text: המהירות בחומר 22.5 ס״מ בננו־שנייה. מחלקים 30 ב־22.5.
+      - kind: result
+        text: ארבעה שלישים.
+  - id: W-3.2-06
+    objectives:
+      - OBJ-3.2-2
+    qualitative: false
+    level: mid
+    prompt: מה אורך הגל בריק אם בחומר שמקדמו 1.6 הוא 350 ננומטר?
+    answer: 560 ננומטר.
+    solution:
+      - kind: reasoning
+        text: המעבר לריק מגדיל את המהירות פי 1.6. כופלים את אורך הגל באותו גורם.
+      - kind: result
+        text: 560 ננומטר.
+  - id: W-3.2-07
+    objectives:
+      - OBJ-3.2-2
+    qualitative: false
+    level: mid
+    prompt: כמה זמן יעבור אור דרך 1.8 מטר חומר במקדם 1.25? בריק המהירות 0.3 מטר בננו־שנייה.
+    answer: 7.5 ננו־שניות.
+    solution:
+      - kind: reasoning
+        text: המהירות בחומר היא 0.3 חלקי 1.25. מחלקים 1.8 ב־0.24.
+      - kind: result
+        text: 7.5 ננו־שניות.
+  - id: W-3.2-08
+    objectives:
+      - OBJ-3.2-3
+    qualitative: false
+    level: bagrut
+    prompt: לגרף דרך בס״מ מול זמן בננו־שניות שיפוע 18.75. מה המקדם ביחס לריק במהירות 30 ס״מ בננו־שנייה?
+    answer: 1.6.
+    solution:
+      - kind: reasoning
+        text: השיפוע הוא המהירות. מחלקים את מהירות הריק בשיפוע.
+      - kind: result
+        text: 1.6.
+  - id: W-3.2-09
+    objectives:
+      - OBJ-3.2-3
+    qualitative: false
+    level: bagrut
+    prompt: שני מסלולים באורך 3 מטר כל אחד במקדמים 1.4 ו־1.6. מה הפרש הזמנים אם מהירות הריק 0.3 מטר בננו־שנייה?
+    answer: 2 ננו־שניות.
+    solution:
+      - kind: reasoning
+        text: מחסרים את המקדמים ומכפילים באורך חלקי מהירות הריק. מתקבל 0.2 כפול 10.
+      - kind: result
+        text: 2 ננו־שניות.
+  - id: W-3.2-10
+    objectives:
+      - OBJ-3.2-3
+    qualitative: false
+    level: bagrut
+    prompt: לוח זכוכית שמקדמו 1.5 גורם לאיחור של 0.4 ננו־שניות לעומת ריק. מצאו את העובי בפגיעה ניצבת כשמהירות הריק 30 ס״מ
+      בננו־שנייה.
+    answer: 24 ס״מ.
+    solution:
+      - kind: reasoning
+        text: ההפרש בין הזמנים הוא העובי כפול 0.5 חלקי 30. כופלים 0.4 ב־30 ומחלקים ב־0.5.
+      - kind: result
+        text: 24 ס״מ.
+challenge:
+  - id: W-3.2-c1
+    objectives:
+      - OBJ-3.2-3
+    stars: 1
+    prompt: במסלול בן 90 ס״מ יש שני חומרים שמקדמיהם 1.2 ו־1.8. זמן המעבר 4.2 ננו־שניות. מה אורכי הקטעים אם מהירות הריק 30
+      ס״מ בננו־שנייה?
+    answer: 60 ס״מ בחומר הראשון ו־30 ס״מ בשני.
+    solution:
+      - kind: reasoning
+        text: נסמן את הקטע הראשון באיקס. סכום הדרכים האופטיות הוא 126 ס״מ. פותרים 1.2 כפול איקס ועוד 1.8 כפול ההפרש בין 90 לאיקס
+          שווה 126.
+      - kind: result
+        text: 60 ס״מ בחומר הראשון ו־30 ס״מ בשני.
+  - id: W-3.2-c2
+    objectives:
+      - OBJ-3.2-3
+    stars: 2
+    prompt: אור עובר מרחקים שווים בשני חומרים במקדמים 1.5 ו־2. מצאו את המהירות הממוצעת כחלק ממהירות הריק בהזנחת נפיצה.
+    answer: ארבע שביעיות ממהירות הריק.
+    solution:
+      - kind: reasoning
+        text: לכל קטע אורך נתון. זמן המעבר הכולל הוא 3.5 פעמים אורך קטע חלקי מהירות הריק. הדרך הכוללת היא פעמיים אורך קטע.
+      - kind: result
+        text: ארבע שביעיות ממהירות הריק.
