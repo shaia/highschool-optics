@@ -1,0 +1,326 @@
+# Lesson 3.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/refraction.ts (apparentDepth, slabShift, snell) and
+# src/physics/depth.ts (layeredApparentDepth, slabPath).
+
+chapter: 3
+questions:
+  # ------------------------------------------------- OBJ-3.3-1: why it looks closer (ray diagrams)
+  - id: Q-3.3-where-image
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    prompt: >-
+      מטבע מונח בתחתית של כוס מים, ומביטים בו כמעט מלמעלה. איפה העין רואה את המטבע?
+    choices:
+      - text: מעל המטבע, בנקודה שבה נפגשים ההמשכים לאחור של הקרניים שמגיעות לעין.
+        correct: true
+        feedback: נכון. העין מאריכה את הקרניים לאחור בקו ישר. הן נפגשות מעל המטבע, ושם נמצאת הדמות המדומה.
+      - text: בדיוק במקום שבו הוא נמצא, כי האור יוצא ממנו.
+        feedback: האור יוצא מהמטבע, אבל משנה כיוון בפני המים. העין לא יודעת על השבירה, ומאריכה לאחור את הכיוון שבו האור הגיע אליה.
+      - text: על פני המים, בנקודה שבה הקרן יוצאת מהמים.
+        feedback: בנקודה הזאת הקרן רק משנה כיוון. ההמשך שלה לאחור ממשיך מתחת לפני המים, עד שהוא פוגש את האנך שעובר דרך המטבע.
+        misconception: MC-image-at-surface
+      - text: מתחת למטבע, כי האור מאט במים.
+        feedback: האור אכן איטי יותר במים, אבל הקרן מתרחקת מהאנך כשהיא יוצאת לאוויר, וההמשך שלה לאחור פוגש את האנך **מעל** המטבע.
+        misconception: MC-apparent-deeper
+    hints:
+      - 'שרטטו קרן אחת שעולה ישר למעלה, וקרן שנייה באלכסון. לאן ממשיכה השנייה אם מאריכים אותה לאחור?'
+
+  - id: Q-3.3-where-real
+    type: vector
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מביטים כמעט ישר למטה אל אבן בקרקעית של נחל, ורואים את הדמות שלה בנקודה I.
+      באיזה כיוון מ־I נמצאת האבן עצמה? (בחתך: למעלה הוא כלפי השמיים.)
+    answer: s
+    correctFeedback: 'נכון. במבט ניצב הדמות נמצאת על האנך שעובר דרך האבן, מעליה. האבן נמצאת ישר מתחתיה, עמוק יותר.'
+    wrongFeedback: 'הדמות נמצאת על האנך שעובר דרך האבן. שאלו: האבן עמוקה יותר מהדמות, או רדודה יותר?'
+    wrong:
+      - dir: n
+        feedback: 'זה המצב ההפוך. מהאוויר, גוף במים נראה **קרוב** יותר לפני המים, ולכן הוא עצמו עמוק יותר מהדמות.'
+        misconception: MC-apparent-deeper
+      - dir: zero
+        feedback: 'האבן לא נמצאת במקום הדמות. האור רק נראה כאילו הוא יוצא משם. האבן עמוקה יותר.'
+        misconception: MC-image-is-real-position
+    hints:
+      - 'שרטטו את הקרן שעולה מהאבן ישר למעלה. על איזה קו נמצאות האבן והדמות?'
+
+  - id: Q-3.3-fisher
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ילד עומד על שפת בריכה ורואה צעצוע על הקרקעית, באלכסון. הוא רוצה לפגוע בצעצוע במקל ארוך וישר שהוא מכניס למים.
+      לאן עליו לכוון את המקל?
+    choices:
+      - text: מתחת למקום שבו הוא רואה את הצעצוע.
+        correct: true
+        feedback: נכון. הצעצוע נמצא מתחת לדמות שלו. המקל נע בקו ישר ולא נשבר בפני המים.
+      - text: בדיוק אל המקום שבו הוא רואה את הצעצוע.
+        feedback: שם נמצאת הדמות, לא הצעצוע. המקל יעבור מעל הצעצוע.
+        misconception: MC-image-is-real-position
+      - text: מעל המקום שבו הוא רואה את הצעצוע.
+        feedback: הצעצוע עמוק יותר מהדמות שלו, לא רדוד יותר.
+        misconception: MC-apparent-deeper
+    hints:
+      - 'המקל לא נשבר במים, אבל האור כן. מה נמצא איפה: הדמות או הצעצוע?'
+
+  - id: Q-3.3-stick
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מקל ישר עומד באלכסון בבריכה, וחלקו התחתון בתוך המים. מביטים בו מלמעלה ומהצד. איך נראה החלק השקוע?
+    choices:
+      - text: מורם וקצר יותר, כך שהמקל נראה שבור בגובה פני המים, והחלק השקוע נוטה יותר לכיוון האופקי.
+        correct: true
+        feedback: נכון. כל נקודה בחלק השקוע נראית מעל מקומה האמיתי, והנקודות העמוקות מורמות יותר.
+      - text: ישר, בהמשך לחלק שמעל המים.
+        feedback: אם כל הנקודות היו מורמות באותו מרחק, אולי. אבל נקודה עמוקה יותר מורמת יותר, ולכן הנטייה של החלק השקוע משתנה.
+        misconception: MC-image-is-real-position
+      - text: ארוך יותר ותלול יותר, כי הוא נראה עמוק יותר.
+        feedback: מהאוויר, מה שבמים נראה **רדוד** יותר, לא עמוק יותר.
+        misconception: MC-apparent-deeper
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: לכל נקודה במים יש דמות מעליה, והמרחק שבו היא מורמת גדל עם העומק שלה.
+        correct: true
+        feedback: 'בדיוק. במבט ניצב כל נקודה נראית בעומק $0.75\,h$, ולכן היא עולה ב־$0.25\,h$: נקודה עמוקה פי שניים עולה פי שניים.'
+      - text: המים מכופפים את המקל מעט, והוא חוזר להיות ישר כשמוציאים אותו.
+        feedback: המקל לא משתנה בכלל. מה שמשתנה הוא הכיוון של האור ממנו, בפני המים.
+        misconception: MC-image-is-real-position
+      - text: הדמות של כל נקודה נמצאת על פני המים, בנקודה שבה הקרן ממנה יוצאת.
+        feedback: הדמות נמצאת בנקודת המפגש של ההמשכים לאחור, מתחת לפני המים, ולא בנקודת היציאה.
+        misconception: MC-image-at-surface
+
+  # ------------------------------------------------- OBJ-3.3-2: calculating the apparent depth
+  - id: Q-3.3-pool
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    prompt: >-
+      בריכה עמוקה $2.4\,\text{m}$. מביטים בקרקעית כמעט ישר למטה. באיזה עומק היא נראית? (מקדם השבירה של מים $1.33$.)
+    answer: 1.80
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון: $h'' = h\,n_2/n_1 = 2.4 \cdot 1/1.33 = 1.80\,\text{m}$.'
+    wrongFeedback: 'במבט כמעט ניצב $h'' = h\,n_2/n_1$, כש־$n_1$ בתווך של הקרקעית (מים) ו־$n_2$ בתווך של הצופה (אוויר).'
+    commonWrong:
+      - value: 3.19
+        feedback: 'כפלתם ב־$1.33$. מהאוויר, הקרקעית נראית **רדודה** יותר: מחלקים במקדם השבירה של המים.'
+        misconception: MC-apparent-deeper
+    hints:
+      - 'האם התשובה צריכה לצאת גדולה או קטנה מ־$2.4\,\text{m}$?'
+
+  - id: Q-3.3-block-index
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      גוש שקוף שעוביו $4.5\,\text{cm}$ מונח על דף, ומביטים מלמעלה על נקודה שמסומנת על הדף, מתחת לגוש.
+      הנקודה נראית $3.0\,\text{cm}$ מתחת לפאה העליונה של הגוש. מהו מקדם השבירה של הגוש?
+    answer: 1.5
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: 'נכון: $h'' = h/n$, ולכן $n = h/h'' = 4.5/3.0 = 1.5$.'
+    wrongFeedback: 'במבט מהאוויר $h'' = h/n$. בודדו את $n$.'
+    commonWrong:
+      - value: 0.667
+        feedback: 'חילקתם את העומק המדומה בעומק האמיתי. מקדם שבירה תמיד גדול מ־1.'
+        misconception: MC-index-less-than-one
+      - value: 3
+        feedback: '$1.5\,\text{cm}$ הוא כמה הנקודה **עלתה**, $h - h''$. העומק המדומה עצמו הוא $3.0\,\text{cm}$.'
+
+  - id: Q-3.3-diver
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      צולל מתחת למים מביט ישר למעלה אל שחף שמרחף $3.0\,\text{m}$ מעל פני המים. בכמה מטרים מעל פני המים נראה לו השחף? (מקדם השבירה של מים $1.33$.)
+    answer: 3.99
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון: השחף באוויר ($n_1 = 1$) והצולל במים ($n_2 = 1.33$), ולכן $h'' = 3.0 \cdot 1.33/1 = 3.99\,\text{m}$. בשבילו השחף נראה רחוק יותר.'
+    wrongFeedback: 'הציבו ב־$h'' = h\,n_2/n_1$: $n_1$ של התווך שבו נמצא השחף, ו־$n_2$ של התווך שבו נמצא הצולל.'
+    commonWrong:
+      - value: 2.26
+        feedback: 'זה נכון לצופה באוויר שמביט אל המים. כאן הצופה במים, והגוף באוויר: הכיוון של האור הפוך.'
+        misconception: MC-closer-both-ways
+    hints:
+      - 'האור יוצא מהשחף, באוויר, ומגיע לצולל, במים. מאיזה תווך לאיזה?'
+
+  - id: Q-3.3-oil-layer
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: bagrut
+    prompt: >-
+      בכוס יש $6.0\,\text{cm}$ מים ($n = 1.33$), ומעליהם שכבת שמן בעובי $2.0\,\text{cm}$ ($n = 1.47$). על הקרקעית מונח מטבע.
+      מביטים מלמעלה, כמעט ישר למטה. באיזה עומק מתחת לפני השמן נראה המטבע?
+    answer: 5.87
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון: כל שכבה תורמת את העומק המדומה שלה, $h'' = 2.0/1.47 + 6.0/1.33 = 1.36 + 4.51 = 5.87\,\text{cm}$.'
+    wrongFeedback: 'בכמה שכבות העומקים המדומים מתחברים: $h'' = t_A/n_A + t_B/n_B$.'
+    commonWrong:
+      - value: 6.02
+        feedback: 'חילקתם את כל $8.0\,\text{cm}$ ב־$1.33$, כאילו הכול מים. לשכבת השמן יש מקדם שבירה משלה.'
+      - value: 1.36
+        feedback: 'זה העומק המדומה של שכבת השמן בלבד. המטבע נמצא מתחת לשתי השכבות.'
+    hints:
+      - 'חשבו את העומק המדומה של כל שכבה לבד, וחברו.'
+
+  - id: Q-3.3-rank-liquids
+    type: rank
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    prompt: >-
+      ארבע כוסות זהות מלאות עד אותו גובה בנוזלים שונים, ובתחתית של כל אחת מונח מטבע. מביטים מלמעלה.
+      סדרו את הכוסות לפי העומק שבו נראה המטבע, מהעמוק לרדוד.
+    items:
+      - { id: air, label: 'כוס ריקה (אוויר, $n = 1$)' }
+      - { id: water, label: 'מים ($n = 1.33$)' }
+      - { id: glycerol, label: 'גליצרול ($n = 1.47$)' }
+      - { id: cinnamon, label: 'שמן קינמון ($n = 1.62$)' }
+    order: [air, water, glycerol, cinnamon]
+    correctFeedback: 'נכון. $h'' = h/n$: ככל שמקדם השבירה גדול יותר, המטבע נראה רדוד יותר. בכוס הריקה הוא נראה במקומו.'
+    wrongFeedback: 'במבט מהאוויר $h'' = h/n$, כלומר העומק המדומה **קטן** כשמקדם השבירה גדל.'
+
+  - id: Q-3.3-angle
+    type: twotier
+    objectives: [OBJ-3.3-2, OBJ-3.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מטבע מונח בעומק $1.5\,\text{m}$ בבריכה. מלמעלה הוא נראה בעומק $1.13\,\text{m}$.
+      עכשיו מביטים בו מהצד, בזווית של $45^\circ$ לאנך. מה קורה לעומק שבו הוא נראה?
+    choices:
+      - text: הוא קטן מ־$1.13\,\text{m}$. המטבע נראה גבוה יותר.
+        correct: true
+        feedback: 'נכון. בזווית $45^\circ$ הוא נראה בעומק $0.94\,\text{m}$ בלבד.'
+      - text: הוא נשאר $1.13\,\text{m}$, כי העומק המדומה הוא $h/n$.
+        feedback: '$h/n$ הוא קירוב למבט כמעט ניצב. באלכסון הקירוב $\tan \approx \sin$ כבר לא מתקיים.'
+        misconception: MC-depth-angle-free
+      - text: הוא גדל, ומתקרב ל־$1.5\,\text{m}$.
+        feedback: 'במבט באלכסון הקרן משנה כיוון יותר, וההמשך שלה לאחור פוגש את האנך גבוה יותר, לא נמוך יותר.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ככל שהקרן יוצאת באלכסון רב יותר, ההמשך שלה לאחור פוגש את האנך שמעל המטבע קרוב יותר לפני המים.
+        correct: true
+        feedback: 'בדיוק. $h'' = h\tan\theta_1/\tan\theta_2$, והיחס הזה קטן כשהזוויות גדלות.'
+      - text: מקדם השבירה של המים תלוי בזווית הצפייה.
+        feedback: מקדם השבירה הוא תכונה של המים, ולא של הכיוון שממנו מביטים.
+      - text: העומק המדומה תלוי רק במקדמי השבירה, ולכן הוא לא משתנה.
+        feedback: 'זה נכון רק בקירוב לזוויות קטנות. הנוסחה המלאה, $h'' = h\tan\theta_1/\tan\theta_2$, תלויה בזווית.'
+        misconception: MC-depth-angle-free
+
+  # ------------------------------------------------- OBJ-3.3-3: the parallel-sided slab
+  - id: Q-3.3-slab-parallel
+    type: mc
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    prompt: >-
+      אלומה פוגעת באלכסון בגוש זכוכית מלבני, עוברת בו ויוצאת מהפאה שמול הפאה שבה נכנסה. מה נכון לגבי האלומה היוצאת?
+    choices:
+      - text: היא מקבילה לאלומה הפוגעת, ומוסטת ממנה הצידה.
+        correct: true
+        feedback: נכון. השבירה בפאה השנייה מבטלת את השבירה בפאה הראשונה, כי הפאות מקבילות. נשארת רק הסטה צידית.
+      - text: היא נוטה יותר לאנך מהאלומה הפוגעת, כי הזכוכית קירבה אותה לאנך.
+        feedback: בתוך הזכוכית האלומה קרובה יותר לאנך, אבל ביציאה היא מתרחקת ממנו באותה מידה.
+        misconception: MC-slab-deviates
+      - text: היא ממשיכה על אותו קו בדיוק כמו האלומה הפוגעת, כאילו אין זכוכית.
+        feedback: הכיוון אותו כיוון, אבל הקו זז הצידה. רק בפגיעה ניצבת אין הסטה.
+        misconception: MC-shift-thickness-free
+      - text: היא נשברת פעמיים לאותו צד, ולכן סוטה מהכיוון המקורי בזווית כפולה.
+        feedback: 'שתי השבירות הפוכות זו לזו: בכניסה הקרן מתקרבת לאנך, וביציאה מתרחקת ממנו.'
+        misconception: MC-slab-deviates
+
+  - id: Q-3.3-slab-shift
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      אלומה פוגעת בזווית של $45^\circ$ בגוש זכוכית שעוביו $4.0\,\text{cm}$ ומקדם השבירה שלו $1.5$. מהי ההסטה הצידית של האלומה היוצאת?
+    answer: 1.32
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. $\sin\theta_2 = \sin 45^\circ/1.5$, ולכן $\theta_2 = 28.1^\circ$.
+      $d = \dfrac{4.0\,\sin(45^\circ - 28.1^\circ)}{\cos 28.1^\circ} = 1.32\,\text{cm}$.
+    wrongFeedback: 'מצאו קודם את $\theta_2$ מחוק השבירה, והציבו ב־$d = t\sin(\theta_1 - \theta_2)/\cos\theta_2$.'
+    commonWrong:
+      - value: 1.16
+        feedback: 'שכחתם לחלק ב־$\cos\theta_2$. הניצב שמול הזווית $\theta_1 - \theta_2$ נשען על הדרך בתוך הזכוכית, $t/\cos\theta_2$, ולא על העובי.'
+      - value: 1.86
+        feedback: 'זה המרחק **לאורך הפאה** בין נקודת היציאה לבין ההמשך של האלומה. ההסטה נמדדת בניצב לקרניים.'
+    hints:
+      - 'שרטטו את הדרך בתוך הזכוכית ואת ההמשך של האלומה הפוגעת. מהי הזווית ביניהם?'
+
+  - id: Q-3.3-double-thickness
+    type: mc
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אלומה עוברת דרך לוח זכוכית בזווית פגיעה קבועה. מחליפים את הלוח בלוח מאותה זכוכית, עבה פי שניים. מה קורה להסטה הצידית?
+    choices:
+      - text: היא גדלה פי שניים.
+        correct: true
+        feedback: נכון. הזוויות לא השתנו, והדרך בתוך הזכוכית ארוכה פי שניים. לפי $d = t\sin(\theta_1 - \theta_2)/\cos\theta_2$, $d$ עומד ביחס ישר ל־$t$.
+      - text: היא לא משתנה, כי היא תלויה רק במקדם השבירה.
+        feedback: מקדם השבירה קובע את הזוויות, אבל העובי קובע כמה זמן הקרן "מתרחקת" מהקו המקורי.
+        misconception: MC-shift-thickness-free
+      - text: היא גדלה פי ארבעה.
+        feedback: ההסטה עומדת ביחס ישר לעובי, לא לריבוע שלו.
+      - text: האלומה יוצאת עכשיו בזווית אחרת.
+        feedback: גם הלוח העבה תחום בין פאות מקבילות, ולכן האלומה יוצאת מקבילה לאלומה הפוגעת.
+        misconception: MC-slab-deviates
+
+  - id: Q-3.3-normal-slab
+    type: mc
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    prompt: >-
+      אלומה פוגעת **בניצב** בשמשת חלון עבה. מה ההסטה הצידית של האלומה שעוברת?
+    choices:
+      - text: אפס. האלומה ממשיכה על אותו קו.
+        correct: true
+        feedback: נכון. בפגיעה ניצבת $\theta_1 = \theta_2 = 0$, ואין שבירה באף פאה.
+      - text: היא שווה לעובי השמשה.
+        feedback: ההסטה מתקרבת לעובי רק בזווית פגיעה של כמעט $90^\circ$. בפגיעה ניצבת היא אפס.
+      - text: היא קטנה, אבל לא אפס, כי האלומה נשברת בכניסה לזכוכית.
+        feedback: אלומה ניצבת לא נשברת בכלל, לא בכניסה ולא ביציאה.
+        misconception: MC-normal-incidence-bends
+
+  - id: Q-3.3-stacked
+    type: twotier
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      לוח זכוכית ($n = 1.5$) מונח על שכבת מים ($n = 1.33$) שבתוך כלי שקוף ודק, כך שהגבולות כולם אופקיים. מסביב אוויר.
+      אלומה פוגעת בפאה העליונה בזווית $30^\circ$ ויוצאת מהפאה התחתונה לאוויר. באיזו זווית היא יוצאת?
+    choices:
+      - text: '$30^\circ$, מקבילה לאלומה הפוגעת.'
+        correct: true
+        feedback: 'נכון. גם כאן האלומה יוצאת מקבילה, ורק מוסטת הצידה.'
+      - text: זווית שונה מ־$30^\circ$, כי שני החומרים שונים.
+        feedback: 'בכל גבול שטוח $n\sin\theta$ נשמר. האלומה מתחילה באוויר ומסיימת באוויר, ולכן היא יוצאת באותה זווית.'
+        misconception: MC-slab-deviates
+      - text: אי אפשר לדעת בלי העוביים של השכבות.
+        feedback: 'העוביים קובעים את ההסטה, לא את זווית היציאה.'
+        misconception: MC-shift-thickness-free
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: לפי חוק השבירה, $n\sin\theta$ שווה בכל השכבות. באוויר שמתחת $1\cdot\sin\theta = 1\cdot\sin 30^\circ$.
+        correct: true
+        feedback: 'בדיוק: $1\cdot\sin 30^\circ = 1.5\sin\theta_{\text{glass}} = 1.33\sin\theta_{\text{water}} = 1\cdot\sin\theta_{\text{out}}$.'
+      - text: בכל מעבר הקרן מתקרבת לאנך, ולכן היא יוצאת קרוב יותר לאנך.
+        feedback: 'מזכוכית למים ומים לאוויר הקרן **מתרחקת** מהאנך. בסך הכול היא חוזרת לזווית שבה התחילה.'
+        misconception: MC-slab-deviates
+      - text: מקדמי השבירה של שני החומרים מתבטלים זה עם זה כי הם קרובים.
+        feedback: 'הם לא צריכים להיות קרובים. כל מה שחשוב הוא שהאלומה מתחילה ומסיימת באותו תווך, והגבולות מקבילים.'

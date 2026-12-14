@@ -1,0 +1,390 @@
+# Lesson 3.4 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/refraction.ts (criticalAngle, snell, reflectance,
+# fibreMaxAxisAngle, fibreAcceptance, snellWindowRadius) and src/physics/tir.ts (minIndexForTotalReflection).
+
+chapter: 3
+questions:
+  # ------------------------------------------------- OBJ-3.4-1: when total reflection can happen
+  - id: Q-3.4-direction
+    type: mc
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    prompt: >-
+      באיזה מהמקרים הבאים **יכולה** להתרחש החזרה מלאה, אם בוחרים זווית פגיעה מתאימה?
+      מקדמי שבירה: אוויר 1, מים 1.33, זכוכית 1.5.
+    choices:
+      - text: אור שעובר ממים לאוויר.
+        correct: true
+        feedback: נכון. האור עובר לתווך דליל יותר מבחינה אופטית, ולכן יש זווית גבול, $48.8^\circ$.
+      - text: אור שעובר מאוויר למים, בזווית פגיעה של כמעט $90^\circ$.
+        feedback: במעבר לתווך צפוף יותר הקרן מתקרבת לאנך. גם בפגיעה כמעט משיקה היא נכנסת למים בזווית של כ־$48.8^\circ$, ולא מוחזרת כולה.
+        misconception: MC-tir-into-denser
+      - text: אור שעובר ממים לזכוכית.
+        feedback: הזכוכית צפופה מהמים מבחינה אופטית ($1.5 > 1.33$), ולכן הקרן מתקרבת לאנך ותמיד יש קרן שבורה.
+        misconception: MC-tir-into-denser
+      - text: בכל אחד מהמקרים, אם זווית הפגיעה גדולה מספיק.
+        feedback: החזרה מלאה דורשת שהאור יעבור לתווך שמקדם השבירה שלו **קטן** יותר. בשני המקרים האחרים זה לא מתקיים.
+        misconception: MC-tir-into-denser
+    hints:
+      - 'במעבר לאיזה תווך הקרן השבורה **מתרחקת** מהאנך?'
+
+  - id: Q-3.4-brightness
+    type: twotier
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אלומה בתוך גוש זכוכית פוגעת בפאה שמעליה אוויר. מגדילים את זווית הפגיעה מ־$0^\circ$ עד זווית הגבול, $41.8^\circ$.
+      מה קורה לבהירות של הקרן המוחזרת?
+    choices:
+      - text: היא גדלה בהדרגה, ובזווית הגבול כמעט כל האור מוחזר.
+        correct: true
+        feedback: נכון. בזוויות קטנות היא נושאת כ־4% מהאור, ב־$40^\circ$ כרבע, ובזווית הגבול כמעט הכול.
+      - text: היא חלשה וקבועה עד זווית הגבול, ואז קופצת בבת אחת ל־100%.
+        feedback: בגרף של איור 3.4א רואים שהקרן המוחזרת מתחזקת בהדרגה. השינוי מהיר ממש לפני זווית הגבול, אבל הוא לא קפיצה.
+        misconception: MC-tir-sudden-switch
+      - text: היא נחלשת, כי יותר אור עובר לאוויר בזווית גדולה.
+        feedback: להפך. ככל שהקרן השבורה מתקרבת לפני הגוש היא נחלשת, והאור שהיא מאבדת עובר לקרן המוחזרת.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: האור מתחלק בין שתי הקרניים. ככל שהקרן השבורה מתקרבת לכיוון של פני הגוש היא נושאת פחות אור, והשאר מוחזר.
+        correct: true
+        feedback: בדיוק. בזווית הגבול הקרן השבורה דועכת לאפס, ומעבר לה אין קרן שבורה בכלל.
+      - text: ההחזרה תלויה רק בחומרים, לא בזווית, ולכן היא משתנה רק כשהקרן השבורה נעלמת.
+        feedback: החלק המוחזר תלוי מאוד בזווית. ראו את העקומה בגרף של איור 3.4א.
+        misconception: MC-tir-sudden-switch
+      - text: הקרן המוחזרת מקבלת אור רק אחרי שהקרן השבורה נעלמת, כי אור לא יכול להתחלק.
+        feedback: בכל גבול האור מתחלק בין קרן מוחזרת לקרן שבורה, בכל זווית. זה מה שראיתם כבר בשיעור 3.1.
+        misconception: MC-tir-sudden-switch
+
+  - id: Q-3.4-rank-brightness
+    type: rank
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אור בתוך זכוכית ($n = 1.5$) פוגע בפאה שמעליה אוויר. סדרו את זוויות הפגיעה לפי הבהירות של הקרן **השבורה**, מהבהירה לחלשה.
+    items:
+      - { id: a40, label: '$40^\circ$' }
+      - { id: a10, label: '$10^\circ$' }
+      - { id: a41, label: '$41.5^\circ$' }
+      - { id: a30, label: '$30^\circ$' }
+    order: [a10, a30, a40, a41]
+    correctFeedback: 'נכון. הקרן השבורה נושאת כ־96%, 94.5%, 75.5% ו־46% מהאור: היא נחלשת ככל שזווית הפגיעה מתקרבת לזווית הגבול, $41.8^\circ$.'
+    wrongFeedback: 'הקרן השבורה נחלשת ככל שזווית הפגיעה גדלה, ובמיוחד ממש לפני זווית הגבול ($41.8^\circ$).'
+
+  - id: Q-3.4-graze
+    type: mc
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      אור ממים פוגע בפני המים מלמטה בדיוק בזווית הגבול. מהי זווית השבירה?
+    choices:
+      - text: '$90^\circ$: הקרן השבורה נעה לאורך פני המים.'
+        correct: true
+        feedback: נכון. זו ההגדרה של זווית הגבול. הזווית נמדדת מהאנך, וקרן שנעה לאורך המשטח יוצרת עם האנך $90^\circ$.
+      - text: '$0^\circ$: הקרן השבורה נעה לאורך פני המים.'
+        feedback: הקרן אכן נעה לאורך פני המים, אבל הזוויות נמדדות מהאנך, לא מהמשטח. מהאנך זו זווית של $90^\circ$.
+        misconception: MC-angle-from-surface
+      - text: 'שווה לזווית הגבול, $48.8^\circ$.'
+        feedback: במעבר לתווך דליל יותר הקרן מתרחקת מהאנך, ולכן זווית השבירה גדולה מזווית הפגיעה. בזווית הגבול היא מגיעה ל־$90^\circ$.
+      - text: אין קרן שבורה כלל, ולכן אין זווית שבירה.
+        feedback: מעבר לזווית הגבול אין קרן שבורה. בזווית הגבול עצמה היא נעה לאורך פני המים, בזווית $90^\circ$.
+        misconception: MC-tir-sudden-switch
+
+  # ------------------------------------------------- OBJ-3.4-2: compute θc, decide
+  - id: Q-3.4-theta-c-water
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    prompt: >-
+      מהי זווית הגבול בין מים ($n = 1.33$) לבין אוויר?
+    answer: 48.8
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $\sin\theta_c = 1/1.33 = 0.752$, ולכן $\theta_c = 48.8^\circ$.'
+    wrongFeedback: 'בזווית הגבול זווית השבירה היא $90^\circ$. מחוק השבירה: $\sin\theta_c = n_2/n_1$.'
+    commonWrong:
+      - value: 41.2
+        feedback: '$41.2^\circ$ היא הזווית מפני המים. זווית הגבול נמדדת מהאנך: $90^\circ - 41.2^\circ = 48.8^\circ$.'
+        misconception: MC-angle-from-surface
+    hints:
+      - 'הציבו $\theta_2 = 90^\circ$ בחוק השבירה.'
+
+  - id: Q-3.4-escape-glass
+    type: mc
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      קרן בתוך גוש זכוכית ($n = 1.5$) פוגעת בפאה שמעליה אוויר, בזווית פגיעה של $45^\circ$. מה קורה לה?
+    choices:
+      - text: היא מוחזרת כולה לתוך הזכוכית.
+        correct: true
+        feedback: 'נכון. זווית הגבול היא $41.8^\circ$, ו־$45^\circ$ גדולה ממנה. בדיקה: $1.5\sin 45^\circ = 1.06 > 1$.'
+      - text: 'היא יוצאת לאוויר בזווית גדולה מ־$45^\circ$.'
+        feedback: 'נסו לחשב: $\sin\theta_2 = 1.5\sin45^\circ = 1.06$. אין זווית שהסינוס שלה גדול מ־1, ולכן אין קרן שבורה.'
+      - text: היא יוצאת לאוויר לאורך הפאה, כי זו זווית הגבול.
+        feedback: 'זווית הגבול של זכוכית מול אוויר היא $41.8^\circ$, לא $45^\circ$.'
+      - text: חלק ממנה מוחזר וחלק יוצא, כמו בכל גבול.
+        feedback: מעבר לזווית הגבול אין קרן שבורה, וכל האור מוחזר.
+        misconception: MC-tir-weaker-than-mirror
+    hints:
+      - 'חשבו קודם את זווית הגבול של זכוכית מול אוויר.'
+
+  - id: Q-3.4-glass-water
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    level: bagrut
+    prompt: >-
+      אקווריום עשוי זכוכית ($n = 1.5$) ומלא מים ($n = 1.33$). מהי זווית הגבול לאור שנע בזכוכית ופוגע בגבול עם המים?
+    answer: 62.5
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $\sin\theta_c = 1.33/1.5 = 0.887$, ולכן $\theta_c = 62.5^\circ$. גדולה מזווית הגבול מול אוויר, כי ההפרש במקדמי השבירה קטן יותר.'
+    wrongFeedback: 'בצד השני של הגבול יש מים, לא אוויר: $\sin\theta_c = n_{\text{water}}/n_{\text{glass}}$.'
+    commonWrong:
+      - value: 41.8
+        feedback: 'זו זווית הגבול של זכוכית מול **אוויר**. כאן מהצד השני יש מים, ולכן $n_2 = 1.33$.'
+        misconception: MC-critical-angle-material-only
+      - value: 48.8
+        feedback: 'זו זווית הגבול של מים מול אוויר. כאן האור נמצא בזכוכית ומנסה לעבור למים.'
+        misconception: MC-critical-angle-material-only
+    hints:
+      - 'מי $n_1$ ומי $n_2$? האור נמצא בזכוכית.'
+
+  - id: Q-3.4-index-from-critical
+    type: numeric
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      בניסוי עם גוש בצורת חצי עיגול מוצאים שהקרן השבורה נעלמת כשזווית הפגיעה בפאה הישרה היא $37^\circ$. מעל הפאה יש אוויר. מהו מקדם השבירה של הגוש?
+    answer: 1.66
+    unit: ''
+    correctFeedback: 'נכון: $n = 1/\sin37^\circ = 1/0.602 = 1.66$.'
+    wrongFeedback: 'בזווית הגבול $n_1\sin\theta_c = n_2 = 1$, ולכן $n_1 = 1/\sin\theta_c$.'
+    commonWrong:
+      - value: 0.602
+        feedback: 'זה $\sin37^\circ$ עצמו. מקדם השבירה הוא ההופכי שלו, וממילא מקדם שבירה של חומר תמיד גדול מ־1.'
+        misconception: MC-critical-ratio-inverted
+    hints:
+      - 'כתבו את חוק השבירה עם $\theta_1 = 37^\circ$ ו־$\theta_2 = 90^\circ$.'
+
+  - id: Q-3.4-rank-critical
+    type: rank
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    prompt: >-
+      סדרו את החומרים לפי זווית הגבול שלהם מול אוויר, מהגדולה לקטנה.
+    items:
+      - { id: diamond, label: 'יהלום ($n = 2.42$)' }
+      - { id: ice, label: 'קרח ($n = 1.31$)' }
+      - { id: glycerol, label: 'גליצרול ($n = 1.47$)' }
+      - { id: water, label: 'מים ($n = 1.33$)' }
+    order: [ice, water, glycerol, diamond]
+    correctFeedback: 'נכון. $\sin\theta_c = 1/n$: ככל שמקדם השבירה גדול יותר, זווית הגבול קטנה יותר. קרח $49.8^\circ$, מים $48.8^\circ$, גליצרול $42.9^\circ$, יהלום $24.4^\circ$.'
+    wrongFeedback: 'מול אוויר $\sin\theta_c = 1/n$. מקדם שבירה גדול נותן סינוס קטן, כלומר זווית גבול **קטנה**.'
+
+  # ------------------------------------------------- OBJ-3.4-3: fibres and prisms
+  - id: Q-3.4-cladding
+    type: mc
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    prompt: >-
+      בסיב אופטי, ליבת הזכוכית עטופה במעטפת. מה צריך להתקיים כדי שהאור יישאר בליבה?
+    choices:
+      - text: מקדם השבירה של המעטפת קטן מזה של הליבה.
+        correct: true
+        feedback: נכון. החזרה מלאה קורית רק במעבר לתווך דליל יותר מבחינה אופטית.
+      - text: מקדם השבירה של המעטפת גדול מזה של הליבה, כדי שהיא "תדחוף" את האור פנימה.
+        feedback: במעבר לתווך צפוף יותר הקרן מתקרבת לאנך ונכנסת לתווך. לא תהיה החזרה מלאה באף זווית.
+        misconception: MC-cladding-denser
+      - text: המעטפת אטומה, כמו צינור שחור, ולכן האור לא יכול לצאת.
+        feedback: אם המעטפת הייתה רק בולעת אור, הסיב היה מאבד אור בכל פגיעה בדופן. האור נשאר בליבה בזכות החזרה מלאה, בלי שום אבדן.
+        misconception: MC-tir-weaker-than-mirror
+      - text: אין חשיבות למקדם השבירה של המעטפת. היא רק מגינה על הליבה משריטות.
+        feedback: המקדם קובע את זווית הגבול. אם הוא היה גדול מזה של הליבה, לא הייתה החזרה מלאה כלל.
+        misconception: MC-cladding-denser
+
+  - id: Q-3.4-acceptance
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: bagrut
+    prompt: >-
+      לסיב אופטי ליבה שמקדם השבירה שלה $1.50$ ומעטפת שמקדם השבירה שלה $1.45$. הסיב באוויר.
+      מהי זווית הפגיעה הגדולה ביותר בקצה הסיב (הזווית בין הקרן באוויר לבין ציר הסיב) שבה הקרן עוד נשארת בסיב?
+    answer: 22.6
+    unit: °
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. $\sin\theta_c = 1.45/1.5$, ולכן $\theta_c = 75.2^\circ$ ו־$\beta_{\max} = 14.8^\circ$.
+      בכניסה: $\sin\alpha_{\max} = 1.5\sin14.8^\circ = \sqrt{1.5^2 - 1.45^2} = 0.384$, כלומר $\alpha_{\max} = 22.6^\circ$.
+    wrongFeedback: 'שלבים: זווית הגבול בין הליבה למעטפת, הזווית הגדולה ביותר לציר בתוך הליבה ($90^\circ - \theta_c$), ואז חוק השבירה בקצה הסיב.'
+    commonWrong:
+      - value: 14.8
+        feedback: '$14.8^\circ$ היא הזווית לציר **בתוך** הליבה. בקצה הסיב יש שבירה, ובאוויר הזווית של הקרן לציר גדולה יותר.'
+        misconception: MC-fibre-traps-any-ray
+      - value: 75.2
+        feedback: 'זו זווית הגבול בדופן. היא נמדדת מהאנך לדופן, לא מהציר.'
+    hints:
+      - '$\sin\alpha_{\max} = n_1\cos\theta_c = \sqrt{n_1^2 - n_2^2}$'
+
+  - id: Q-3.4-prism-water
+    type: twotier
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מנסרת זכוכית ישרת זווית ($n = 1.5$) מסובבת אלומה ב־$90^\circ$ באוויר: האלומה פוגעת ביתר בזווית $45^\circ$ ומוחזרת כולה.
+      משקיעים את המנסרה במים ($n = 1.33$). האם היא עדיין מחזירה את כל האור?
+    choices:
+      - text: לא. רוב האור יוצא דרך היתר אל המים.
+        correct: true
+        feedback: 'נכון. בין זכוכית למים $\theta_c = 62.5^\circ$, ו־$45^\circ$ קטנה ממנה.'
+      - text: כן. זווית הגבול של זכוכית היא $41.8^\circ$, ו־$45^\circ$ גדולה ממנה.
+        feedback: '$41.8^\circ$ היא זווית הגבול של זכוכית מול **אוויר**. מול מים היא $62.5^\circ$.'
+        misconception: MC-critical-angle-material-only
+      - text: כן, ואפילו טוב יותר, כי המים צפופים מהאוויר.
+        feedback: דווקא כי המים צפופים מהאוויר, ההפרש במקדמי השבירה קטן, וזווית הגבול גדלה.
+        misconception: MC-critical-angle-material-only
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: זווית הגבול תלויה בשני התווכים. מול מים $\sin\theta_c = 1.33/1.5$, והיא גדולה מ־$45^\circ$.
+        correct: true
+        feedback: בדיוק. המנסרה עובדת רק אם $45^\circ \ge \theta_c$.
+      - text: זווית הגבול היא תכונה של הזכוכית, ולכן היא לא משתנה במים.
+        feedback: זווית הגבול נקבעת מ־$n_2/n_1$. כש־$n_2$ משתנה, היא משתנה.
+        misconception: MC-critical-angle-material-only
+      - text: במים המנסרה מחזירה פחות, כי בהחזרה מלאה תמיד דולף קצת אור, והמים מושכים אותו.
+        feedback: מעבר לזווית הגבול לא דולף שום אור. הבעיה כאן היא ש־$45^\circ$ כבר לא מעבר לזווית הגבול.
+        misconception: MC-tir-weaker-than-mirror
+
+  - id: Q-3.4-prism-mirror
+    type: mc
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במשקפות איכותיות מסובבים את האור בעזרת מנסרות זכוכית, ולא בעזרת מראות. מה היתרון העיקרי?
+    choices:
+      - text: בהחזרה מלאה לא אובד אור, ואילו מראה של מתכת בולעת כמה אחוזים בכל החזרה.
+        correct: true
+        feedback: נכון. מעבר לזווית הגבול כל האור מוחזר, ואין שכבת כסף שמתכהה עם הזמן.
+      - text: מנסרות זולות יותר, אף שהן מחזירות פחות אור ממראה.
+        feedback: מנסרות דווקא יקרות יותר. משתמשים בהן כי בהחזרה מלאה לא אובד אור כלל.
+        misconception: MC-tir-weaker-than-mirror
+      - text: המנסרה מפרקת את האור לצבעים, וכך התמונה צבעונית יותר.
+        feedback: האור נכנס ויוצא בניצב לפאות, ולכן כמעט אין שבירה ואין פירוק לצבעים. המנסרה רק מחזירה את האור.
+      - text: המנסרה מגדילה את התמונה.
+        feedback: את ההגדלה עושות העדשות של המשקפת. המנסרה רק משנה את כיוון האור.
+
+  - id: Q-3.4-bend
+    type: twotier
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מכופפים סיב אופטי בחדות. מודדים שבקצה השני מגיע פחות אור מאשר כשהסיב ישר. מה קרה?
+    choices:
+      - text: בעיקול חלק מהקרניים פוגעות בדופן החיצונית בזווית קטנה מזווית הגבול, ויוצאות מהסיב.
+        correct: true
+        feedback: נכון. בעיקול חד הדופן החיצונית "מסתובבת" לקראת הקרן, וזווית הפגיעה בה קטנה.
+      - text: לא קרה כלום לאור. סיב אופטי מוליך אור בכל צורה, ולכן מדידה כזאת בלתי אפשרית.
+        feedback: סיב מוליך אור רק בזכות החזרה מלאה, והיא דורשת זווית פגיעה גדולה מזווית הגבול. בעיקול חד התנאי נשבר.
+        misconception: MC-fibre-traps-any-ray
+      - text: הזכוכית נמתחה בעיקול, ומקדם השבירה שלה ירד מתחת לזה של המעטפת.
+        feedback: שינוי כזה זניח. מה שמשתנה בעיקול הוא זווית הפגיעה של הקרניים בדופן.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: קרן שנעה ישר ממשיכה ישר עד הדופן החיצונית של העיקול, ופוגעת בה בזווית קטנה יותר ככל שהעיקול חד יותר.
+        correct: true
+        feedback: בדיוק. לכן יש רדיוס עיקול מינימלי לכל סיב.
+      - text: האור "נדחף" החוצה בעיקול, כמו מכונית שמחליקה בסיבוב.
+        feedback: שום כוח לא "דוחף" את האור החוצה. בתוך הליבה הוא נע בקו ישר, והשאלה היא רק באיזו זווית הוא פוגע בדופן.
+      - text: סיב מכופף לוכד אור טוב יותר, ולכן הירידה באור נובעת מטעות במדידה.
+        feedback: עיקול חד דווקא מוציא אור מהסיב. ראו את איור 3.4ג במצב סיב מכופף.
+        misconception: MC-fibre-traps-any-ray
+
+  # ------------------------------------------------- OBJ-3.4-4: Snell's window
+  - id: Q-3.4-window-radius
+    type: numeric
+    objectives: [OBJ-3.4-4]
+    prompt: >-
+      צולל נמצא בעומק $3.0\,\text{m}$ מתחת לפני מים שקטים ($n = 1.33$) ומביט למעלה. מהו הרדיוס של העיגול על פני המים שדרכו הוא רואה את כל מה שמעל המים?
+    answer: 3.42
+    unit: m
+    correctFeedback: 'נכון: $\theta_c = 48.8^\circ$, ו־$r = h\tan\theta_c = 3\cdot1.14 = 3.42\,\text{m}$.'
+    wrongFeedback: 'קרן מהאופק מגיעה לעין בזווית הגבול מהאנך. במשולש שבין העין, הנקודה שמעליה ושפת העיגול: $r = h\tan\theta_c$.'
+    commonWrong:
+      - value: 2.63
+        feedback: 'השתמשתם בזווית $41.2^\circ$, הזווית מפני המים. זווית הגבול נמדדת מהאנך: $48.8^\circ$.'
+        misconception: MC-angle-from-surface
+      - value: 6.84
+        feedback: 'זה הקוטר של העיגול. השאלה שואלת על הרדיוס.'
+    hints:
+      - 'הקרן מהאופק נכנסת למים כמעט במקביל לפני המים. באיזו זווית היא נשברת?'
+
+  - id: Q-3.4-window-deeper
+    type: mc
+    objectives: [OBJ-3.4-4]
+    qualitative: true
+    prompt: >-
+      צולל מביט למעלה ורואה את השמיים דרך עיגול בהיר על פני המים. הוא צולל עמוק יותר ומביט שוב. מה נכון?
+    choices:
+      - text: העיגול על פני המים גדל, אבל זווית הראייה שדרכה הוא רואה את השמיים לא משתנה.
+        correct: true
+        feedback: נכון. הקונוס תמיד בחצי זווית $\theta_c = 48.8^\circ$, והרדיוס $r = h\tan\theta_c$ גדל עם העומק.
+      - text: העיגול קטן, כי מרחוק הכול נראה קטן יותר.
+        feedback: הרדיוס על פני המים יחסי לעומק, $r = h\tan\theta_c$, ולכן הוא גדל. זווית הקונוס נשארת אותה זווית.
+      - text: אין עיגול. הצולל רואה את השמיים דרך כל פני המים, בכל עומק.
+        feedback: אור מהאוויר נשבר בזווית של לכל היותר $48.8^\circ$ מהאנך. מחוץ לעיגול לא מגיע אור מהשמיים, ופני המים מחזירים את הקרקעית.
+        misconception: MC-diver-sees-whole-surface
+      - text: העיגול נשאר באותו גודל, כי זווית הגבול לא תלויה בעומק.
+        feedback: 'הזווית אכן לא תלויה בעומק, אבל הרדיוס על פני המים כן: $r = h\tan\theta_c$.'
+        misconception: MC-diver-sees-whole-surface
+
+  - id: Q-3.4-outside-window
+    type: twotier
+    objectives: [OBJ-3.4-4]
+    qualitative: true
+    level: mid
+    prompt: >-
+      צולל בבריכה מביט אל פני המים בזווית של $60^\circ$ מהאנך (מהכיוון האנכי). מה הוא רואה שם?
+    choices:
+      - text: השתקפות של הקרקעית ושל מה שבמים.
+        correct: true
+        feedback: נכון. $60^\circ > 48.8^\circ$, ולכן הוא מביט אל מחוץ לעיגול, ושם פני המים מחזירים החזרה מלאה.
+      - text: את השמיים ליד האופק.
+        feedback: אור מהאופק מגיע לעין בזווית $48.8^\circ$ מהאנך, לא יותר. ב־$60^\circ$ לא מגיע אור מהאוויר.
+        misconception: MC-diver-sees-whole-surface
+      - text: חושך מוחלט, כי אור לא יכול להגיע מהכיוון הזה.
+        feedback: 'מגיע אור, אבל לא מהאוויר: אור מהקרקעית מוחזר כולו בפני המים אל העין.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: קרן מהעין בזווית $60^\circ$ פוגעת בפני המים מעבר לזווית הגבול, ולכן המסלול היחיד של אור אל העין בכיוון הזה הוא החזרה מלאה מתוך המים.
+        correct: true
+        feedback: 'בדיוק. בהפיכות מהלך האור: הקרן היחידה שיכולה להגיע לעין מהכיוון הזה באה מתוך המים.'
+      - text: אור מהאוויר נשבר למים בכל זווית, ולכן מכל כיוון רואים את השמיים.
+        feedback: האור אכן נכנס למים בכל זווית פגיעה, אבל זווית השבירה שלו במים קטנה תמיד מ־$48.8^\circ$.
+        misconception: MC-tir-into-denser
+      - text: פני המים מחזירים רק כשיש עליהם גלים.
+        feedback: דווקא פני מים שקטים מחזירים החזרה מלאה, כמו מראה.
+
+  - id: Q-3.4-lamp-disc
+    type: numeric
+    objectives: [OBJ-3.4-4, OBJ-3.4-2]
+    level: bagrut
+    prompt: >-
+      בקרקעית בריכה, בעומק $1.2\,\text{m}$, יש מנורה קטנה ($n_{\text{water}} = 1.33$). על פני המים צפה דיסקה עגולה ואטומה שמרכזה בדיוק מעל המנורה.
+      מה הרדיוס הקטן ביותר של הדיסקה, שבו שום אור מהמנורה לא יוצא לאוויר?
+    answer: 1.37
+    unit: m
+    correctFeedback: 'נכון: האור יוצא רק דרך עיגול שהרדיוס שלו $r = h\tan\theta_c = 1.2\tan48.8^\circ = 1.37\,\text{m}$. מחוץ לו כל האור מוחזר.'
+    wrongFeedback: 'קרניים שפוגעות בפני המים רחוק מספיק מהמנורה מוחזרות כולן. הדיסקה צריכה לכסות רק את העיגול שבתוכו זווית הפגיעה קטנה מזווית הגבול.'
+    commonWrong:
+      - value: 1.05
+        feedback: 'השתמשתם בזווית $41.2^\circ$, הזווית מפני המים. זווית הגבול נמדדת מהאנך.'
+        misconception: MC-angle-from-surface
+      - value: 2.74
+        feedback: 'זה הקוטר של הדיסקה, לא הרדיוס.'
+    hints:
+      - 'זה אותו משולש כמו בעיגול של הצולל, רק שהאור נע בכיוון ההפוך.'

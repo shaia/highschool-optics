@@ -1,0 +1,7 @@
+---
+/** Lesson-3.4 figure: <Spread figure={FibreGuide} figureProps={{…}}>. */
+import FibreGuide, { type FibreGuideProps } from './FibreGuide';
+type Props = FibreGuideProps;
+---
+
+<FibreGuide client:visible {...Astro.props} />

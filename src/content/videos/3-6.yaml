@@ -1,0 +1,22 @@
+# Curated YouTube clips for lesson 3.6. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date, and its length read from the watch page.
+
+- id: mitk12-newton-prism
+  youtubeId: uucYGK_Ymp0
+  title: "Newton's Prism Experiment"
+  channel: MITK12Videos
+  lang: en
+  captions: []
+  minutes: 6
+  why: שחזור של ניסוי המנסרה של ניוטון, כולל איחוד הצבעים בחזרה לאור לבן (לפי תיאור הסרטון והתמליל שלו).
+  verified: '2026-12-14'
+
+- id: physics-girl-rainbows
+  youtubeId: xkDhQGXqwCM
+  title: 'How Rainbows Form'
+  channel: Physics Girl
+  lang: en
+  captions: []
+  minutes: 4
+  why: הפיזיקה של היווצרות הקשת בענן בטיפות גשם (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-14'

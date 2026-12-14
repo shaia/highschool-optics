@@ -1,0 +1,329 @@
+# Chapter 3 Bagrut-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each, as in the
+# optics questions of the 5-unit paper. Parts are auto-graded (mc, numeric, twotier) or `open`: the student
+# writes a solution, reveals the model one in Bagrut format (formula → manipulation → substitution with
+# units → result) and ticks the rubric.
+#
+# Every number was computed with src/physics/refraction.ts (snell, criticalAngle, apparentDepth,
+# snellWindowRadius, prism, speedIn, fibreMaxAxisAngle, fibreAcceptance), not by hand.
+# YAML note: never use "…" for TeX.
+
+chapter: 3
+questions:
+  # ------------------------------------------------------------ 1: a laser and a pool
+  - id: Q-3-bagrut-1
+    type: bagrut
+    title: לייזר מעל בריכה
+    prompt: >-
+      בריכה קטנה מלאה מים ($n = 1.33$) לעומק $h = 40\,\text{cm}$. קרן לייזר מגיעה מהאוויר ($n = 1$) אל פני המים בנקודה O, בזווית פגיעה של $50^\circ$.
+      הקרקעית אופקית. השתמשו ב־$c = 3\cdot10^{8}\,\text{m/s}$.
+    diagramAlt: חתך של בריכה. קרן לייזר מגיעה משמאל למעלה אל נקודה O בפני המים, בזווית 50 מעלות לאנך המקווקו, וממשיכה בתוך המים אל הקרקעית. עומק המים 40 סנטימטר.
+    diagram: |
+      <svg viewBox="0 0 420 220" width="420" height="220" font-size="14" aria-hidden="true">
+        <rect x="20" y="90" width="380" height="110" fill="var(--water)" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="210" y1="20" x2="210" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+        <line x1="115" y1="10" x2="210" y2="90" stroke="var(--ray)" stroke-width="2.5"/>
+        <polygon points="196,72 207,87 190,82" fill="var(--ray)"/>
+        <line x1="210" y1="90" x2="287" y2="200" stroke="var(--ray-trans)" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <circle cx="210" cy="90" r="3.5" fill="currentColor"/>
+        <text x="218" y="84" fill="currentColor" font-weight="700">O</text>
+        <path d="M 210 50 A 40 40 0 0 0 179 64" fill="none" stroke="currentColor"/>
+        <text x="172" y="46" fill="currentColor">50°</text>
+        <line x1="380" y1="90" x2="380" y2="200" stroke="currentColor"/>
+        <text x="352" y="150" fill="currentColor">40 cm</text>
+        <text x="30" y="80" fill="currentColor">אוויר</text>
+        <text x="30" y="115" fill="currentColor">מים</text>
+      </svg>
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-3.1-2]
+        prompt: מה קורה לכיוון הקרן כשהיא עוברת לתוך המים?
+        choices:
+          - text: היא מתקרבת לאנך.
+            correct: true
+            feedback: נכון. המים צפופים מהאוויר מבחינה אופטית, $1.33 > 1$.
+          - text: היא מתרחקת מהאנך.
+            feedback: הקרן מתרחקת מהאנך כשהיא עוברת לתווך שמקדם השבירה שלו **קטן** יותר. כאן הוא גדול יותר.
+          - text: היא מתכופפת כלפי מטה, ולכן הזווית שלה מהאנך גדלה.
+            feedback: הכיוון "למטה" לא קובע. משווים את מקדמי השבירה.
+            misconception: MC-refraction-bends-down
+
+      - label: ב
+        type: numeric
+        points: 7
+        level: mid
+        objectives: [OBJ-3.2-2]
+        prompt: מהי זווית השבירה?
+        answer: 35.17
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin\theta_2 = \dfrac{1\cdot\sin50^\circ}{1.33} = 0.576$, ולכן $\theta_2 = 35.2^\circ$.'
+        wrongFeedback: 'חוק השבירה: $n_1\sin\theta_1 = n_2\sin\theta_2$, עם זוויות מהאנך.'
+        commonWrong:
+          - value: 37.59
+            feedback: 'חילקתם את הזווית עצמה ב־$1.33$. החוק קושר את **הסינוסים** של הזוויות, לא את הזוויות.'
+          - value: 50
+            feedback: 'זו זווית הפגיעה. בגבול בין אוויר למים הקרן משנה כיוון.'
+            misconception: MC-normal-incidence-bends
+        hints:
+          - 'הציבו בחוק השבירה ובודדו את $\sin\theta_2$.'
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-3.2-2]
+        standalone: false
+        prompt: באיזה מרחק אופקי מהנקודה שמתחת ל־O הקרן פוגעת בקרקעית? תנו את התשובה בסנטימטרים.
+        answer: 28.18
+        unit: cm
+        correctFeedback: 'נכון: $x = h\tan\theta_2 = 40\cdot\tan35.2^\circ = 28.2\,\text{cm}$.'
+        wrongFeedback: 'במשולש ישר־הזווית שבתוך המים, $h$ הוא הניצב הסמוך לזווית השבירה ו־$x$ הוא הניצב שמולה.'
+        commonWrong:
+          - value: 47.67
+            feedback: 'השתמשתם בזווית הפגיעה, $50^\circ$. בתוך המים הקרן נעה בזווית השבירה.'
+          - value: 23.04
+            feedback: 'חישבתם $h\sin\theta_2$. היחס בין הניצב שמול הזווית לניצב הסמוך לה הוא טנגנס.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-3.3-2]
+        prompt: מטבע מונח על הקרקעית. מתבוננים בו מלמעלה, כמעט בניצב לפני המים. באיזה עומק המטבע נראה? תנו את התשובה בסנטימטרים.
+        answer: 30.08
+        unit: cm
+        correctFeedback: 'נכון: במבט כמעט ניצב $h'' = h\cdot\dfrac{n_{\text{air}}}{n_{\text{water}}} = \dfrac{40}{1.33} = 30.1\,\text{cm}$.'
+        wrongFeedback: 'במבט כמעט ניצב העומק המדומה הוא העומק האמיתי כפול היחס $n_{\text{observer}}/n_{\text{object}}$.'
+        commonWrong:
+          - value: 53.2
+            feedback: 'כפלתם ב־$1.33$. המטבע נראה **קרוב** יותר לפני המים, לא רחוק יותר.'
+
+      - label: ה
+        type: open
+        points: 10
+        level: bagrut
+        objectives: [OBJ-3.4-2, OBJ-3.4-4]
+        prompt: >-
+          מוציאים את הלייזר, ומניחים על הקרקעית, בדיוק מתחת ל־O, נורה קטנה שמאירה לכל הכיוונים.
+          אור מהנורה יוצא מהמים רק דרך עיגול על פני המים שמרכזו ב־O. הסבירו למה, וחשבו את רדיוס העיגול.
+        solution:
+          - kind: formula
+            text: 'אור שיוצא ממים לאוויר מוחזר החזרה מלאה כשזווית הפגיעה גדולה מזווית הגבול: $\sin\theta_c = \dfrac{n_{\text{air}}}{n_{\text{water}}}$.'
+          - kind: substitution
+            text: '$\sin\theta_c = \dfrac{1}{1.33} = 0.752$, ולכן $\theta_c = 48.8^\circ$.'
+          - kind: manipulation
+            text: 'קרן מהנורה פוגעת בפני המים במרחק $r$ מ־O בזווית פגיעה $\theta$ שבה $\tan\theta = r/h$. היא יוצאת רק אם $\theta < \theta_c$, כלומר $r < h\tan\theta_c$.'
+          - kind: substitution
+            text: '$R = h\tan\theta_c = 40\cdot\tan48.8^\circ = 45.6\,\text{cm}$.'
+          - kind: result
+            text: 'האור יוצא רק דרך עיגול שרדיוסו $45.6\,\text{cm}$. מחוץ לו האור מוחזר כולו בחזרה למים.'
+        rubric:
+          - text: 'הסבר: מחוץ לעיגול זווית הפגיעה גדולה מזווית הגבול, והאור מוחזר החזרה מלאה'
+            weight: 3
+          - text: 'זווית הגבול $48.8^\circ$ מתוך $\sin\theta_c = 1/1.33$'
+            weight: 3
+          - text: 'הקשר הגאומטרי $R = h\tan\theta_c$'
+            weight: 2
+          - text: 'תוצאה $45.6\,\text{cm}$ עם יחידות'
+            weight: 2
+
+  # ------------------------------------------------------------ 2: white light through a prism
+  - id: Q-3-bagrut-2
+    type: bagrut
+    title: אור לבן במנסרה
+    prompt: >-
+      מנסרה משולשת שוות צלעות (זווית הראש $A = 60^\circ$) עשויה זכוכית. מקדם השבירה של הזכוכית לאור אדום הוא $1.51$, ולאור סגול $1.53$.
+      אלומה צרה של אור לבן פוגעת בפאה הראשונה של המנסרה בזווית פגיעה של $50^\circ$, ונעה בתוך המנסרה לעבר הבסיס. המנסרה נמצאת באוויר.
+    parts:
+      - label: א
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-3.5-1]
+        prompt: מהי זווית השבירה של האור האדום בפאה הראשונה?
+        answer: 30.49
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin r_1 = \dfrac{\sin50^\circ}{1.51} = 0.507$, ולכן $r_1 = 30.5^\circ$.'
+        wrongFeedback: 'חוק השבירה בפאה הראשונה, מאוויר לזכוכית: $\sin50^\circ = 1.51\sin r_1$.'
+        commonWrong:
+          - value: 33.11
+            feedback: 'חילקתם את הזווית ב־$1.51$. החוק קושר את הסינוסים.'
+
+      - label: ב
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-3.5-2]
+        standalone: false
+        prompt: מהי זווית הפגיעה של האור האדום בפאה השנייה, מבפנים?
+        answer: 29.51
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $r_2 = A - r_1 = 60^\circ - 30.5^\circ = 29.5^\circ$.'
+        wrongFeedback: 'שני האנכים והקרן שבתוך המנסרה יוצרים משולש. ממנו מתקבל $r_1 + r_2 = A$.'
+        commonWrong:
+          - value: 30.49
+            feedback: 'זווית הפגיעה בפאה השנייה איננה בהכרח שווה לזווית השבירה בראשונה. היא שווה ל־$A - r_1$.'
+
+      - label: ג
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-3.5-3]
+        standalone: false
+        prompt: מהי זווית ההסחה של האור האדום?
+        answer: 38.07
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin i_2 = 1.51\sin29.5^\circ = 0.744$, ולכן $i_2 = 48.1^\circ$, ו־$\delta = i_1 + i_2 - A = 50^\circ + 48.1^\circ - 60^\circ = 38.1^\circ$.'
+        wrongFeedback: 'מצאו קודם את זווית היציאה מהפאה השנייה, $\sin i_2 = n\sin r_2$, ואז $\delta = i_1 + i_2 - A$.'
+        commonWrong:
+          - value: 48.07
+            feedback: 'זו זווית היציאה מהפאה השנייה, לא זווית ההסחה.'
+          - value: 98.07
+            feedback: 'חיברתם את שתי הזוויות ושכחתם להחסיר את זווית הראש.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-3.6-2]
+        prompt: מהי הזווית בין הקרן האדומה לבין הקרן הסגולה שיוצאות מהמנסרה?
+        answer: 1.749
+        unit: °
+        tolerance: 0.03
+        correctFeedback: 'נכון: לאור הסגול $r_1 = 30.0^\circ$, $r_2 = 30.0^\circ$, $i_2 = 49.8^\circ$ ו־$\delta = 39.8^\circ$. ההפרש בין זוויות ההסחה הוא $1.75^\circ$.'
+        wrongFeedback: 'חזרו על החישוב של סעיפים א–ג עם $n = 1.53$. הזווית בין הקרניים היא ההפרש בין זוויות ההסחה.'
+        hints:
+          - 'שתי הקרניים יוצאות מאותה מנסרה, ולכן ההפרש בין זוויות ההסחה שלהן הוא הזווית ביניהן.'
+
+      - label: ה
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-3.5-4, OBJ-3.4-2]
+        prompt: >-
+          מקטינים בהדרגה את זווית הפגיעה בפאה הראשונה. מאיזו זווית פגיעה האור האדום כבר לא יוצא מהפאה השנייה? הסבירו מה קורה לו שם.
+        solution:
+          - kind: formula
+            text: 'האור לא יוצא מהפאה השנייה כשזווית הפגיעה בה, $r_2$, גדולה מזווית הגבול: $\sin\theta_c = 1/n$.'
+          - kind: substitution
+            text: '$\sin\theta_c = \dfrac{1}{1.51} = 0.662$, ולכן $\theta_c = 41.5^\circ$.'
+          - kind: manipulation
+            text: 'בגבול $r_2 = \theta_c$, ולכן $r_1 = A - \theta_c = 60^\circ - 41.5^\circ = 18.5^\circ$. זווית הפגיעה בפאה הראשונה: $\sin i_1 = n\sin r_1$.'
+          - kind: substitution
+            text: '$\sin i_1 = 1.51\sin18.5^\circ = 0.480$, ולכן $i_1 = 28.7^\circ$.'
+          - kind: result
+            text: 'בזווית פגיעה קטנה מ־$28.7^\circ$ האור האדום מוחזר החזרה מלאה בפאה השנייה ולא יוצא ממנה.'
+        rubric:
+          - text: 'זיהוי: האור לא יוצא כשבפאה השנייה $r_2 > \theta_c$ (החזרה מלאה)'
+            weight: 2
+          - text: 'זווית הגבול $41.5^\circ$'
+            weight: 2
+          - text: 'שימוש ב־$r_1 = A - r_2$ כדי לקבל $r_1 = 18.5^\circ$'
+            weight: 2
+          - text: 'תוצאה $28.7^\circ$, וקביעה שמתחתיה האור לא יוצא'
+            weight: 2
+
+  # ------------------------------------------------------------ 3: an optical fibre
+  - id: Q-3-bagrut-3
+    type: bagrut
+    title: סיב אופטי
+    prompt: >-
+      סיב אופטי ישר באורך $L = 2.0\,\text{km}$ בנוי מליבה שמקדם השבירה שלה $1.50$, ומעטפת שמקדם השבירה שלה $1.40$. קצה הסיב ניצב לציר שלו, והסיב נמצא באוויר.
+      השתמשו ב־$c = 3\cdot10^{8}\,\text{m/s}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-3.1-3]
+        prompt: מה מהירות האור בליבה?
+        answer: 2.0e8
+        unit: m/s
+        correctFeedback: 'נכון: $v = c/n = 3\cdot10^{8}/1.5 = 2\cdot10^{8}\,\text{m/s}$.'
+        wrongFeedback: 'מההגדרה $n = c/v$: $v = c/n$.'
+        commonWrong:
+          - value: 4.5e8
+            feedback: 'כפלתם במקדם השבירה. בחומר האור איטי מבריק.'
+            misconception: MC-higher-index-faster
+
+      - label: ב
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-3.4-2]
+        prompt: מהי זווית הגבול בגבול בין הליבה למעטפת?
+        answer: 68.96
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin\theta_c = \dfrac{1.40}{1.50} = 0.933$, ולכן $\theta_c = 69.0^\circ$.'
+        wrongFeedback: 'בגבול בין שני חומרים: $\sin\theta_c = n_2/n_1$, כאשר $n_1$ הוא מקדם השבירה של התווך שבו האור נמצא.'
+        commonWrong:
+          - value: 41.81
+            feedback: 'חישבתם את זווית הגבול בין הליבה לאוויר. האור בסיב פוגע במעטפת, לא באוויר.'
+
+      - label: ג
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-3.4-3]
+        standalone: false
+        prompt: מהי הזווית הגדולה ביותר בין קרן בליבה לבין ציר הסיב, שבה הקרן עדיין נשארת בסיב?
+        answer: 21.04
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: הקרן פוגעת בדופן בזווית $90^\circ - \alpha$ מהאנך. היא נשארת בסיב כש־$90^\circ - \alpha \ge \theta_c$, כלומר $\alpha \le 21.0^\circ$.'
+        wrongFeedback: 'האנך לדופן ניצב לציר הסיב. לכן הזווית מהאנך היא $90^\circ$ פחות הזווית מהציר.'
+        commonWrong:
+          - value: 68.96
+            feedback: 'זו זווית הגבול, הנמדדת מהאנך לדופן. השאלה שואלת על הזווית מהציר.'
+            misconception: MC-angle-from-surface
+
+      - label: ד
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-3.4-3, OBJ-3.2-2]
+        standalone: false
+        prompt: מהי זווית הפגיעה הגדולה ביותר באוויר, בקצה הסיב, שבה האור עדיין מונחה בסיב?
+        answer: 32.58
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: בקצה הסיב $\sin\theta_{\max} = 1.50\sin21.0^\circ = 0.539$, ולכן $\theta_{\max} = 32.6^\circ$.'
+        wrongFeedback: 'בקצה הסיב האור נשבר מהאוויר לליבה. הזווית בתוך הליבה היא זו שמצאתם בסעיף ג, והאנך לקצה הוא ציר הסיב.'
+        commonWrong:
+          - value: 13.85
+            feedback: 'השתמשתם בחוק השבירה בכיוון ההפוך. האור עובר מאוויר ($n = 1$) לליבה ($n = 1.5$), ובאוויר הזווית גדולה יותר.'
+
+      - label: ה
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-3.1-3, OBJ-3.4-3]
+        prompt: >-
+          שני פולסים קצרים נכנסים לסיב באותו רגע: אחד נע לאורך הציר, והשני בזווית של סעיף ג לציר, ומוחזר שוב ושוב מהמעטפת.
+          מצאו את ההפרש בין זמני ההגעה שלהם לקצה השני של הסיב, והסבירו למה הפרש כזה מגביל את קצב שליחת המידע בסיב.
+        solution:
+          - kind: formula
+            text: 'בליבה האור נע במהירות $v = c/n$. הפולס שעל הציר עובר $L$. הפולס המשופע עובר בכל קטע דרך ארוכה פי $1/\cos\alpha$, ולכן בסך הכול $L/\cos\alpha$.'
+          - kind: manipulation
+            text: '$\Delta t = \dfrac{L}{v}\left(\dfrac{1}{\cos\alpha} - 1\right)$.'
+          - kind: substitution
+            text: '$\dfrac{L}{v} = \dfrac{2000}{2\cdot10^{8}} = 1.0\cdot10^{-5}\,\text{s}$, ו־$\dfrac{1}{\cos21.0^\circ} = 1.071$, ולכן $\Delta t = 1.0\cdot10^{-5}\cdot0.071 = 7.1\cdot10^{-7}\,\text{s}$.'
+          - kind: result
+            text: 'הפולס המשופע מאחר ב־$7.1\cdot10^{-7}\,\text{s}$. פולס שנשלח מתפרש לאורך זמן כזה, ולכן אי אפשר לשלוח פולסים בהפרש קטן מזה בלי שיתערבבו.'
+        rubric:
+          - text: 'אורך הדרך המשופעת $L/\cos\alpha$ (או נימוק שקול)'
+            weight: 3
+          - text: 'מהירות $c/n$ בשני המסלולים, וביטוי להפרש הזמנים'
+            weight: 2
+          - text: 'תוצאה $7.1\cdot10^{-7}\,\text{s}$ עם יחידות'
+            weight: 2
+          - text: 'הסבר: פולסים שנשלחים מהר מדי חופפים בקצה הסיב'
+            weight: 1

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.1 figure: <Spread figure={RefractionBench} figureProps={{…}}>. */
+import RefractionBench, { type RefractionBenchProps } from './RefractionBench';
+type Props = RefractionBenchProps;
+---
+
+<RefractionBench client:visible {...Astro.props} />

@@ -1,0 +1,44 @@
+# Terms owned by lesson 3.5. One spelling per concept, course-wide; `reject` lists spellings that must
+# not appear in course text (lint-content enforces it).
+
+- id: prism
+  term: מנסרה
+  en: prism
+  definition: >-
+    גוף שקוף שיש לו שתי פאות שטוחות שאינן מקבילות. באופטיקה מתארים בדרך כלל מנסרה משולשת: האור נכנס דרך פאה אחת,
+    יוצא דרך פאה שנייה, ומשנה בדרך את כיוונו.
+  reject: [פריזמה]
+  lesson: '3.5'
+
+- id: apex-angle
+  term: זווית הראש
+  en: apex angle (angle of the prism)
+  symbol: A
+  unit: °
+  definition: >-
+    הזווית בין שתי הפאות של המנסרה שהאור עובר בהן. האנכים לשתי הפאות נפגשים בזווית 180° − A, ולכן זווית השבירה
+    בפאה הראשונה וזווית הפגיעה בפאה השנייה מקיימות r₁ + r₂ = A.
+  reject: [זווית המנסרה, זווית השבירה של המנסרה, זווית הקודקוד של המנסרה]
+  lesson: '3.5'
+
+- id: deviation-angle
+  term: זווית ההסחה
+  en: angle of deviation
+  symbol: δ
+  unit: °
+  definition: >-
+    הזווית בין הכיוון של הקרן שנכנסת למנסרה לבין הכיוון של הקרן שיוצאת ממנה. במנסרה באוויר δ = i₁ + i₂ − A,
+    כש־i₁ זווית הפגיעה בפאה הראשונה ו־i₂ הזווית שבה הקרן יוצאת מהפאה השנייה.
+  reject: [זווית הסטייה, זווית הסטיה]
+  lesson: '3.5'
+
+- id: min-deviation
+  term: זווית ההסחה המינימלית
+  en: angle of minimum deviation
+  symbol: δmin
+  unit: °
+  definition: >-
+    הזווית הקטנה ביותר שבה מנסרה יכולה להסיט קרן. היא מתקבלת במסלול הסימטרי, שבו הקרן בתוך המנסרה מקבילה לבסיס
+    ו־r₁ = r₂ = A/2. ממנה מודדים מקדם שבירה, n = sin((A + δmin)/2) / sin(A/2).
+  reject: [זווית ההסחה המינימאלית]
+  lesson: '3.5'

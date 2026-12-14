@@ -77,7 +77,7 @@ const challenge = w.challenge.map((c, i) => ({
       <h1>תרגול: {title}</h1>
       <p class="p-lede">
         פתרו כל שאלה על דף לפני שאתם פותחים את התשובה. קודם בדקו רק את <strong>התשובה הסופית</strong>; אם לא יצא לכם, פתחו את
-        <strong>הפתרון המלא</strong> ובדקו באיזה שלב הדרך שלכם נפרדה ממנו. בסוף הדף שתי שאלות אתגר מקוריות.
+        <strong>הפתרון המלא</strong> ובדקו באיזה שלב הדרך שלכם נפרדה ממנו. בסוף הדף שתי שאלות אתגר ממבחני קבלה ומתחרויות.
       </p>
       <div class="p-links">
         <a class="btn primary" href={url(`lessons/${lessonSlug(id)}/`)}>חזרה לשיעור</a>
@@ -132,7 +132,7 @@ const challenge = w.challenge.map((c, i) => ({
         <section class="sheet sheet-narrow" aria-labelledby="wb-challenge">
           <h2 id="wb-challenge">שאלות אתגר</h2>
           <p class="p-lede">
-            שתי שאלות מקוריות להעמקה. השאלה השנייה משלבת כמה שלבי פתרון.
+            שאלות ממבחני קבלה לאוניברסיטאות ומתחרויות פיזיקה, בעיבוד: הנוסח בעברית והקבועים של דף הנוסחאות. כוכב אחד: קשה. שני כוכבים: קשה מאוד.
           </p>
           <ol class="wb-list">
             {challenge.map((it) => (
@@ -149,10 +149,10 @@ const challenge = w.challenge.map((c, i) => ({
                     <div class="ltr-space" role="img" aria-label={it.diagramAlt} set:html={it.diagram} />
                   </figure>
                 )}
-                {it.source ? <p class="wb-source">
+                <p class="wb-source">
                   מקור: <a href={it.source.url} rel="noopener" lang="en" dir="ltr">{it.source.name} {it.source.year}, {it.source.problem}</a>
                   {it.source.adapted && ' (בעיבוד)'}
-                </p> : <p class="wb-source">שאלה מקורית של הקורס</p>}
+                </p>
                 <details class="solution wb-answer">
                   <summary>תשובה סופית</summary>
                   <div class="solution-body wb-text" set:html={it.answer} />

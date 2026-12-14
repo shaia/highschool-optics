@@ -32,3 +32,6 @@ debug.log
 
 # Local Git bundle and release helper
 /local-release/
+
+# lead-author scratch (screenshots, number scripts)
+.shots/

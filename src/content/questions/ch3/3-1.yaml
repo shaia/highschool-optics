@@ -1,0 +1,347 @@
+# Lesson 3.1 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/refraction.ts (speedIn, indexFromSpeed, snell).
+
+chapter: 3
+questions:
+  # ------------------------------------------------- OBJ-3.1-1: what happens at the boundary
+  - id: Q-3.1-three-rays
+    type: mc
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    prompt: >-
+      אלומת לייזר צרה פוגעת באלכסון בלוח זכוכית שקוף. אילו קרניים יוצאות מנקודת הפגיעה?
+    choices:
+      - text: רק קרן שעוברת לתוך הזכוכית, כי הזכוכית שקופה.
+        feedback: גם בזכוכית שקופה לגמרי חלק מהאור מוחזר. כך רואים השתקפות בחלון, ובזכות זה רואים בכלל את הזכוכית.
+        misconception: MC-transparent-no-reflection
+      - text: קרן מוחזרת חלשה, וקרן שעוברת לזכוכית ומשנה בה כיוון.
+        correct: true
+        feedback: נכון. בכל גבול אופטי האור מתחלק. בפגיעה אלכסונית הקרן שעוברת גם משנה כיוון.
+      - text: רק קרן מוחזרת, כמו ממראה.
+        feedback: מראה מחזירה כמעט את כל האור. זכוכית שקופה מחזירה רק חלק קטן ממנו, ורוב האור עובר.
+      - text: קרן שעוברת לזכוכית בלי לשנות כיוון, וקרן מוחזרת.
+        feedback: בפגיעה **אלכסונית** הקרן שעוברת משנה כיוון. רק בפגיעה ניצבת היא ממשיכה באותו כיוון.
+    hints:
+      - 'חשבו על חלון בלילה: מה רואים בו מבפנים, ומה רואים דרכו?'
+
+  - id: Q-3.1-angle-surface
+    type: numeric
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      קרן אור מגיעה אל פני אגם שקט, והזווית בינה לבין **פני המים** היא $20^\circ$. מהי זווית הפגיעה?
+    answer: 70
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. האנך ניצב לפני המים, ולכן $\theta_1 = 90^\circ - 20^\circ = 70^\circ$.'
+    wrongFeedback: 'זווית הפגיעה נמדדת מהאנך, שניצב למשטח. הזווית מהאנך והזווית מהמשטח משלימות זו את זו ל־$90^\circ$.'
+    commonWrong:
+      - value: 20
+        feedback: '$20^\circ$ היא הזווית מהמשטח. זווית הפגיעה נמדדת מהאנך: $90^\circ - 20^\circ$.'
+        misconception: MC-angle-from-surface
+    hints:
+      - 'שרטטו את האנך בנקודת הפגיעה. כמה מעלות יש בין האנך לבין פני המים?'
+
+  - id: Q-3.1-reflected-refracted
+    type: numeric
+    objectives: [OBJ-3.1-1]
+    level: bagrut
+    prompt: >-
+      קרן אור עוברת מאוויר לזכוכית. זווית הפגיעה היא $50^\circ$, וזווית השבירה שנמדדה היא $31^\circ$.
+      מהי הזווית בין הקרן המוחזרת לבין הקרן השבורה?
+    answer: 99
+    unit: °
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. הקרן המוחזרת יוצרת $50^\circ$ עם האנך, ולכן $40^\circ$ עם משטח הזכוכית. הקרן השבורה יוצרת $31^\circ$ עם האנך, ולכן $59^\circ$ עם המשטח.
+      שתיהן באותו צד של האנך, משני צידי המשטח: $40^\circ + 59^\circ = 99^\circ$.
+    wrongFeedback: 'שרטטו את שלוש הקרניים ואת האנך. המירו כל זווית לזווית מהמשטח, וחברו את שתי הזוויות שמשני צידי המשטח.'
+    commonWrong:
+      - value: 81
+        feedback: 'חיברתם את שתי הזוויות מהאנך. אבל הקרן המוחזרת מעל המשטח והקרן השבורה מתחתיו: בין שתיהן יש $180^\circ - 50^\circ - 31^\circ$.'
+      - value: 19
+        feedback: 'הפרש הזוויות מהאנך הוא $19^\circ$, אבל שתי הקרניים לא נמצאות באותו צד של המשטח.'
+    hints:
+      - 'הקרן המוחזרת והקרן השבורה נמצאות שתיהן בצד השני של האנך מזה של הקרן הפוגעת.'
+
+  - id: Q-3.1-window-night
+    type: twotier
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ביום רואים מבפנים דרך החלון את הרחוב, וכמעט לא רואים בו את החדר. בלילה, כשהחדר מואר, רואים בחלון השתקפות ברורה של החדר.
+      האם בלילה הזכוכית מחזירה חלק גדול יותר מהאור שפוגע בה?
+    choices:
+      - text: לא. הזכוכית מחזירה אותו חלק מהאור ביום ובלילה.
+        correct: true
+        feedback: נכון. מה שהשתנה הוא כמות האור שמגיעה מבחוץ, לא התכונות של הזכוכית.
+      - text: כן. בחושך זכוכית מחזירה יותר אור.
+        feedback: החלק המוחזר תלוי בחומרים ובזווית, לא בשעה. מה שהשתנה הוא האור שמגיע מבחוץ.
+      - text: ביום הזכוכית לא מחזירה אור בכלל.
+        feedback: גם ביום חלק מהאור מהחדר מוחזר בחלון. ההשתקפות שם, אבל האור החזק מבחוץ מטשטש אותה.
+        misconception: MC-transparent-no-reflection
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ההשתקפות החלשה של החדר קיימת תמיד. ביום היא נבלעת באור החזק שעובר מבחוץ, ובלילה אין אור כזה שיסתיר אותה.
+        correct: true
+        feedback: בדיוק. העין רואה את הסכום של האור שעבר ושל האור שהוחזר, ומבחינה בחלש רק כשהחזק נעלם.
+      - text: בלילה הזכוכית קרה יותר, ולכן היא מתנהגת כמו מראה.
+        feedback: לטמפרטורה כמעט אין השפעה על ההחזרה מזכוכית. ההבדל הוא באור שמגיע מבחוץ.
+      - text: זכוכית שקופה מעבירה את כל האור, וההשתקפות באה מלכלוך על החלון.
+        feedback: גם זכוכית נקייה לגמרי מחזירה כמה אחוזים מהאור שפוגע בה. זה קורה בכל גבול בין שני תווכים.
+        misconception: MC-transparent-no-reflection
+
+  # ------------------------------------------------- OBJ-3.1-2: toward or away from the normal
+  - id: Q-3.1-normal-incidence
+    type: mc
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    prompt: >-
+      אלומה פוגעת **בניצב** בפאה של גוש זכוכית. מה קורה לכיוון האלומה כשהיא נכנסת לזכוכית?
+    choices:
+      - text: הכיוון לא משתנה.
+        correct: true
+        feedback: נכון. בפגיעה ניצבת זווית הפגיעה אפס, ואין סיבה שהאלומה תסטה לצד אחד של האנך ולא לשני.
+      - text: האלומה מתקרבת לאנך, כי הזכוכית צפופה יותר אופטית.
+        feedback: האלומה כבר נמצאת על האנך. אין לאן להתקרב אליו.
+        misconception: MC-normal-incidence-bends
+      - text: האלומה סוטה מעט, לצד שתלוי בצבע האור.
+        feedback: בפגיעה ניצבת אין שבירה בכלל, לשום צבע.
+        misconception: MC-normal-incidence-bends
+      - text: כל האלומה מוחזרת.
+        feedback: רוב האור עובר. רק כ־4% מוחזרים מזכוכית בפגיעה ניצבת.
+        misconception: MC-transparent-no-reflection
+
+  - id: Q-3.1-toward-away
+    type: multi
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בכל מקרה קרן פוגעת בגבול בזווית פגיעה של $40^\circ$. סמנו את **כל** המקרים שבהם הקרן השבורה **מתרחקת** מהאנך.
+      מקדמי שבירה: אוויר 1, מים 1.33, גליצרול 1.47, זכוכית 1.5, יהלום 2.42.
+    choices:
+      - text: ממים לאוויר
+        correct: true
+        feedback: 'נכון: $n_2 = 1 < n_1 = 1.33$, ולכן הקרן מתרחקת מהאנך.'
+      - text: מזכוכית למים
+        correct: true
+        feedback: 'נכון: גם מים צפופים יותר מאוויר, אבל דלילים מזכוכית, $1.33 < 1.5$.'
+      - text: ממים לגליצרול
+        feedback: 'הגליצרול צפוף יותר מהמים מבחינה אופטית, $1.47 > 1.33$, ולכן הקרן מתקרבת לאנך.'
+      - text: מאוויר ליהלום
+        feedback: 'היהלום צפוף בהרבה מבחינה אופטית, ולכן הקרן מתקרבת לאנך.'
+      - text: מגליצרול לזכוכית
+        feedback: 'הזכוכית צפופה מעט יותר, $1.5 > 1.47$, ולכן הקרן מתקרבת לאנך, מעט מאוד.'
+    hints:
+      - 'בכל מקרה השוו את $n_2$ ל־$n_1$. הקרן מתרחקת מהאנך כשהתווך השני דליל יותר אופטית.'
+
+  - id: Q-3.1-fish-to-eye
+    type: twotier
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אור מדג שבאקווריום יוצא מהמים אל האוויר ומגיע לעין. זווית הפגיעה בפני המים, מתוך המים, היא $30^\circ$.
+      איך זווית השבירה באוויר בהשוואה ל־$30^\circ$?
+    choices:
+      - text: גדולה מ־$30^\circ$.
+        correct: true
+        feedback: נכון. האור עובר לתווך שמקדם השבירה שלו קטן יותר, ולכן מתרחק מהאנך.
+      - text: קטנה מ־$30^\circ$.
+        feedback: 'כך קורה במעבר **לתוך** המים. כאן האור יוצא מהמים לאוויר, לתווך דליל יותר אופטית.'
+      - text: שווה ל־$30^\circ$.
+        feedback: הזווית נשמרת רק בפגיעה ניצבת או כשמקדמי השבירה שווים. כאן הם שונים.
+        misconception: MC-normal-incidence-bends
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: מקדם השבירה של האוויר קטן מזה של המים, ובמעבר לתווך דליל יותר אופטית הקרן מתרחקת מהאנך.
+        correct: true
+        feedback: בדיוק. בשיעור הבא נחשב את הזווית עצמה, כ־$42^\circ$.
+      - text: האור עולה כלפי מעלה, ואור שעולה תמיד מתכופף כלפי מעלה.
+        feedback: הכיוון "למעלה" לא קובע. הקרן מתרחקת מהאנך כי האוויר דליל יותר אופטית, ולא בגלל שהיא עולה.
+        misconception: MC-refraction-bends-down
+      - text: אור שעבר במים איבד מהירות, ולכן הוא ממשיך ישר.
+        feedback: באוויר האור נע שוב מהר. דווקא שינוי המהירות בגבול הוא מה שמשנה את הכיוון.
+        misconception: MC-light-stays-slow
+
+  - id: Q-3.1-oil-water
+    type: twotier
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      שכבת שמן צפה על מים, כי השמן קל מהם. מקדם השבירה של השמן הוא $1.47$, ושל המים $1.33$.
+      קרן אור עוברת מהשמן אל המים באלכסון. מה קורה לה בגבול?
+    choices:
+      - text: היא מתרחקת מהאנך.
+        correct: true
+        feedback: נכון. המים דלילים מהשמן מבחינה אופטית.
+      - text: היא מתקרבת לאנך.
+        feedback: הקרן מתקרבת לאנך כשהיא עוברת לתווך שמקדם השבירה שלו **גדול** יותר. כאן $1.33 < 1.47$.
+        misconception: MC-optical-density-is-mass
+      - text: היא לא משנה כיוון, כי שני התווכים נוזלים.
+        feedback: מה שקובע הוא מקדם השבירה, לא מצב הצבירה. מקדמי השבירה כאן שונים.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: מקדם השבירה של המים קטן מזה של השמן, ולכן האור מהיר יותר במים.
+        correct: true
+        feedback: 'בדיוק. צפיפות אופטית נקבעת לפי $n$ בלבד.'
+      - text: המים צפופים מהשמן, כי השמן צף עליהם.
+        feedback: זו צפיפות **מסה**. צפיפות אופטית היא עניין אחר, והשמן צפוף יותר מבחינה אופטית.
+        misconception: MC-optical-density-is-mass
+      - text: הקרן יורדת, ולכן היא מתכופפת כלפי מטה.
+        feedback: הכיוון "למטה" לא קובע. השוו את מקדמי השבירה.
+        misconception: MC-refraction-bends-down
+
+  # ------------------------------------------------- OBJ-3.1-3: n = c/v
+  - id: Q-3.1-speed-glass
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      מקדם השבירה של זכוכית עופרת הוא $1.6$. מה מהירות האור בה? ($c = 3\cdot10^{8}\,\text{m/s}$)
+    answer: 1.875e8
+    unit: m/s
+    correctFeedback: 'נכון: $v = c/n = 3\cdot10^{8}/1.6 = 1.875\cdot10^{8}\,\text{m/s}$.'
+    wrongFeedback: 'מבודדים את $v$ מההגדרה $n = c/v$: $v = c/n$.'
+    commonWrong:
+      - value: 4.8e8
+        feedback: 'כפלתם במקדם השבירה. התוצאה גדולה מ־$c$, וזה לא ייתכן: בחומר האור איטי יותר.'
+        misconception: MC-higher-index-faster
+    hints:
+      - 'האם המהירות בזכוכית צריכה לצאת גדולה או קטנה מ־$c$?'
+
+  - id: Q-3.1-index-from-speed
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    level: mid
+    prompt: >-
+      בנוזל מסוים מהירות האור היא $2.0\cdot10^{8}\,\text{m/s}$. מהו מקדם השבירה של הנוזל?
+    answer: 1.5
+    unit: ''
+    correctFeedback: 'נכון: $n = c/v = 3\cdot10^{8}/2\cdot10^{8} = 1.5$.'
+    wrongFeedback: 'מקדם השבירה הוא מהירות האור בריק חלקי מהירותו בתווך, $n = c/v$.'
+    commonWrong:
+      - value: 0.6667
+        feedback: 'חילקתם את $v$ ב־$c$. מקדם שבירה תמיד גדול מ־1, כי בחומר האור איטי יותר מבריק.'
+        misconception: MC-index-less-than-one
+
+  - id: Q-3.1-rank-speed
+    type: rank
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    prompt: >-
+      סדרו את התווכים לפי מהירות האור בהם, מהגדולה לקטנה.
+    items:
+      - { id: diamond, label: 'יהלום ($n = 2.42$)' }
+      - { id: water, label: 'מים ($n = 1.33$)' }
+      - { id: air, label: 'אוויר ($n = 1.0003$)' }
+      - { id: glass, label: 'זכוכית ($n = 1.5$)' }
+    order: [air, water, glass, diamond]
+    correctFeedback: 'נכון. $v = c/n$: ככל שמקדם השבירה גדול יותר, המהירות קטנה יותר.'
+    wrongFeedback: 'המהירות היא $c/n$, כלומר היא **קטנה** כשמקדם השבירה גדל. התחילו מהחומר שמקדם השבירה שלו הקטן ביותר.'
+
+  - id: Q-3.1-two-layers
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    level: bagrut
+    prompt: >-
+      אור עובר בניצב דרך שכבת מים שעוביה $3.0\,\text{cm}$ ($n = 1.33$), ומיד אחריה דרך שכבת זכוכית שעוביה $2.0\,\text{cm}$ ($n = 1.5$).
+      כמה זמן לוקח לאור לעבור את שתי השכבות?
+    answer: 2.33e-10
+    unit: s
+    correctFeedback: >-
+      נכון: $t = \dfrac{0.03}{c/1.33} + \dfrac{0.02}{c/1.5} = \dfrac{0.03\cdot1.33 + 0.02\cdot1.5}{3\cdot10^{8}} = 2.33\cdot10^{-10}\,\text{s}$.
+    wrongFeedback: 'בכל שכבה האור נע במהירות אחרת, $v = c/n$. חשבו את הזמן בכל שכבה, $t = d/v$, וחברו.'
+    commonWrong:
+      - value: 1.667e-10
+        feedback: 'חישבתם כאילו האור נע במהירות $c$ בשתי השכבות. בחומר הוא איטי יותר.'
+    hints:
+      - 'אפשר לכתוב $t = d/v = d\,n/c$ לכל שכבה.'
+
+  - id: Q-3.1-after-exit
+    type: mc
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אור עובר בגוש זכוכית ($n = 1.5$) ויוצא ממנו לאוויר. מה מהירותו באוויר, אחרי היציאה?
+    choices:
+      - text: כמעט $3\cdot10^{8}\,\text{m/s}$, כמו לפני הכניסה לזכוכית.
+        correct: true
+        feedback: נכון. המהירות נקבעת בתווך שהאור נמצא בו עכשיו.
+      - text: '$2\cdot10^{8}\,\text{m/s}$, כי בזכוכית האור איבד מהירות.'
+        feedback: אור לא "מאבד" מהירות כמו כדור שמתחכך. באוויר הוא נע שוב במהירות של אור באוויר.
+        misconception: MC-light-stays-slow
+      - text: בין $2\cdot10^{8}$ ל־$3\cdot10^{8}\,\text{m/s}$, והיא עולה בהדרגה.
+        feedback: אין "האצה הדרגתית". ברגע שהאור באוויר הוא נע במהירות של אור באוויר.
+        misconception: MC-light-stays-slow
+
+  # ------------------------------------------------- OBJ-3.1-4: the vanishing rod
+  - id: Q-3.1-invisible-rod
+    type: twotier
+    objectives: [OBJ-3.1-4]
+    qualitative: true
+    prompt: >-
+      מוט זכוכית שמקדם השבירה שלו $1.47$ כמעט נעלם כשטובלים אותו בגליצרול, שמקדם השבירה שלו $1.47$. בתוך מים רואים אותו היטב.
+      מה ההסבר?
+    choices:
+      - text: בגבול בין המוט לגליצרול האור לא נשבר וכמעט לא מוחזר.
+        correct: true
+        feedback: נכון. בלי שבירה ובלי החזרה אין שום סימן שיגלה לעין שיש שם גבול.
+      - text: הגליצרול עכור ומסתיר את המוט.
+        feedback: גליצרול שקוף כמו מים. המוט נעלם דווקא כי כל האור עובר בלי להפריע.
+        misconception: MC-invisible-because-clear
+      - text: בגליצרול הזכוכית הופכת לשקופה יותר.
+        feedback: הזכוכית לא משתנה. מה שמשתנה הוא ההפרש בין מקדמי השבירה בשפת המוט.
+        misconception: MC-invisible-because-clear
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: שבירה והחזרה קורות רק במקום שבו מקדם השבירה משתנה, וכאן הוא זהה משני צידי שפת המוט.
+        correct: true
+        feedback: בדיוק. במים ההפרש הוא $0.14$, ולכן רואים את המוט.
+      - text: בגליצרול האור נע מהר יותר, ולכן העין לא מספיקה לראות את המוט.
+        feedback: מהירות האור בגליצרול קטנה מזו שבאוויר, וממילא העין לא "מפספסת" גופים בגלל המהירות.
+        misconception: MC-higher-index-faster
+      - text: הגליצרול צפוף יותר מהמים, ולכן הוא דוחס את האור.
+        feedback: צפיפות המסה לא קובעת. רק ההפרש במקדמי השבירה קובע אם יש שבירה והחזרה.
+        misconception: MC-optical-density-is-mass
+
+  - id: Q-3.1-which-liquid
+    type: mc
+    objectives: [OBJ-3.1-4]
+    level: mid
+    prompt: >-
+      רוצים להעלים חרוז זכוכית שמקדם השבירה שלו $1.52$. באיזה נוזל כדאי לטבול אותו? לכל נוזל נתונה מהירות האור בו.
+    choices:
+      - text: 'אתנול: $2.21\cdot10^{8}\,\text{m/s}$'
+        feedback: '$n = 3/2.21 = 1.36$. ההפרש מהחרוז גדול, $0.16$.'
+      - text: 'שמן ארז: $1.98\cdot10^{8}\,\text{m/s}$'
+        correct: true
+        feedback: 'נכון: $n = 3/1.98 = 1.52$, בדיוק כמו החרוז.'
+      - text: 'פחמן דו־גופרי: $1.84\cdot10^{8}\,\text{m/s}$'
+        feedback: '$n = 3/1.84 = 1.63$. הוא צפוף מהחרוז מבחינה אופטית, והחרוז ייראה.'
+      - text: 'מים: $2.26\cdot10^{8}\,\text{m/s}$'
+        feedback: '$n = 1.33$. ההפרש מהחרוז הכי גדול כאן.'
+        misconception: MC-higher-index-faster
+    hints:
+      - 'חשבו לכל נוזל $n = c/v$, וחפשו את הקרוב ביותר ל־$1.52$.'
+
+  - id: Q-3.1-denser-liquid
+    type: mc
+    objectives: [OBJ-3.1-4]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      טובלים את אותו מוט זכוכית ($n = 1.47$) בשני נוזלים: נוזל A שמקדם השבירה שלו $1.33$, ונוזל B שמקדם השבירה שלו $1.61$. מה נכון?
+    choices:
+      - text: רואים את המוט בשני הנוזלים, כי בשניהם מקדם השבירה של הנוזל שונה משל המוט.
+        correct: true
+        feedback: 'נכון. ההפרש בשניהם הוא $0.14$, ולכן המוט בולט בערך באותה מידה. הוא נראה אחרת, כי ב־B הקרניים מתבדרות במקום להתכנס.'
+      - text: ב־B המוט נעלם, כי הנוזל צפוף ממנו אופטית ו"בולע" אותו.
+        feedback: נוזל צפוף יותר לא מעלים את המוט. רק מקדם שבירה **שווה** מעלים אותו.
+        misconception: MC-invisible-because-clear
+      - text: ב־A המוט נעלם, כי מקדם השבירה של A קטן.
+        feedback: גם כאן יש הפרש של $0.14$ במקדמי השבירה, ולכן יש שבירה והחזרה בשפת המוט.

@@ -1,0 +1,78 @@
+# One spelling per concept, course-wide, as in the Ministry syllabus and the Bagrut papers.
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+# Terms of reflection (normal, angle of incidence) live here until chapter 2 is written.
+
+- id: medium
+  term: תווך
+  en: medium
+  definition: חומר שהאור עובר בו, כמו אוויר, מים או זכוכית. גם ריק נחשב תווך. לכל תווך שקוף יש מקדם שבירה.
+  reject: [מדיום]
+  lesson: '3.1'
+
+- id: incident-ray
+  term: קרן פוגעת
+  en: incident ray
+  definition: הקרן שמגיעה אל הגבול בין שני תווכים, או אל מראה.
+  reject: [קרן נכנסת]
+  lesson: '3.1'
+
+- id: reflected-ray
+  term: קרן מוחזרת
+  en: reflected ray
+  definition: הקרן שחוזרת מהגבול אל התווך שממנו הגיע האור. היא יוצרת עם האנך זווית שווה לזווית הפגיעה.
+  reject: [קרן משתקפת]
+  lesson: '3.1'
+
+- id: refracted-ray
+  term: קרן שבורה
+  en: refracted ray
+  definition: הקרן שעוברת מהגבול אל התווך השני. בפגיעה אלכסונית היא משנה כיוון, אלא אם מקדמי השבירה של שני התווכים שווים.
+  reject: [קרן נשברת]
+  lesson: '3.1'
+
+- id: normal
+  term: אנך
+  en: normal
+  definition: קו שניצב למשטח הגבול (או למראה) בנקודת הפגיעה. ממנו מודדים את זווית הפגיעה, את זווית ההחזרה ואת זווית השבירה.
+  reject: [נורמל]
+  lesson: '3.1'
+
+- id: angle-of-incidence
+  term: זווית הפגיעה
+  en: angle of incidence
+  symbol: θ₁
+  unit: °
+  definition: הזווית בין הקרן הפוגעת לבין האנך בנקודת הפגיעה. לא הזווית בין הקרן לבין המשטח.
+  reject: [זווית הכניסה]
+  lesson: '3.1'
+
+- id: angle-of-refraction
+  term: זווית השבירה
+  en: angle of refraction
+  symbol: θ₂
+  unit: °
+  definition: הזווית בין הקרן השבורה לבין האנך בנקודת הפגיעה.
+  reject: []
+  lesson: '3.1'
+
+- id: refraction
+  term: שבירה
+  en: refraction
+  definition: שינוי הכיוון של אור כשהוא עובר מתווך אחד לתווך אחר שבו מהירותו שונה. בפגיעה ניצבת האור עובר בלי שבירה.
+  reject: [רפרקציה, התשברות]
+  lesson: '3.1'
+
+- id: refractive-index
+  term: מקדם שבירה
+  en: refractive index
+  symbol: n
+  definition: פי כמה מהירות האור בריק גדולה ממהירותו בתווך, n = c/v. מספר בלי יחידות. בריק הוא 1, ובכל חומר הוא גדול מ־1.
+  reject: [אינדקס שבירה, מקדם השבירה האופטי]
+  lesson: '3.1'
+
+- id: optically-denser
+  term: צפוף יותר מבחינה אופטית
+  en: optically denser
+  definition: תווך שמקדם השבירה שלו גדול יותר, ולכן האור איטי בו יותר. אין לזה קשר לצפיפות המסה. במעבר לתווך צפוף יותר מבחינה אופטית הקרן מתקרבת לאנך.
+  reject: []
+  lesson: '3.1'

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.5 figure: <Spread figure={PrismLab} figureProps={{…}}>. */
+import PrismLab, { type PrismLabProps } from './PrismLab';
+type Props = PrismLabProps;
+---
+
+<PrismLab client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.4 figure: <Spread figure={TirPrism} figureProps={{…}}>. */
+import TirPrism, { type TirPrismProps } from './TirPrism';
+type Props = TirPrismProps;
+---
+
+<TirPrism client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.3 figure: <Spread figure={SlabShift} figureProps={{…}}>. */
+import SlabShift, { type SlabShiftProps } from './SlabShift';
+type Props = SlabShiftProps;
+---
+
+<SlabShift client:visible {...Astro.props} />

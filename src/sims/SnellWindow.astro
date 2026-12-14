@@ -1,0 +1,7 @@
+---
+/** Lesson-3.4 figure: <Spread figure={SnellWindow} figureProps={{…}}>. */
+import SnellWindow, { type SnellWindowProps } from './SnellWindow';
+type Props = SnellWindowProps;
+---
+
+<SnellWindow client:visible {...Astro.props} />

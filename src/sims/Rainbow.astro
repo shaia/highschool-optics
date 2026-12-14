@@ -1,0 +1,7 @@
+---
+/** Lesson-3.6 figure: <Spread figure={Rainbow} figureProps={{…}}>. */
+import Rainbow, { type RainbowProps } from './Rainbow';
+type Props = RainbowProps;
+---
+
+<Rainbow client:visible {...Astro.props} />

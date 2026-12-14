@@ -1,0 +1,7 @@
+---
+/** Lesson-3.6 figure: <Spread figure={DispersionBench} figureProps={{…}}>. */
+import DispersionBench, { type DispersionBenchProps } from './DispersionBench';
+type Props = DispersionBenchProps;
+---
+
+<DispersionBench client:visible {...Astro.props} />

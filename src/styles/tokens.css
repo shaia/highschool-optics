@@ -26,6 +26,14 @@
   --pos: #c8372d;
   --neg: #2f55b4;
   --efield: #e2692c;
+  /* optics: the light itself is warm, glass and water are cool tints; reflected light is a paler warm.
+     A ray is never colour-only: every ray also carries a direction chevron. */
+  --ray: #d9480f;
+  --ray-refl: #c2410c99;
+  --ray-trans: #b02a37;
+  --water: rgba(59, 130, 196, 0.16);
+  --glass-fill: rgba(120, 170, 190, 0.22);
+  --normal-line: rgba(28, 36, 51, 0.5);
   --efield-glow: rgba(242, 140, 60, 0.55);
   --bfield: #2f7fc1;
   --bfield-glow: rgba(70, 150, 230, 0.5);
@@ -72,6 +80,12 @@
     --pos: #ff6b5c;
     --neg: #7c9dff;
     --efield: #ff9a52;
+    --ray: #ffa94d;
+    --ray-refl: #ffc07899;
+    --ray-trans: #ff8787;
+    --water: rgba(110, 170, 230, 0.16);
+    --glass-fill: rgba(150, 200, 220, 0.18);
+    --normal-line: rgba(236, 228, 212, 0.5);
     --efield-glow: rgba(255, 154, 82, 0.5);
     --bfield: #6db8ff;
     --bfield-glow: rgba(109, 184, 255, 0.45);
@@ -107,6 +121,12 @@
   --pos: #ff6b5c;
   --neg: #7c9dff;
   --efield: #ff9a52;
+  --ray: #ffa94d;
+  --ray-refl: #ffc07899;
+  --ray-trans: #ff8787;
+  --water: rgba(110, 170, 230, 0.16);
+  --glass-fill: rgba(150, 200, 220, 0.18);
+  --normal-line: rgba(236, 228, 212, 0.5);
   --efield-glow: rgba(255, 154, 82, 0.5);
   --bfield: #6db8ff;
   --bfield-glow: rgba(109, 184, 255, 0.45);

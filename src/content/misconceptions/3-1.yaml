@@ -1,0 +1,57 @@
+# Misconception register. Each entry is detected by at least one distractor in a question bank
+# (the distractor's `misconception:` tag) and has a remedy: the place in the course that
+# refutes it by experiment. lint-content enforces both directions.
+
+- id: MC-refraction-bends-down
+  title: הקרן נשברת כלפי מטה
+  belief: כשאור נכנס למים או לזכוכית הוא "מתכופף למטה", ובכיוון ההפוך "למעלה".
+  truth: הקרן מתקרבת לאנך או מתרחקת ממנו, לפי היחס בין מקדמי השבירה. הכיוון "למטה" לא משחק תפקיד.
+  remedy: { lesson: '3.1', anchor: toward-away, label: 'איור 3.1ג: שלחו את האור מלמעלה ומלמטה' }
+
+- id: MC-angle-from-surface
+  title: מודדים את הזווית מהמשטח
+  belief: זווית הפגיעה היא הזווית בין הקרן לבין המשטח.
+  truth: כל הזוויות באופטיקה נמדדות מהאנך למשטח. זווית של 25° למשטח היא זווית פגיעה של 65°.
+  remedy: { lesson: '3.1', anchor: fig-3-1a, label: 'איור 3.1א: האנך המקווקו וזוויות הקרניים' }
+
+- id: MC-normal-incidence-bends
+  title: גם קרן ניצבת נשברת
+  belief: כל קרן שעוברת לתווך אחר משנה כיוון, גם כשהיא פוגעת בניצב.
+  truth: בפגיעה ניצבת הקרן ממשיכה באותו כיוון. אין סיבה שתסטה לצד אחד של האנך ולא לשני.
+  remedy: { lesson: '3.1', anchor: normal, label: 'איור 3.1א: זווית פגיעה 0' }
+
+- id: MC-transparent-no-reflection
+  title: גוף שקוף לא מחזיר אור
+  belief: כשאור פוגע במים או בזכוכית, כל האור עובר, כי החומר שקוף.
+  truth: בכל גבול אופטי חלק מהאור מוחזר. לכן רואים השתקפות בחלון, ולכן רואים בכלל זכוכית שקופה.
+  remedy: { lesson: '3.1', anchor: fig-3-1a, label: 'איור 3.1א: הקרן המוחזרת והאחוז שהיא נושאת' }
+
+- id: MC-higher-index-faster
+  title: מקדם שבירה גדול, אור מהיר
+  belief: בחומר שמקדם השבירה שלו גדול האור נע מהר יותר.
+  truth: n = c/v, ולכן מקדם שבירה גדול פירושו מהירות קטנה. ביהלום, n = 2.42, האור איטי יותר מבכל חומר שקוף נפוץ.
+  remedy: { lesson: '3.1', anchor: fig-3-1b, label: 'איור 3.1ב: מרוץ האור' }
+
+- id: MC-index-less-than-one
+  title: מקדם שבירה קטן מ־1
+  belief: אפשר לקבל מקדם שבירה קטן מ־1 בחומר רגיל, למשל כשמחלקים את המהירות ב־c.
+  truth: מקדם השבירה הוא c חלקי v, ובחומר האור תמיד איטי מבריק, ולכן n > 1. תשובה קטנה מ־1 מגלה שהשבר הפוך.
+  remedy: { lesson: '3.1', anchor: half, label: 'איור 3.1ב: v = c/n' }
+
+- id: MC-optical-density-is-mass
+  title: צפיפות אופטית היא צפיפות מסה
+  belief: חומר כבד יותר (צפוף יותר במסה) תמיד שובר את האור יותר.
+  truth: צפיפות אופטית נקבעת רק לפי מקדם השבירה. שמן קל ממים וצף עליהם, אבל מקדם השבירה שלו גדול משלהם.
+  remedy: { lesson: '3.1', anchor: toward-away, label: 'איור 3.1ג: צפוף יותר מבחינה אופטית' }
+
+- id: MC-light-stays-slow
+  title: האור נשאר איטי אחרי שיצא
+  belief: אור שעבר בזכוכית "איבד מהירות", וממשיך לנוע לאט גם באוויר.
+  truth: מהירות האור נקבעת בתווך שהוא נמצא בו עכשיו. כשהוא חוזר לאוויר הוא נע שוב במהירות של אור באוויר.
+  remedy: { lesson: '3.1', anchor: fig-3-1b, label: 'איור 3.1ב: שאלה של נועה' }
+
+- id: MC-invisible-because-clear
+  title: גוף נעלם כי הוא שקוף מאוד
+  belief: מוט זכוכית נעלם בגליצרול כי הגליצרול "מכסה" אותו, או כי הזכוכית שקופה במיוחד.
+  truth: רואים גוף שקוף בזכות השבירה וההחזרה בשפתו. כשמקדמי השבירה שווים אין גבול אופטי, ולכן אין שבירה ואין החזרה.
+  remedy: { lesson: '3.1', anchor: match, label: 'איור 3.1ד: נוזל עם אותו מקדם שבירה' }

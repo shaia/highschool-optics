@@ -1,0 +1,12 @@
+# Lesson 3.2. Checked with scripts/check-videos.ts (oEmbed: exists, embeddable; title and channel as
+# below) and the length read from the watch page, on the `verified` date.
+
+- id: khan-snell-law
+  youtubeId: y55tzg_jW9I
+  title: 'Refraction and Snell''s law | Geometric optics | Physics | Khan Academy'
+  channel: Khan Academy
+  lang: en
+  captions: []
+  minutes: 14
+  why: הסבר של השבירה ושל חוק השבירה, n₁ sin θ₁ = n₂ sin θ₂ (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-14'

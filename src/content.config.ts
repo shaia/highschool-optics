@@ -32,11 +32,11 @@ const lessons = defineCollection({
   loader: glob({ base: './src/content/lessons', pattern: '**/*.mdx' }),
   schema: z.object({
     id: z.string().regex(/^\d+\.\d+$/),
-    chapter: z.number().int().min(0).max(11),
+    chapter: z.number().int().min(0).max(10),
     order: z.number().int().min(1),
     title: z.string(),
     subtitle: z.string().optional(),
-    // The 60-minute cap for core lessons is enforced by lint-content.
+    // the 60-minute cap applies to the Bagrut chapters only and lives in lint-content; chapter 10 has no cap
     minutes: z.number().int().min(5).max(180),
     objectives: z.array(objective).min(1),
     prerequisites: z.array(z.string()).default([]),
@@ -147,7 +147,7 @@ const openBody = {
   type: z.literal('open'),
   /** the model solution in Bagrut format, one step per entry */
   solution: z
-    // `law`, `limit` and `units` are the chapter 6 (beyond the Bagrut) steps: general law, limit check, unit check
+    // `law`, `limit` and `units` are the steps of the chapter beyond the Bagrut: general law, limit check, unit check
     .array(z.object({ kind: z.enum(['formula', 'law', 'manipulation', 'substitution', 'limit', 'units', 'result']), text: z.string() }))
     .min(1),
   /** the checklist the student ticks against their own work */
@@ -233,7 +233,7 @@ const videos = defineCollection({
     captions: z.array(z.enum(['he', 'en'])).default([]),
     start: z.number().int().min(0).default(0),
     end: z.number().int().optional(),
-    minutes: z.number().optional(),
+    minutes: z.number(),
     why: z.string(),
     verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   }),
@@ -242,7 +242,7 @@ const videos = defineCollection({
 /* ---- Lesson workbook: open practice problems and sourced challenge problems, answers hidden ---- */
 
 /**
- * One step of a written solution in Bagrut format; the last one is the `result`. Chapter 6 (beyond the Bagrut)
+ * One step of a written solution in Bagrut format; the last one is the `result`. The chapter beyond the Bagrut
  * adds `law` (the general law it starts from), `limit` (the limit check) and `units` (the unit check).
  */
 const solutionStep = z.object({
@@ -291,7 +291,7 @@ const workbook = defineCollection({
           ]),
           /** numbers or constants changed (to the formula sheet's), wording paraphrased */
           adapted: z.boolean().default(true),
-        }).optional(),
+        }),
       }),
     ),
   }),
@@ -300,7 +300,7 @@ const workbook = defineCollection({
 /** End-of-chapter summary: what to remember and how to solve the chapter's problems. */
 const summaries = defineCollection({
   loader: glob({ base: './src/content/summaries', pattern: '*.mdx' }),
-  schema: z.object({ chapter: z.number().int().min(0).max(11), title: z.string() }),
+  schema: z.object({ chapter: z.number().int().min(0).max(10), title: z.string() }),
 });
 
 export const collections = { lessons, questions, misconceptions, glossary, videos, workbook, summaries };

@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 3.5. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date with scripts/check-videos.ts.
+
+- id: ka-prism-min-deviation
+  youtubeId: H23aQBhWVdg
+  title: 'Minimum deviation in prism | Class 12 (India) | Physics | Khan Academy'
+  channel: Khan Academy India - English
+  lang: en
+  captions: []
+  minutes: 10
+  why: 'מסבירים איך זווית ההסחה של מנסרה תלויה בזווית הפגיעה ולמה יש לה מינימום, במסלול הסימטרי (לפי תיאור הסרטון: "let''s explore the concept of minimum deviation in a prism").'
+  verified: '2026-12-14'

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.1 figure: <Spread figure={LightRace} figureProps={{…}}>. */
+import LightRace, { type LightRaceProps } from './LightRace';
+type Props = LightRaceProps;
+---
+
+<LightRace client:visible {...Astro.props} />

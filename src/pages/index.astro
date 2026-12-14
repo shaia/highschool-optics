@@ -20,14 +20,14 @@ const firstLesson = chapters.flatMap((c) => c.lessons).find((l) => written.has(l
   <div class="lesson home">
     <section class="sheet cover">
       <div class="cover-text">
-        <p class="kicker">פיזיקה · 5 יחידות לימוד · קרינה וחומר</p>
+        <p class="kicker">פיזיקה · 5 יחידות לימוד · אופטיקה וגלים</p>
         <h1>גלים ואופטיקה</h1>
         <p class="cover-sub">ספר לימוד חי: סימולציות שאפשר לשחק בהן ולהבין מהן, אנימציות, ותרגילים שמראים לכם מה כבר הבנתם ומה עוד לא.</p>
-        <p class="hand cover-note">בחרו נושא לתרגול בכל פרק. בפרק 3 מחכים לכם גם שישה שיעורים מלאים.</p>
+        <p class="hand cover-note">בלי ידע מוקדם באופטיקה. מתחילים מאפס.</p>
         <div class="cover-actions">
           {firstLesson && (
             <a class="btn primary" href={url(`lessons/${lessonSlug(firstLesson.id)}/`)}>
-              מתחילים בשבירת אור
+              פתחו את הספר
             </a>
           )}
           {pageExists('me/') && <a class="btn" href={url('me/')}>המסלול שלי</a>}
@@ -66,8 +66,8 @@ const firstLesson = chapters.flatMap((c) => c.lessons).find((l) => written.has(l
                     ) : (
                       <span class="soon">
                         <span class="l-id ltr">{l.id}</span>
-                        <a class="l-title practice-jump" href={url(`practice/ch${c.n}/#pl-${lessonSlug(l.id)}`)} aria-label={`תרגול · ${l.title}`}>{l.title}</a>
-                        <span class="chip">שיעור בקרוב</span>
+                        <span class="l-title">{l.title}</span>
+                        <span class="chip">בקרוב</span>
                       </span>
                     )}
                   </li>
@@ -218,9 +218,4 @@ const firstLesson = chapters.flatMap((c) => c.lessons).find((l) => written.has(l
   .visited .l-mark {
     color: var(--accent);
   }
-  .lessons .soon .practice-jump {
-    display:inline; padding:0; color:var(--ink-2);
-    text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:4px;
-  }
-  .lessons .soon .practice-jump:hover { color:var(--accent); }
 </style>

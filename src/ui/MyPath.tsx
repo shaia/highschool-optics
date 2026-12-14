@@ -133,7 +133,7 @@ export default function MyPath({ chapters, misconceptions, practice }: Props) {
               <div key={l.id} class="mastery-lesson" data-lesson={l.id}>
                 <h4>
                   <span class="ltr">{l.id}</span>
-                  <a href={l.href}>{l.title}</a>
+                  {l.written ? <a href={l.href}>{l.title}</a> : <span>{l.title}</span>}
                 </h4>
                 <ul>
                   {l.objectives.map((o) => {
@@ -201,7 +201,7 @@ export default function MyPath({ chapters, misconceptions, practice }: Props) {
                     <span class="ltr">{l.id}</span>
                   </div>
                 )}
-                <a href={l.href}>{l.title}</a>
+                {l.written ? <a href={l.href}>{l.title}</a> : <span>{l.title}</span>}
               </div>
             );
           })}

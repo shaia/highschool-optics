@@ -1,0 +1,37 @@
+# Terms owned by lesson 3.6. One spelling per concept, course-wide, as in the Ministry syllabus;
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+
+- id: white-light
+  term: אור לבן
+  en: white light
+  definition: אור שמכיל את כל הצבעים יחד, כמו אור השמש או אור של נורת להט. מנסרה מפרקת אותו לצבעים, ומנסרה הפוכה מאחדת אותם שוב לאור לבן.
+  reject: []
+  lesson: '3.6'
+
+- id: spectrum
+  term: ספקטרום
+  en: spectrum
+  definition: רצף הצבעים שמתקבל כשמפרקים אור לבן, מאדום דרך כתום, צהוב, ירוק וכחול ועד סגול. הצבעים עוברים זה לזה ברצף, בלי גבולות חדים.
+  reject: []
+  lesson: '3.6'
+
+- id: monochromatic-light
+  term: אור חד־צבעי
+  en: monochromatic light
+  definition: אור של צבע אחד בלבד, כמו אור של לייזר אדום. מנסרה משנה את כיוונו, אבל לא מפרקת אותו לצבעים.
+  reject: [אור מונוכרומטי]
+  lesson: '3.6'
+
+- id: dispersion
+  term: נפיצה
+  en: dispersion
+  definition: התלות של מקדם השבירה של חומר בצבע האור, והפירוק של אור לבן לצבעים שנובע ממנה. בזכוכית ובמים מקדם השבירה של אור סגול גדול מזה של אור אדום, ולכן הסגול נשבר יותר.
+  reject: [דיספרסיה, דיספרזיה]
+  lesson: '3.6'
+
+- id: rainbow
+  term: קשת בענן
+  en: rainbow
+  definition: קשת צבעונית בשמיים, בצד שמול השמש. היא נוצרת באור שנשבר בכניסה לטיפות גשם, מוחזר מהדופן האחורית שלהן ונשבר שוב ביציאה. האדום בחוץ, כ־42° מהנקודה שמול השמש, והסגול בפנים, כ־40°.
+  reject: []
+  lesson: '3.6'

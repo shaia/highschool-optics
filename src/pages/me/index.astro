@@ -10,9 +10,8 @@ import '~/styles/lesson.css';
 import '~/styles/platform.css';
 
 const written = new Set((await getCollection('lessons', e => !e.data.draft)).map(e => e.data.id));
-const target = (id: string, anchor?: string) => written.has(id)
-  ? url(`lessons/${lessonSlug(id)}/${anchor ? '#' + anchor : ''}`)
-  : url(`practice/ch${id.split('.')[0]}/#pl-${lessonSlug(id)}`);
+// a planned lesson has no page yet: MyPath shows its title without a link
+const target = (id: string, anchor?: string) => (written.has(id) ? url(`lessons/${lessonSlug(id)}/${anchor ? '#' + anchor : ''}`) : '');
 const course = chapters.map(c => ({
   n:c.n, title:c.title, lessons:c.lessons.map(l => ({...l, href:target(l.id), written:written.has(l.id)}))
 }));

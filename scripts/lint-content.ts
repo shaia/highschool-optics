@@ -92,9 +92,11 @@ const lessons: Lesson[] = walk(join(CONTENT, 'lessons'))
       return null;
     }
     const fm = parse(m[1]) as { id: string; objectives: { id: string; text: string }[]; videos?: string[]; figures?: string[]; minutes: number; order: number };
-    const plan = chapters.flatMap(c=>c.lessons).find(l=>l.id===fm.id);
-    if (!plan || fm.objectives.some((o,i)=>plan.objectives[i]?.text !== o.text)) {
-      fail(rel(file),'objective text differs from the course map');
+    // the course map is the promise the contents page shows: a written lesson keeps its objectives word for word
+    const plan = chapters.flatMap((c) => c.lessons).find((l) => l.id === fm.id);
+    if (!plan) fail(rel(file), `lesson ${fm.id} is not in the course map (src/course.ts)`);
+    else if (JSON.stringify(plan.objectives) !== JSON.stringify(fm.objectives.map((o) => ({ id: o.id, text: o.text })))) {
+      fail(rel(file), 'frontmatter objectives differ from the course map (src/course.ts): same ids, same text, same order');
     }
     return {
       file: rel(file),
@@ -154,9 +156,7 @@ for (const [name, list] of [['misconceptions', misconceptions], ['glossary', glo
 }
 
 const lessonById = new Map(lessons.map((l) => [l.id, l]));
-const planned = chapters.flatMap(c=>c.lessons).map(l=>({id:l.id, file:l.id, objectives:l.objectives.map(o=>o.id)}));
-const objectiveIds = new Set(planned.flatMap(l=>l.objectives));
-for(const l of lessons) if(JSON.stringify(l.objectives)!==JSON.stringify(planned.find(p=>p.id===l.id)?.objectives)) fail(l.file,'objectives differ from map');
+const objectiveIds = new Set(lessons.flatMap((l) => l.objectives));
 const mcIds = new Set(misconceptions.map((m) => m.id));
 const videoIds = new Set(videos.map((v) => v.id));
 const glossaryIds = new Set(glossary.map((g) => g.id));
@@ -228,7 +228,7 @@ for (const { q, file, part, parent } of units) {
 
 /* ------------------------------------------------- objectives coverage */
 
-for (const l of planned) {
+for (const l of lessons) {
   for (const o of l.objectives) {
     const qs = questions.filter(({ q }) => q.type !== 'bagrut' && q.objectives.includes(o)).map(({ q }) => q);
     if (qs.length < 3) fail(l.file, `objective ${o} has ${qs.length} questions (needs ≥ 3)`, true);
@@ -241,8 +241,8 @@ for (const l of planned) {
 for (const m of misconceptions) {
   if (!detected.has(m.id)) fail(m.file, `${m.id} is not detected by any distractor`, true);
   const target = lessonById.get(m.remedy.lesson);
-  if (!target && !planned.some(l=>l.id===m.remedy.lesson)) fail(m.file, `${m.id} remedy points at lesson ${m.remedy.lesson}, which is not written`, true);
-  else if (target && m.remedy.anchor && !target.figures.includes(m.remedy.anchor) && !target.body.includes(`id="${m.remedy.anchor}"`)) {
+  if (!target) fail(m.file, `${m.id} remedy points at lesson ${m.remedy.lesson}, which is not written`, true);
+  else if (m.remedy.anchor && !target.figures.includes(m.remedy.anchor) && !target.body.includes(`id="${m.remedy.anchor}"`)) {
     fail(m.file, `${m.id} remedy anchor #${m.remedy.anchor} is not in lesson ${m.remedy.lesson}`, true);
   }
 }
@@ -294,14 +294,12 @@ for (const l of lessons) {
     }
   }
   // A Bagrut-chapter lesson fits one 60-minute sitting, worked examples included; a chapter beyond the Bagrut has no cap.
-  // Chapter 5 records honest times up to 120 instead (user decision, 2026-11-05): after a split and a trim, student
-  // reads still ran 73–110 minutes, and closing the rest would have cut steps a beginner needs.
   const [chapter, n] = l.id.split('.').map(Number);
   const cap = MINUTES_CAP[chapter] ?? 60;
   if (!BEYOND_BAGRUT.has(chapter) && l.minutes > cap) fail(l.file, `minutes: ${l.minutes} is over the ${cap}-minute cap of chapter ${chapter}`);
   // Lessons sort by `order`; a renumbering once changed ids and left the old orders behind.
   if (l.order !== n) fail(l.file, `order: ${l.order} does not match the lesson number ${l.id}`);
-  // Chapter 6 (beyond the Bagrut) exists to build the limit-check habit, so every worked example must show one.
+  // A chapter beyond the Bagrut exists to build the limit-check habit, so every worked example must show one.
   if (BEYOND_BAGRUT.has(Number(l.id.split('.')[0]))) {
     for (const m of l.body.matchAll(/<Example\s+id="([^"]+)"[\s\S]*?<\/Example>/g)) {
       if (!m[0].includes('בדיקת גבולות')) fail(l.file, `${m[1]}: a chapter beyond the Bagrut shows a **בדיקת גבולות** in every worked example`);

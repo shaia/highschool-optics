@@ -1,0 +1,7 @@
+---
+/** Lesson-3.2 figure: <Spread figure={SnellGraphs} figureProps={{…}}>. */
+import SnellGraphs, { type SnellGraphsProps } from './SnellGraphs';
+type Props = SnellGraphsProps;
+---
+
+<SnellGraphs client:visible {...Astro.props} />

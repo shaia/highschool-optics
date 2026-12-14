@@ -1,0 +1,7 @@
+---
+/** Lesson-3.3 figure: <Spread figure={ApparentDepth} figureProps={{…}}>. */
+import ApparentDepth, { type ApparentDepthProps } from './ApparentDepth';
+type Props = ApparentDepthProps;
+---
+
+<ApparentDepth client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-3.4 figure: <Spread figure={CriticalAngle} figureProps={{…}}>. */
+import CriticalAngle, { type CriticalAngleProps } from './CriticalAngle';
+type Props = CriticalAngleProps;
+---
+
+<CriticalAngle client:visible {...Astro.props} />

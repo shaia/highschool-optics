@@ -1,0 +1,32 @@
+# Terms owned by lesson 3.4. One spelling per concept, course-wide, as in the Ministry syllabus.
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+
+- id: critical-angle
+  term: זווית גבול
+  en: critical angle
+  symbol: θc
+  unit: °
+  definition: זווית הפגיעה שבה הקרן השבורה יוצאת בזווית של 90° מהאנך, לאורך הגבול. היא קיימת רק כשהאור עובר לתווך דליל יותר מבחינה אופטית, ומתקיים sin θc = n₂/n₁.
+  reject: [זווית קריטית]
+  lesson: '3.4'
+
+- id: total-reflection
+  term: החזרה מלאה
+  en: total (internal) reflection
+  definition: החזרה של כל האור בגבול, בלי קרן שבורה. קורית כשהאור עובר מתווך צפוף יותר מבחינה אופטית לתווך דליל יותר, וזווית הפגיעה גדולה מזווית הגבול.
+  reject: [החזרה טוטלית]
+  lesson: '3.4'
+
+- id: optical-fibre
+  term: סיב אופטי
+  en: optical fibre
+  definition: חוט זכוכית דק שמוליך אור בהחזרות מלאות. הוא בנוי מליבה ומעטפת שמקדם השבירה שלה קטן משל הליבה.
+  reject: [סיב אופטיקה]
+  lesson: '3.4'
+
+- id: tir-prism
+  term: מנסרה של החזרה מלאה
+  en: total-reflection prism
+  definition: מנסרת זכוכית ישרת זווית (45°, 45°, 90°) שמסובבת אלומה ב־90° או ב־180°. האור פוגע בפאה המחזירה בזווית 45°, גדולה מזווית הגבול, ומוחזר כולו. משמשת במשקפות ובפריסקופים.
+  reject: []
+  lesson: '3.4'

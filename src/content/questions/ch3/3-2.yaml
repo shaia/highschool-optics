@@ -1,0 +1,336 @@
+# Lesson 3.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/refraction.ts (snell, deg, rad) and
+# src/physics/snell-data.ts (indexFromSlope, reversedAngle) in a scratch script.
+
+chapter: 3
+questions:
+  # ------------------------------------------------- OBJ-3.2-1: the law and its quantities
+  - id: Q-3.2-which-angle
+    type: mc
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    prompt: >-
+      בחוק השבירה, $n_1 \sin\theta_1 = n_2 \sin\theta_2$, מהי $\theta_1$?
+    choices:
+      - text: הזווית בין הקרן הפוגעת לבין האנך לגבול בנקודת הפגיעה.
+        correct: true
+        feedback: נכון. כל הזוויות באופטיקה נמדדות מהאנך, גם זווית הפגיעה וגם זווית השבירה.
+      - text: הזווית בין הקרן הפוגעת לבין משטח הגבול.
+        feedback: זו הזווית המשלימה. זווית הפגיעה נמדדת מהאנך, ושתי הזוויות יחד הן $90^\circ$.
+        misconception: MC-angle-from-surface
+      - text: הזווית בין הקרן הפוגעת לבין הקרן השבורה.
+        feedback: זו זווית ההסטה, בכמה הקרן שינתה כיוון. בחוק מופיעה הזווית מהאנך.
+      - text: הזווית בין הקרן השבורה לבין האנך.
+        feedback: 'זו $\theta_2$, זווית השבירה. $\theta_1$ שייכת לתווך שממנו האור מגיע.'
+        misconception: MC-snell-inverted
+    hints:
+      - 'במה מודדים את כל הזוויות בפרק הזה?'
+
+  - id: Q-3.2-law-form
+    type: mc
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      אור עובר מתווך שמקדם השבירה שלו $n_1$ לתווך שמקדם השבירה שלו $n_2$. איזה מהקשרים הבאים נכון?
+    choices:
+      - text: '$\dfrac{\sin\theta_1}{\sin\theta_2} = \dfrac{n_2}{n_1}$'
+        correct: true
+        feedback: 'נכון. זה חוק השבירה אחרי חלוקה של שני האגפים ב־$n_1 \sin\theta_2$.'
+      - text: '$\dfrac{\sin\theta_1}{\sin\theta_2} = \dfrac{n_1}{n_2}$'
+        feedback: 'כאן המקדמים הפוכים. בדקו: מאוויר לזכוכית, $n_2 > n_1$, הקרן צריכה להתקרב לאנך, כלומר $\sin\theta_2 < \sin\theta_1$.'
+        misconception: MC-snell-inverted
+      - text: '$\dfrac{\theta_1}{\theta_2} = \dfrac{n_2}{n_1}$'
+        feedback: 'היחס בין הזוויות עצמן לא קבוע. החוק מדבר על הסינוסים שלהן.'
+        misconception: MC-angles-proportional
+      - text: '$n_1 \cos\theta_1 = n_2 \cos\theta_2$'
+        feedback: 'בחוק מופיע הסינוס של זווית מהאנך. קוסינוס היה מתאים לזווית מהמשטח, וגם אז רק אם הייתם זוכרים להמיר.'
+        misconception: MC-angle-from-surface
+
+  - id: Q-3.2-plane
+    type: mc
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אלומת לייזר נעה במישור של דף שמונח אנכית, ופוגעת בפני מים שמישור הדף ניצב להם. איפה תהיה הקרן השבורה?
+    choices:
+      - text: במישור הדף, בצד השני של האנך.
+        correct: true
+        feedback: נכון. הקרן הפוגעת, האנך והקרן השבורה נמצאים תמיד באותו מישור.
+      - text: במישור הדף, באותו צד של האנך כמו הקרן הפוגעת.
+        feedback: הקרן השבורה ממשיכה קדימה, ולכן נמצאת בצד השני של האנך, כמו המשך הקרן הפוגעת.
+      - text: היא יכולה לסטות אל מחוץ לדף. החוק קובע רק את הזווית שלה מהאנך.
+        feedback: לחוק השבירה יש חלק שני, המישור המשותף. בלעדיו לא היה אפשר לחזות לאן הקרן הולכת.
+        misconception: MC-refracted-leaves-plane
+      - text: זה תלוי במקדם השבירה של המים.
+        feedback: מקדם השבירה קובע את גודל הזווית, לא את המישור.
+        misconception: MC-refracted-leaves-plane
+
+  - id: Q-3.2-surface-angle
+    type: numeric
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      קרן אור מהאוויר פוגעת בפני מים ($n = 1.33$). הזווית בינה לבין **פני המים** היא $35^\circ$. מהי זווית השבירה?
+    answer: 38.0
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\theta_1 = 90^\circ - 35^\circ = 55^\circ$, ולכן $\sin\theta_2 = \sin 55^\circ/1.33 = 0.616$ ו־$\theta_2 = 38.0^\circ$.'
+    wrongFeedback: 'המירו קודם את הזווית לזווית מהאנך, ורק אז הציבו בחוק השבירה.'
+    commonWrong:
+      - value: 25.5
+        feedback: 'הצבתם $35^\circ$, הזווית מהמשטח. בחוק מציבים זווית מהאנך: $55^\circ$.'
+        misconception: MC-angle-from-surface
+      - value: 52.0
+        feedback: 'זו הזווית בין הקרן השבורה לבין פני המים. השאלה שואלת על זווית השבירה, מהאנך.'
+        misconception: MC-angle-from-surface
+    hints:
+      - 'כמה מעלות יש בין האנך לבין פני המים?'
+
+  # ------------------------------------------------- OBJ-3.2-2: calculating with the law
+  - id: Q-3.2-water-60
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      אור עובר מאוויר למים ($n = 1.33$) בזווית פגיעה של $60^\circ$. מהי זווית השבירה?
+    answer: 40.6
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $\sin\theta_2 = \sin 60^\circ/1.33 = 0.651$, ולכן $\theta_2 = 40.6^\circ$.'
+    wrongFeedback: 'מבודדים את $\sin\theta_2 = n_1 \sin\theta_1 / n_2$, ורק אז מוצאים את הזווית ב־$\sin^{-1}$.'
+    commonWrong:
+      - value: 45.1
+        feedback: 'חילקתם את הזווית עצמה ב־$1.33$. החוק מחלק את **הסינוס** שלה.'
+        misconception: MC-angles-proportional
+    hints:
+      - 'ודאו שהמחשבון במצב מעלות.'
+
+  - id: Q-3.2-glass-to-water
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      קרן עוברת מזכוכית ($n = 1.5$) למים ($n = 1.33$). זווית הפגיעה בתוך הזכוכית היא $40^\circ$. מהי זווית השבירה במים?
+    answer: 46.5
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $1.5 \sin 40^\circ = 1.33 \sin\theta_2$, ולכן $\sin\theta_2 = 0.725$ ו־$\theta_2 = 46.5^\circ$. המים דלילים מהזכוכית אופטית, והקרן מתרחקת מהאנך.'
+    wrongFeedback: 'התווך הראשון הוא הזכוכית: $n_1 = 1.5$, $n_2 = 1.33$.'
+    commonWrong:
+      - value: 28.9
+        feedback: 'הצבתם $n_1 = 1$, כאילו האור מגיע מהאוויר. כאן הוא מגיע מהזכוכית.'
+        misconception: MC-n1-always-air
+      - value: 34.7
+        feedback: 'החלפתם בין המקדמים. יצאה זווית קטנה מ־$40^\circ$, אבל במעבר לתווך דליל יותר הקרן מתרחקת מהאנך.'
+        misconception: MC-snell-inverted
+    hints:
+      - 'מאיזה תווך האור מגיע? זה $n_1$.'
+
+  - id: Q-3.2-find-index
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      אור עובר מאוויר לגוש שקוף. זווית הפגיעה $50^\circ$, וזווית השבירה שנמדדה $31^\circ$. מהו מקדם השבירה של הגוש?
+    answer: 1.49
+    unit: ''
+    tolerance: 0.01
+    correctFeedback: 'נכון: $n = \sin 50^\circ / \sin 31^\circ = 0.766/0.515 = 1.49$.'
+    wrongFeedback: '$n_2 = n_1 \sin\theta_1 / \sin\theta_2$, ומהאוויר $n_1 = 1$.'
+    commonWrong:
+      - value: 1.61
+        feedback: 'חילקתם את הזוויות עצמן, $50/31$. החוק מחלק את הסינוסים.'
+        misconception: MC-angles-proportional
+      - value: 0.672
+        feedback: 'השבר הפוך. מקדם שבירה של חומר גדול מ־1, והקרן התקרבה לאנך, כלומר הגוש צפוף יותר אופטית.'
+        misconception: MC-snell-inverted
+
+  - id: Q-3.2-find-incidence
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      קרן מהאוויר נכנסת למים ($n = 1.33$), ובמים היא מתקדמת בזווית $35^\circ$ מהאנך. מה הייתה זווית הפגיעה?
+    answer: 49.7
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $\sin\theta_1 = 1.33 \sin 35^\circ = 0.763$, ולכן $\theta_1 = 49.7^\circ$. היא גדולה מ־$35^\circ$, כמו שצריך: באוויר הקרן רחוקה יותר מהאנך.'
+    wrongFeedback: 'כאן $\theta_2$ ידועה. מבודדים $\sin\theta_1 = n_2 \sin\theta_2 / n_1$.'
+    commonWrong:
+      - value: 25.5
+        feedback: 'חילקתם ב־$1.33$ במקום להכפיל. זווית הפגיעה באוויר צריכה להיות **גדולה** מהזווית במים.'
+        misconception: MC-snell-inverted
+      - value: 46.6
+        feedback: 'הכפלתם את הזווית עצמה ב־$1.33$. החוק מכפיל את הסינוס שלה.'
+        misconception: MC-angles-proportional
+
+  - id: Q-3.2-rank-bend
+    type: rank
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    prompt: >-
+      קרן מהאוויר פוגעת בזווית $45^\circ$ בכל אחד מהתווכים. סדרו אותם לפי זווית השבירה, מהגדולה לקטנה.
+    items:
+      - { id: glass, label: 'זכוכית ($n = 1.5$)' }
+      - { id: water, label: 'מים ($n = 1.33$)' }
+      - { id: diamond, label: 'יהלום ($n = 2.42$)' }
+      - { id: glycerol, label: 'גליצרול ($n = 1.47$)' }
+    order: [water, glycerol, glass, diamond]
+    correctFeedback: 'נכון. $\sin\theta_2 = \sin 45^\circ / n$: ככל ש־$n$ גדול יותר, זווית השבירה קטנה יותר. במים $32.1^\circ$, וביהלום $17.0^\circ$ בלבד.'
+    wrongFeedback: 'לפי החוק $\sin\theta_2 = \sin 45^\circ/n$. התחילו מהתווך שמקדם השבירה שלו הקטן ביותר.'
+
+  # ------------------------------------------------- OBJ-3.2-3: the sin–sin graph
+  - id: Q-3.2-graph-line
+    type: mc
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    prompt: >-
+      תלמיד מדד זוויות פגיעה ושבירה מאוויר לזכוכית, מ־$10^\circ$ עד $80^\circ$. איזה גרף ייצא קו ישר שעובר בראשית?
+    choices:
+      - text: '$\sin\theta_2$ כפונקציה של $\sin\theta_1$.'
+        correct: true
+        feedback: 'נכון. מהחוק $\sin\theta_2 = (n_1/n_2)\sin\theta_1$: זו משוואה של קו ישר דרך הראשית.'
+      - text: '$\theta_2$ כפונקציה של $\theta_1$.'
+        feedback: 'הגרף הזה מתכופף: בזוויות גדולות זווית השבירה גדלה לאט יותר. היחס $\theta_1/\theta_2$ לא קבוע.'
+        misconception: MC-angles-proportional
+      - text: 'שני הגרפים יוצאים קווים ישרים, כי הסינוס והזווית כמעט שווים.'
+        feedback: 'הסינוס קרוב לזווית (ברדיאנים) רק בזוויות קטנות. עד $80^\circ$ ההבדל גדול.'
+        misconception: MC-angles-proportional
+      - text: 'אף אחד מהם. קו ישר מתקבל רק אם האור מגיע בניצב.'
+        feedback: 'בפגיעה ניצבת יש רק נקודה אחת, $(0,0)$. הקו נבנה מהמדידות בזוויות השונות.'
+
+  - id: Q-3.2-slope-index
+    type: numeric
+    objectives: [OBJ-3.2-3]
+    level: mid
+    prompt: >-
+      בניסוי עם גוש חצי עגול האור נכנס מהאוויר. השיפוע של הקו המתאים בגרף של $\sin\theta_2$ כפונקציה של $\sin\theta_1$ הוא $0.75$. מהו מקדם השבירה של הגוש?
+    answer: 1.333
+    unit: ''
+    tolerance: 0.01
+    correctFeedback: 'נכון: השיפוע הוא $n_1/n_2$, ולכן $n_2 = 1/0.75 = 1.33$. אולי מים בכלי חצי עגול.'
+    wrongFeedback: 'כתבו את החוק בצורה $\sin\theta_2 = (n_1/n_2)\sin\theta_1$, וזהו מה השיפוע.'
+    commonWrong:
+      - value: 0.75
+        feedback: 'השיפוע הוא לא מקדם השבירה עצמו. מקדם שבירה של חומר גדול מ־1.'
+        misconception: MC-slope-is-index
+    hints:
+      - 'מה השיפוע של $y = a\,x$, כש־$y = \sin\theta_2$ ו־$x = \sin\theta_1$?'
+
+  - id: Q-3.2-slope-from-water
+    type: numeric
+    objectives: [OBJ-3.2-3]
+    level: bagrut
+    prompt: >-
+      חוזרים על הניסוי כשהגוש החצי עגול טבול כולו במים ($n = 1.33$), כך שהאור מגיע אליו מהמים. השיפוע של $\sin\theta_2$ כפונקציה של $\sin\theta_1$ יוצא $0.887$.
+      מהו מקדם השבירה של הגוש?
+    answer: 1.5
+    unit: ''
+    tolerance: 0.01
+    correctFeedback: 'נכון: השיפוע הוא $n_1/n_2$, ולכן $n_2 = 1.33/0.887 = 1.50$.'
+    wrongFeedback: 'השיפוע הוא $n_1/n_2$. כאן התווך הראשון הוא המים.'
+    commonWrong:
+      - value: 1.127
+        feedback: 'זה $1/0.887$, מקדם השבירה **היחסי** של הגוש ביחס למים. כדי לקבל את מקדם השבירה שלו, כפלו ב־$n_1 = 1.33$.'
+        misconception: MC-n1-always-air
+      - value: 0.887
+        feedback: 'השיפוע הוא לא מקדם השבירה.'
+        misconception: MC-slope-is-index
+
+  - id: Q-3.2-outlier
+    type: twotier
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגרף של $\sin\theta_2$ כפונקציה של $\sin\theta_1$ יש שש נקודות. חמש נמצאות על קו ישר דרך הראשית, והשישית רחוקה ממנו בבירור.
+      איך כדאי למצוא את מקדם השבירה?
+    choices:
+      - text: מהשיפוע של קו ישר דרך הראשית, שעובר קרוב לחמש הנקודות, אחרי שבודקים שוב את המדידה השישית.
+        correct: true
+        feedback: נכון. קו אחד שמתאים לכל המדידות הטובות מקטין את השפעת הטעויות.
+      - text: מהשיפוע בין שתי הנקודות הקיצוניות בטבלה, הראשונה והאחרונה.
+        feedback: שתי מדידות בודדות נושאות את הטעויות שלהן. משתמשים בשתי נקודות **על הקו**, לא בשתי מדידות.
+        misconception: MC-fit-through-points
+      - text: מחברים את כל שש הנקודות בקו, ומחשבים את השיפוע הממוצע של הקטעים.
+        feedback: הקשר הוא קו ישר אחד. קו שבור שעובר דרך הנקודה השגויה מכניס את הטעות שלה לחישוב.
+        misconception: MC-fit-through-points
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: לפי החוק הנקודות צריכות להיות על קו ישר אחד דרך הראשית, ונקודה רחוקה ממנו מעידה כנראה על טעות מדידה.
+        correct: true
+        feedback: בדיוק. הנקודה $(0,0)$ ידועה בוודאות, כי בפגיעה ניצבת אין שבירה.
+      - text: כל מדידה מדויקת באותה מידה, ולכן הקו חייב לעבור דרך כולן.
+        feedback: לכל מדידה יש טעות קריאה. הקו המתאים עובר **בין** הנקודות, לא בהכרח דרכן.
+        misconception: MC-fit-through-points
+      - text: השיפוע שווה ישר למקדם השבירה, ולכן כל נקודה נותנת אותו.
+        feedback: 'השיפוע מאוויר הוא $1/n$, לא $n$. וגם כך, נקודה שגויה נותנת שיפוע שגוי.'
+        misconception: MC-slope-is-index
+
+  # ------------------------------------------------- OBJ-3.2-4: reversibility
+  - id: Q-3.2-reverse-angle
+    type: numeric
+    objectives: [OBJ-3.2-4]
+    prompt: >-
+      אור עובר מאוויר לזכוכית ($n = 1.5$) בזווית פגיעה $50^\circ$, ונשבר לזווית $30.7^\circ$. עכשיו שולחים אור מתוך הזכוכית לאורך הקרן השבורה, בכיוון ההפוך.
+      באיזו זווית מהאנך הוא יוצא לאוויר?
+    answer: 50
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. לפי הפיכות מהלך האור הוא עובר באותו מסלול, ויוצא בזווית $50^\circ$. בחוק: $1.5 \sin 30.7^\circ = \sin\theta$, ולכן $\theta = 50^\circ$.'
+    wrongFeedback: 'בכיוון ההפוך התווך הראשון הוא הזכוכית. הציבו $n_1 = 1.5$ ו־$\theta_1 = 30.7^\circ$.'
+    commonWrong:
+      - value: 19.9
+        feedback: 'הפעלתם את החוק שוב כאילו האור נכנס לזכוכית. בדרך החוצה הוא מתרחק מהאנך.'
+        misconception: MC-reverse-bends-again
+      - value: 30.7
+        feedback: 'בגבול האור נשבר גם בדרך חזרה. הוא לא ממשיך ישר.'
+    hints:
+      - 'החוק לא יודע לאיזה כיוון האור נע.'
+
+  - id: Q-3.2-see-each-other
+    type: twotier
+    objectives: [OBJ-3.2-4]
+    qualitative: true
+    level: mid
+    prompt: >-
+      צוללת במים רואה דרך פני המים את עיניו של מציל שיושב על כיסא גבוה ליד הבריכה. האם המציל יכול לראות את עיניה?
+    choices:
+      - text: כן, אם שום דבר לא מסתיר.
+        correct: true
+        feedback: נכון. אור מעיני המציל מגיע אליה, ולכן אור מעיניה יכול להגיע אליו באותו מסלול.
+      - text: לא. האור מהמים נשבר בפני המים לכיוון אחר.
+        feedback: האור אכן נשבר, אבל בדיוק לאורך המסלול שבו הגיע האור מהמציל.
+        misconception: MC-reverse-bends-again
+      - text: רק אם היא נמצאת ישר מתחתיו.
+        feedback: גם באלכסון האור חוזר באותו מסלול. בפגיעה ניצבת זה פשוט, אבל הפיכות מתקיימת בכל זווית.
+        misconception: MC-reverse-bends-again
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: מהלך האור הפיך. קרן שנשלחת בכיוון ההפוך לאורך מסלול של קרן אחרת עוברת באותו מסלול.
+        correct: true
+        feedback: בדיוק. בחוק השבירה החלפת התפקידים של שני התווכים נותנת אותה משוואה.
+      - text: האור במים איטי, ולכן הוא לא מספיק לצאת לאוויר.
+        feedback: המהירות במים קטנה, אבל זה לא מונע מהאור לצאת. זה רק משנה את כיוונו בגבול.
+      - text: בדרך מהמים לאוויר האור מתקרב לאנך, כמו בדרך מהאוויר למים.
+        feedback: מהמים לאוויר הקרן **מתרחקת** מהאנך. בדיוק בגלל זה היא חוזרת במסלול המקורי.
+        misconception: MC-reverse-bends-again
+
+  - id: Q-3.2-laser-fish
+    type: mc
+    objectives: [OBJ-3.2-4]
+    level: bagrut
+    prompt: >-
+      אור מדג יוצא מפני המים בזווית $50^\circ$ מהאנך ומגיע לעין של דייג. הדייג מכוון מצביע לייזר לאורך קו הראייה שלו אל הדג. מה יקרה לקרן הלייזר?
+    choices:
+      - text: 'היא תישבר בפני המים לזווית $35.2^\circ$ ותפגע בדג.'
+        correct: true
+        feedback: 'נכון. היא עוברת במסלול של האור מהדג, בכיוון ההפוך: $\sin\theta = \sin 50^\circ / 1.33$.'
+      - text: 'היא תמשיך ישר בזווית $50^\circ$ ותעבור מעל הדג.'
+        feedback: כך מתנהגת חנית, לא אור. האור נשבר בפני המים.
+      - text: 'היא תישבר לזווית $35.2^\circ$, אבל תעבור ליד הדג ולא דרכו, כי בדרך חזרה האור נשבר אחרת.'
+        feedback: לפי הפיכות מהלך האור, הקרן עוברת בדיוק במסלול שבו הגיע האור מהדג.
+        misconception: MC-reverse-bends-again
+      - text: 'היא תישבר לזווית $25.7^\circ$, כי היא נשברת פעם נוספת.'
+        feedback: 'האור נשבר פעם אחת בפני המים, לפי החוק: $\sin\theta = \sin 50^\circ / 1.33$, כלומר $35.2^\circ$.'
+        misconception: MC-reverse-bends-again

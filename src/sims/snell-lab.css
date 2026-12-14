@@ -1,0 +1,39 @@
+/* The table of readings under the semicircular-block experiment of lesson 3.2 (SnellLab). */
+
+.sim-controls .toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.snell-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.snell-table caption {
+  text-align: start;
+  color: var(--ink-2);
+  padding-bottom: 4px;
+}
+.snell-table th,
+.snell-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  direction: ltr;
+}
+.snell-table th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.snell-table tr.careless td {
+  color: var(--accent);
+  font-style: italic;
+}
+.snell-table tfoot td {
+  direction: rtl;
+  text-align: start;
+  color: var(--ink-2);
+  border-bottom: none;
+}
