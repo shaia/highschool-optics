@@ -1,0 +1,5 @@
+---
+import {Bench, Measurements} from './Investigation';
+const {id, mode, graph} = Astro.props;
+---
+{graph ? <Measurements client:load id={id} mode={mode}/> : <Bench client:load id={id} mode={mode}/>}

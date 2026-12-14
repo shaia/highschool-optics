@@ -31,7 +31,7 @@ export default function BagrutCard({ q, lesson = null, kind = 'practice', label 
       <header class="bagrut-head">
         <div class="q-meta">
           {label && <span class="q-num">{label}</span>}
-          <span class="chip">שאלת בגרות</span>
+          <span class="chip">שאלה בסגנון הבגרות</span>
           <span class="chip">
             <span class="ltr">{total}</span> נקודות
           </span>
@@ -43,7 +43,10 @@ export default function BagrutCard({ q, lesson = null, kind = 'practice', label 
             <div class="ltr-space" role="img" aria-label={q.diagramAlt} dangerouslySetInnerHTML={{ __html: q.diagram }} />
           </figure>
         )}
-        <p class="bagrut-note">כל רמז מוריד רבע מנקודות הסעיף (עד שנשארים 40% מהן). אפשר לענות על הסעיפים בכל סדר.</p>
+        <p class="bagrut-note">
+          {q.parts.some(p => p.hints.length > 0) && 'כל רמז מוריד רבע מנקודות הסעיף (עד שנשארים 40% מהן). '}
+          {q.parts.some(p => !p.standalone) ? 'מומלץ לפתור לפי הסדר ולהיעזר בתוצאות הסעיפים הקודמים.' : 'אפשר לענות על הסעיפים בכל סדר.'}
+        </p>
       </header>
 
       <ol class="bagrut-parts">

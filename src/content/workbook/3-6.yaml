@@ -46,6 +46,12 @@ practice:
     solution:
       - kind: reasoning
         text: מחברים 45 ועוד 45 ומפחיתים 60.
+      - kind: formula
+        text: $\delta=i+e-A$
+      - kind: substitution
+        text: $\delta=45^\circ+45^\circ-60^\circ$
+      - kind: limit
+        text: במסלול סימטרי שתי הפאות תורמות אותה סטייה. במקרה הזה מדובר ב־15 מעלות בכל פאה.
       - kind: result
         text: 30 מעלות.
   - id: W-3.6-05
@@ -58,6 +64,12 @@ practice:
     solution:
       - kind: reasoning
         text: הסכום של הזוויות הפנימיות שווה לזווית הראש.
+      - kind: formula
+        text: $A=r_1+r_2$
+      - kind: substitution
+        text: $A=19^\circ+33^\circ$
+      - kind: limit
+        text: הזוויות הנתונות הן משני צדי הקטע הפנימי ביחס לשני אנכים. הזוויות מחוץ למנסרה אינן דרושות כאן.
       - kind: result
         text: 52 מעלות.
   - id: W-3.6-06
@@ -70,6 +82,12 @@ practice:
     solution:
       - kind: reasoning
         text: האנך לדופן ניצב לציר. מחסרים 12 מתשעים.
+      - kind: formula
+        text: $i+\alpha=90^\circ$
+      - kind: substitution
+        text: $i=90^\circ-12^\circ$
+      - kind: limit
+        text: קרן קרובה לציר פוגעת בדופן בזווית גדולה לאנך. זווית קטנה בשני המקומות מצביעה על בלבול בין קווי הייחוס.
       - kind: result
         text: 78 מעלות.
   - id: W-3.6-07
@@ -82,6 +100,12 @@ practice:
     solution:
       - kind: reasoning
         text: מסכמים את ההיטלים של כל קטע בכיוון הציר ומכפילים 25 ב־0.96.
+      - kind: formula
+        text: $L=s\cos\alpha$
+      - kind: substitution
+        text: $L=25\cdot0.96\,\mathrm{m}$
+      - kind: limit
+        text: היטל של קטע לא יכול להיות ארוך יותר ממנו. גם סכום ההיטלים בסיב הזה קטן מהדרך המלאה.
       - kind: result
         text: 24 מטרים.
   - id: W-3.6-08
@@ -94,6 +118,12 @@ practice:
     solution:
       - kind: reasoning
         text: סינוס הפוך של 0.96 נותן 73.74 מעלות. משלימים לתשעים כדי לקבל את הגבול ביחס לציר.
+      - kind: formula
+        text: $i_c=\arcsin(n_2/n_1),\quad \alpha_c=90^\circ-i_c$
+      - kind: substitution
+        text: $\alpha_c=\arccos(0.96)$
+      - kind: limit
+        text: סינוס זווית הגבול וקוסינוס הזווית המרבית לציר חייבים להחזיר את אותו יחס מקדמים.
       - kind: result
         text: כ־73.74 מעלות לאנך. הזווית לציר צריכה להיות קטנה מכ־16.26 מעלות.
   - id: W-3.6-09
@@ -106,6 +136,12 @@ practice:
     solution:
       - kind: reasoning
         text: מחסרים את שני הטנגנסים ומכפילים בשלוש. מתקבל כ־0.05968 מטר.
+      - kind: formula
+        text: $\Delta x=L(\tan e_2-\tan e_1)$
+      - kind: substitution
+        text: $\Delta x=3(\tan21^\circ-\tan20^\circ)\,\mathrm{m}$
+      - kind: limit
+        text: המסך ניצב לציר הייחוס. חישוב הטנגנס של ההפרש היה מתאים למקרה שבו המסך ניצב לאחת הקרניים.
       - kind: result
         text: כ־5.97 ס״מ.
   - id: W-3.6-10
@@ -118,6 +154,12 @@ practice:
     solution:
       - kind: reasoning
         text: היחס הוא אחד חלקי קוסינוס הזווית. מחשבים קוסינוס הפוך של אחד חלקי 1.02.
+      - kind: formula
+        text: $m=\Delta s/\Delta L=1/\cos\alpha$
+      - kind: substitution
+        text: $\alpha=\arccos(1/1.02)$
+      - kind: limit
+        text: ערך שיפוע גדול מאחת אינו יכול להיות קוסינוס. הפיכת היחס מחזירה ערך בתחום המותר.
       - kind: result
         text: כ־11.36 מעלות.
 challenge:
@@ -125,23 +167,65 @@ challenge:
     objectives:
       - OBJ-3.6-3
     stars: 1
-    prompt: במנסרה סימטרית באוויר זווית הראש 60 מעלות. הקרן עוברת במסלול סימטרי והסטייה 40 מעלות. מה המקדם?
-    answer: כ־1.532.
+    prompt: >-
+      (א) במנסרה סימטרית באוויר זווית הראש 60 מעלות. הקרן עוברת במסלול סימטרי והסטייה 40 מעלות. מה המקדם?
+
+
+      (ב) משתמשים בצבע אחר ומסובבים את המנסרה עד ששוב מתקבל מעבר סימטרי. הסטייה שנמדדה כעת 42 מעלות. מה אפשר להסיק על
+      הנפיצה?
+    answer: |-
+      (א) כ־1.532.
+
+      (ב) המקדם לצבע השני גבוה בכ־0.022. תוצאת המדידה מעידה על תלות המקדם בצבע.
     solution:
       - kind: reasoning
         text: שתי זוויות הכניסה והיציאה החיצוניות שוות ולכן כל אחת 50 מעלות. בפנים כל זווית היא 30 מעלות. מחלקים סינוס 50 בסינוס
           30.
+      - kind: formula
+        text: $i=(A+\delta)/2,\quad r=A/2$
+      - kind: substitution
+        text: $n=\sin50^\circ/\sin30^\circ$
+      - kind: limit
+        text: הסימטריה ניתנה במפורש. במצב כללי אין הצדקה לחלק את זווית הראש לשני חלקים זהים.
+      - kind: reasoning
+        text: (א) כ־1.532.
+      - kind: manipulation
+        text: (ב) זווית הראש נשמרת. הזווית הפנימית עדיין 30 מעלות אך זווית הכניסה נעשתה 51 מעלות. מתקבל מקדם חדש
+          $2\sin51^\circ\approx1.554$.
       - kind: result
-        text: כ־1.532.
+        text: |-
+          (א) כ־1.532.
+
+          (ב) המקדם לצבע השני גבוה בכ־0.022. תוצאת המדידה מעידה על תלות המקדם בצבע.
   - id: W-3.6-c2
     objectives:
       - OBJ-3.6-3
     stars: 2
-    prompt: בסיב ישר בן 120 מטרים מהירות האור בליבה 200 מיליון מטר בשנייה. קרן אחת צירית והאחרת עם קוסינוס 0.96 לציר. מה
+    prompt: >-
+      (א) בסיב ישר בן 120 מטרים מהירות האור בליבה 200 מיליון מטר בשנייה. קרן אחת צירית והאחרת עם קוסינוס 0.96 לציר. מה
       האיחור ביניהן אם שתיהן מונחות בסיב?
-    answer: 25 ננו־שניות.
+
+
+      (ב) אם המערכת יכולה לסבול פער של 10 ננו־שניות לכל היותר, מה אורך הסיב המרבי לאותו זוג קרניים?
+    answer: |-
+      (א) 25 ננו־שניות.
+
+      (ב) 48 מטרים לכל היותר.
     solution:
       - kind: reasoning
         text: הקרן השנייה עוברת 120 חלקי 0.96 כלומר 125 מטרים. מחלקים את חמשת המטרים הנוספים במהירות בליבה.
+      - kind: formula
+        text: $\Delta t=L(1/\cos\alpha-1)/v$
+      - kind: substitution
+        text: $\Delta t=120(1/0.96-1)/(2\cdot10^8)\,\mathrm{s}$
+      - kind: limit
+        text: מכפלת המהירות באיחור שווה לחמשת המטרים הנוספים. היא אינה שווה לאורך הסיב.
+      - kind: reasoning
+        text: (א) 25 ננו־שניות.
+      - kind: manipulation
+        text: (ב) עבור זוויות ומהירות קבועות ההפרש גדל ביחס ישר לאורך הסיב. נדרוש $L/120=10/25$ ונבודד את האורך.
       - kind: result
-        text: 25 ננו־שניות.
+        text: |-
+          (א) 25 ננו־שניות.
+
+          (ב) 48 מטרים לכל היותר.
