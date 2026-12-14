@@ -164,3 +164,133 @@ export function laser(ctx: CanvasRenderingContext2D, p: Palette, at: Pt, dir: nu
   ctx.fill();
   ctx.restore();
 }
+
+/* ------------------------------------------------------------ lenses (chapter 4) */
+
+/**
+ * A thin lens at screen x from yTop to yBot. `glass` draws the outline of a real biconvex or
+ * biconcave lens with a glass tint; otherwise the textbook symbol: a line with outward arrowheads for
+ * a converging lens and inward ones (a "V" at each end) for a diverging lens.
+ */
+export function lensGlyph(
+  ctx: CanvasRenderingContext2D,
+  p: Palette,
+  x: number,
+  yTop: number,
+  yBot: number,
+  converging: boolean,
+  o: { glass?: boolean; focused?: boolean } = {},
+) {
+  const h = yBot - yTop;
+  ctx.save();
+  ctx.lineWidth = o.focused ? 3 : 1.8;
+  ctx.strokeStyle = o.focused ? p.accent : p.ink2;
+  if (o.glass) {
+    const bulge = Math.min(18, h * 0.09);
+    ctx.fillStyle = p.glassFill;
+    ctx.beginPath();
+    if (converging) {
+      ctx.moveTo(x, yTop);
+      ctx.quadraticCurveTo(x + 2 * bulge, (yTop + yBot) / 2, x, yBot);
+      ctx.quadraticCurveTo(x - 2 * bulge, (yTop + yBot) / 2, x, yTop);
+    } else {
+      const e = bulge * 0.9;
+      ctx.moveTo(x - e, yTop);
+      ctx.lineTo(x + e, yTop);
+      ctx.quadraticCurveTo(x - e * 0.6, (yTop + yBot) / 2, x + e, yBot);
+      ctx.lineTo(x - e, yBot);
+      ctx.quadraticCurveTo(x + e * 0.6, (yTop + yBot) / 2, x - e, yTop);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(x, yTop);
+  ctx.lineTo(x, yBot);
+  ctx.stroke();
+  const a = 9;
+  const tip = (y: number, dir: 1 | -1) => {
+    // dir = −1: arrowhead pointing up (away from the lens body at the top end)
+    ctx.beginPath();
+    ctx.moveTo(x - a, y - dir * a);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + a, y - dir * a);
+    ctx.stroke();
+  };
+  if (converging) {
+    tip(yTop, -1);
+    tip(yBot, 1);
+  } else {
+    tip(yTop, 1);
+    tip(yBot, -1);
+  }
+  ctx.restore();
+}
+
+/** The optical axis: a thin dash-dot line across the figure at screen y. */
+export function opticalAxis(ctx: CanvasRenderingContext2D, p: Palette, y: number, x0: number, x1: number) {
+  ctx.save();
+  ctx.strokeStyle = p.ink3;
+  ctx.lineWidth = 1.1;
+  ctx.setLineDash([14, 4, 2, 4]);
+  ctx.beginPath();
+  ctx.moveTo(x0, y);
+  ctx.lineTo(x1, y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** A marked point on the axis (a focal point F, F′ or 2F): a short tick, a dot, and a Latin label below. */
+export function axisMark(ctx: CanvasRenderingContext2D, p: Palette, x: number, y: number, text: string, color = p.ink) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(x, y - 7);
+  ctx.lineTo(x, y + 7);
+  ctx.stroke();
+  ctx.restore();
+  label(ctx, p, text, x, y + 18, { color, size: 13, weight: 700 }, false);
+}
+
+/**
+ * An upright arrow from base (on the axis) to tip: the object (solid ink), a real image (solid
+ * accent), or a virtual image (dashed accent, hollow head), so real and virtual differ by more than colour.
+ */
+export function objectArrow(ctx: CanvasRenderingContext2D, p: Palette, base: Pt, tip: Pt, kind: 'object' | 'real' | 'virtual', focused = false) {
+  const color = kind === 'object' ? p.ink : p.accent;
+  const dx = tip[0] - base[0];
+  const dy = tip[1] - base[1];
+  const L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const ux = dx / L;
+  const uy = dy / L;
+  const head = Math.min(12, L * 0.5);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = focused ? 4 : 3;
+  ctx.lineCap = 'round';
+  if (kind === 'virtual') ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(base[0], base[1]);
+  ctx.lineTo(tip[0] - ux * head * 0.7, tip[1] - uy * head * 0.7);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(tip[0], tip[1]);
+  ctx.lineTo(tip[0] - ux * head - uy * head * 0.5, tip[1] - uy * head + ux * head * 0.5);
+  ctx.lineTo(tip[0] - ux * head + uy * head * 0.5, tip[1] - uy * head - ux * head * 0.5);
+  ctx.closePath();
+  if (kind === 'virtual') ctx.stroke();
+  else ctx.fill();
+  ctx.restore();
+}

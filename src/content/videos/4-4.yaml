@@ -1,0 +1,12 @@
+# Lesson 4.4 clip. Checked with scripts/check-videos.ts (oEmbed title and channel copied verbatim)
+# and its length read from the watch page on the `verified` date.
+
+- id: pc-diverging-lenses
+  youtubeId: Sane5H-PO08
+  title: 'Diverging Lenses'
+  channel: The Physics Classroom
+  lang: en
+  captions: []
+  minutes: 8.6
+  why: שרטוט הקרניים המיוחדות של עדשה מפזרת ותיאור הדמות שהיא יוצרת (לפי תיאור הסרטון).
+  verified: '2026-12-14'

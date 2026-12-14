@@ -1,0 +1,7 @@
+---
+/** Lesson-4.2 figure: <Spread figure={RayBuilder} figureProps={{…}}>. */
+import RayBuilder, { type RayBuilderProps } from './RayBuilder';
+type Props = RayBuilderProps;
+---
+
+<RayBuilder client:visible {...Astro.props} />

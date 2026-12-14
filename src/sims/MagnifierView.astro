@@ -1,0 +1,7 @@
+---
+/** Lesson-4.5 figure: <Spread figure={MagnifierView} figureProps={{…}}>. */
+import MagnifierView, { type MagnifierViewProps } from './MagnifierView';
+type Props = MagnifierViewProps;
+---
+
+<MagnifierView client:visible {...Astro.props} />

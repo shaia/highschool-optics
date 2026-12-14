@@ -35,8 +35,14 @@ The course map (`src/course.ts`) follows the Ministry's detailed 5-unit syllabus
 
 **Chapter 3 (refraction) is written in full**: six lessons, each with its live figures, six worked examples, a
 question bank, a workbook (ten practice problems and two sourced challenge problems), a chapter summary and
-Bagrut-style questions. Lesson 3.1 is the reference the other lessons follow. The rest of the map is visible on
-the home page, marked "בקרוב".
+Bagrut-style questions. Lesson 3.1 is the reference the other lessons follow.
+
+**Chapter 4 (thin lenses) is written in full** to the same standard: five lessons, a chapter summary and three
+Bagrut-style questions. The whole chapter uses one sign convention, "real is positive":
+1/u + 1/v = 1/f and m = −v/u, with f < 0 for a diverging lens and v < 0 for a virtual image. F is always the
+focal point on the object's side and F′ the one beyond the lens. Its physics is `src/physics/lens.ts`.
+
+The rest of the map is visible on the home page, marked "בקרוב".
 
 ## Running it
 

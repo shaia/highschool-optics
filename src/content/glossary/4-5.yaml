@@ -1,0 +1,30 @@
+# Terms of lesson 4.5 (an arbitrary ray, the viewing region, the magnifying glass).
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+
+- id: focal-plane
+  term: מישור המוקד
+  en: focal plane
+  definition: מישור שעובר במוקד של עדשה בניצב לציר האופטי. עדשה מרכזת מרכזת כל אלומה מקבילה לנקודה אחת של מישור המוקד שאחריה; אלומה שמקבילה לציר מתרכזת במוקד עצמו.
+  reject: [מישור מוקדי]
+  lesson: '4.5'
+
+- id: auxiliary-ray
+  term: קרן עזר
+  en: auxiliary ray
+  definition: קו שמשרטטים דרך מרכז העדשה, מקביל לקרן נתונה, כדי למצוא את הנקודה שבה הוא חוצה את מישור המוקד. הקרן הנתונה עוברת אחרי העדשה באותה נקודה (בעדשה מפזרת, ההמשך שלה לאחור).
+  reject: [קרן עוזרת]
+  lesson: '4.5'
+
+- id: field-of-view
+  term: שדה ראייה
+  en: field of view
+  definition: האזור שממנו העין רואה את הדמות. לנקודה של דמות שיוצרת עדשה הוא תחום בין שני הקווים שעוברים מקצות העדשה דרך הנקודה; בדמות ממשית הוא מתחיל רק מעבר לדמות.
+  reject: [שדה ראיה]
+  lesson: '4.5'
+
+- id: magnifying-glass
+  term: זכוכית מגדלת
+  en: magnifying glass
+  definition: עדשה מרכזת שמחזיקים קרוב לעצם, כך שהעצם נמצא בין המוקד לעדשה. היא יוצרת דמות מדומה, ישרה ומוגדלת, שרואים כשמביטים דרך העדשה.
+  reject: [זכוכית מגדילה]
+  lesson: '4.5'

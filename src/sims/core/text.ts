@@ -41,3 +41,9 @@ export function label(ctx: CanvasRenderingContext2D, p: Palette, text: string, x
   ctx.fillText(text, x, y);
   ctx.restore();
 }
+
+/**
+ * Wrap a Latin/math run ("f = −10") in a left-to-right isolate (U+2066 … U+2069), so inside a Hebrew
+ * canvas label a leading minus or plus stays in front of its number instead of jumping to the end ("10−").
+ */
+export const ltr = (s: string) => `⁦${s}⁩`;

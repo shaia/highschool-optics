@@ -1,0 +1,7 @@
+---
+/** Lesson-4.3 figure: <Spread figure={OpticalBench} figureProps={{…}}>. */
+import OpticalBench, { type OpticalBenchProps } from './OpticalBench';
+type Props = OpticalBenchProps;
+---
+
+<OpticalBench client:visible {...Astro.props} />

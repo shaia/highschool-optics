@@ -1,0 +1,7 @@
+---
+/** Lesson-4.2 figure: <Spread figure={HalfLens} figureProps={{…}}>. */
+import HalfLens, { type HalfLensProps } from './HalfLens';
+type Props = HalfLensProps;
+---
+
+<HalfLens client:visible {...Astro.props} />

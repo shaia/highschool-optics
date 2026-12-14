@@ -1,0 +1,7 @@
+---
+/** Lesson-4.4 figure: <Spread figure={LensCompare} figureProps={{…}}>. */
+import LensCompare, { type LensCompareProps } from './LensCompare';
+type Props = LensCompareProps;
+---
+
+<LensCompare client:visible {...Astro.props} />

@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 4.3. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date, and its length read from the watch page.
+
+- id: ka-thin-lens-equation
+  youtubeId: 7GV1UZSTNJg
+  title: 'Thin lens equation and problem solving | Geometric optics | Physics | Khan Academy'
+  channel: khanacademymedicine
+  lang: en
+  captions: []
+  minutes: 13
+  why: דוגמאות לפתרון בעיות בעזרת משוואת העדשה הדקה (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-14'

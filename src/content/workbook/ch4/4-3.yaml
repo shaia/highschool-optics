@@ -1,0 +1,416 @@
+# Workbook for lesson 4.3: ten practice problems and two sourced challenge problems.
+# Every number recomputed with src/physics/lens.ts (imageDistance, objectDistance, focalLength, magnification,
+# lensPositionsForScreen, besselFocal) and src/physics/lens-data.ts (sampleRun, focalFromProductSum,
+# distancesForMagnification, magnificationAt), in the course's "real is positive" convention.
+
+lesson: '4.3'
+practice:
+  - id: W-4.3-01
+    level: basic
+    qualitative: false
+    objectives: [OBJ-4.3-1, OBJ-4.3-2]
+    prompt: >-
+      רוחק המוקד של עדשה מרכזת הוא $20\,\text{cm}$.
+
+      (א) עצם עומד $50\,\text{cm}$ מהעדשה. מצאו את מרחק הדמות ואת ההגדלה, ותארו את הדמות.
+
+      (ב) מקרבים את העצם ל־$10\,\text{cm}$ מהעדשה. מצאו שוב את מרחק הדמות ואת ההגדלה, ותארו את הדמות.
+    answer: >-
+      (א) $v = 33.3\,\text{cm}$, $m = -0.67$: ממשית, הפוכה, מוקטנת. (ב) $v = -20\,\text{cm}$, $m = +2$: מדומה, ישרה, מוגדלת.
+    solution:
+      - kind: given
+        text: >-
+          $f = +20\,\text{cm}$ (עדשה מרכזת). (א) $u = 50\,\text{cm}$. (ב) $u = 10\,\text{cm}$.
+      - kind: formula
+        text: >-
+          $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u}$ ו־$m = -\dfrac{v}{u}$.
+      - kind: substitution
+        text: >-
+          (א) $\dfrac{1}{v} = \dfrac{1}{20} - \dfrac{1}{50} = 0.05 - 0.02 = 0.03\,\text{cm}^{-1}$, ולכן $v = 33.3\,\text{cm}$. $m = -\dfrac{33.3}{50} = -0.67$.
+      - kind: substitution
+        text: >-
+          (ב) $\dfrac{1}{v} = \dfrac{1}{20} - \dfrac{1}{10} = -0.05\,\text{cm}^{-1}$, ולכן $v = -20\,\text{cm}$. $m = -\dfrac{-20}{10} = +2$.
+      - kind: result
+        text: >-
+          (א) $v = 33.3\,\text{cm}$ ו־$m = -0.67$: דמות ממשית מאחורי העדשה, הפוכה ומוקטנת. (ב) $v = -20\,\text{cm}$ ו־$m = +2$: דמות מדומה בצד של העצם, ישרה וגדולה פי 2.
+
+  - id: W-4.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.3-1, OBJ-4.3-2]
+    prompt: >-
+      בכל שורה בטבלה מופיעה תוצאה של חישוב לעצם ממשי מול עדשה מרכזת:
+
+      $$
+      \begin{array}{c|c|c}
+      \# & v\ (\text{cm}) & m \\ \hline
+      1 & +45 & -1.5 \\
+      2 & -12 & +1.6 \\
+      3 & +16 & -0.4
+      \end{array}
+      $$
+
+      (א) לכל שורה: האם הדמות ממשית או מדומה, ישרה או הפוכה, מוגדלת או מוקטנת?
+
+      (ב) באילו שורות אפשר לקבל את הדמות על מסך? נמקו.
+
+      (ג) תלמיד כתב בשורה רביעית $v = +30\,\text{cm}$ ו־$m = +2$. למה ברור שטעה?
+    answer: >-
+      (א) 1: ממשית, הפוכה, מוגדלת. 2: מדומה, ישרה, מוגדלת. 3: ממשית, הפוכה, מוקטנת. (ב) בשורות 1 ו־3. (ג) לעצם ממשי, $v > 0$ מחייב $m < 0$.
+    solution:
+      - kind: reasoning
+        text: >-
+          לפי מוסכמת הסימנים: $v > 0$ דמות ממשית ו־$v < 0$ מדומה. $m < 0$ דמות הפוכה ו־$m > 0$ ישרה. $|m| > 1$ מוגדלת ו־$|m| < 1$ מוקטנת.
+      - kind: reasoning
+        text: >-
+          (א) שורה 1: $v > 0$, $m = -1.5$. שורה 2: $v < 0$, $m = +1.6$. שורה 3: $v > 0$, $|m| = 0.4 < 1$.
+      - kind: reasoning
+        text: >-
+          (ב) על מסך מתקבלת רק דמות ממשית, שהאור עצמו מגיע אליה: שורות 1 ו־3. בשורה 2 רק ההמשכים של הקרניים לאחור נפגשים בדמות.
+      - kind: reasoning
+        text: >-
+          (ג) $m = -v/u$, ולעצם ממשי $u > 0$. אם $v > 0$, אז $m$ שלילי בהכרח. כנראה התלמיד חישב $m = v/u$ ושכח את המינוס.
+      - kind: result
+        text: >-
+          (א) 1: ממשית, הפוכה, מוגדלת. 2: מדומה, ישרה, מוגדלת. 3: ממשית, הפוכה, מוקטנת. (ב) שורות 1 ו־3, שבהן $v > 0$. (ג) $v > 0$ ו־$m > 0$ לא יכולים להופיע יחד לעצם ממשי.
+
+  - id: W-4.3-03
+    level: basic
+    qualitative: false
+    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+    prompt: >-
+      עצם שגובהו $5\,\text{cm}$ עומד $20\,\text{cm}$ מעדשה מרכזת. על מסך מאחורי העדשה מתקבלת דמות חדה והפוכה שגובהה $15\,\text{cm}$.
+
+      (א) מהי ההגדלה הקווית?
+
+      (ב) באיזה מרחק מהעדשה נמצא המסך?
+
+      (ג) מהו רוחק המוקד של העדשה?
+    answer: >-
+      (א) $m = -3$. (ב) $60\,\text{cm}$. (ג) $f = 15\,\text{cm}$.
+    solution:
+      - kind: given
+        text: >-
+          $h = 5\,\text{cm}$, $h' = -15\,\text{cm}$ (הפוכה), $u = 20\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (א) $m = \dfrac{h'}{h} = \dfrac{-15}{5} = -3$.
+      - kind: manipulation
+        text: >-
+          (ב) מ־$m = -\dfrac{v}{u}$: $v = -m\,u = 3 \cdot 20 = 60\,\text{cm}$. הוא חיובי, כמו שצריך לדמות על מסך.
+      - kind: substitution
+        text: >-
+          (ג) $\dfrac{1}{f} = \dfrac{1}{20} + \dfrac{1}{60} = \dfrac{4}{60}\,\text{cm}^{-1}$, ולכן $f = 15\,\text{cm}$.
+      - kind: result
+        text: >-
+          (א) $m = -3$. (ב) המסך $60\,\text{cm}$ מהעדשה. (ג) $f = 15\,\text{cm}$.
+
+  - id: W-4.3-04
+    level: mid
+    qualitative: false
+    objectives: [OBJ-4.3-1, OBJ-4.3-2]
+    prompt: >-
+      במצלמה יש עדשה שרוחק המוקד שלה $5.0\,\text{cm}$. מצלמים אדם שגובהו $1.8\,\text{m}$, שעומד $4.0\,\text{m}$ מהעדשה.
+
+      (א) באיזה מרחק מהעדשה צריך להיות החיישן, כדי שהתמונה תהיה חדה?
+
+      (ב) מה גובה הדמות של האדם על החיישן?
+
+      (ג) כשמצלמים נוף רחוק מאוד, החיישן נמצא בדיוק במוקד. כמה מילימטרים צריך להזיז את העדשה כשעוברים מנוף לצילום של האדם, ולאיזה כיוון?
+    answer: >-
+      (א) $5.06\,\text{cm}$. (ב) $2.3\,\text{cm}$, הפוכה. (ג) כ־$0.6\,\text{mm}$, הרחק מהחיישן.
+    solution:
+      - kind: given
+        text: >-
+          $f = 5.0\,\text{cm}$, $u = 4.0\,\text{m} = 400\,\text{cm}$, $h = 1.8\,\text{m} = 180\,\text{cm}$. כל המרחקים בסנטימטרים.
+      - kind: substitution
+        text: >-
+          (א) $\dfrac{1}{v} = \dfrac{1}{5} - \dfrac{1}{400} = 0.2 - 0.0025 = 0.1975\,\text{cm}^{-1}$, ולכן $v = 5.063\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (ב) $m = -\dfrac{5.063}{400} = -0.0127$, ו־$h' = -0.0127 \cdot 180 = -2.28\,\text{cm}$.
+      - kind: reasoning
+        text: >-
+          (ג) לנוף רחוק $v = f = 5.000\,\text{cm}$. לאדם $v = 5.063\,\text{cm}$. ההפרש $0.063\,\text{cm} = 0.63\,\text{mm}$, והעדשה צריכה להתרחק מהחיישן.
+      - kind: result
+        text: >-
+          (א) $v = 5.06\,\text{cm}$, מעט מעבר למוקד. (ב) כ־$2.3\,\text{cm}$, דמות הפוכה. (ג) כ־$0.6\,\text{mm}$ הרחק מהחיישן: זה כל מה שמנגנון המיקוד עושה.
+
+  - id: W-4.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.3-1]
+    prompt: >-
+      עצם ממשי יוצר דמות ממשית בעדשה מרכזת שרוחק המוקד שלה $f$.
+
+      (א) היעזרו במשוואת העדשה, והראו שגם $u$ וגם $v$ גדולים מ־$f$.
+
+      (ב) תלמידה טוענת ש"$u + v = f$". הסבירו בעזרת סעיף (א) למה זה לא ייתכן.
+
+      (ג) הראו שהמרחק בין העצם לדמות, $u + v$, הוא לפחות $4f$. מתי הוא שווה ל־$4f$ בדיוק?
+    answer: >-
+      (א) $\frac{1}{u}$ ו־$\frac{1}{v}$ חיוביים, וסכומם $\frac{1}{f}$, ולכן כל אחד מהם קטן מ־$\frac{1}{f}$. (ב) $u + v > 2f$. (ג) $u + v \ge 4f$, ושוויון כש־$u = v = 2f$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) לעצם ממשי ולדמות ממשית $u > 0$ ו־$v > 0$, ולכן $\dfrac{1}{u}$ ו־$\dfrac{1}{v}$ חיוביים. סכום של שני מספרים חיוביים גדול מכל אחד מהם, ולכן $\dfrac{1}{u} < \dfrac{1}{f}$ ו־$\dfrac{1}{v} < \dfrac{1}{f}$, כלומר $u > f$ ו־$v > f$.
+      - kind: reasoning
+        text: >-
+          (ב) לפי (א), $u + v > f + f = 2f$, ובפרט $u + v \neq f$. המשוואה מחברת את ההופכיים, לא את המרחקים.
+      - kind: manipulation
+        text: >-
+          (ג) מהמשוואה $f = \dfrac{uv}{u + v}$, ולכן $u + v - 4f = \dfrac{(u + v)^2 - 4uv}{u + v} = \dfrac{(u - v)^2}{u + v} \ge 0$.
+      - kind: result
+        text: >-
+          (א) $u > f$ ו־$v > f$. (ב) לכן $u + v > 2f$, ולא $f$. (ג) $u + v \ge 4f$, ושוויון רק כש־$u = v = 2f$: העצם ב־2F והדמות ב־2F′.
+
+  - id: W-4.3-06
+    level: mid
+    qualitative: false
+    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+    prompt: >-
+      שען רוצה לראות בורג קטן בשעון ישר וגדול פי 4. יש לו זכוכית מגדלת שרוחק המוקד שלה $8\,\text{cm}$.
+
+      (א) מה צריכה להיות ההגדלה $m$, עם הסימן שלה?
+
+      (ב) באיזה מרחק מהבורג צריך להחזיק את העדשה, ואיפה תהיה הדמות?
+    answer: >-
+      (א) $m = +4$. (ב) $u = 6\,\text{cm}$; הדמות מדומה, $24\,\text{cm}$ מהעדשה בצד של הבורג ($v = -24\,\text{cm}$).
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) דמות ישרה פירושה $m > 0$, וגדולה פי 4 פירושה $|m| = 4$. לכן $m = +4$.
+      - kind: manipulation
+        text: >-
+          (ב) מ־$m = -\dfrac{v}{u}$: $v = -m\,u = -4u$. מציבים במשוואת העדשה: $\dfrac{1}{u} - \dfrac{1}{4u} = \dfrac{1}{f}$, כלומר $\dfrac{3}{4u} = \dfrac{1}{f}$ ו־$u = \dfrac{3f}{4}$.
+      - kind: substitution
+        text: >-
+          $u = \dfrac{3 \cdot 8}{4} = 6\,\text{cm}$, ו־$v = -4 \cdot 6 = -24\,\text{cm}$.
+      - kind: result
+        text: >-
+          (א) $m = +4$. (ב) העדשה $6\,\text{cm}$ מהבורג, בתוך המוקד. הדמות מדומה וישרה, $24\,\text{cm}$ מהעדשה, באותו צד של הבורג.
+
+  - id: W-4.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.3-3, OBJ-4.3-1]
+    prompt: >-
+      תלמידים מדדו חמישה זוגות של מרחק עצם ומרחק דמות לאותה עדשה מרכזת:
+
+      $$
+      \begin{array}{c|ccccc}
+      u\ (\text{cm}) & 18 & 20 & 24 & 30 & 40 \\ \hline
+      v\ (\text{cm}) & 36 & 30 & 28 & 20 & 17.1
+      \end{array}
+      $$
+
+      (א) חשבו לכל זוג את $\dfrac{1}{u} + \dfrac{1}{v}$. מה צריך לצאת אם כל המדידות טובות?
+
+      (ב) אחת המדידות שגויה. איזו? מה כנראה קרה בה?
+
+      (ג) מהו רוחק המוקד של העדשה, ומה היה צריך להימדד במקום המדידה השגויה?
+    answer: >-
+      (א) $0.0833\,\text{cm}^{-1}$ בכל הזוגות חוץ מאחד. (ב) הזוג $u = 24\,\text{cm}$, $v = 28\,\text{cm}$ ($0.0774\,\text{cm}^{-1}$). (ג) $f = 12\,\text{cm}$, ו־$v = 24\,\text{cm}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) לפי משוואת העדשה $\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{f}$, וזה אותו מספר לכל הזוגות של אותה עדשה.
+      - kind: substitution
+        text: >-
+          $\dfrac{1}{18} + \dfrac{1}{36} = 0.0833$, $\dfrac{1}{20} + \dfrac{1}{30} = 0.0833$, $\dfrac{1}{24} + \dfrac{1}{28} = 0.0774$, $\dfrac{1}{30} + \dfrac{1}{20} = 0.0833$, $\dfrac{1}{40} + \dfrac{1}{17.1} = 0.0833$ (הכול ב־$\text{cm}^{-1}$).
+      - kind: reasoning
+        text: >-
+          (ב) הזוג השלישי יוצא דופן. כנראה המסך הוצב רחוק מדי, במקום שבו הדמות עוד נראתה "כמעט חדה".
+      - kind: substitution
+        text: >-
+          (ג) $f = \dfrac{1}{0.0833} = 12\,\text{cm}$. ל־$u = 24\,\text{cm} = 2f$ הדמות ב־2F′: $v = 24\,\text{cm}$.
+      - kind: result
+        text: >-
+          המדידה $u = 24\,\text{cm}$, $v = 28\,\text{cm}$ שגויה. $f = 12\,\text{cm}$, ושם היה צריך להימדד $v = 24\,\text{cm}$.
+
+  - id: W-4.3-08
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-4.3-3]
+    prompt: >-
+      במעבדה מדדו מרחקי עצם ודמות לעדשה מרכזת:
+
+      $$
+      \begin{array}{c|cccccc}
+      u\ (\text{cm}) & 12.5 & 15 & 20 & 25 & 30 & 40 \\ \hline
+      v\ (\text{cm}) & 50.4 & 29.5 & 20.3 & 16.4 & 15.2 & 13.1
+      \end{array}
+      $$
+
+      (א) הראו שלפי משוואת העדשה, הגרף של $uv$ כפונקציה של $u + v$ הוא קו ישר. מה השיפוע שלו, ודרך איזו נקודה הוא עובר?
+
+      (ב) חשבו לכל שורה את $u + v$ ואת $uv$.
+
+      (ג) הקו הישר שמתאים הכי טוב לנקודות הוא $uv = 9.94\,(u + v) + 1.7\,\text{cm}^2$. מהו רוחק המוקד? האם החיתוך $1.7\,\text{cm}^2$ מתאים לציפייה?
+    answer: >-
+      (א) $uv = f\,(u + v)$: שיפוע $f$, דרך הראשית. (ג) $f \approx 9.9\,\text{cm}$; החיתוך קטן מאוד יחסית לערכים של $uv$ (מאות $\text{cm}^2$), כלומר כמעט אפס, כמצופה.
+    solution:
+      - kind: manipulation
+        text: >-
+          (א) כופלים את $\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{f}$ ב־$uvf$: $vf + uf = uv$, כלומר $uv = f\,(u + v)$. זה קו ישר מהצורה $y = ax$ עם $y = uv$, $x = u + v$ ושיפוע $a = f$, שעובר בראשית.
+      - kind: substitution
+        text: >-
+          (ב) $(u + v,\ uv)$ בסנטימטרים ובסמ"ר: $(62.9,\ 630)$, $(44.5,\ 442.5)$, $(40.3,\ 406)$, $(41.4,\ 410)$, $(45.2,\ 456)$, $(53.1,\ 524)$.
+      - kind: reasoning
+        text: >-
+          (ג) השיפוע הוא $f$, ולכן $f = 9.94\,\text{cm} \approx 9.9\,\text{cm}$. לפי (א) הקו צריך לעבור בראשית. החיתוך $1.7\,\text{cm}^2$ זניח לעומת ערכי $uv$ של $400$–$630\,\text{cm}^2$, והוא נובע משגיאות המדידה.
+      - kind: result
+        text: >-
+          $f \approx 9.9\,\text{cm}$, מהשיפוע של $uv$ כפונקציה של $u + v$. החיתוך כמעט אפס, כמצופה מ־$uv = f\,(u + v)$.
+
+  - id: W-4.3-09
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-4.3-1, OBJ-4.3-2, OBJ-4.3-3]
+    prompt: >-
+      נורה ומסך עומדים במרחק קבוע $D = 100\,\text{cm}$ זה מזה. כשמזיזים ביניהם עדשה מרכזת, מתקבלת דמות חדה של חוט הלהט בשני מקומות של העדשה, שהמרחק ביניהם $d = 60\,\text{cm}$.
+
+      (א) מצאו את רוחק המוקד של העדשה.
+
+      (ב) מצאו את שני המרחקים של העדשה מהנורה.
+
+      (ג) מצאו את ההגדלה בכל אחד מהמקומות.
+
+      (ד) גובה הדמות במקום אחד $h_1'$ ובמקום השני $h_2'$. הראו שגובה החוט עצמו הוא $h = \sqrt{h_1' h_2'}$ (בערכים מוחלטים).
+    answer: >-
+      (א) $f = 16\,\text{cm}$. (ב) $20\,\text{cm}$ ו־$80\,\text{cm}$. (ג) $m_1 = -4$, $m_2 = -0.25$. (ד) $m_1 m_2 = 1$.
+    solution:
+      - kind: formula
+        text: >-
+          שני המקומות מקיימים $u + v = D$, והם מתחלפים: $u_1 = v_2$ ו־$u_2 = v_1$. לכן $v_1 - u_1 = d$, ו־$u_1 = \dfrac{D - d}{2}$, $v_1 = \dfrac{D + d}{2}$.
+      - kind: substitution
+        text: >-
+          (ב) $u_1 = \dfrac{100 - 60}{2} = 20\,\text{cm}$ ו־$u_2 = \dfrac{100 + 60}{2} = 80\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (א) $\dfrac{1}{f} = \dfrac{1}{20} + \dfrac{1}{80} = \dfrac{5}{80}\,\text{cm}^{-1}$, ולכן $f = 16\,\text{cm}$. אותו דבר מהנוסחה $f = \dfrac{D^2 - d^2}{4D} = \dfrac{10000 - 3600}{400} = 16\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (ג) $m_1 = -\dfrac{80}{20} = -4$ ו־$m_2 = -\dfrac{20}{80} = -0.25$.
+      - kind: manipulation
+        text: >-
+          (ד) $m_1 m_2 = \dfrac{v_1}{u_1}\cdot\dfrac{v_2}{u_2} = \dfrac{v_1}{u_1}\cdot\dfrac{u_1}{v_1} = 1$. לכן $|h_1'|\,|h_2'| = |m_1|\,|m_2|\,h^2 = h^2$.
+      - kind: result
+        text: >-
+          (א) $f = 16\,\text{cm}$. (ב) $20\,\text{cm}$ ו־$80\,\text{cm}$ מהנורה. (ג) $-4$ ו־$-0.25$: שתי הדמויות הפוכות. (ד) $h = \sqrt{h_1' h_2'}$, כי מכפלת ההגדלות היא 1.
+
+  - id: W-4.3-10
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+    prompt: >-
+      עצם עומד מול עדשה מרכזת, ועל מסך מתקבלת דמות הפוכה שגדולה פי 3 מהעצם. מרחיקים את העצם ב־$5\,\text{cm}$ מהעדשה, ומזיזים את המסך עד שהדמות שוב חדה. עכשיו הדמות גדולה פי $1.5$ מהעצם.
+
+      (א) הראו שההגדלה קשורה למרחק העצם כך: $m = \dfrac{f}{f - u}$.
+
+      (ב) מצאו את רוחק המוקד ואת שני מרחקי העצם.
+
+      (ג) בכמה סנטימטרים, ולאיזה כיוון, הזיזו את המסך?
+    answer: >-
+      (ב) $f = 15\,\text{cm}$; $u_1 = 20\,\text{cm}$, $u_2 = 25\,\text{cm}$. (ג) $22.5\,\text{cm}$ לעבר העדשה (מ־$60\,\text{cm}$ ל־$37.5\,\text{cm}$).
+    solution:
+      - kind: manipulation
+        text: >-
+          (א) ממשוואת העדשה $v = \dfrac{uf}{u - f}$, ולכן $m = -\dfrac{v}{u} = -\dfrac{f}{u - f} = \dfrac{f}{f - u}$.
+      - kind: manipulation
+        text: >-
+          (ב) מבודדים: $u = f\left(1 - \dfrac{1}{m}\right)$. הדמויות הפוכות, ולכן $m_1 = -3$ ו־$m_2 = -1.5$: $u_1 = f\left(1 + \dfrac{1}{3}\right) = \dfrac{4f}{3}$ ו־$u_2 = f\left(1 + \dfrac{1}{1.5}\right) = \dfrac{5f}{3}$.
+      - kind: substitution
+        text: >-
+          $u_2 - u_1 = \dfrac{f}{3} = 5\,\text{cm}$, ולכן $f = 15\,\text{cm}$, $u_1 = 20\,\text{cm}$ ו־$u_2 = 25\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (ג) $v_1 = -m_1 u_1 = 3 \cdot 20 = 60\,\text{cm}$ ו־$v_2 = 1.5 \cdot 25 = 37.5\,\text{cm}$. ההפרש $22.5\,\text{cm}$.
+      - kind: result
+        text: >-
+          (ב) $f = 15\,\text{cm}$, והעצם עבר מ־$20\,\text{cm}$ ל־$25\,\text{cm}$. (ג) המסך התקרב לעדשה ב־$22.5\,\text{cm}$: כשהעצם מתרחק, הדמות מתקרבת.
+
+challenge:
+  - id: W-4.3-c1
+    stars: 1
+    objectives: [OBJ-4.3-1]
+    prompt: >-
+      אלומה של קרניים מקבילות מגיעה ממקור רחוק מאוד ונעה לאורך ציר $x$. על הציר עומדות שתי עדשות מרכזות זהות, שרוחק המוקד של כל אחת $f = 20\,\text{cm}$: הראשונה ב־$x = 0$, והשנייה ב־$x = d = 10\,\text{cm}$.
+
+      (א) אילולא העדשה השנייה, איפה היו הקרניים נפגשות?
+
+      (ב) הקרניים מגיעות אל העדשה השנייה כשהן כבר מתכנסות. במוסכמה "ממשי חיובי", עצם שהאור מתכנס אליו **מאחורי** העדשה הוא עצם מדומה, ומרחק העצם שלו שלילי. מהו $u$ של העדשה השנייה, ואיפה נפגשות הקרניים בסוף?
+
+      (ג) מצאו ביטוי כללי למקום המפגש $x$ בעזרת $f$ ו־$d$ (כש־$d < f$). בדקו אותו בשני מקרי קצה: $d \to 0$ ו־$d \to f$.
+    answer: >-
+      (א) ב־$x = 20\,\text{cm}$. (ב) $u = -10\,\text{cm}$, $v = 6.7\,\text{cm}$, כלומר $x = 16.7\,\text{cm}$. (ג) $x = d + \dfrac{f\,(f - d)}{2f - d}$; ב־$d \to 0$ יוצא $f/2$, וב־$d \to f$ יוצא $f$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) קרניים מקבילות לציר נפגשות אחרי העדשה הראשונה במוקד שלה, ב־$x = f = 20\,\text{cm}$.
+      - kind: reasoning
+        text: >-
+          (ב) הקרניים מתכנסות לנקודה $x = 20\,\text{cm}$, שנמצאת $f - d = 10\,\text{cm}$ **מאחורי** העדשה השנייה. היא העצם של העדשה השנייה, והוא מדומה: $u = -(f - d) = -10\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u} = \dfrac{1}{20} + \dfrac{1}{10} = 0.15\,\text{cm}^{-1}$, ולכן $v = 6.67\,\text{cm}$, ו־$x = 10 + 6.67 = 16.7\,\text{cm}$.
+      - kind: manipulation
+        text: >-
+          (ג) באופן כללי $\dfrac{1}{v} = \dfrac{1}{f} + \dfrac{1}{f - d} = \dfrac{2f - d}{f\,(f - d)}$, ולכן $x = d + v = d + \dfrac{f\,(f - d)}{2f - d}$.
+      - kind: reasoning
+        text: >-
+          ב־$d \to 0$: $x \to \dfrac{f^2}{2f} = \dfrac{f}{2}$. שתי עדשות צמודות פועלות כמו עדשה אחת ש־$\frac{1}{f_{\text{total}}} = \frac{2}{f}$. ב־$d \to f$: $x \to f$, כי עדשה שעומדת בדיוק בנקודת המפגש לא משנה אותה.
+      - kind: result
+        text: >-
+          הקרניים נפגשות ב־$x = 16.7\,\text{cm}$, ובאופן כללי ב־$x = d + \dfrac{f\,(f - d)}{2f - d}$, ביטוי שנותן $f/2$ לעדשות צמודות ו־$f$ כשהשנייה במוקד של הראשונה.
+    source:
+      name: CAP High School Prize Exam (Canadian Association of Physicists)
+      year: 2005
+      problem: Question 25
+      url: https://research-groups.usask.ca/physics-high-school-outreach/documents/cap_exam05_english.pdf
+      verified: '2026-12-14'
+      adapted: true
+
+  - id: W-4.3-c2
+    stars: 2
+    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+    prompt: >-
+      בקבוק מים שקוף שקוטרו $6.5\,\text{cm}$ שוכב על צידו על רצפת עץ במרפסת, בשמש. הבקבוק המלא פועל כעדשה גלילית: קרניים מקבילות שעוברות דרכו נפגשות לאורך קו, במרחק $f = \dfrac{nR}{2(n - 1)}$ מציר הבקבוק ($R$ רדיוס הבקבוק, $n = 1.33$ למים; את דופן הבקבוק הדקה מזניחים).
+      נתונים: עוצמת קרינת השמש על הקרקע $1\,\text{kW/m}^2$; היחס בין קוטר השמש למרחק שלה הוא בערך $1/110$; העץ נדלק ב־$500^\circ\text{C}$; גוף בטמפרטורה $T$ פולט מכל מטר רבוע $\sigma(T^4 - T_0^4)$, עם $\sigma = 5.67\cdot10^{-8}\,\text{W/(m}^2\text{K}^4)$ ו־$T_0 = 300\,\text{K}$. מזניחים הולכת חום בעץ.
+
+      (א) מהו $f$? באיזה גובה של השמש מעל האופק קו המוקד נופל בדיוק על הרצפה, ובאיזה מרחק מהקו שבו הבקבוק נוגע ברצפה?
+
+      (ב) השמש היא עצם רחוק מאוד, והדמות שלה נוצרת במרחק $f$ מהעדשה. היעזרו בהגדלה הקווית ומצאו את רוחב הדמות של השמש.
+
+      (ג) כל האור שעובר דרך רוחב הבקבוק מתרכז בפס הזה. הראו שהעץ יכול להתלקח.
+    answer: >-
+      (א) $f = 6.5\,\text{cm}$; השמש כ־$30^\circ$ מעל האופק, והאש כ־$5.7\,\text{cm}$ מקו המגע, בצד הרחוק מהשמש. (ב) כ־$0.6\,\text{mm}$. (ג) העוצמה על הרצפה כ־$5\cdot10^{4}\,\text{W/m}^2$, וטמפרטורת שיווי המשקל כ־$990\,\text{K} \approx 720^\circ\text{C}$, מעל $500^\circ\text{C}$.
+    solution:
+      - kind: substitution
+        text: >-
+          (א) $R = 3.25\,\text{cm}$: $f = \dfrac{1.33 \cdot 3.25}{2 \cdot 0.33} = 6.55\,\text{cm}$ מציר הבקבוק.
+      - kind: reasoning
+        text: >-
+          ציר הבקבוק בגובה $R$ מעל הרצפה. קו המוקד נמצא במרחק $f$ מהציר, בכיוון שבו נעות קרני השמש, כלומר כלפי מטה בזווית $\alpha$ (גובה השמש). הוא נוגע ברצפה כש־$f\sin\alpha = R$: $\sin\alpha = \dfrac{3.25}{6.55} = 0.496$, ו־$\alpha = 29.8^\circ$. המרחק האופקי מקו המגע הוא $f\cos\alpha = 6.55 \cdot 0.868 = 5.7\,\text{cm}$.
+      - kind: formula
+        text: >-
+          (ב) מהזוג הראשון של המשולשים הדומים $|m| = \dfrac{h'}{h} = \dfrac{v}{u}$. לשמש $v = f$, ולכן $h' = f \cdot \dfrac{h}{u} = \dfrac{f}{110}$.
+      - kind: substitution
+        text: >-
+          $h' = \dfrac{6.55}{110} = 0.060\,\text{cm} = 0.6\,\text{mm}$.
+      - kind: substitution
+        text: >-
+          (ג) לכל מטר של אורך הבקבוק נכנס הספק $1000 \cdot 0.065 = 65\,\text{W}$, והוא מתרכז ברוחב $6.0\cdot10^{-4}\,\text{m}$: $I = \dfrac{65}{6.0\cdot10^{-4}} = 1.1\cdot10^{5}\,\text{W/m}^2$. האור פוגע ברצפה באלכסון, בזווית $\alpha$, ולכן הפס על הרצפה רחב פי $1/\sin\alpha$, והעוצמה עליה $I\sin\alpha = 5.4\cdot10^{4}\,\text{W/m}^2$.
+      - kind: substitution
+        text: >-
+          בשיווי משקל העץ פולט את מה שהוא קולט: $\sigma(T^4 - T_0^4) = 5.4\cdot10^{4}$, ולכן $T^4 = \dfrac{5.4\cdot10^{4}}{5.67\cdot10^{-8}} + 300^4 = 9.6\cdot10^{11}\,\text{K}^4$ ו־$T = 990\,\text{K}$.
+      - kind: result
+        text: >-
+          (א) $f = 6.5\,\text{cm}$; השמש כ־$30^\circ$ מעל האופק, והאש מתחילה כ־$5.7\,\text{cm}$ מקו המגע. (ב) רוחב הדמות של השמש כ־$0.6\,\text{mm}$. (ג) העץ מגיע לכ־$990\,\text{K} \approx 720^\circ\text{C}$, מעל טמפרטורת ההתלקחות: הבקבוק יכול להצית את הרצפה.
+    source:
+      name: CAP High School Prize Exam (Canadian Association of Physicists), Part B
+      year: 2019
+      problem: Problem 2
+      url: https://research-groups.usask.ca/physics-high-school-outreach/2019_cap_exam-english.pdf
+      verified: '2026-12-14'
+      adapted: true

@@ -1,0 +1,7 @@
+---
+/** Lesson-4.1 figure: <Spread figure={LensSlices} figureProps={{…}}>. */
+import LensSlices, { type LensSlicesProps } from './LensSlices';
+type Props = LensSlicesProps;
+---
+
+<LensSlices client:visible {...Astro.props} />

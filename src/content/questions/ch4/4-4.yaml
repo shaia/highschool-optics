@@ -1,0 +1,303 @@
+# Lesson 4.4 question bank (diverging lens). Strings may hold $inline$ / $$display$$ TeX and **bold**;
+# they are rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/lens.ts (imageOf, imageDistance, focalLength, power) and
+# src/physics/diverging.ts (focalFromSpot); script kept in .shots/div44.ts.
+
+chapter: 4
+questions:
+  # ------------------------------------------------- OBJ-4.4-1: special rays and construction
+  - id: Q-4.4-parallel-ray
+    type: mc
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    prompt: >-
+      קרן אור מגיעה במקביל לציר אל עדשה מפזרת, מעל הציר. איך היא יוצאת מהעדשה?
+    choices:
+      - text: היא מתרחקת מהציר, כך שההמשך שלה לאחור עובר דרך המוקד $F$ שבצד שממנו הגיע האור.
+        correct: true
+        feedback: נכון. עדשה מפזרת מרחיקה את הקרן מהציר, והקרן יוצאת כאילו היא באה מ־$F$.
+      - text: היא יורדת לעבר הציר ועוברת דרך המוקד $F'$ שמאחורי העדשה.
+        feedback: כך מתנהגת קרן בעדשה **מרכזת**. עדשה מפזרת מרחיקה את הקרן מהציר, ורק ההמשך שלה לאחור עובר במוקד.
+        misconception: MC-diverging-parallel-through-far-focus
+      - text: היא ממשיכה במקביל לציר, כי היא לא עוברת דרך המרכז.
+        feedback: רק קרן שעוברת דרך מרכז העדשה לא משנה כיוון. קרן שפוגעת בעדשה מעל הציר נשברת.
+      - text: היא מתרחקת מהציר בזווית שתלויה במרחק של מקור האור מהעדשה.
+        feedback: כל הקרניים המקבילות לציר יוצאות כאילו מאותה נקודה, $F$. הכיוון שלהן נקבע לפי הגובה שבו הן פוגעות בעדשה, ולא לפי מקום המקור.
+    hints:
+      - 'עדשה מפזרת דקה במרכז ועבה בשוליים. לאיזה כיוון היא מסיטה קרן שפוגעת בה מעל הציר?'
+
+  - id: Q-4.4-focal-ray
+    type: mc
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מראש עצם שעומד לפני עדשה מפזרת יוצאות כמה קרניים. איזו מהן תצא מהעדשה **במקביל לציר**?
+    choices:
+      - text: הקרן שמכוונת אל המוקד $F'$, שנמצא מעבר לעדשה.
+        correct: true
+        feedback: נכון. זו הקרן המקבילה בכיוון ההפוך. היא פוגעת בעדשה לפני שהיא מגיעה ל־$F'$, ויוצאת מקבילה.
+      - text: הקרן שעוברת דרך המוקד $F$, שנמצא בין העצם לעדשה.
+        feedback: זה הכלל של עדשה **מרכזת**. בעדשה מפזרת קרן כזאת יוצאת עוד יותר רחוק מהציר.
+        misconception: MC-diverging-focal-ray-near-focus
+      - text: הקרן שעוברת דרך מרכז העדשה.
+        feedback: הקרן דרך המרכז ממשיכה ישר, באותו כיוון שבו הגיעה. היא מקבילה לציר רק אם היא נמצאת עליו.
+      - text: אף קרן, כי עדשה מפזרת מרחיקה כל קרן מהציר.
+        feedback: העדשה מטה כל קרן הרחק מהציר, אבל קרן שמגיעה מתקרבת לציר יכולה להיות מוטה בדיוק עד שהיא מקבילה לו.
+    hints:
+      - 'הפכו את הכיוון של הקרן המקבילה: אם קרן מקבילה יוצאת כאילו מ־$F$, מה יקרה לקרן שנכנסת בכיוון ההפוך?'
+
+  - id: Q-4.4-parallel-direction
+    type: vector
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    prompt: >-
+      האור נע משמאל לימין. קרן מקבילה לציר פוגעת בעדשה מפזרת **מעל** הציר. באיזה כיוון היא נעה אחרי העדשה?
+    answer: ne
+    correctFeedback: נכון. היא ממשיכה ימינה, ומתרחקת מהציר כלפי מעלה, כאילו באה מ־$F$ שמשמאל לעדשה.
+    wrongFeedback: 'האור ממשיך ימינה גם אחרי העדשה. עדשה מפזרת מרחיקה את הקרן מהציר: קרן שמעל הציר עולה.'
+    wrong:
+      - dir: se
+        feedback: 'כך היה בעדשה מרכזת: הקרן יורדת אל $F''$. עדשה מפזרת מרחיקה את הקרן מהציר.'
+        misconception: MC-diverging-parallel-through-far-focus
+      - dir: e
+        feedback: 'הקרן משנה כיוון בעדשה. רק קרן על הציר, או דרך המרכז, לא משנה כיוון.'
+      - dir: nw
+        feedback: 'הקרן לא חוזרת אחורה. רק ההמשך שלה לאחור, המנוקד בשרטוט, פונה שמאלה אל $F$.'
+        misconception: MC-diverging-image-behind-lens
+
+  - id: Q-4.4-extensions-meet
+    type: twotier
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תלמידה שרטטה שתי קרניים מיוחדות מראש עצם שעומד לפני עדשה מפזרת. איפה נמצא ראש הדמות?
+    choices:
+      - text: לפני העדשה, בצד של העצם, בנקודה שבה נפגשים ההמשכים של הקרניים לאחור.
+        correct: true
+        feedback: נכון. הקרניים עצמן מתרחקות זו מזו אחרי העדשה, ורק ההמשכים שלהן נפגשים.
+      - text: אחרי העדשה, בנקודה שבה הקרניים נפגשות.
+        feedback: הקרניים שיוצאות מעדשה מפזרת מתרחקות זו מזו, ולא נפגשות אחרי העדשה בכלל.
+        misconception: MC-diverging-image-behind-lens
+      - text: אין דמות, כי הקרניים לא נפגשות.
+        feedback: עין שקולטת את הקרניים רואה אותן יוצאות מנקודה אחת, ושם היא רואה את הדמות. זו דמות מדומה.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הקרניים היוצאות מתפזרות, והעין רואה אותן כאילו יצאו מהנקודה שבה ההמשכים שלהן נחתכים.
+        correct: true
+        feedback: בדיוק. זו ההגדרה של דמות מדומה.
+      - text: דמות נוצרת תמיד בצד השני של העדשה, שם האור ממשיך.
+        feedback: זה נכון רק לדמות ממשית. דמות מדומה נמצאת בצד של העצם.
+        misconception: MC-diverging-image-behind-lens
+      - text: הקרן דרך המרכז לא נשברת, ולכן הדמות נמצאת על העצם עצמו.
+        feedback: הקרן דרך המרכז רק קובעת קו אחד שעליו נמצאת הדמות. הקרן השנייה קובעת איפה על הקו הזה.
+
+  # ------------------------------------------------- OBJ-4.4-2: always virtual, upright, reduced
+  - id: Q-4.4-nature
+    type: mc
+    objectives: [OBJ-4.4-2]
+    qualitative: true
+    prompt: >-
+      עצם עומד לפני עדשה מפזרת, **קרוב יותר** לעדשה מהמוקד $F$. מה הדמות שלו?
+    choices:
+      - text: מדומה, ישרה ומוקטנת.
+        correct: true
+        feedback: נכון. לעצם ממשי, בכל מרחק, עדשה מפזרת נותנת דמות מדומה, ישרה ומוקטנת.
+      - text: מדומה, ישרה ומוגדלת, כמו בזכוכית מגדלת.
+        feedback: כך קורה בעדשה **מרכזת** כשהעצם בתוך המוקד. לעדשה מפזרת אין אזורים, והדמות תמיד מוקטנת.
+        misconception: MC-diverging-zones-like-converging
+      - text: ממשית והפוכה.
+        feedback: עדשה מפזרת לא יוצרת דמות ממשית של עצם ממשי, באף מרחק.
+        misconception: MC-diverging-zones-like-converging
+      - text: אין דמות, כי העצם קרוב מדי.
+        feedback: דמות יש תמיד. בעדשה מפזרת היא אפילו קרובה לעדשה עוד יותר מהעצם.
+    hints:
+      - 'מה הראה מסלול הדמות באיור 4.4ב?'
+
+  - id: Q-4.4-image-range
+    type: multi
+    objectives: [OBJ-4.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לעדשה מפזרת $f = -10\,\text{cm}$. מניחים לפניה עצם ממשי במרחקים שונים. סמנו את **כל** מרחקי הדמות שאפשר לקבל.
+    choices:
+      - text: '$v = -3\,\text{cm}$'
+        correct: true
+        feedback: 'נכון: בין $F$ לעדשה. מתקבל כשהעצם קרוב לעדשה, ב־$u = 4.3\,\text{cm}$.'
+      - text: '$v = -9.5\,\text{cm}$'
+        correct: true
+        feedback: 'נכון: קרוב מאוד ל־$F$, מתקבל מעצם רחוק, ב־$u = 190\,\text{cm}$.'
+      - text: '$v = -15\,\text{cm}$'
+        feedback: 'זה מעבר ל־$F$. הדמות של עדשה מפזרת תמיד קרובה לעדשה יותר מ־$|f|$.'
+        misconception: MC-diverging-image-beyond-focus
+      - text: '$v = +8\,\text{cm}$'
+        feedback: '$v > 0$ פירושו דמות ממשית מאחורי העדשה. עדשה מפזרת לא יוצרת דמות כזאת לעצם ממשי.'
+        misconception: MC-diverging-image-behind-lens
+      - text: '$v = -10\,\text{cm}$'
+        feedback: 'הדמות מתקרבת ל־$F$ כשהעצם מתרחק, אבל מגיעה אליו רק בגבול, כשהעצם באינסוף.'
+    hints:
+      - 'ראש הדמות נמצא תמיד על הקו שבין ראש העדשה לבין $F$.'
+
+  - id: Q-4.4-move-away
+    type: twotier
+    objectives: [OBJ-4.4-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      עצם מתרחק לאט מעדשה מפזרת, מ־$5\,\text{cm}$ עד $5\,\text{m}$. רוחק המוקד של העדשה $10\,\text{cm}$. מה קורה לדמות?
+    choices:
+      - text: היא מתרחקת מהעדשה ומתקרבת ל־$F$, וקטנה כל הזמן.
+        correct: true
+        feedback: נכון. הדמות זזה יחד עם העצם, אבל לא עוברת את $F$.
+      - text: היא מתרחקת מהעדשה יחד עם העצם, ובסוף נמצאת הרבה מעבר ל־$F$.
+        feedback: הדמות של עדשה מפזרת לא עוברת את $F$. כשהעצם רחוק מאוד, הדמות מתקרבת ל־$F$.
+        misconception: MC-diverging-image-beyond-focus
+      - text: כשהעצם עובר את $F$, הדמות מתהפכת ועוברת לצד השני של העדשה.
+        feedback: כך קורה בעדשה מרכזת. בעדשה מפזרת $F$ לא מסמן שום שינוי בסוג הדמות.
+        misconception: MC-diverging-zones-like-converging
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ראש הדמות נמצא תמיד על ההמשך של הקרן המקבילה, מראש העדשה אל $F$, וקרן דרך המרכז מעצם רחוק יותר חותכת את הקו הזה קרוב יותר ל־$F$.
+        correct: true
+        feedback: 'בדיוק. במשוואה: $m = \frac{|f|}{u+|f|}$ קטן כש־$u$ גדל, ו־$v = f(1-m)$ מתקרב ל־$f$.'
+      - text: המרחק של הדמות מהעדשה פרופורציוני למרחק של העצם.
+        feedback: 'אין כאן פרופורציה: $|v| = \frac{u|f|}{u+|f|}$, והוא לא עובר את $|f|$ לעולם.'
+        misconception: MC-diverging-image-beyond-focus
+      - text: בעדשה, כמו במראה מישורית, הדמות תמיד באותו מרחק כמו העצם.
+        feedback: זה נכון במראה מישורית, לא בעדשה. בעדשה מפזרת הדמות תמיד קרובה יותר מהעצם.
+
+  - id: Q-4.4-rank-image-size
+    type: rank
+    objectives: [OBJ-4.4-2]
+    qualitative: true
+    prompt: >-
+      עצם בגובה $2\,\text{cm}$ עומד בכל פעם במרחק אחר לפני עדשה מפזרת שבה $f = -10\,\text{cm}$. סדרו את המצבים לפי גובה הדמות, מהגדול לקטן.
+    items:
+      - { id: u30, label: '$u = 30\,\text{cm}$' }
+      - { id: u5, label: '$u = 5\,\text{cm}$' }
+      - { id: u100, label: '$u = 100\,\text{cm}$' }
+      - { id: u10, label: '$u = 10\,\text{cm}$' }
+    order: [u5, u10, u30, u100]
+    correctFeedback: 'נכון. $m = \frac{|f|}{u+|f|}$: $0.67$, $0.5$, $0.25$ ו־$0.09$. ככל שהעצם קרוב יותר, הדמות גדולה יותר, אבל תמיד קטנה מהעצם.'
+    wrongFeedback: 'בעדשה מפזרת אין קפיצות ליד $F$: ההגדלה $m = \frac{|f|}{u+|f|}$ יורדת ברציפות כשהעצם מתרחק.'
+
+  # ------------------------------------------------- OBJ-4.4-3: the lens equation with f < 0
+  - id: Q-4.4-image-distance
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    prompt: >-
+      עצם עומד $30\,\text{cm}$ לפני עדשה מפזרת שרוחק המוקד שלה $20\,\text{cm}$. מהו $v$, מרחק הדמות (עם הסימן)?
+    answer: -12
+    unit: cm
+    correctFeedback: 'נכון: $v = \frac{uf}{u-f} = \frac{30\cdot(-20)}{30+20} = -12\,\text{cm}$. הדמות $12\,\text{cm}$ לפני העדשה.'
+    wrongFeedback: 'הציבו $f = -20\,\text{cm}$ במשוואה $\frac{1}{u}+\frac{1}{v}=\frac{1}{f}$, ובדקו ש־$|v| < |f|$.'
+    commonWrong:
+      - value: 60
+        feedback: 'הצבתם $f = +20\,\text{cm}$, וזו עדשה מרכזת. לעדשה מפזרת $f < 0$.'
+        misconception: MC-diverging-forgot-negative-f
+      - value: 12
+        feedback: 'הגודל נכון, אבל הדמות מדומה, בצד של העצם, ולכן $v$ שלילי.'
+        misconception: MC-diverging-virtual-v-positive
+    hints:
+      - 'איזה סימן יש ל־$f$ של עדשה מפזרת?'
+
+  - id: Q-4.4-image-height
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: mid
+    prompt: >-
+      עצם בגובה $6\,\text{cm}$ עומד $24\,\text{cm}$ לפני עדשה מפזרת שבה $f = -12\,\text{cm}$. מה גובה הדמות?
+    answer: 2
+    unit: cm
+    correctFeedback: 'נכון: $v = \frac{24\cdot(-12)}{36} = -8\,\text{cm}$, $m = -\frac{v}{u} = \frac{1}{3}$, ולכן $h'' = 2\,\text{cm}$, דמות ישרה.'
+    wrongFeedback: 'מצאו קודם את $v$ ממשוואת העדשה עם $f = -12\,\text{cm}$, ואחר כך $m = -v/u$ ו־$h'' = m\,h$.'
+    commonWrong:
+      - value: 6
+        feedback: 'הצבתם $f = +12\,\text{cm}$: אז $u = 2f$ ו־$m = -1$. אבל העדשה מפזרת, והדמות שלה תמיד קטנה מהעצם.'
+        misconception: MC-diverging-forgot-negative-f
+      - value: -6
+        feedback: 'זו הדמות ההפוכה של עדשה מרכזת ב־$2f$. לעדשה מפזרת $f < 0$, והדמות ישרה ומוקטנת.'
+        misconception: MC-diverging-forgot-negative-f
+    hints:
+      - 'התשובה חייבת לצאת חיובית (דמות ישרה) וקטנה מ־$6\,\text{cm}$.'
+
+  - id: Q-4.4-focal-from-image
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: bagrut
+    prompt: >-
+      עצם עומד $40\,\text{cm}$ לפני עדשה. מביטים דרך העדשה ורואים דמות ישרה ומוקטנת, $10\,\text{cm}$ לפני העדשה. מהו רוחק המוקד $f$ של העדשה (עם הסימן)?
+    answer: -13.33
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון: הדמות מדומה, ולכן $v = -10\,\text{cm}$, ו־$f = \frac{uv}{u+v} = \frac{40\cdot(-10)}{30} = -13.3\,\text{cm}$: עדשה מפזרת.'
+    wrongFeedback: 'דמות ישרה של עצם ממשי היא דמות מדומה, ולכן $v < 0$. הציבו ב־$f = \frac{uv}{u+v}$.'
+    commonWrong:
+      - value: 8
+        feedback: 'הצבתם $v = +10\,\text{cm}$. אבל הדמות בצד של העצם, ולכן $v = -10\,\text{cm}$.'
+        misconception: MC-diverging-virtual-v-positive
+      - value: 13.33
+        feedback: 'הגודל נכון, אבל דמות מדומה ומוקטנת מתקבלת רק מעדשה מפזרת, ולכן $f$ שלילי.'
+        misconception: MC-diverging-forgot-negative-f
+    hints:
+      - 'באיזה צד של העדשה נמצאת הדמות, ומה הסימן של $v$?'
+
+  - id: Q-4.4-glasses
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: mid
+    prompt: >-
+      הנקודה הרחוקה של עין קצרת ראייה נמצאת $80\,\text{cm}$ ממנה. מה צריך להיות המספר במרשם המשקפיים (המשקפיים צמודים לעין), ביחידות דיופטר?
+    answer: -1.25
+    unit: D
+    tolerance: 0.01
+    correctFeedback: 'נכון: עצם רחוק צריך דמות בנקודה הרחוקה, ולכן $f = -80\,\text{cm} = -0.8\,\text{m}$, ו־$1/f = -1.25$ דיופטר.'
+    wrongFeedback: 'עדשה מפזרת יוצרת לעצם רחוק דמות ב־$F$. מכאן $f$, עם הסימן, ואת $1/f$ מחשבים כש־$f$ במטרים.'
+    commonWrong:
+      - value: 1.25
+        feedback: 'הגודל נכון, אבל משקפיים לקוצר ראייה הם עדשה מפזרת, ולכן המספר שלילי.'
+        misconception: MC-diverging-forgot-negative-f
+      - value: -0.0125
+        feedback: 'חישבתם $1/f$ עם $f$ בסנטימטרים. דיופטר הוא $1/f$ כש־$f$ במטרים.'
+
+  - id: Q-4.4-beam-spread
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: bagrut
+    prompt: >-
+      אלומת לייזר מקבילה ברוחב $4\,\text{mm}$ עוברת דרך עדשה מפזרת. על מסך $50\,\text{cm}$ אחרי העדשה רוחב הכתם $24\,\text{mm}$. מהו רוחק המוקד $f$ של העדשה, בס"מ (עם הסימן)?
+    answer: -10
+    unit: cm
+    correctFeedback: 'נכון: הקרניים יוצאות כאילו מ־$F$, ולכן $\frac{D}{D_0} = \frac{|f|+d}{|f|}$, ו־$|f| = \frac{D_0\,d}{D-D_0} = \frac{0.4\cdot50}{2} = 10\,\text{cm}$. העדשה מפזרת: $f = -10\,\text{cm}$.'
+    wrongFeedback: 'שרטטו את הקרן הקיצונית וההמשך שלה לאחור אל $F$. השתמשו במשולשים הדומים שקודקודם ב־$F$.'
+    commonWrong:
+      - value: 10
+        feedback: 'החישוב של $|f|$ נכון, אבל העדשה מפזרת, ולכן $f$ שלילי.'
+        misconception: MC-diverging-forgot-negative-f
+      - value: -8.33
+        feedback: 'השתמשתם ב־$\frac{D}{D_0} = \frac{d}{|f|}$, כאילו הקרניים יוצאות מהעדשה. הן יוצאות כאילו מ־$F$, ולכן המרחק אל המסך הוא $|f| + d$.'
+    hints:
+      - 'פי כמה התרחבה האלומה? איזה מרחק יחסי מתאים להתרחבות הזאת?'
+
+  - id: Q-4.4-check-answer
+    type: mc
+    objectives: [OBJ-4.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תלמיד פתר שאלה על עדשה מפזרת שבה $f = -10\,\text{cm}$, וקיבל ש"הדמות נמצאת $25\,\text{cm}$ לפני העדשה, ישרה ומוקטנת". מה אפשר לומר על התשובה בלי לפתור את השאלה?
+    choices:
+      - text: היא שגויה, כי הדמות של עדשה מפזרת תמיד קרובה לעדשה יותר מ־$10\,\text{cm}$.
+        correct: true
+        feedback: 'נכון. תמיד $|v| < |f|$. כנראה הייתה טעות סימן באחד הנתונים.'
+      - text: היא נכונה אם העצם רחוק מספיק.
+        feedback: 'גם עצם רחוק מאוד נותן דמות שמתקרבת ל־$F$, $10\,\text{cm}$ מהעדשה, ולא עוברת אותו.'
+        misconception: MC-diverging-image-beyond-focus
+      - text: היא שגויה, כי דמות של עדשה מפזרת נמצאת תמיד אחרי העדשה.
+        feedback: 'הדמות של עדשה מפזרת מדומה, ונמצאת **לפני** העדשה, בצד של העצם. החלק הזה בתשובה נכון.'
+        misconception: MC-diverging-image-behind-lens
+      - text: אי אפשר לדעת בלי מרחק העצם.
+        feedback: 'אפשר: לכל עצם ממשי $|v| < |f|$. זו בדיקה שלא דורשת שום חישוב.'

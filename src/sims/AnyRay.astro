@@ -1,0 +1,7 @@
+---
+/** Lesson-4.5 figure: <Spread figure={AnyRay} figureProps={{…}}>. */
+import AnyRay, { type AnyRayProps } from './AnyRay';
+type Props = AnyRayProps;
+---
+
+<AnyRay client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-4.5 figure: <Spread figure={ViewingZone} figureProps={{…}}>. */
+import ViewingZone, { type ViewingZoneProps } from './ViewingZone';
+type Props = ViewingZoneProps;
+---
+
+<ViewingZone client:visible {...Astro.props} />

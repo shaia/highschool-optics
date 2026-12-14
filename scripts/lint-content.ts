@@ -145,7 +145,7 @@ const summaries = (statSync(summaryDir, { throwIfNoEntry: false }) ? readdirSync
   .map((f) => ({ file: `src/content/summaries/${f}`, chapter: Number(f.match(/\d+/)![0]), body: readFileSync(join(summaryDir, f), 'utf8') }));
 
 const misconceptions = yamlDir<{ id: string; remedy: { lesson: string; anchor?: string } }>('misconceptions');
-const glossary = yamlDir<{ id: string; term: string; reject?: string[] }>('glossary');
+const glossary = yamlDir<{ id: string; term: string; symbol?: string; reject?: string[] }>('glossary');
 const videos = yamlDir<{ id: string }>('videos');
 for (const [name, list] of [['misconceptions', misconceptions], ['glossary', glossary], ['videos', videos]] as const) {
   const seen = new Map<string, string>();
@@ -413,6 +413,20 @@ for (const ch of chaptersWithLessons) {
   }
 }
 
+/* ------------------------------------------------------------- formulas */
+
+// <Formula tex="…"> renders at build time with KaTeX in strict mode; Hebrew inside \text{} is rejected there
+// and only surfaced as a page error, so render each one here too (lesson 4.4 shipped one).
+for (const doc of [...lessons.map((l) => ({ where: l.file, body: l.body })), ...summaries.map((s) => ({ where: s.file, body: s.body }))]) {
+  for (const m of doc.body.matchAll(/<Formula\b[^>]*?\btex="([^"]*)"/g)) {
+    try {
+      tex(`$$${m[1]}$$`, 'Formula');
+    } catch (e) {
+      fail(doc.where, (e as Error).message);
+    }
+  }
+}
+
 /* ------------------------------------------------------------- glossary */
 
 const texts = [
@@ -425,6 +439,14 @@ const texts = [
 const rejectPattern = (bad: string) =>
   new RegExp(bad.trim().split(/\s+/).map((w) => `ה?${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).join('\\s+'));
 for (const g of glossary) {
+  // the glossary page renders the symbol as inline TeX in strict mode: a Unicode prime (F′) is rejected there
+  if (g.symbol) {
+    try {
+      tex(`$${g.symbol}$`, `glossary ${g.id}.symbol`);
+    } catch (e) {
+      fail(`glossary ${g.id}`, (e as Error).message);
+    }
+  }
   for (const bad of g.reject ?? []) {
     const re = rejectPattern(bad);
     for (const t of texts) if (re.test(t.text)) fail(t.where, `"${bad}": the course spells this "${g.term}"`);

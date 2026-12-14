@@ -1,0 +1,7 @@
+---
+/** Lesson-4.1 figure: <Spread figure={LensFocusBench} figureProps={{…}}>. */
+import LensFocusBench, { type LensFocusBenchProps } from './LensFocusBench';
+type Props = LensFocusBenchProps;
+---
+
+<LensFocusBench client:visible {...Astro.props} />

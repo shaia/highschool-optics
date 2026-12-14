@@ -1,0 +1,9 @@
+# Terms owned by lesson 4.4 (diverging lens). The lens words, F/F′, the special rays and the lens
+# equation belong to lessons 4.1–4.3; דמות מדומה to 3.3.
+
+- id: virtual-focus
+  term: מוקד מדומה
+  en: virtual focus
+  definition: המוקד של עדשה מפזרת, בצד שממנו מגיע האור. קרניים שפוגעות בעדשה במקביל לציר יוצאות ממנה כאילו הן באות מהנקודה הזאת. הקרניים עצמן לא עוברות בה, רק ההמשכים שלהן לאחור.
+  reject: [מוקד וירטואלי]
+  lesson: '4.4'

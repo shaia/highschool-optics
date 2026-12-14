@@ -1,0 +1,43 @@
+# Terms owned by lesson 4.3 (lens equation and magnification). One spelling per concept, course-wide;
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+# The lens words, F/F′ and the special rays belong to lessons 4.1–4.2; דמות מדומה to 3.3.
+
+- id: lens-equation
+  term: משוואת העדשה
+  en: thin lens equation
+  definition: הקשר 1/u + 1/v = 1/f בין מרחק העצם u, מרחק הדמות v ורוחק המוקד f של עדשה דקה. כשידועים שניים מהשלושה, היא נותנת את השלישי. מציבים בה כל מרחק עם הסימן שלו, לפי מוסכמת הסימנים.
+  reject: [נוסחת העדשות, משוואת העדשות]
+  lesson: '4.3'
+
+- id: object-distance
+  term: מרחק העצם
+  en: object distance
+  symbol: u
+  unit: m
+  definition: המרחק מהעצם עד העדשה, לאורך הציר האופטי. לעצם ממשי, שעומד בצד שממנו מגיע האור, u חיובי.
+  reject: [מרחק האובייקט]
+  lesson: '4.3'
+
+- id: image-distance
+  term: מרחק הדמות
+  en: image distance
+  symbol: v
+  unit: m
+  definition: המרחק מהעדשה עד הדמות, לאורך הציר האופטי, עם סימן. v חיובי לדמות ממשית, מאחורי העדשה, ושלילי לדמות מדומה, באותו צד של העצם.
+  reject: [מרחק התמונה]
+  lesson: '4.3'
+
+- id: magnification
+  term: הגדלה קווית
+  en: linear magnification
+  symbol: m
+  definition: היחס בין גובה הדמות לגובה העצם, m = h′/h = −v/u. הסימן אומר את הכיוון (m < 0 דמות הפוכה, m > 0 ישרה), והגודל |m| אומר פי כמה הדמות גדולה או קטנה מהעצם. אין לה יחידות.
+  reject: [הגדלה ליניארית, הגדלה לינארית]
+  lesson: '4.3'
+
+- id: sign-convention
+  term: מוסכמת הסימנים
+  en: sign convention
+  definition: 'הכלל שקובע איזה סימן מקבל כל מרחק במשוואת העדשה. בקורס הזה: "ממשי חיובי". u > 0 לעצם ממשי, v > 0 לדמות ממשית ו־v < 0 לדמות מדומה, f > 0 לעדשה מרכזת ו־f < 0 לעדשה מפזרת.'
+  reject: [כלל הסימנים]
+  lesson: '4.3'

@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 4.1. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date; length read from the watch page (570 s).
+
+- id: gpb-spherical-lenses
+  youtubeId: IpvBiwuDVRA
+  title: 'What Are Spherical Lenses? | Physics in Motion'
+  channel: GPB Education
+  lang: en
+  captions: []
+  minutes: 9.5
+  why: עדשה מרכזת ועדשה מפזרת, הציר האופטי והמוקד, ובסוף מבוא לבניית דמויות (לפי תיאור הסרטון של GPB Education).
+  verified: '2026-12-14'

@@ -1,0 +1,7 @@
+---
+/** Lesson-4.4 figure: <Spread figure={DivergingLens} figureProps={{…}}>. */
+import DivergingLens, { type DivergingLensProps } from './DivergingLens';
+type Props = DivergingLensProps;
+---
+
+<DivergingLens client:visible {...Astro.props} />
