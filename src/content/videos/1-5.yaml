@@ -1,0 +1,22 @@
+# Curated YouTube clips for lesson 1.5. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
+
+- id: crashcourse-moon-phases
+  youtubeId: AQ5vty8f9Xc
+  title: 'Moon Phases: Crash Course Astronomy #4'
+  channel: CrashCourse
+  lang: en
+  captions: []
+  minutes: 9.75
+  why: פיל פלייט מסביר למה לירח יש מופעים ומאיפה באים השמות שלהם, עם מודל של שמש, ארץ וירח (לפי תיאור הסרטון).
+  verified: '2026-12-15'
+
+- id: crashcourse-eclipses
+  youtubeId: PRgua7xceDA
+  title: 'Eclipses: Crash Course Astronomy #5'
+  channel: CrashCourse
+  lang: en
+  captions: []
+  minutes: 10.5
+  why: פרק ההמשך באותה סדרה על ליקויי חמה וליקויי ירח, הצל המלא והצל החלקי, ולמה אין ליקוי בכל חודש (לפי תיאור הסרטון).
+  verified: '2026-12-15'

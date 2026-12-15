@@ -1,41 +1,37 @@
 # Chapter 4 Bagrut-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each, as in the
-# optics questions of the 5-unit paper. Parts are auto-graded (mc, numeric) or `open`: the student writes a
-# solution, reveals the model one in Bagrut format (formula → manipulation → substitution with units →
-# result) and ticks the rubric.
+# optics questions of the 5-unit paper. Parts are auto-graded (mc, numeric, twotier) or `open`: the student
+# writes a solution, reveals the model one in Bagrut format (formula → manipulation → substitution with
+# units → result) and ticks the rubric.
 #
-# Sign convention of the chapter: real is positive, 1/u + 1/v = 1/f, m = −v/u.
-# Every number was computed with src/physics/lens.ts (imageOf, lensPositionsForScreen,
-# focalFromReciprocals, fitLine, imageDistance, traceThinLens, focalPlanePoint, lensmaker), not by hand.
+# Every number was computed with src/physics/refraction.ts (snell, criticalAngle, apparentDepth,
+# snellWindowRadius, prism, speedIn, fibreMaxAxisAngle, fibreAcceptance), not by hand.
 # YAML note: never use "…" for TeX.
 
 chapter: 4
 questions:
-  # ------------------------------------------------------------ 1: a candle on an optical bench
+  # ------------------------------------------------------------ 1: a laser and a pool
   - id: Q-4-bagrut-1
     type: bagrut
-    title: נר על ספסל אופטי
+    title: לייזר מעל בריכה
     prompt: >-
-      על ספסל אופטי מונחים נר שגובה להבתו $h = 3\,\text{cm}$, עדשה מרכזת שרוחק המוקד שלה $f = 20\,\text{cm}$, ומסך.
-      הנר נמצא במרחק $u = 30\,\text{cm}$ מהעדשה. מזיזים את המסך עד שמתקבלת עליו דמות חדה של הלהבה.
-    diagramAlt: ספסל אופטי. משמאל נר זקוף, באמצע עדשה מרכזת, ומימין מסך. המרחק בין הנר לעדשה 30 סנטימטר. על הציר מסומנים המוקדים F ו־F′ במרחק 20 סנטימטר משני צידי העדשה.
+      בריכה קטנה מלאה מים ($n = 1.33$) לעומק $h = 40\,\text{cm}$. קרן לייזר מגיעה מהאוויר ($n = 1$) אל פני המים בנקודה O, בזווית פגיעה של $50^\circ$.
+      הקרקעית אופקית. השתמשו ב־$c = 3\cdot10^{8}\,\text{m/s}$.
+    diagramAlt: חתך של בריכה. קרן לייזר מגיעה משמאל למעלה אל נקודה O בפני המים, בזווית 50 מעלות לאנך המקווקו, וממשיכה בתוך המים אל הקרקעית. עומק המים 40 סנטימטר.
     diagram: |
-      <svg viewBox="0 0 440 230" width="440" height="230" font-size="14" aria-hidden="true">
-        <line x1="10" y1="120" x2="430" y2="120" stroke="currentColor" stroke-width="1" stroke-dasharray="14 4 2 4" opacity="0.6"/>
-        <line x1="70" y1="120" x2="70" y2="78" stroke="currentColor" stroke-width="3"/>
-        <polygon points="70,68 63,82 77,82" fill="currentColor"/>
-        <line x1="190" y1="40" x2="190" y2="190" stroke="currentColor" stroke-width="2"/>
-        <polyline points="181,49 190,40 199,49" fill="none" stroke="currentColor" stroke-width="2"/>
-        <polyline points="181,181 190,190 199,181" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="110" cy="120" r="3.5" fill="currentColor"/>
-        <text x="104" y="142" fill="currentColor" font-weight="700">F</text>
-        <circle cx="270" cy="120" r="3.5" fill="currentColor"/>
-        <text x="262" y="142" fill="currentColor" font-weight="700">F′</text>
-        <rect x="380" y="50" width="8" height="140" fill="currentColor" opacity="0.35"/>
-        <text x="368" y="40" fill="currentColor">מסך</text>
-        <line x1="70" y1="205" x2="190" y2="205" stroke="currentColor"/>
-        <line x1="70" y1="199" x2="70" y2="211" stroke="currentColor"/>
-        <line x1="190" y1="199" x2="190" y2="211" stroke="currentColor"/>
-        <text x="110" y="225" fill="currentColor">30 cm</text>
+      <svg viewBox="0 0 420 220" width="420" height="220" font-size="14" aria-hidden="true">
+        <rect x="20" y="90" width="380" height="110" fill="var(--water)" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="210" y1="20" x2="210" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+        <line x1="115" y1="10" x2="210" y2="90" stroke="var(--ray)" stroke-width="3.5"/>
+        <polygon points="196,72 207,87 190,82" fill="var(--ray)"/>
+        <line x1="210" y1="90" x2="287" y2="200" stroke="var(--ray-trans)" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <circle cx="210" cy="90" r="4.5" fill="currentColor"/>
+        <text x="218" y="84" fill="currentColor" font-weight="700">O</text>
+        <path d="M 210 50 A 40 40 0 0 0 179 64" fill="none" stroke="currentColor"/>
+        <text x="172" y="46" fill="currentColor">50°</text>
+        <line x1="380" y1="90" x2="380" y2="200" stroke="currentColor"/>
+        <text x="352" y="150" fill="currentColor">40 cm</text>
+        <text x="30" y="80" fill="currentColor">אוויר</text>
+        <text x="30" y="115" fill="currentColor">מים</text>
       </svg>
     parts:
       - label: א
@@ -43,316 +39,291 @@ questions:
         points: 4
         level: basic
         qualitative: true
+        objectives: [OBJ-4.1-2]
+        prompt: מה קורה לכיוון הקרן כשהיא עוברת לתוך המים?
+        choices:
+          - text: היא מתקרבת לאנך.
+            correct: true
+            feedback: נכון. המים צפופים מהאוויר מבחינה אופטית, $1.33 > 1$.
+          - text: היא מתרחקת מהאנך.
+            feedback: הקרן מתרחקת מהאנך כשהיא עוברת לתווך שמקדם השבירה שלו **קטן** יותר. כאן הוא גדול יותר.
+          - text: היא מתכופפת כלפי מטה, ולכן הזווית שלה מהאנך גדלה.
+            feedback: הכיוון "למטה" לא קובע. משווים את מקדמי השבירה.
+            misconception: MC-refraction-bends-down
+
+      - label: ב
+        type: numeric
+        points: 7
+        level: mid
         objectives: [OBJ-4.2-2]
-        prompt: מה תכונות הדמות שמתקבלת על המסך?
-        choices:
-          - text: ממשית, הפוכה ומוגדלת.
-            correct: true
-            feedback: נכון. הנר נמצא בין $F$ ל־$2F$, ולכן הדמות ממשית, הפוכה ומוגדלת.
-          - text: ממשית, הפוכה ומוקטנת.
-            feedback: דמות מוקטנת מתקבלת כשהעצם רחוק יותר מ־$2F$. כאן $u = 30\,\text{cm}$ קטן מ־$2f = 40\,\text{cm}$.
-          - text: מדומה, ישרה ומוגדלת.
-            feedback: דמות מדומה מתקבלת רק כשהעצם בין המוקד לעדשה. דמות מדומה גם לא נקלטת על מסך.
-          - text: ממשית, ישרה ומוגדלת.
-            feedback: דמות ממשית של עצם ממשי בעדשה אחת היא תמיד הפוכה. קרן המרכז עוברת מעל הציר לצד השני של הציר.
-
-      - label: ב
-        type: numeric
-        points: 6
-        level: mid
-        objectives: [OBJ-4.3-1]
-        prompt: באיזה מרחק מהעדשה נמצא המסך? תנו את התשובה בסנטימטרים.
-        answer: 60
-        unit: cm
-        correctFeedback: 'נכון: $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u} = \dfrac{1}{20} - \dfrac{1}{30} = \dfrac{1}{60}$, ולכן $v = 60\,\text{cm}$.'
-        wrongFeedback: 'משוואת העדשה: $\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{f}$. בודדו את $\dfrac{1}{v}$ ורק בסוף הפכו.'
-        commonWrong:
-          - value: 12
-            feedback: 'חיברתם $\dfrac{1}{20} + \dfrac{1}{30}$. צריך לחסר: $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u}$.'
-          - value: 10
-            feedback: 'חישבתם $u - f$. משוואת העדשה קושרת את ההפכיים של המרחקים, לא את המרחקים עצמם.'
-        hints:
-          - 'הציבו $u = 30\,\text{cm}$ ו־$f = 20\,\text{cm}$ במשוואת העדשה.'
-
-      - label: ג
-        type: numeric
-        points: 5
-        level: mid
-        objectives: [OBJ-4.3-2]
-        standalone: false
-        prompt: מה גובה הדמות של הלהבה על המסך? תנו את הגודל בסנטימטרים, בלי סימן.
-        answer: 6
-        unit: cm
-        correctFeedback: 'נכון: $m = -\dfrac{v}{u} = -\dfrac{60}{30} = -2$, ולכן $h'' = m h = -6\,\text{cm}$. גובה הדמות $6\,\text{cm}$, והסימן השלילי אומר שהיא הפוכה.'
-        wrongFeedback: 'ההגדלה הקווית היא $m = \dfrac{h''}{h} = -\dfrac{v}{u}$.'
-        commonWrong:
-          - value: 1.5
-            feedback: 'חישבתם $h\cdot\dfrac{u}{v}$. ההגדלה היא $v/u$ בגודלה, לא $u/v$: הדמות רחוקה יותר מהעדשה, ולכן גדולה יותר.'
-
-      - label: ד
-        type: open
-        points: 6
-        level: mid
-        qualitative: true
-        objectives: [OBJ-4.2-3]
-        prompt: >-
-          מכסים בקרטון אטום את החצי העליון של העדשה. תלמיד טוען: "עכשיו יופיע על המסך רק חצי מהלהבה".
-          האם הוא צודק? הסבירו בעזרת קרניים, ותארו מה כן ישתנה בדמות.
-        solution:
-          - kind: formula
-            text: 'כל נקודה בלהבה שולחת קרניים לכל עבר. הקרניים שעוברות בעדשה, דרך **כל** חלק שלה, נפגשות כולן בנקודת הדמות של אותה נקודה.'
-          - kind: manipulation
-            text: 'אחרי הכיסוי, מכל נקודה בלהבה עדיין עוברות קרניים דרך החצי התחתון של העדשה. הן נפגשות באותה נקודת דמות כמו קודם.'
-          - kind: result
-            text: 'התלמיד טועה. הדמות כולה נשארת באותו מקום ובאותו גודל. היא רק עמומה יותר, כי מגיע אליה בערך חצי מהאור.'
-        rubric:
-          - text: 'מכל נקודה בעצם יוצאות קרניים רבות, דרך כל חלקי העדשה'
-            weight: 2
-          - text: 'הקרניים שעוברות בחצי התחתון נפגשות באותה נקודת דמות'
-            weight: 2
-          - text: 'מסקנה: דמות שלמה, באותו מקום ובאותו גודל, אבל עמומה יותר'
-            weight: 2
-
-      - label: ה
-        type: numeric
-        points: 6
-        level: bagrut
-        objectives: [OBJ-4.3-1]
-        prompt: >-
-          מורידים את הקרטון. משאירים את הנר ואת המסך במקומם, ומזיזים רק את העדשה ביניהם. יש עוד מקום אחד של העדשה
-          שבו מתקבלת על המסך דמות חדה. באיזה מרחק מהנר הוא נמצא? תנו את התשובה בסנטימטרים.
-        answer: 60
-        unit: cm
-        correctFeedback: 'נכון: המרחק בין הנר למסך הוא $D = u + v = 90\,\text{cm}$. אם מחליפים בין $u$ ל־$v$ משוואת העדשה לא משתנה, ולכן גם $u = 60\,\text{cm}$, $v = 30\,\text{cm}$ נותנים דמות חדה.'
-        wrongFeedback: 'המרחק בין הנר למסך קבוע: $u + v = 90\,\text{cm}$. חפשו זוג אחר של $u$ ו־$v$ שמקיים גם את משוואת העדשה.'
-        commonWrong:
-          - value: 30
-            feedback: 'זה המקום הראשון של העדשה. חפשו את המקום השני.'
-          - value: 45
-            feedback: 'באמצע הדרך $u = v = 45\,\text{cm}$, ואז $\dfrac{1}{45} + \dfrac{1}{45} \ne \dfrac{1}{20}$. הדמות לא חדה שם.'
-        hints:
-          - 'משוואת העדשה סימטרית ב־$u$ וב־$v$. מה קורה אם מחליפים ביניהם?'
-
-      - label: ו
-        type: open
-        points: 6
-        level: bagrut
-        objectives: [OBJ-4.3-1, OBJ-4.5-2]
-        prompt: >-
-          מקרבים את הנר עד $u = 10\,\text{cm}$ מהעדשה. אף מקום של המסך כבר לא נותן דמות. חשבו איפה נמצאת הדמות ומה ההגדלה,
-          והסבירו מאיפה צריך להסתכל כדי לראות אותה.
-        solution:
-          - kind: formula
-            text: '$\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u}$, $m = -\dfrac{v}{u}$.'
-          - kind: substitution
-            text: '$\dfrac{1}{v} = \dfrac{1}{20} - \dfrac{1}{10} = -\dfrac{1}{20}$, ולכן $v = -20\,\text{cm}$. $m = -\dfrac{-20}{10} = +2$.'
-          - kind: manipulation
-            text: '$v < 0$: הדמות מדומה, באותו צד של הנר, $20\,\text{cm}$ מהעדשה. הקרניים יוצאות מהעדשה מתבדרות, ורק ההמשכים שלהן לאחור נפגשים. לכן שום מסך לא קולט אותה.'
-          - kind: result
-            text: 'הדמות מדומה, ישרה ומוגדלת פי 2, במרחק $20\,\text{cm}$ מהעדשה בצד של הנר. רואים אותה רק מעבר לעדשה, כשמסתכלים דרך העדשה אל הנר, מתוך האזור שבין הקווים שיוצאים מהדמות דרך שולי העדשה.'
-        rubric:
-          - text: '$v = -20\,\text{cm}$ ממשוואת העדשה'
-            weight: 2
-          - text: '$m = +2$: ישרה ומוגדלת'
-            weight: 1
-          - text: 'הסבר: דמות מדומה, הקרניים מתבדרות, אין מסך שקולט אותה'
-            weight: 1
-          - text: 'אזור הצפייה: מצד העדשה הרחוק מהנר, בתוך הקווים מהדמות דרך שולי העדשה'
-            weight: 2
-
-  # ------------------------------------------------------------ 2: finding f from a graph
-  - id: Q-4-bagrut-2
-    type: bagrut
-    title: רוחק מוקד מתוך גרף
-    prompt: >-
-      תלמידים מדדו על ספסל אופטי, בעדשה מרכזת אחת, את מרחק העצם $u$ ואת מרחק הדמות $v$ שבו הדמות על המסך חדה. אלה המדידות:
-      $$\begin{array}{c|cccccc} u\,(\text{cm}) & 15 & 18 & 20 & 25 & 30 & 40 \\ \hline v\,(\text{cm}) & 61 & 35.5 & 30.5 & 23 & 19.8 & 17.3 \end{array}$$
-    parts:
-      - label: א
-        type: open
-        points: 7
-        level: mid
-        qualitative: true
-        objectives: [OBJ-4.3-3]
-        prompt: >-
-          גרף של $v$ כפונקציה של $u$ אינו קו ישר. אילו גדלים כדאי להציג בצירים כדי לקבל קו ישר? רשמו מהו השיפוע הצפוי של הקו,
-          ומה החיתוך שלו עם כל אחד מהצירים.
-        solution:
-          - kind: formula
-            text: 'משוואת העדשה: $\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{f}$.'
-          - kind: manipulation
-            text: 'מבודדים: $\dfrac{1}{v} = -\dfrac{1}{u} + \dfrac{1}{f}$. זו משוואת קו ישר $y = ax + b$ עם $y = \dfrac{1}{v}$ ו־$x = \dfrac{1}{u}$.'
-          - kind: result
-            text: 'מציגים את $\dfrac{1}{v}$ כפונקציה של $\dfrac{1}{u}$. השיפוע הצפוי הוא $-1$. החיתוך עם ציר $\dfrac{1}{v}$ הוא $\dfrac{1}{f}$, וגם החיתוך עם ציר $\dfrac{1}{u}$ הוא $\dfrac{1}{f}$.'
-        rubric:
-          - text: 'בחירת הצירים: $\dfrac{1}{v}$ כפונקציה של $\dfrac{1}{u}$'
-            weight: 3
-          - text: 'השיפוע הצפוי $-1$, מתוך המשוואה המסודרת'
-            weight: 2
-          - text: 'שני החיתוכים שווים ל־$\dfrac{1}{f}$'
-            weight: 2
-
-      - label: ב
-        type: numeric
-        points: 6
-        level: mid
-        objectives: [OBJ-4.3-3]
-        standalone: false
-        prompt: מצאו את שיפוע הקו הישר שמתאים ביותר לנקודות בגרף שבחרתם. דייקו לשתי ספרות אחרי הנקודה.
-        answer: -1.00
-        unit: ''
-        tolerance: 0.05
-        correctFeedback: 'נכון: הקו המתאים ביותר יוצא בשיפוע $-1.00$, כמו שמשוואת העדשה צופה. הנקודות: $(0.0667,\ 0.0164)$, $(0.0556,\ 0.0282)$, $(0.05,\ 0.0328)$, $(0.04,\ 0.0435)$, $(0.0333,\ 0.0505)$, $(0.025,\ 0.0578)$, ביחידות $\text{cm}^{-1}$.'
-        wrongFeedback: 'חשבו לכל מדידה את $\dfrac{1}{u}$ ואת $\dfrac{1}{v}$, סמנו את הנקודות, והעבירו קו ישר קרוב לכולן. השיפוע הוא $\dfrac{\Delta(1/v)}{\Delta(1/u)}$ בין שתי נקודות רחוקות **על הקו**.'
-        commonWrong:
-          - value: 1
-            feedback: 'שימו לב לכיוון: כש־$\dfrac{1}{u}$ גדל, $\dfrac{1}{v}$ קטן. השיפוע שלילי.'
-
-      - label: ג
-        type: numeric
-        points: 7
-        level: bagrut
-        objectives: [OBJ-4.3-3]
-        standalone: false
-        prompt: מהו רוחק המוקד של העדשה, לפי הגרף? תנו את התשובה בסנטימטרים.
-        answer: 12.0
-        unit: cm
-        tolerance: 0.03
-        correctFeedback: 'נכון: הקו חותך את ציר $\dfrac{1}{v}$ ב־$0.0833\,\text{cm}^{-1}$, ולכן $f = \dfrac{1}{0.0833} = 12.0\,\text{cm}$. גם החיתוך עם ציר $\dfrac{1}{u}$ נותן $12.0\,\text{cm}$.'
-        wrongFeedback: 'החיתוך של הקו עם ציר $\dfrac{1}{v}$ (כש־$\dfrac{1}{u} = 0$) שווה ל־$\dfrac{1}{f}$. אל תשכחו להפוך.'
-        commonWrong:
-          - value: 0.0833
-            feedback: 'זה $\dfrac{1}{f}$, ביחידות $\text{cm}^{-1}$. הפכו כדי לקבל את $f$.'
-          - value: 24
-            feedback: 'זה $2f$. החיתוך עצמו הוא $\dfrac{1}{f}$, לא $\dfrac{1}{2f}$.'
-
-      - label: ד
-        type: numeric
-        points: 7
-        level: mid
-        objectives: [OBJ-4.3-1, OBJ-4.3-2]
-        standalone: false
-        prompt: מציבים את העצם במרחק $36\,\text{cm}$ מהעדשה. באיזה מרחק מהעדשה צריך להציב את המסך? תנו את התשובה בסנטימטרים.
-        answer: 18
-        unit: cm
-        correctFeedback: 'נכון: $\dfrac{1}{v} = \dfrac{1}{12} - \dfrac{1}{36} = \dfrac{2}{36}$, ולכן $v = 18\,\text{cm}$. ההגדלה $m = -\dfrac{18}{36} = -0.5$: הדמות הפוכה ובגודל חצי מהעצם.'
-        wrongFeedback: 'השתמשו ב־$f$ שמצאתם בסעיף ג ובמשוואת העדשה.'
-        commonWrong:
-          - value: 9
-            feedback: 'חיברתם את ההפכיים במקום לחסר: $\dfrac{1}{12} + \dfrac{1}{36} = \dfrac{1}{9}$.'
-
-      - label: ה
-        type: mc
-        points: 6
-        level: mid
-        qualitative: true
-        objectives: [OBJ-4.1-1]
-        prompt: טובלים את אותה עדשת זכוכית במים. מה קורה לרוחק המוקד שלה?
-        choices:
-          - text: הוא גדל. העדשה שוברת את האור פחות, ולכן היא מרכזת חלש יותר.
-            correct: true
-            feedback: נכון. ההפרש בין מקדם השבירה של הזכוכית לזה של המים קטן מההפרש בין הזכוכית לאוויר. בכל פאה הקרן משנה כיוון פחות.
-          - text: הוא קטן. המים מוסיפים שבירה, ולכן העדשה מרכזת חזק יותר.
-            feedback: השבירה בגבול תלויה ביחס בין מקדמי השבירה של שני התווכים. במים היחס קרוב יותר ל־1, והשבירה חלשה יותר.
-          - text: הוא לא משתנה. רוחק המוקד הוא תכונה של העדשה בלבד.
-            feedback: רוחק המוקד תלוי בצורת העדשה, במקדם השבירה שלה, וגם במקדם השבירה של התווך שסביבה.
-          - text: העדשה הופכת למפזרת.
-            feedback: זה יקרה רק אם התווך שסביב העדשה צפוף ממנה מבחינה אופטית. מים ($1.33$) פחות צפופים מזכוכית ($1.5$).
-
-  # ------------------------------------------------------------ 3: a diverging lens and an arbitrary ray
-  - id: Q-4-bagrut-3
-    type: bagrut
-    title: עדשה מפזרת וקרן כלשהי
-    prompt: >-
-      עצם בגובה $h = 6\,\text{cm}$ עומד זקוף על הציר האופטי, במרחק $u = 30\,\text{cm}$ מעדשה מפזרת שרוחק המוקד שלה $15\,\text{cm}$.
-      לפי מוסכמת הסימנים, $f = -15\,\text{cm}$.
-    parts:
-      - label: א
-        type: mc
-        points: 5
-        level: basic
-        qualitative: true
-        objectives: [OBJ-4.4-2]
-        prompt: מה תכונות הדמות?
-        choices:
-          - text: מדומה, ישרה ומוקטנת.
-            correct: true
-            feedback: נכון. עדשה מפזרת נותנת לעצם ממשי תמיד דמות מדומה, ישרה ומוקטנת, בין המוקד לעדשה.
-          - text: ממשית, הפוכה ובגודל העצם, כי העצם נמצא ב־$2F$.
-            feedback: הכלל "עצם ב־$2F$ נותן דמות בגודל העצם" נכון לעדשה מרכזת. בעדשה מפזרת הקרניים יוצאות מתבדרות ולא נפגשות.
-          - text: מדומה, ישרה ומוגדלת.
-            feedback: דמות מדומה ומוגדלת נותנת עדשה מרכזת, כשהעצם בתוך רוחק המוקד. בעדשה מפזרת הדמות תמיד קטנה מהעצם.
-
-      - label: ב
-        type: numeric
-        points: 6
-        level: mid
-        objectives: [OBJ-4.4-3]
-        prompt: מהו מרחק הדמות $v$, עם הסימן שלו? תנו את התשובה בסנטימטרים.
-        answer: -10
-        unit: cm
-        correctFeedback: 'נכון: $\dfrac{1}{v} = \dfrac{1}{-15} - \dfrac{1}{30} = -\dfrac{3}{30}$, ולכן $v = -10\,\text{cm}$. הסימן השלילי: דמות מדומה, בצד של העצם.'
-        wrongFeedback: 'הציבו $f = -15\,\text{cm}$, עם הסימן, במשוואת העדשה.'
-        commonWrong:
-          - value: 30
-            feedback: 'הצבתם $f = +15\,\text{cm}$. לעדשה מפזרת $f$ שלילי.'
-          - value: 10
-            feedback: 'הגודל נכון, אבל הדמות מדומה, ולכן $v$ שלילי.'
-
-      - label: ג
-        type: numeric
-        points: 5
-        level: mid
-        objectives: [OBJ-4.4-3, OBJ-4.3-2]
-        standalone: false
-        prompt: מה גובה הדמות? תנו את התשובה בסנטימטרים.
-        answer: 2
-        unit: cm
-        correctFeedback: 'נכון: $m = -\dfrac{v}{u} = -\dfrac{-10}{30} = +\dfrac{1}{3}$, ולכן $h'' = \dfrac{6}{3} = 2\,\text{cm}$, ישרה.'
-        wrongFeedback: '$h'' = m h$ עם $m = -\dfrac{v}{u}$.'
-        commonWrong:
-          - value: 18
-            feedback: 'חישבתם $h\cdot\dfrac{u}{|v|}$. ההגדלה היא $\dfrac{|v|}{u}$.'
-
-      - label: ד
-        type: numeric
-        points: 8
-        level: bagrut
-        objectives: [OBJ-4.5-1]
-        prompt: >-
-          קרן יוצאת מקצה העצם ופוגעת בעדשה בנקודה שנמצאת $3\,\text{cm}$ **מתחת** לציר. מה הזווית בין הקרן שיוצאת מהעדשה לבין הציר?
-          היעזרו בקרן עזר דרך מרכז העדשה ובמישור המוקד.
-        answer: 26.57
+        prompt: מהי זווית השבירה?
+        answer: 35.17
         unit: °
         tolerance: 0.01
-        correctFeedback: 'נכון: הקרן יורדת $9\,\text{cm}$ על פני $30\,\text{cm}$, שיפוע $0.3$. קרן עזר מקבילה לה דרך המרכז חוצה את מישור המוקד שבצד העצם ($15\,\text{cm}$ לפני העדשה) בגובה $0.3\cdot15 = 4.5\,\text{cm}$ מעל הציר. הקרן היוצאת נראית כאילו באה מהנקודה הזאת: היא יורדת $4.5 + 3 = 7.5\,\text{cm}$ על פני $15\,\text{cm}$, ולכן $\tan\alpha = 0.5$ ו־$\alpha = 26.6^\circ$.'
-        wrongFeedback: 'בעדשה מפזרת קרן שמקבילה לקרן העזר יוצאת כאילו באה מהנקודה שבה קרן העזר חוצה את מישור המוקד **שבצד העצם**.'
+        correctFeedback: 'נכון: $\sin\theta_2 = \dfrac{1\cdot\sin50^\circ}{1.33} = 0.576$, ולכן $\theta_2 = 35.2^\circ$.'
+        wrongFeedback: 'חוק השבירה: $n_1\sin\theta_1 = n_2\sin\theta_2$, עם זוויות מהאנך.'
         commonWrong:
-          - value: 16.7
-            feedback: 'זו הזווית של הקרן **לפני** העדשה, $\tan\alpha = 0.3$. העדשה מפזרת, ולכן הקרן יוצאת תלולה יותר.'
-          - value: 5.71
-            feedback: 'השתמשתם במישור המוקד שבצד השני של העדשה, כמו בעדשה מרכזת. בעדשה מפזרת הקרן היוצאת מתרחקת מהציר.'
+          - value: 37.59
+            feedback: 'חילקתם את הזווית עצמה ב־$1.33$. החוק קושר את **הסינוסים** של הזוויות, לא את הזוויות.'
+          - value: 50
+            feedback: 'זו זווית הפגיעה. בגבול בין אוויר למים הקרן משנה כיוון.'
+            misconception: MC-normal-incidence-bends
+        hints:
+          - 'הציבו בחוק השבירה ובודדו את $\sin\theta_2$.'
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-4.2-2]
+        standalone: false
+        prompt: באיזה מרחק אופקי מהנקודה שמתחת ל־O הקרן פוגעת בקרקעית? תנו את התשובה בסנטימטרים.
+        answer: 28.18
+        unit: cm
+        correctFeedback: 'נכון: $x = h\tan\theta_2 = 40\cdot\tan35.2^\circ = 28.2\,\text{cm}$.'
+        wrongFeedback: 'במשולש ישר־הזווית שבתוך המים, $h$ הוא הניצב הסמוך לזווית השבירה ו־$x$ הוא הניצב שמולה.'
+        commonWrong:
+          - value: 47.67
+            feedback: 'השתמשתם בזווית הפגיעה, $50^\circ$. בתוך המים הקרן נעה בזווית השבירה.'
+          - value: 23.04
+            feedback: 'חישבתם $h\sin\theta_2$. היחס בין הניצב שמול הזווית לניצב הסמוך לה הוא טנגנס.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-4.3-2]
+        prompt: מטבע מונח על הקרקעית. מתבוננים בו מלמעלה, כמעט בניצב לפני המים. באיזה עומק המטבע נראה? תנו את התשובה בסנטימטרים.
+        answer: 30.08
+        unit: cm
+        correctFeedback: 'נכון: במבט כמעט ניצב $h'' = h\cdot\dfrac{n_{\text{air}}}{n_{\text{water}}} = \dfrac{40}{1.33} = 30.1\,\text{cm}$.'
+        wrongFeedback: 'במבט כמעט ניצב העומק המדומה הוא העומק האמיתי כפול היחס $n_{\text{observer}}/n_{\text{object}}$.'
+        commonWrong:
+          - value: 53.2
+            feedback: 'כפלתם ב־$1.33$. המטבע נראה **קרוב** יותר לפני המים, לא רחוק יותר.'
 
       - label: ה
         type: open
-        points: 9
+        points: 10
         level: bagrut
-        qualitative: true
-        objectives: [OBJ-4.4-2, OBJ-4.5-3]
+        objectives: [OBJ-4.4-2, OBJ-4.4-4]
         prompt: >-
-          תלמידה רוצה לקרוא אותיות קטנות, ומציעה להשתמש בעדשה המפזרת הזאת כזכוכית מגדלת, אם רק תמצא את המרחק המתאים.
-          הסבירו למה זה לא יעבוד, ותארו איזו עדשה מתאימה ואיפה מניחים את הדף.
+          מוציאים את הלייזר, ומניחים על הקרקעית, בדיוק מתחת ל־O, נורה קטנה שמאירה לכל הכיוונים.
+          אור מהנורה יוצא מהמים רק דרך עיגול על פני המים שמרכזו ב־O. הסבירו למה, וחשבו את רדיוס העיגול.
         solution:
           - kind: formula
-            text: 'בעדשה מפזרת $f < 0$, ולכל $u > 0$: $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u} < 0$ וגם $|v| < u$. לכן $|m| = \dfrac{|v|}{u} < 1$.'
+            text: 'אור שיוצא ממים לאוויר מוחזר החזרה מלאה כשזווית הפגיעה גדולה מזווית הגבול: $\sin\theta_c = \dfrac{n_{\text{air}}}{n_{\text{water}}}$.'
+          - kind: substitution
+            text: '$\sin\theta_c = \dfrac{1}{1.33} = 0.752$, ולכן $\theta_c = 48.8^\circ$.'
           - kind: manipulation
-            text: 'הדמות בעדשה מפזרת תמיד מוקטנת, בכל מרחק. אין מרחק שבו היא תגדיל את האותיות.'
+            text: 'קרן מהנורה פוגעת בפני המים במרחק $r$ מ־O בזווית פגיעה $\theta$ שבה $\tan\theta = r/h$. היא יוצאת רק אם $\theta < \theta_c$, כלומר $r < h\tan\theta_c$.'
+          - kind: substitution
+            text: '$R = h\tan\theta_c = 40\cdot\tan48.8^\circ = 45.6\,\text{cm}$.'
           - kind: result
-            text: 'צריך עדשה מרכזת. מניחים את הדף בין העדשה למוקד שלה ($u < f$), ומסתכלים דרך העדשה מהצד השני. הדמות מדומה, ישרה ומוגדלת.'
+            text: 'האור יוצא רק דרך עיגול שרדיוסו $45.6\,\text{cm}$. מחוץ לו האור מוחזר כולו בחזרה למים.'
         rubric:
-          - text: 'הוכחה (בחישוב או בבנייה) שבעדשה מפזרת $|m| < 1$ לכל מרחק עצם'
-            weight: 4
-          - text: 'זכוכית מגדלת היא עדשה מרכזת'
-            weight: 2
-          - text: 'הדף בין העדשה למוקד, והעין מצידה השני של העדשה'
+          - text: 'הסבר: מחוץ לעיגול זווית הפגיעה גדולה מזווית הגבול, והאור מוחזר החזרה מלאה'
             weight: 3
+          - text: 'זווית הגבול $48.8^\circ$ מתוך $\sin\theta_c = 1/1.33$'
+            weight: 3
+          - text: 'הקשר הגאומטרי $R = h\tan\theta_c$'
+            weight: 2
+          - text: 'תוצאה $45.6\,\text{cm}$ עם יחידות'
+            weight: 2
+
+  # ------------------------------------------------------------ 2: white light through a prism
+  - id: Q-4-bagrut-2
+    type: bagrut
+    title: אור לבן במנסרה
+    prompt: >-
+      מנסרה משולשת שוות צלעות (זווית הראש $A = 60^\circ$) עשויה זכוכית. מקדם השבירה של הזכוכית לאור אדום הוא $1.51$, ולאור סגול $1.53$.
+      אלומה צרה של אור לבן פוגעת בפאה הראשונה של המנסרה בזווית פגיעה של $50^\circ$, ונעה בתוך המנסרה לעבר הבסיס. המנסרה נמצאת באוויר.
+    parts:
+      - label: א
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-4.5-1]
+        prompt: מהי זווית השבירה של האור האדום בפאה הראשונה?
+        answer: 30.49
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin r_1 = \dfrac{\sin50^\circ}{1.51} = 0.507$, ולכן $r_1 = 30.5^\circ$.'
+        wrongFeedback: 'חוק השבירה בפאה הראשונה, מאוויר לזכוכית: $\sin50^\circ = 1.51\sin r_1$.'
+        commonWrong:
+          - value: 33.11
+            feedback: 'חילקתם את הזווית ב־$1.51$. החוק קושר את הסינוסים.'
+
+      - label: ב
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-4.5-2]
+        standalone: false
+        prompt: מהי זווית הפגיעה של האור האדום בפאה השנייה, מבפנים?
+        answer: 29.51
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $r_2 = A - r_1 = 60^\circ - 30.5^\circ = 29.5^\circ$.'
+        wrongFeedback: 'שני האנכים והקרן שבתוך המנסרה יוצרים משולש. ממנו מתקבל $r_1 + r_2 = A$.'
+        commonWrong:
+          - value: 30.49
+            feedback: 'זווית הפגיעה בפאה השנייה איננה בהכרח שווה לזווית השבירה בראשונה. היא שווה ל־$A - r_1$.'
+
+      - label: ג
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-4.5-3]
+        standalone: false
+        prompt: מהי זווית ההסחה של האור האדום?
+        answer: 38.07
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin i_2 = 1.51\sin29.5^\circ = 0.744$, ולכן $i_2 = 48.1^\circ$, ו־$\delta = i_1 + i_2 - A = 50^\circ + 48.1^\circ - 60^\circ = 38.1^\circ$.'
+        wrongFeedback: 'מצאו קודם את זווית היציאה מהפאה השנייה, $\sin i_2 = n\sin r_2$, ואז $\delta = i_1 + i_2 - A$.'
+        commonWrong:
+          - value: 48.07
+            feedback: 'זו זווית היציאה מהפאה השנייה, לא זווית ההסחה.'
+          - value: 98.07
+            feedback: 'חיברתם את שתי הזוויות ושכחתם להחסיר את זווית הראש.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-4.6-2]
+        prompt: מהי הזווית בין הקרן האדומה לבין הקרן הסגולה שיוצאות מהמנסרה?
+        answer: 1.749
+        unit: °
+        tolerance: 0.03
+        correctFeedback: 'נכון: לאור הסגול $r_1 = 30.0^\circ$, $r_2 = 30.0^\circ$, $i_2 = 49.8^\circ$ ו־$\delta = 39.8^\circ$. ההפרש בין זוויות ההסחה הוא $1.75^\circ$.'
+        wrongFeedback: 'חזרו על החישוב של סעיפים א–ג עם $n = 1.53$. הזווית בין הקרניים היא ההפרש בין זוויות ההסחה.'
+        hints:
+          - 'שתי הקרניים יוצאות מאותה מנסרה, ולכן ההפרש בין זוויות ההסחה שלהן הוא הזווית ביניהן.'
+
+      - label: ה
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-4.5-4, OBJ-4.4-2]
+        prompt: >-
+          מקטינים בהדרגה את זווית הפגיעה בפאה הראשונה. מאיזו זווית פגיעה האור האדום כבר לא יוצא מהפאה השנייה? הסבירו מה קורה לו שם.
+        solution:
+          - kind: formula
+            text: 'האור לא יוצא מהפאה השנייה כשזווית הפגיעה בה, $r_2$, גדולה מזווית הגבול: $\sin\theta_c = 1/n$.'
+          - kind: substitution
+            text: '$\sin\theta_c = \dfrac{1}{1.51} = 0.662$, ולכן $\theta_c = 41.5^\circ$.'
+          - kind: manipulation
+            text: 'בגבול $r_2 = \theta_c$, ולכן $r_1 = A - \theta_c = 60^\circ - 41.5^\circ = 18.5^\circ$. זווית הפגיעה בפאה הראשונה: $\sin i_1 = n\sin r_1$.'
+          - kind: substitution
+            text: '$\sin i_1 = 1.51\sin18.5^\circ = 0.480$, ולכן $i_1 = 28.7^\circ$.'
+          - kind: result
+            text: 'בזווית פגיעה קטנה מ־$28.7^\circ$ האור האדום מוחזר החזרה מלאה בפאה השנייה ולא יוצא ממנה.'
+        rubric:
+          - text: 'זיהוי: האור לא יוצא כשבפאה השנייה $r_2 > \theta_c$ (החזרה מלאה)'
+            weight: 2
+          - text: 'זווית הגבול $41.5^\circ$'
+            weight: 2
+          - text: 'שימוש ב־$r_1 = A - r_2$ כדי לקבל $r_1 = 18.5^\circ$'
+            weight: 2
+          - text: 'תוצאה $28.7^\circ$, וקביעה שמתחתיה האור לא יוצא'
+            weight: 2
+
+  # ------------------------------------------------------------ 3: an optical fibre
+  - id: Q-4-bagrut-3
+    type: bagrut
+    title: סיב אופטי
+    prompt: >-
+      סיב אופטי ישר באורך $L = 2.0\,\text{km}$ בנוי מליבה שמקדם השבירה שלה $1.50$, ומעטפת שמקדם השבירה שלה $1.40$. קצה הסיב ניצב לציר שלו, והסיב נמצא באוויר.
+      השתמשו ב־$c = 3\cdot10^{8}\,\text{m/s}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-4.1-3]
+        prompt: מה מהירות האור בליבה?
+        answer: 2.0e8
+        unit: m/s
+        correctFeedback: 'נכון: $v = c/n = 3\cdot10^{8}/1.5 = 2\cdot10^{8}\,\text{m/s}$.'
+        wrongFeedback: 'מההגדרה $n = c/v$: $v = c/n$.'
+        commonWrong:
+          - value: 4.5e8
+            feedback: 'כפלתם במקדם השבירה. בחומר האור איטי מבריק.'
+            misconception: MC-higher-index-faster
+
+      - label: ב
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-4.4-2]
+        prompt: מהי זווית הגבול בגבול בין הליבה למעטפת?
+        answer: 68.96
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: $\sin\theta_c = \dfrac{1.40}{1.50} = 0.933$, ולכן $\theta_c = 69.0^\circ$.'
+        wrongFeedback: 'בגבול בין שני חומרים: $\sin\theta_c = n_2/n_1$, כאשר $n_1$ הוא מקדם השבירה של התווך שבו האור נמצא.'
+        commonWrong:
+          - value: 41.81
+            feedback: 'חישבתם את זווית הגבול בין הליבה לאוויר. האור בסיב פוגע במעטפת, לא באוויר.'
+
+      - label: ג
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-4.4-3]
+        standalone: false
+        prompt: מהי הזווית הגדולה ביותר בין קרן בליבה לבין ציר הסיב, שבה הקרן עדיין נשארת בסיב?
+        answer: 21.04
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: הקרן פוגעת בדופן בזווית $90^\circ - \alpha$ מהאנך. היא נשארת בסיב כש־$90^\circ - \alpha \ge \theta_c$, כלומר $\alpha \le 21.0^\circ$.'
+        wrongFeedback: 'האנך לדופן ניצב לציר הסיב. לכן הזווית מהאנך היא $90^\circ$ פחות הזווית מהציר.'
+        commonWrong:
+          - value: 68.96
+            feedback: 'זו זווית הגבול, הנמדדת מהאנך לדופן. השאלה שואלת על הזווית מהציר.'
+            misconception: MC-angle-from-surface
+
+      - label: ד
+        type: numeric
+        points: 7
+        level: bagrut
+        objectives: [OBJ-4.4-3, OBJ-4.2-2]
+        standalone: false
+        prompt: מהי זווית הפגיעה הגדולה ביותר באוויר, בקצה הסיב, שבה האור עדיין מונחה בסיב?
+        answer: 32.58
+        unit: °
+        tolerance: 0.01
+        correctFeedback: 'נכון: בקצה הסיב $\sin\theta_{\max} = 1.50\sin21.0^\circ = 0.539$, ולכן $\theta_{\max} = 32.6^\circ$.'
+        wrongFeedback: 'בקצה הסיב האור נשבר מהאוויר לליבה. הזווית בתוך הליבה היא זו שמצאתם בסעיף ג, והאנך לקצה הוא ציר הסיב.'
+        commonWrong:
+          - value: 13.85
+            feedback: 'השתמשתם בחוק השבירה בכיוון ההפוך. האור עובר מאוויר ($n = 1$) לליבה ($n = 1.5$), ובאוויר הזווית גדולה יותר.'
+
+      - label: ה
+        type: open
+        points: 8
+        level: bagrut
+        objectives: [OBJ-4.1-3, OBJ-4.4-3]
+        prompt: >-
+          שני פולסים קצרים נכנסים לסיב באותו רגע: אחד נע לאורך הציר, והשני בזווית של סעיף ג לציר, ומוחזר שוב ושוב מהמעטפת.
+          מצאו את ההפרש בין זמני ההגעה שלהם לקצה השני של הסיב, והסבירו למה הפרש כזה מגביל את קצב שליחת המידע בסיב.
+        solution:
+          - kind: formula
+            text: 'בליבה האור נע במהירות $v = c/n$. הפולס שעל הציר עובר $L$. הפולס המשופע עובר בכל קטע דרך ארוכה פי $1/\cos\alpha$, ולכן בסך הכול $L/\cos\alpha$.'
+          - kind: manipulation
+            text: '$\Delta t = \dfrac{L}{v}\left(\dfrac{1}{\cos\alpha} - 1\right)$.'
+          - kind: substitution
+            text: '$\dfrac{L}{v} = \dfrac{2000}{2\cdot10^{8}} = 1.0\cdot10^{-5}\,\text{s}$, ו־$\dfrac{1}{\cos21.0^\circ} = 1.071$, ולכן $\Delta t = 1.0\cdot10^{-5}\cdot0.071 = 7.1\cdot10^{-7}\,\text{s}$.'
+          - kind: result
+            text: 'הפולס המשופע מאחר ב־$7.1\cdot10^{-7}\,\text{s}$. פולס שנשלח מתפרש לאורך זמן כזה, ולכן אי אפשר לשלוח פולסים בהפרש קטן מזה בלי שיתערבבו.'
+        rubric:
+          - text: 'אורך הדרך המשופעת $L/\cos\alpha$ (או נימוק שקול)'
+            weight: 3
+          - text: 'מהירות $c/n$ בשני המסלולים, וביטוי להפרש הזמנים'
+            weight: 2
+          - text: 'תוצאה $7.1\cdot10^{-7}\,\text{s}$ עם יחידות'
+            weight: 2
+          - text: 'הסבר: פולסים שנשלחים מהר מדי חופפים בקצה הסיב'
+            weight: 1

@@ -1,12 +1,13 @@
-# Curated YouTube clips for lesson 4.1. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date; length read from the watch page (570 s).
+# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date. Never add an id that was not checked:
+# `npm run check:videos` re-checks them all.
 
-- id: gpb-spherical-lenses
-  youtubeId: IpvBiwuDVRA
-  title: 'What Are Spherical Lenses? | Physics in Motion'
-  channel: GPB Education
+- id: bbc-invisible-glass
+  youtubeId: OZxtwIc3ieM
+  title: 'How to make glass completely invisible | Live Experiments (Ep 33) | Head Squeeze'
+  channel: BBC Earth Science
   lang: en
   captions: []
-  minutes: 9.5
-  why: עדשה מרכזת ועדשה מפזרת, הציר האופטי והמוקד, ובסוף מבוא לבניית דמויות (לפי תיאור הסרטון של GPB Education).
+  minutes: 4
+  why: כלי זכוכית נעלם בתוך שמן שמקדם השבירה שלו שווה לשל הזכוכית (לפי כותרת הסרטון ותיאורו).
   verified: '2026-12-14'

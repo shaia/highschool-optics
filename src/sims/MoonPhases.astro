@@ -1,0 +1,7 @@
+---
+/** Lesson-1.5 figure: <Spread figure={MoonPhases} figureProps={{…}}>. */
+import MoonPhases, { type MoonPhasesProps } from './MoonPhases';
+type Props = MoonPhasesProps;
+---
+
+<MoonPhases client:visible {...Astro.props} />

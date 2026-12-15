@@ -1,5 +1,5 @@
 /**
- * Two mirrors and a turning mirror (lesson 2.5), built on mirror.ts.
+ * Two mirrors and a turning mirror (lesson 3.5), built on mirror.ts.
  *
  *  - `wedge` and `parallelPair` build the two standard pairs: mirrors meeting at a hinge at angle θ, and
  *    two mirrors facing each other a distance L apart. Mirror 0 is "mirror 1" in the text, mirror 1 is "mirror 2".

@@ -1,5 +1,5 @@
 /**
- * The lens-equation lab of lesson 4.3. Units are centimetres; the converging lens is at x = 0 and light
+ * The lens-equation lab of lesson 5.3. Units are centimetres; the converging lens is at x = 0 and light
  * travels left to right.
  *
  * Top: the bench. The student drags the object (or moves it with the arrow keys); the special rays,

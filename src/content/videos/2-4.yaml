@@ -1,13 +1,12 @@
-# Curated YouTube clips for lesson 2.4. The id was checked with scripts/check-videos.ts (YouTube oEmbed:
-# exists, embeddable; title and channel copied verbatim) and its length read from the watch page
-# (lengthSeconds 151) on the `verified` date.
+# Curated YouTube clip for lesson 2.4. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (124 s).
 
-- id: physicsclassroom-who-can-see-who
-  youtubeId: E5FwMPv--ho
-  title: 'Who Can See Who? Concept Builder Video'
-  channel: The Physics Classroom
+- id: smithsonian-bat-echolocation
+  youtubeId: qJOloliWvB8
+  title: "Here's What Bat Echolocation Sounds Like, Slowed Down"
+  channel: Smithsonian Channel
   lang: en
   captions: []
-  minutes: 2.5
-  why: מורה מ־The Physics Classroom מראה דרך של שני צעדים להחליט אילו תלמידים צופה רואה במראה מישורית (לפי תיאור הסרטון).
+  minutes: 2.1
+  why: קטע מהסדרה של דייוויד אטנבורו "Conquest of the Skies". לפי תיאור הסרטון, עטלפים משמיעים קולות גבוהים שחוזרים מגופים ומבעלי חיים קרובים, ובני אדם שומעים אותם רק כשמאטים אותם.
   verified: '2026-12-15'

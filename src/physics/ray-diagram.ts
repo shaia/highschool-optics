@@ -1,5 +1,5 @@
 /**
- * Ray diagrams of lesson 4.2, on top of the ideal thin lens of ./lens:
+ * Ray diagrams of lesson 5.2, on top of the ideal thin lens of ./lens:
  *
  *  - a fan of rays from one object point through the lens (not only the three special rays: every ray
  *    that passes the lens goes through the image point);

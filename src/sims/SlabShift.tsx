@@ -1,5 +1,5 @@
 /**
- * The parallel-sided slab (lesson 3.3): a laser beam crosses a slab of thickness t and index n in air.
+ * The parallel-sided slab (lesson 4.3): a laser beam crosses a slab of thickness t and index n in air.
  *
  * The beam bends toward the normal as it enters and away from it as it leaves; the two faces are parallel,
  * so the angle inside is the same at both faces and the beam leaves parallel to the incident beam, shifted

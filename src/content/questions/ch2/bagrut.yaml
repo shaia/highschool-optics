@@ -1,434 +1,446 @@
-# Chapter 2 Bagrut-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each, as in the
-# optics questions of the 5-unit paper. Parts are auto-graded (mc, numeric) or `open`: the student writes a
-# solution, reveals the model one in Bagrut format (formula → manipulation → substitution with units →
-# result) and ticks the rubric.
+# Chapter 2 exam-style questions (10th grade): a scenario with lettered parts (א, ב, ג…), 33 points each, in
+# the format of the Bagrut questions but at the level of the chapter: v = d/t, the echo 2d = vt, and v = fλ.
+# Parts are auto-graded (mc, numeric) or `open`: the student writes a solution, reveals the model one
+# (formula → manipulation → substitution with units → result) and ticks the rubric.
 #
-# Notation of the chapter: angle of incidence θ₁, angle of reflection θ₁′ (TeX \theta_1'), both from the normal.
-# Every number was computed with src/physics/mirror.ts (fullLengthMirror, widthSeen, seenOnLine,
-# seesInMirror, reflectDir, rotateMirror, rotationDeg, deviationDeg, traceMirrors, twoMirrorDeviationDeg,
-# imagesInTwoMirrors, parallelImageDistances), not by hand: .shots/bag2.ts.
+# Speeds of sound: SOUND in src/physics/wave-basics.ts (air 340 m/s, water 1500 m/s). Every number was computed
+# with src/physics/kinematics.ts (time, speed, echoDistance, distanceFromDelayApprox, distanceFromDelay) and
+# src/physics/wave-basics.ts (frequencyFromCount, period, wavelengthFromCount, waveSpeed, wavelength), not by
+# hand: .shots/bag12.ts.
 # YAML note: never use "…" for TeX.
 
 chapter: 2
 questions:
-  # ------------------------------------------------------------ 1: a full-length mirror
+  # ------------------------------------------------------------ 1: a storm over the sea
   - id: Q-2-bagrut-1
     type: bagrut
-    title: מראה בחדר ההלבשה
+    title: סערה מעל הים
     prompt: >-
-      תמר, שגובהה $H = 1.80\,\text{m}$ ועיניה בגובה $e = 1.68\,\text{m}$ מעל הרצפה, עומדת במרחק $d = 1.5\,\text{m}$
-      ממראה מישורית שתלויה אנכית על הקיר.
-    diagramAlt: מבט מהצד. משמאל קיר ועליו מראה אנכית. מימין תמר עומדת, במרחק 1.5 מטר מהקיר. גובהה 1.80 מטר ועיניה בגובה 1.68 מטר.
+      נועם עומד על החוף בזמן סערה. הוא רואה ברק מעל הים, ושומע את הרעם $4.5\,\text{s}$ אחר כך. מהירות הקול באוויר
+      $340\,\text{m/s}$, ובמים $1500\,\text{m/s}$. מהירות האור $3\cdot10^{8}\,\text{m/s}$.
+    diagramAlt: מבט מהצד. משמאל ענן וברק שפוגע בים. מימין חוף ועליו אדם. מתחת לפני המים, ליד החוף, צוללנית.
     diagram: |
-      <svg viewBox="0 0 440 240" width="440" height="240" font-size="14" aria-hidden="true">
-        <line x1="20" y1="210" x2="420" y2="210" stroke="currentColor" stroke-width="2"/>
-        <line x1="80" y1="20" x2="80" y2="210" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-        <line x1="80" y1="70" x2="80" y2="140" stroke="currentColor" stroke-width="4"/>
-        <g stroke="currentColor" stroke-width="1" opacity="0.6">
-          <line x1="80" y1="76" x2="72" y2="84"/><line x1="80" y1="90" x2="72" y2="98"/><line x1="80" y1="104" x2="72" y2="112"/><line x1="80" y1="118" x2="72" y2="126"/><line x1="80" y1="132" x2="72" y2="140"/>
-        </g>
-        <text x="90" y="64" fill="currentColor">מראה</text>
-        <circle cx="300" cy="44" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <line x1="300" y1="56" x2="300" y2="150" stroke="currentColor" stroke-width="2"/>
-        <line x1="300" y1="80" x2="280" y2="120" stroke="currentColor" stroke-width="2"/>
-        <line x1="300" y1="80" x2="320" y2="120" stroke="currentColor" stroke-width="2"/>
-        <line x1="300" y1="150" x2="285" y2="210" stroke="currentColor" stroke-width="2"/>
-        <line x1="300" y1="150" x2="315" y2="210" stroke="currentColor" stroke-width="2"/>
-        <circle cx="295" cy="42" r="2.5" fill="currentColor"/>
-        <line x1="360" y1="32" x2="360" y2="210" stroke="currentColor" stroke-dasharray="4 3"/>
-        <text x="366" y="125" fill="currentColor">1.80 m</text>
-        <line x1="80" y1="225" x2="300" y2="225" stroke="currentColor"/>
-        <line x1="80" y1="219" x2="80" y2="231" stroke="currentColor"/>
-        <line x1="300" y1="219" x2="300" y2="231" stroke="currentColor"/>
-        <text x="170" y="238" fill="currentColor">1.5 m</text>
+      <svg viewBox="0 0 440 220" width="440" height="220" font-size="14" aria-hidden="true">
+        <ellipse cx="80" cy="40" rx="60" ry="22" fill="currentColor" opacity="0.35"/>
+        <polyline points="80,60 68,95 86,95 72,140" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="10" y1="140" x2="340" y2="140" stroke="currentColor" stroke-width="1.5"/>
+        <text x="150" y="160" fill="currentColor">ים</text>
+        <polygon points="340,140 430,120 430,220 340,220" fill="currentColor" opacity="0.15"/>
+        <circle cx="390" cy="72" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="390" y1="80" x2="390" y2="108" stroke="currentColor" stroke-width="2"/>
+        <line x1="390" y1="108" x2="382" y2="126" stroke="currentColor" stroke-width="2"/>
+        <line x1="390" y1="108" x2="398" y2="126" stroke="currentColor" stroke-width="2"/>
+        <text x="404" y="70" fill="currentColor">נועם</text>
+        <ellipse cx="300" cy="170" rx="16" ry="6" fill="currentColor" opacity="0.7"/>
+        <text x="262" y="196" fill="currentColor">צוללנית</text>
       </svg>
     parts:
       - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-2.3-3]
+        prompt: באיזה מרחק מנועם היה הברק? תנו את התשובה במטרים.
+        answer: 1530
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון: $d = v\,t = 340 \cdot 4.5 = 1530\,\text{m}$, כקילומטר וחצי.'
+        wrongFeedback: 'האור הגיע כמעט מיד, ולכן $4.5\,\text{s}$ הם הזמן שלקח לקול. השתמשו ב־$d = v\,t$.'
+        commonWrong:
+          - value: 75.6
+            feedback: 'חילקתם את המהירות בזמן. מרחק הוא מהירות **כפול** זמן.'
+          - value: 6750
+            feedback: 'השתמשתם במהירות הקול במים. הרעם הגיע לנועם דרך האוויר.'
+        hints:
+          - 'כמה זמן לקח לאור להגיע? וכמה לקול?'
+
+      - label: ב
         type: mc
         points: 4
         level: basic
         qualitative: true
-        objectives: [OBJ-2.3-1]
-        prompt: אילו מהתכונות הבאות מתארות את הדמות של תמר במראה?
+        objectives: [OBJ-2.3-3]
+        prompt: בחישוב הזנחנו את הזמן שלקח לאור להגיע. למה מותר לעשות זאת?
         choices:
-          - text: מדומה, ישרה, בגודל של תמר, וימין ושמאל שלה מתחלפים.
+          - text: 'האור מגיע אחרי כ־$5\cdot10^{-6}\,\text{s}$ בלבד, זמן זניח לעומת $4.5\,\text{s}$.'
             correct: true
-            feedback: נכון. במראה מישורית הדמות תמיד מדומה, ישרה ושווה בגודלה לעצם, והיא הפוכה בכיוון שניצב למראה (לפנים ואחור), ולכן ימין ושמאל נראים מתחלפים.
-          - text: מדומה, ישרה וקטנה מתמר, כי היא רחוקה יותר.
-            feedback: הדמות רק **נראית** קטנה יותר כשמתרחקים, כמו כל עצם רחוק. הגודל שלה שווה תמיד לגודל העצם.
-          - text: ממשית, ישרה ובגודל של תמר.
-            feedback: הקרניים לא עוברות מאחורי המראה. רק ההמשכים שלהן לאחור נפגשים שם, ולכן הדמות מדומה. מסך מאחורי המראה לא יקלוט כלום.
-          - text: מדומה, הפוכה (הראש למטה) ובגודל של תמר.
-            feedback: מראה מישורית לא הופכת למעלה ולמטה. כל נקודה עוברת לנקודה שנמצאת על האנך שלה, באותו גובה.
-
-      - label: ב
-        type: numeric
-        points: 5
-        level: basic
-        objectives: [OBJ-2.2-2]
-        prompt: מה המרחק בין תמר לבין הדמות שלה? תנו את התשובה במטרים.
-        answer: 3.0
-        unit: m
-        correctFeedback: 'נכון: הדמות נמצאת $1.5\,\text{m}$ מאחורי המראה, ותמר $1.5\,\text{m}$ לפניה. ביחד $3.0\,\text{m}$.'
-        wrongFeedback: 'הדמות נמצאת מאחורי המראה, באותו מרחק שבו תמר נמצאת לפניה. חברו את שני המרחקים.'
-        commonWrong:
-          - value: 1.5
-            feedback: 'זה המרחק של הדמות מהמראה. השאלה שואלת על המרחק מתמר, שעומדת עוד $1.5\,\text{m}$ מהצד השני.'
-        hints:
-          - 'איפה נמצאת הדמות ביחס למראה? ואיפה נמצאת תמר?'
+            feedback: 'נכון. האור מהיר מהקול כמעט פי מיליון, ולכן הוא מוסיף לחישוב שגיאה של כמיליונית בלבד.'
+          - text: לאור אין מהירות, הוא מגיע מיד.
+            feedback: לאור יש מהירות סופית. היא רק גדולה מאוד, ולכן הזמן שלו קצר מאוד במרחקים כאלה.
+          - text: הברק והרעם קורים בזמנים שונים, ולכן האור לא משנה.
+            feedback: הברק והרעם קורים באותו רגע ובאותו מקום. ההפרש בזמן ששומעים נובע מהמהירויות השונות.
+          - text: כי האור נע מהר יותר באוויר לח.
+            feedback: הלחות לא משנה כמעט את מהירות האור. הסיבה היא שהאור מהיר כל כך מהקול.
 
       - label: ג
         type: numeric
         points: 6
         level: mid
-        objectives: [OBJ-2.3-3]
-        prompt: מה האורך המינימלי של המראה שבה תמר רואה את כל גופה, מכפות הרגליים ועד קצה הראש? תנו את התשובה במטרים.
-        answer: 0.90
-        unit: m
-        correctFeedback: 'נכון: $L = \dfrac{H}{2} = \dfrac{1.80}{2} = 0.90\,\text{m}$.'
-        wrongFeedback: 'שרטטו את הקרן מקצה הראש אל העין ואת הקרן מכפות הרגליים אל העין. כל אחת פוגעת במראה באמצע הגובה בין הנקודה לבין העין.'
+        objectives: [OBJ-2.3-2]
+        prompt: >-
+          ברק אחר פוגע בים במרחק $3000\,\text{m}$ מצוללנית שנמצאת ממש מתחת לפני המים. הקול מגיע אליה דרך המים. כמה
+          זמן אחרי הברק היא שומעת אותו? תנו את התשובה בשניות.
+        answer: 2.0
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון: $t = \dfrac{d}{v} = \dfrac{3000}{1500} = 2.0\,\text{s}$.'
+        wrongFeedback: 'השתמשו במהירות הקול במים, $1500\,\text{m/s}$.'
         commonWrong:
-          - value: 1.80
-            feedback: 'מראה בגובה תמר מספיקה, אבל היא לא המינימלית. כל קרן פוגעת במראה באמצע הדרך בגובה, ולכן מספיק חצי.'
-          - value: 0.84
-            feedback: 'זה הגובה של השפה התחתונה של המראה מעל הרצפה, לא האורך שלה.'
+          - value: 8.82
+            feedback: 'זה הזמן דרך האוויר. הקול מגיע לצוללנית דרך המים, שבהם הוא מהיר יותר.'
         hints:
-          - 'הקרן מכפות הרגליים פוגעת במראה בגובה $\dfrac{e}{2}$. הקרן מקצה הראש פוגעת בגובה $\dfrac{e + H}{2}$.'
+          - '$t = \dfrac{d}{v}$, עם המהירות בתווך שבו הקול עובר.'
 
       - label: ד
         type: numeric
         points: 5
         level: mid
-        objectives: [OBJ-2.3-3]
-        prompt: באיזה גובה מעל הרצפה צריכה להיות השפה התחתונה של המראה המינימלית? תנו את התשובה במטרים.
-        answer: 0.84
-        unit: m
-        correctFeedback: 'נכון: הקרן מכפות הרגליים אל העין פוגעת במראה באמצע הגובה של העין: $\dfrac{e}{2} = \dfrac{1.68}{2} = 0.84\,\text{m}$.'
-        wrongFeedback: 'נקודת הפגיעה של הקרן מכפות הרגליים נמצאת באמצע הגובה בין הרצפה לבין העיניים, כי זווית הפגיעה שווה לזווית ההחזרה.'
+        objectives: [OBJ-2.3-2]
+        prompt: >-
+          חבר של הצוללנית עומד על סירה ממש מעליה, באוויר. כמה שניות **אחרי הצוללנית** הוא שומע את אותו רעם?
+        answer: 6.82
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון. באוויר הקול מגיע אחרי $\dfrac{3000}{340} \approx 8.82\,\text{s}$, כלומר $6.8\,\text{s}$ אחרי הצוללנית.'
+        wrongFeedback: 'חשבו את הזמן שלוקח לקול להגיע דרך האוויר, וחסרו ממנו את הזמן שמצאתם בסעיף ג.'
         commonWrong:
-          - value: 0.90
-            feedback: 'זה אורך המראה ($\dfrac{H}{2}$). השפה התחתונה נקבעת לפי גובה העיניים, לא לפי הגובה של תמר.'
+          - value: 8.82
+            feedback: 'זה הזמן מהברק עד שהחבר שומע. השאלה שואלת כמה זמן אחרי הצוללנית: חסרו את $2.0\,\text{s}$.'
         hints:
-          - 'שני המשולשים ישרי הזווית, מכפות הרגליים אל המראה ומהמראה אל העין, חופפים.'
+          - 'זמן באוויר פחות זמן במים.'
 
       - label: ה
         type: open
         points: 7
         level: bagrut
         qualitative: true
-        objectives: [OBJ-2.3-3]
+        objectives: [OBJ-2.3-1]
         prompt: >-
-          תמר מתרחקת מהמראה המינימלית עד מרחק $3\,\text{m}$. חברתה טוענת: "עכשיו תמר תראה את כל הגוף גם במראה קטנה יותר".
-          האם החברה צודקת? נמקו בעזרת שרטוט של שתי הקרניים מקצות הגוף אל העין.
+          אסטרונאוטית על הירח רואה מטאוריט שפוגע בקרקע במרחק כמה קילומטרים ממנה, ומבזק אור חזק. היא לא שומעת שום
+          קול. הסבירו למה היא רואה את המבזק אבל לא שומעת את הפגיעה.
         solution:
-          - kind: formula
-            text: 'הקרן מכפות הרגליים אל העין פוגעת במראה בגובה $\dfrac{e}{2}$, והקרן מקצה הראש אל העין פוגעת בגובה $\dfrac{e + H}{2}$, כי בכל אחת זווית הפגיעה שווה לזווית ההחזרה.'
-          - kind: manipulation
-            text: 'בשני הביטויים אין את המרחק $d$. כשתמר מתרחקת, המשולשים נעשים ארוכים יותר אבל נקודות הפגיעה נשארות באותו גובה.'
+          - kind: reasoning
+            text: 'קול הוא גל אורך: שכבות של חומר נדחסות ומתרחקות זו אחר זו. כדי שהוא יתקדם צריך תווך, כמו אוויר.'
+          - kind: reasoning
+            text: 'על הירח אין אוויר. מעל הקרקע יש כמעט ריק, ואין שכבות שיעבירו את הקול אל האסטרונאוטית.'
           - kind: result
-            text: 'החברה טועה. גם במרחק $3\,\text{m}$ צריך מראה באורך $0.90\,\text{m}$, שהשפה התחתונה שלה בגובה $0.84\,\text{m}$. האורך המינימלי לא תלוי במרחק מהמראה.'
+            text: 'האור לא צריך תווך ומתקדם גם בריק, ולכן היא רואה את המבזק. הקול לא מגיע אליה דרך הריק, ולכן היא לא שומעת. (רעד דרך הקרקע היא יכולה להרגיש ברגליים, כי הקרקע היא תווך.)'
         rubric:
-          - text: 'שרטוט של שתי הקרניים מכפות הרגליים ומקצה הראש אל העין, עם אנכים ושוויון זוויות'
+          - text: 'קול צריך תווך כדי להתקדם'
             weight: 3
-          - text: 'נקודות הפגיעה בגובה e/2 ו־(e + H)/2, ובהן אין את המרחק'
+          - text: 'על הירח אין אוויר'
             weight: 2
-          - text: 'מסקנה: האורך המינימלי נשאר H/2, והחברה טועה'
+          - text: 'אור מתקדם גם בריק'
             weight: 2
 
       - label: ו
         type: numeric
         points: 6
         level: bagrut
-        objectives: [OBJ-2.3-2]
-        prompt: תמר הולכת לכיוון המראה במהירות $0.5\,\text{m/s}$. באיזו מהירות מתקרבת אליה הדמות שלה? תנו את התשובה ב־m/s.
-        answer: 1.0
+        objectives: [OBJ-2.2-1, OBJ-2.3-3]
+        prompt: >-
+          נועם סופר בשני ברקים. בראשון עוברות $6\,\text{s}$ עד הרעם. בשני, שתי דקות אחר כך, עוברות $3\,\text{s}$.
+          הסערה נעה ישר לכיוונו. מה מהירות הסערה? תנו את התשובה ב־m/s.
+        answer: 8.5
         unit: m/s
-        correctFeedback: 'נכון: הדמות מתקרבת למראה במהירות $0.5\,\text{m/s}$ מהצד השני, ותמר מתקרבת במהירות $0.5\,\text{m/s}$. המרחק ביניהן $2d$ קטן במהירות $2 \cdot 0.5 = 1.0\,\text{m/s}$.'
-        wrongFeedback: 'המרחק בין תמר לדמות הוא $2d$. בכמה הוא קטן בכל שנייה, כש־$d$ קטן ב־$0.5\,\text{m}$ בכל שנייה?'
+        tolerance: 0.02
+        correctFeedback: 'נכון. המרחקים הם $340 \cdot 6 = 2040\,\text{m}$ ו־$340 \cdot 3 = 1020\,\text{m}$. הסערה עברה $1020\,\text{m}$ ב־$120\,\text{s}$: $v = \dfrac{1020}{120} = 8.5\,\text{m/s}$.'
+        wrongFeedback: 'מצאו את המרחק לכל ברק, ואת המרחק שהסערה עברה ביניהם. חלקו בזמן שעבר, בשניות.'
         commonWrong:
-          - value: 0.5
-            feedback: 'זו המהירות של הדמות ביחס למראה. ביחס לתמר, שגם היא מתקרבת, המהירות כפולה.'
-          - value: 0
-            feedback: 'הדמות לא נשארת במקום: היא תמיד במרחק $d$ מאחורי המראה, ו־$d$ קטן.'
+          - value: 510
+            feedback: 'חילקתם בשתי דקות כאילו הן 2 שניות. שתי דקות הן $120\,\text{s}$.'
+          - value: 340
+            feedback: 'זו מהירות הקול, לא מהירות הסערה.'
         hints:
-          - 'כתבו את המרחק בין תמר לדמות כפונקציה של $d$.'
+          - 'בכמה מטרים התקרבה הסערה בין הברק הראשון לשני?'
 
-  # ------------------------------------------------------------ 2: what is seen in a wall mirror
+  # ------------------------------------------------------------ 2: echoes
   - id: Q-2-bagrut-2
     type: bagrut
-    title: מה רואים במראה של הלובי
+    title: הד, סונאר וירח
     prompt: >-
-      במבט מלמעלה: על קיר תלויה מראה מישורית ברוחב $w = 1.2\,\text{m}$. עומר עומד מול מרכז המראה, ועינו במרחק
-      $d = 2.0\,\text{m}$ ממנה. מאחורי עומר, במרחק $D = 4.0\,\text{m}$ מהמראה, יש קיר ארוך שמקביל למראה.
-    diagramAlt: מבט מלמעלה. למטה קיר ועליו מראה ברוחב 1.2 מטר. עומר עומד מול מרכז המראה במרחק 2 מטר ממנה. למעלה קיר אחורי מקביל, במרחק 4 מטר מהמראה.
+      מהירות הקול באוויר $340\,\text{m/s}$, ובמי ים $1500\,\text{m/s}$. מהירות האור $3\cdot10^{8}\,\text{m/s}$.
+    diagramAlt: משמאל ספינה על פני הים, ממנה יורדים פולסים של קול אל קרקעית הים וחוזרים. מימין תלמידה עומדת מול קיר גבוה ומוחאת כפיים.
     diagram: |
-      <svg viewBox="0 0 440 240" width="440" height="240" font-size="14" aria-hidden="true">
-        <line x1="20" y1="30" x2="420" y2="30" stroke="currentColor" stroke-width="2"/>
-        <text x="330" y="22" fill="currentColor">קיר אחורי</text>
-        <line x1="20" y1="200" x2="420" y2="200" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-        <line x1="190" y1="200" x2="250" y2="200" stroke="currentColor" stroke-width="5"/>
-        <g stroke="currentColor" stroke-width="1" opacity="0.6">
-          <line x1="194" y1="200" x2="188" y2="208"/><line x1="206" y1="200" x2="200" y2="208"/><line x1="218" y1="200" x2="212" y2="208"/><line x1="230" y1="200" x2="224" y2="208"/><line x1="242" y1="200" x2="236" y2="208"/>
-        </g>
-        <text x="194" y="226" fill="currentColor">1.2 m</text>
-        <circle cx="220" cy="115" r="6" fill="currentColor"/>
-        <text x="230" y="112" fill="currentColor">עומר</text>
-        <line x1="90" y1="115" x2="90" y2="200" stroke="currentColor"/>
-        <line x1="84" y1="115" x2="96" y2="115" stroke="currentColor"/>
-        <line x1="84" y1="200" x2="96" y2="200" stroke="currentColor"/>
-        <text x="40" y="162" fill="currentColor">2.0 m</text>
-        <line x1="380" y1="30" x2="380" y2="200" stroke="currentColor" stroke-dasharray="4 3"/>
-        <text x="386" y="120" fill="currentColor">4.0 m</text>
+      <svg viewBox="0 0 440 220" width="440" height="220" font-size="14" aria-hidden="true">
+        <line x1="10" y1="60" x2="220" y2="60" stroke="currentColor" stroke-width="1.5"/>
+        <polygon points="70,60 150,60 140,44 80,44" fill="currentColor" opacity="0.7"/>
+        <text x="84" y="36" fill="currentColor">ספינה</text>
+        <path d="M10,200 C60,190 120,205 220,195" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="60" y="216" fill="currentColor">קרקעית</text>
+        <line x1="105" y1="64" x2="105" y2="190" stroke="currentColor" stroke-dasharray="5 4"/>
+        <polygon points="100,180 110,180 105,190" fill="currentColor"/>
+        <line x1="260" y1="200" x2="430" y2="200" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="408" y="40" width="20" height="160" fill="currentColor" opacity="0.3"/>
+        <text x="380" y="32" fill="currentColor">קיר</text>
+        <circle cx="290" cy="140" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="290" y1="148" x2="290" y2="178" stroke="currentColor" stroke-width="2"/>
+        <line x1="290" y1="178" x2="282" y2="200" stroke="currentColor" stroke-width="2"/>
+        <line x1="290" y1="178" x2="298" y2="200" stroke="currentColor" stroke-width="2"/>
+        <text x="268" y="126" fill="currentColor">שירה</text>
+        <line x1="290" y1="212" x2="408" y2="212" stroke="currentColor"/>
+        <text x="334" y="208" fill="currentColor">85 m</text>
       </svg>
     parts:
       - label: א
-        type: open
-        points: 6
-        level: mid
-        qualitative: true
-        objectives: [OBJ-2.4-1]
-        prompt: הסבירו איך משרטטים את שדה הראייה של עומר במראה, ושרטטו אותו.
-        solution:
-          - kind: formula
-            text: 'עומר רואה במראה נקודה אם הקרן ממנה מוחזרת מהמראה אל עינו. ההמשך של קרן כזאת לאחור עובר בדמות של העין $E''$, שנמצאת $2.0\,\text{m}$ מאחורי המראה, מול העין.'
-          - kind: manipulation
-            text: 'מסמנים את $E''$ ומעבירים ממנה שני קווים דרך שני הקצוות של המראה, וממשיכים אותם לפני המראה.'
-          - kind: result
-            text: 'שדה הראייה הוא האזור שלפני המראה שבין שני הקווים האלה. כל נקודה בתוכו עומר רואה במראה, וכל נקודה מחוצה לו הוא לא רואה.'
-        rubric:
-          - text: 'מציאת הדמות של העין, במרחק שווה מאחורי המראה'
-            weight: 2
-          - text: 'שני קווים מהדמות של העין דרך קצוות המראה'
-            weight: 2
-          - text: 'זיהוי האזור שבין הקווים, לפני המראה, כשדה הראייה'
-            weight: 2
-
-      - label: ב
-        type: numeric
-        points: 6
-        level: mid
-        objectives: [OBJ-2.4-2]
-        prompt: מה רוחב הקטע של הקיר האחורי שעומר רואה במראה? תנו את התשובה במטרים.
-        answer: 3.6
-        unit: m
-        correctFeedback: 'נכון: מהדמות של העין עד הקיר האחורי $d + D = 6.0\,\text{m}$, ועד המראה $d = 2.0\,\text{m}$. ממשולשים דומים $x = w \cdot \dfrac{d + D}{d} = 1.2 \cdot \dfrac{6.0}{2.0} = 3.6\,\text{m}$.'
-        wrongFeedback: 'הקווים של שדה הראייה יוצאים מהדמות של העין, $2.0\,\text{m}$ **מאחורי** המראה. השתמשו בדמיון משולשים מהנקודה הזאת.'
-        commonWrong:
-          - value: 2.4
-            feedback: 'חישבתם $w \cdot \dfrac{D}{d}$. הקווים יוצאים מהדמות של העין, ולכן המרחק עד הקיר נמדד ממנה: $d + D$.'
-          - value: 1.2
-            feedback: 'זה רוחב המראה. שדה הראייה מתרחב עם המרחק מהמראה.'
-        hints:
-          - 'המשולש הקטן: מהדמות של העין עד שפות המראה. המשולש הגדול: מהדמות של העין עד הקיר האחורי.'
-
-      - label: ג
-        type: mc
-        points: 5
-        level: mid
-        objectives: [OBJ-2.4-2]
-        prompt: >-
-          דנה עומדת במרחק $1.0\,\text{m}$ מהמראה ו־$1.5\,\text{m}$ ימינה ממרכז המראה. האם עומר רואה את דנה במראה?
-        choices:
-          - text: לא. הקו מהעין של עומר אל הדמות של דנה חוצה את קו הקיר $1.0\,\text{m}$ ממרכז המראה, מחוץ למראה.
-            correct: true
-            feedback: 'נכון. הדמות של דנה נמצאת $1.0\,\text{m}$ מאחורי המראה. הקו מהעין ($2.0\,\text{m}$ לפני המראה) אליה עובר את קו המראה אחרי $\dfrac{2}{3}$ מהדרך, כלומר $\dfrac{2}{3} \cdot 1.5 = 1.0\,\text{m}$ ימינה. קצה המראה רק $0.6\,\text{m}$ ימינה.'
-          - text: כן, כי דנה קרובה למראה יותר מעומר.
-            feedback: 'הקרבה למראה לא מספיקה. בדקו אם הקו מהעין אל הדמות של דנה עובר דרך המראה עצמה.'
-          - text: כן, כי מראה מחזירה את האור לכל הכיוונים.
-            feedback: 'מראה מחזירה כל קרן לכיוון אחד בלבד, לפי חוק ההחזרה. זה ההבדל בינה לבין משטח מחוספס.'
-          - text: אי אפשר לדעת בלי לדעת את הגובה של דנה.
-            feedback: 'במבט מלמעלה מספיק לבדוק אם הקו מהעין אל הדמות של דנה חוצה את המראה. הגובה לא משנה את התשובה כאן.'
-
-      - label: ד
         type: mc
         points: 4
         level: basic
         qualitative: true
-        objectives: [OBJ-2.4-3]
-        prompt: עומר מתקרב למראה, ונשאר מול המרכז שלה. מה קורה לשדה הראייה שלו?
+        objectives: [OBJ-2.4-1]
+        prompt: מהו הד?
         choices:
-          - text: הוא מתרחב, כי הדמות של העין מתקרבת למראה והקווים דרך קצוות המראה נפתחים.
+          - text: קול שפגע במחסום והוחזר ממנו אלינו.
             correct: true
-            feedback: 'נכון. כמו כשמתקרבים לחלון: ככל שהעין קרובה יותר, היא רואה דרכו זווית גדולה יותר.'
-          - text: הוא לא משתנה, כי רוחב המראה לא משתנה.
-            feedback: 'הזווית של השדה נקבעת גם על ידי המרחק של הדמות של העין מהמראה. כשהמרחק קטן, הזווית גדלה.'
-          - text: הוא מצטמצם, כי הדמות של עומר גדלה ומסתירה.
-            feedback: 'הדמות לא גדלה, היא באותו גודל כמו עומר. השדה נקבע רק לפי הקווים מהדמות של העין דרך קצוות המראה.'
+            feedback: נכון. ההד הוא אותו קול, שעבר את המרחק למחסום ובחזרה.
+          - text: קול חדש שהקיר משמיע כשהקול פוגע בו.
+            feedback: הקיר לא משמיע קול משלו. הוא מחזיר את הקול שהגיע אליו.
+          - text: קול שנע מהר יותר בדרך חזרה.
+            feedback: 'באותו תווך הקול נע באותה מהירות בשני הכיוונים. ההד מאחר כי הדרך ארוכה יותר: הלוך ושוב.'
+          - text: הקול של האוזן השנייה, שמגיע מאוחר.
+            feedback: שתי האוזניים שומעות כמעט באותו רגע. הד מגיע מאוחר כי הוא עובר עד מחסום רחוק וחוזר.
 
-      - label: ה
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-2.4-2]
+        prompt: >-
+          הסונאר של ספינה שולח פולס קול אל הקרקעית, וההד חוזר אחרי $0.40\,\text{s}$. מה עומק הים מתחת לספינה? תנו
+          את התשובה במטרים.
+        answer: 300
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון: הקול עבר את העומק פעמיים, $2d = v\,t$, ולכן $d = \dfrac{1500 \cdot 0.40}{2} = 300\,\text{m}$.'
+        wrongFeedback: 'הזמן שנמדד הוא הלוך ושוב. השתמשו ב־$2d = v\,t$, עם מהירות הקול במים.'
+        commonWrong:
+          - value: 600
+            feedback: 'שכחתם לחלק ב־2. הקול ירד אל הקרקעית ועלה בחזרה, כלומר עבר את העומק פעמיים.'
+          - value: 68
+            feedback: 'השתמשתם במהירות הקול באוויר. הסונאר שולח את הקול דרך המים.'
+        hints:
+          - 'כמה פעמים הקול עובר את העומק?'
+
+      - label: ג
         type: numeric
         points: 6
-        level: bagrut
-        objectives: [OBJ-2.4-3]
-        prompt: עומר מתקרב עד שעינו במרחק $1.0\,\text{m}$ מהמראה. מה עכשיו רוחב הקטע של הקיר האחורי שהוא רואה? תנו את התשובה במטרים.
-        answer: 6.0
-        unit: m
-        correctFeedback: 'נכון: $x = w \cdot \dfrac{d + D}{d} = 1.2 \cdot \dfrac{1.0 + 4.0}{1.0} = 6.0\,\text{m}$. המרחק של הקיר האחורי מהמראה לא השתנה.'
-        wrongFeedback: 'השתמשו באותה נוסחה עם $d = 1.0\,\text{m}$. $D$ הוא המרחק של הקיר מהמראה, והוא לא השתנה.'
+        level: mid
+        objectives: [OBJ-2.4-1, OBJ-2.2-1]
+        prompt: >-
+          שירה עומדת $85\,\text{m}$ מקיר גבוה ומוחאת כפיים. היא מתאימה את הקצב כך שכל מחיאה נשמעת בדיוק ברגע שבו
+          חוזר ההד של המחיאה הקודמת. היא מודדת $15.0\,\text{s}$ ל־30 מרווחים בין מחיאות. מה מהירות הקול לפי
+          המדידה שלה? תנו את התשובה ב־m/s.
+        answer: 340
+        unit: m/s
+        tolerance: 0.02
+        correctFeedback: 'נכון. כל מרווח הוא $\dfrac{15.0}{30} = 0.50\,\text{s}$, הזמן שבו הקול הולך אל הקיר וחוזר: $v = \dfrac{2 \cdot 85}{0.50} = 340\,\text{m/s}$.'
+        wrongFeedback: 'מצאו את הזמן של מרווח אחד. בזמן הזה הקול עובר $2 \cdot 85\,\text{m}$.'
         commonWrong:
-          - value: 4.8
-            feedback: 'חישבתם $w \cdot \dfrac{D}{d}$. המרחק מהדמות של העין עד הקיר הוא $d + D$.'
-          - value: 7.2
-            feedback: 'הנחתם שהקיר התרחק מהעין. $D$ נמדד מהמראה, ולכן $d + D = 5.0\,\text{m}$.'
+          - value: 170
+            feedback: 'שכחתם שהקול עובר את המרחק פעמיים: אל הקיר ובחזרה.'
+          - value: 5.67
+            feedback: 'חילקתם את המרחק בזמן הכולל. בזמן הכולל היו 30 מרווחים, ובכל אחד הקול עבר $170\,\text{m}$.'
         hints:
-          - 'מה השתנה בנוסחה $x = w \cdot \dfrac{d + D}{d}$, ומה נשאר?'
+          - 'מה קורה בזמן של מרווח אחד בין מחיאות?'
+
+      - label: ד
+        type: numeric
+        points: 4
+        level: mid
+        objectives: [OBJ-2.4-1]
+        prompt: >-
+          האוזן מבחינה בהד כצליל נפרד רק אם הוא מגיע לפחות $0.1\,\text{s}$ אחרי הקול המקורי. מה המרחק הקטן ביותר
+          מהקיר שבו שירה תשמע הד נפרד? תנו את התשובה במטרים.
+        answer: 17
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון: $d = \dfrac{v\,t}{2} = \dfrac{340 \cdot 0.1}{2} = 17\,\text{m}$. בחדר קטן ההד מתערבב עם הקול ולא נשמע לחוד.'
+        wrongFeedback: 'שוב $2d = v\,t$, הפעם עם $t = 0.1\,\text{s}$.'
+        commonWrong:
+          - value: 34
+            feedback: 'שכחתם לחלק ב־2: הקול הולך וחוזר.'
+        hints:
+          - 'ב־$0.1\,\text{s}$ הקול צריך להגיע לקיר ולחזור.'
+
+      - label: ה
+        type: open
+        points: 7
+        level: bagrut
+        objectives: [OBJ-2.5-3]
+        prompt: >-
+          עטלף משמיע צלילים בתדירות $40\,\text{kHz}$ ומאתר חרקים לפי ההד שלהם. חשבו את אורך הגל של הצליל באוויר,
+          והסבירו למה עטלף שצד חרקים קטנים משתמש בתדירות כל כך גבוהה.
+        solution:
+          - kind: formula
+            text: '$v = f\lambda$, ולכן $\lambda = \dfrac{v}{f}$.'
+          - kind: substitution
+            text: '$\lambda = \dfrac{340\,\text{m/s}}{40000\,\text{Hz}} = 0.0085\,\text{m} = 8.5\,\text{mm}$.'
+          - kind: result
+            text: 'אורך הגל קצר, כמה מילימטרים, בגודל של חרק. גל שאורכו גדול בהרבה מהחרק כמעט לא מוחזר ממנו, ולכן כדי לקבל הד מחרק קטן צריך גל קצר, כלומר תדירות גבוהה. צליל כזה גבוה מדי בשביל האוזן שלנו: זה אולטרסאונד.'
+        rubric:
+          - text: 'שימוש ב־$\lambda = v/f$ עם מהירות הקול באוויר'
+            weight: 2
+          - text: 'תוצאה $8.5\,\text{mm}$ עם המרה נכונה של kHz'
+            weight: 3
+          - text: 'הסבר: אורך הגל צריך להיות קטן, בגודל של החרק'
+            weight: 2
 
       - label: ו
-        type: open
-        points: 6
+        type: numeric
+        points: 7
         level: bagrut
         objectives: [OBJ-2.4-3]
         prompt: >-
-          עומר חוזר למרחק $2.0\,\text{m}$ וזז $0.3\,\text{m}$ ימינה, במקביל למראה. האם רוחב הקטע שהוא רואה על הקיר האחורי משתנה?
-          לאיזה כיוון ובכמה זז הקטע?
-        solution:
-          - kind: formula
-            text: 'הדמות של העין זזה יחד עם העין, $0.3\,\text{m}$ ימינה. הרוחב $x = w \cdot \dfrac{d + D}{d}$ לא תלוי במקום הצדדי, ולכן הוא נשאר $3.6\,\text{m}$.'
-          - kind: manipulation
-            text: 'מרכז הקטע נמצא על הקו מהדמות של העין דרך מרכז המראה. הקו הזה נוטה לצד השני: בכל $d = 2.0\,\text{m}$ שהוא מתקדם הוא חוזר $0.3\,\text{m}$ שמאלה. עד הקיר האחורי, עוד $D = 4.0\,\text{m}$ מעבר למראה, הוא זז $0.3 \cdot \dfrac{4.0}{2.0} = 0.6\,\text{m}$ שמאלה ממרכז המראה.'
-          - kind: result
-            text: 'הרוחב לא משתנה ($3.6\,\text{m}$). הקטע זז $0.6\,\text{m}$ **שמאלה**, לכיוון ההפוך לתתמר של עומר: מ־$2.4\,\text{m}$ שמאלה עד $1.2\,\text{m}$ ימינה ממרכז המראה.'
-        rubric:
-          - text: 'הדמות של העין זזה יחד עם העין'
-            weight: 2
-          - text: 'הרוחב לא משתנה, כי בנוסחה אין את המקום הצדדי'
-            weight: 2
-          - text: 'הקטע זז 0.6 m לכיוון ההפוך'
-            weight: 2
+          אסטרונאוטים השאירו על הירח מחזירי אור. מכוונים אליהם פולס לייזר מכדור הארץ, והאור החוזר נקלט אחרי
+          $2.56\,\text{s}$. מה המרחק לירח? תנו את התשובה במטרים, בכתיב מדעי (למשל 3.0e8).
+        answer: 3.84e8
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. זה בדיוק הד, רק עם אור: $d = \dfrac{c\,t}{2} = \dfrac{3\cdot10^{8} \cdot 2.56}{2} = 3.84\cdot10^{8}\,\text{m}$.'
+        wrongFeedback: 'אותו רעיון כמו בסונאר: $2d = v\,t$, הפעם עם מהירות האור.'
+        commonWrong:
+          - value: 7.68e8
+            feedback: 'שכחתם לחלק ב־2. האור הגיע לירח וחזר.'
+          - value: 435
+            feedback: 'השתמשתם במהירות הקול. קול לא עובר בחלל הריק, ולכן מודדים בעזרת אור.'
+        hints:
+          - 'במה שונה הניסוי הזה מהסונאר, ובמה הוא דומה?'
 
-  # ------------------------------------------------------------ 3: turning and combining mirrors
+  # ------------------------------------------------------------ 3: a wave on a rope
   - id: Q-2-bagrut-3
     type: bagrut
-    title: לייזר ושתי מראות
+    title: גל בחבל
     prompt: >-
-      קרן לייזר פוגעת במראה מישורית $M_1$ בזווית פגיעה $\theta_1 = 30^\circ$.
-    diagramAlt: מראה מישורית M1 אופקית, ועליה אנך מקווקו בנקודת הפגיעה. קרן לייזר מגיעה משמאל למעלה ופוגעת במראה בזווית 30 מעלות מהאנך.
+      יעל מחזיקה קצה של חבל ארוך ומניעה אותו למעלה ולמטה בקצב קבוע. לאורך החבל מתקדם גל מחזורי. היא סופרת
+      $12$ תנודות שלמות של היד ב־$4.0\,\text{s}$. בתמונה של החבל המרחק בין הרכס הראשון לרכס החמישי הוא $2.4\,\text{m}$.
+    diagramAlt: חבל אופקי שעליו גל מחזורי. מסומנים חמישה רכסים, והמרחק בין הרכס הראשון לחמישי הוא 2.4 מטר.
     diagram: |
-      <svg viewBox="0 0 440 200" width="440" height="200" font-size="14" aria-hidden="true">
-        <line x1="80" y1="160" x2="360" y2="160" stroke="currentColor" stroke-width="4"/>
-        <g stroke="currentColor" stroke-width="1" opacity="0.6">
-          <line x1="90" y1="160" x2="82" y2="170"/><line x1="130" y1="160" x2="122" y2="170"/><line x1="170" y1="160" x2="162" y2="170"/><line x1="210" y1="160" x2="202" y2="170"/><line x1="250" y1="160" x2="242" y2="170"/><line x1="290" y1="160" x2="282" y2="170"/><line x1="330" y1="160" x2="322" y2="170"/>
-        </g>
-        <text x="335" y="190" fill="currentColor" font-weight="700">M1</text>
-        <line x1="220" y1="160" x2="220" y2="30" stroke="currentColor" stroke-dasharray="5 4" opacity="0.7"/>
-        <line x1="150" y1="39" x2="220" y2="160" stroke="currentColor" stroke-width="2.5"/>
-        <polygon points="194,115 184,104 197,104" fill="currentColor"/>
-        <rect x="132" y="22" width="30" height="16" fill="currentColor" opacity="0.5" transform="rotate(60 147 30)"/>
-        <path d="M 220 110 A 50 50 0 0 0 195 117" fill="none" stroke="currentColor"/>
-        <text x="190" y="100" fill="currentColor">30°</text>
+      <svg viewBox="0 0 440 180" width="440" height="180" font-size="14" aria-hidden="true">
+        <path d="M20,90 C35,50 55,50 70,90 S105,130 120,90 S155,50 170,90 S205,130 220,90 S255,50 270,90 S305,130 320,90 S355,50 370,90 S405,130 420,90" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="45" y1="40" x2="45" y2="150" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="345" y1="40" x2="345" y2="150" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="45" y1="160" x2="345" y2="160" stroke="currentColor"/>
+        <polygon points="45,160 53,156 53,164" fill="currentColor"/>
+        <polygon points="345,160 337,156 337,164" fill="currentColor"/>
+        <text x="174" y="176" fill="currentColor">2.4 m</text>
+        <text x="30" y="32" fill="currentColor">1</text>
+        <text x="340" y="32" fill="currentColor">5</text>
       </svg>
     parts:
       - label: א
         type: numeric
         points: 5
         level: basic
-        objectives: [OBJ-2.1-2]
-        prompt: מהי זווית ההסחה של הקרן בהחזרה מ־$M_1$, כלומר בכמה מעלות היא משנה את כיוונה?
-        answer: 120
-        unit: '°'
-        correctFeedback: 'נכון: הקרן המוחזרת יוצרת $30^\circ$ עם האנך מהצד השני. זווית ההסחה היא $180^\circ - 2\theta_1 = 180^\circ - 60^\circ = 120^\circ$.'
-        wrongFeedback: 'שרטטו את הקרן המוחזרת והמשיכו את הקרן הפוגעת אל מעבר למראה. זווית ההסחה היא הזווית בין ההמשך הזה לבין הקרן המוחזרת.'
+        objectives: [OBJ-2.5-1]
+        prompt: מה התדירות של הגל? תנו את התשובה בהרץ (Hz).
+        answer: 3.0
+        unit: Hz
+        tolerance: 0.02
+        correctFeedback: 'נכון: $f = \dfrac{12}{4.0\,\text{s}} = 3.0\,\text{Hz}$, וזמן המחזור $T = \dfrac{1}{f} \approx 0.33\,\text{s}$.'
+        wrongFeedback: 'תדירות היא מספר התנודות בשנייה: חלקו את מספר התנודות בזמן.'
         commonWrong:
-          - value: 60
-            feedback: 'זו הזווית בין הקרן הפוגעת לבין הקרן המוחזרת, $2\theta_1$. זווית ההסחה נמדדת מהכיוון שבו הקרן הייתה ממשיכה בלי המראה: $180^\circ - 60^\circ$.'
-          - value: 30
-            feedback: 'זו זווית ההחזרה. זווית ההסחה היא הזווית בין הכיוון המקורי לבין הכיוון החדש.'
+          - value: 0.33
+            feedback: 'זה זמן המחזור, הזמן של תנודה אחת. התדירות היא ההפך שלו.'
+          - value: 48
+            feedback: 'כפלתם במקום לחלק. ב־$4.0\,\text{s}$ היו 12 תנודות, כלומר 3 בכל שנייה.'
         hints:
-          - 'אם הקרן הייתה ממשיכה ישר, לאן הייתה מגיעה? בכמה מעלות הקרן המוחזרת רחוקה מהכיוון הזה?'
+          - 'כמה תנודות בשנייה אחת?'
 
       - label: ב
         type: numeric
         points: 5
-        level: mid
-        objectives: [OBJ-2.5-2]
-        prompt: מסובבים את $M_1$ ב־$10^\circ$, בלי להזיז את הלייזר. בכמה מעלות מסתובבת הקרן המוחזרת?
-        answer: 20
-        unit: '°'
-        correctFeedback: 'נכון: האנך מסתובב ב־$10^\circ$, ולכן זווית הפגיעה משתנה ב־$10^\circ$ וגם זווית ההחזרה. הקרן המוחזרת מסתובבת ב־$2\alpha = 20^\circ$.'
-        wrongFeedback: 'כשהמראה מסתובבת ב־$\alpha$, גם האנך מסתובב ב־$\alpha$. בדקו מה קורה לזווית הפגיעה ולזווית ההחזרה.'
+        level: basic
+        objectives: [OBJ-2.5-1]
+        prompt: מה אורך הגל? תנו את התשובה במטרים.
+        answer: 0.6
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. בין הרכס הראשון לחמישי יש ארבעה אורכי גל: $\lambda = \dfrac{2.4}{4} = 0.60\,\text{m}$.'
+        wrongFeedback: 'אורך גל הוא המרחק בין שני רכסים סמוכים. כמה מרווחים כאלה יש בין הרכס הראשון לחמישי?'
         commonWrong:
-          - value: 10
-            feedback: 'גם זווית הפגיעה וגם זווית ההחזרה משתנות ב־$10^\circ$, ולכן הקרן המוחזרת מסתובבת פי שניים: $20^\circ$.'
+          - value: 0.48
+            feedback: 'חילקתם ב־5. בין חמישה רכסים יש רק ארבעה מרווחים.'
+          - value: 2.4
+            feedback: 'זה המרחק בין הרכס הראשון לחמישי, ארבעה אורכי גל.'
         hints:
-          - 'חשבו את זווית הפגיעה החדשה, $30^\circ + 10^\circ$, ואת הכיוון החדש של הקרן המוחזרת.'
+          - 'ספרו מרווחים, לא רכסים.'
 
       - label: ג
         type: numeric
-        points: 6
+        points: 5
         level: mid
         objectives: [OBJ-2.5-2]
-        prompt: >-
-          לפני הסיבוב פגעה הקרן המוחזרת בסרגל שניצב לה, במרחק $2.0\,\text{m}$ מהמראה. בכמה סנטימטרים זזה הנקודה המוארת על הסרגל אחרי הסיבוב?
-        answer: 72.8
-        unit: cm
-        tolerance: 0.01
-        correctFeedback: 'נכון: הקרן מסתובבת ב־$20^\circ$, ולכן הנקודה זזה $2.0 \cdot \tan 20^\circ = 0.728\,\text{m} = 72.8\,\text{cm}$.'
-        wrongFeedback: 'במשולש ישר הזווית: הניצב הסמוך הוא $2.0\,\text{m}$, והזווית היא הזווית שבה הסתובבה הקרן המוחזרת.'
+        prompt: מה מהירות הגל בחבל? תנו את התשובה ב־m/s.
+        answer: 1.8
+        unit: m/s
+        tolerance: 0.02
+        correctFeedback: 'נכון: $v = f\lambda = 3.0 \cdot 0.60 = 1.8\,\text{m/s}$. בכל מחזור הגל מתקדם אורך גל אחד.'
+        wrongFeedback: 'השתמשו ב־$v = f\lambda$, עם התוצאות של סעיפים א ו־ב.'
         commonWrong:
-          - value: 35.3
-            feedback: 'השתמשתם ב־$\tan 10^\circ$. הקרן המוחזרת מסתובבת ב־$20^\circ$, לא ב־$10^\circ$.'
+          - value: 5
+            feedback: 'חילקתם את התדירות באורך הגל. המהירות היא המכפלה שלהם.'
         hints:
-          - 'השתמשו בתוצאה של סעיף ב.'
+          - 'בכל מחזור הגל מתקדם אורך גל אחד, ויש 3 מחזורים בשנייה.'
 
       - label: ד
-        type: numeric
-        points: 6
-        level: bagrut
-        objectives: [OBJ-2.5-3]
-        prompt: >-
-          מחזירים את $M_1$ למקומה ומציבים מראה שנייה $M_2$ מימין לנקודת הפגיעה, כך שהזווית בין המראות $60^\circ$ והקרן מוחזרת מ־$M_1$ ואחר כך מ־$M_2$.
-          מה הזווית החדה או הקהה בין הכיוון של הקרן אחרי שתי ההחזרות לבין הכיוון של הקרן הפוגעת? תנו את התשובה במעלות.
-        answer: 120
-        unit: '°'
-        correctFeedback: 'נכון: שתי החזרות ממראות בזווית $\theta$ מסובבות את הקרן ב־$360^\circ - 2\theta = 240^\circ$. סיבוב של $240^\circ$ הוא אותו כיוון כמו $120^\circ$ לצד השני, ולכן בין הכיוונים יש $120^\circ$, בלי תלות בזווית הפגיעה.'
-        wrongFeedback: 'חברו את זוויות ההסחה של שתי ההחזרות, או השתמשו בכלל: שתי החזרות מסובבות את הקרן ב־$360^\circ - 2\theta$.'
-        commonWrong:
-          - value: 240
-            feedback: 'זה הסיבוב הכולל. הזווית בין שני כיוונים היא לכל היותר $180^\circ$: $360^\circ - 240^\circ = 120^\circ$.'
-          - value: 60
-            feedback: 'זו הזווית בין המראות. חשבו את זווית ההסחה בכל החזרה וחברו.'
-        hints:
-          - 'בהחזרה הראשונה זווית ההסחה $120^\circ$ (סעיף א). מצאו את זווית הפגיעה ב־$M_2$ מתוך המשולש שבין שתי המראות והקרן.'
-
-      - label: ה
-        type: open
+        type: mc
         points: 5
         level: mid
         qualitative: true
-        objectives: [OBJ-2.5-1]
-        prompt: >-
-          מציבים שתי מראות שניצבות זו לזו, ונר ביניהן. כמה דמויות של הנר רואים? שרטטו את מקומן והסבירו מאיפה מגיעה כל אחת.
-        solution:
-          - kind: formula
-            text: 'כל מראה יוצרת דמות של הנר: $P_1$ מאחורי $M_1$ ו־$P_2$ מאחורי $M_2$, כל אחת על האנך למראה, באותו מרחק.'
-          - kind: manipulation
-            text: 'הדמות $P_1$ נמצאת מול $M_2$ (בצד המחזיר שלה), ולכן גם לה יש דמות ב־$M_2$. היא נמצאת בנקודה שסימטרית לנר ביחס לפינה. אותה נקודה מתקבלת גם מ־$P_2$ במראה $M_1$, ולכן זו דמות אחת.'
-          - kind: result
-            text: 'שלוש דמויות: אחת מאחורי כל מראה, ושלישית מול הפינה, שהאור שלה מוחזר פעמיים, פעם מכל מראה. בדיוק $\dfrac{360^\circ}{90^\circ} - 1 = 3$.'
-        rubric:
-          - text: 'שתי הדמויות הראשונות, אחת מאחורי כל מראה'
-            weight: 2
-          - text: 'הדמות השלישית מול הפינה, מהחזרה כפולה'
-            weight: 2
-          - text: 'מספר הדמויות: 3'
-            weight: 1
+        objectives: [OBJ-2.5-2, OBJ-2.2-2]
+        prompt: יעל מניעה את היד מהר פי 2, באותו חבל ובאותה מתיחות. מה קורה?
+        choices:
+          - text: התדירות גדלה פי 2, המהירות לא משתנה, ואורך הגל קטן פי 2.
+            correct: true
+            feedback: 'נכון. המקור (היד) קובע את התדירות, והתווך (החבל) קובע את המהירות. לכן $\lambda = \dfrac{v}{f}$ קטן ל־$0.30\,\text{m}$.'
+          - text: המהירות גדלה פי 2, ואורך הגל לא משתנה.
+            feedback: 'מהירות הגל תלויה בחבל, לא ביד. היד רק קובעת כמה גלים נוצרים בשנייה.'
+          - text: התדירות גדלה פי 2, וגם אורך הגל גדל פי 2.
+            feedback: 'אם גם $f$ וגם $\lambda$ היו גדלים, המהירות $f\lambda$ הייתה גדלה פי 4. אבל החבל לא השתנה, ולכן גם המהירות לא.'
+          - text: שום דבר לא משתנה, כי זה אותו חבל.
+            feedback: 'המהירות אכן לא משתנה, אבל התדירות נקבעת ביד, והיא גדלה.'
 
-      - label: ו
+      - label: ה
         type: numeric
         points: 6
         level: bagrut
-        objectives: [OBJ-2.5-1]
+        objectives: [OBJ-2.5-2]
         prompt: >-
-          מציבים במקום זה שתי מראות מקבילות במרחק $1.0\,\text{m}$ זו מזו, ונר במרחק $0.3\,\text{m}$ מ־$M_1$. מאחורי $M_1$ רואים שורה של דמויות.
-          באיזה מרחק מאחורי $M_1$ נמצאת הדמות השנייה בשורה? תנו את התשובה במטרים.
-        answer: 1.7
+          החבל של יעל (שוב בתדירות $3.0\,\text{Hz}$) מחובר לחבל כבד יותר, שבו מהירות הגל $1.2\,\text{m/s}$. מה אורך
+          הגל בחבל הכבד? תנו את התשובה במטרים.
+        answer: 0.4
         unit: m
-        correctFeedback: 'נכון: הדמות של הנר ב־$M_2$ נמצאת $0.7\,\text{m}$ מאחורי $M_2$, כלומר $1.7\,\text{m}$ מ־$M_1$ בצד של הנר. הדמות שלה ב־$M_1$ נמצאת $1.7\,\text{m}$ מאחורי $M_1$. (הדמות הראשונה בשורה, ישירות מ־$M_1$, נמצאת $0.3\,\text{m}$ מאחוריה.)'
-        wrongFeedback: 'הדמות השנייה מאחורי $M_1$ היא דמות של דמות: האור מוחזר קודם מ־$M_2$ ואחר כך מ־$M_1$. מצאו קודם את הדמות ב־$M_2$.'
+        tolerance: 0.02
+        correctFeedback: 'נכון. בנקודת החיבור שני החבלים נעים יחד, ולכן התדירות נשארת $3.0\,\text{Hz}$: $\lambda = \dfrac{1.2}{3.0} = 0.40\,\text{m}$.'
+        wrongFeedback: 'מה נשאר זהה כשהגל עובר לחבל השני: התדירות או המהירות?'
         commonWrong:
-          - value: 2.3
-            feedback: 'זו דמות שנמצאת מאחורי $M_2$, $2.3\,\text{m}$ מ־$M_1$ בצד השני. השאלה שואלת על השורה שמאחורי $M_1$.'
           - value: 0.6
-            feedback: 'זה המרחק בין הנר לבין הדמות הראשונה שלו. הדמות השנייה מגיעה דרך $M_2$.'
+            feedback: 'זה אורך הגל בחבל הראשון. בחבל הכבד הגל איטי יותר, ולכן אורך הגל קצר יותר.'
+          - value: 3.6
+            feedback: 'כפלתם את המהירות בתדירות. אורך הגל הוא המהירות **חלקי** התדירות.'
         hints:
-          - 'הדמות של הנר ב־$M_2$: באיזה מרחק מ־$M_1$ היא נמצאת? עכשיו מצאו את הדמות שלה ב־$M_1$.'
+          - 'התדירות נקבעת במקור ולא משתנה במעבר.'
+
+      - label: ו
+        type: open
+        points: 7
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-2.2-2]
+        prompt: >-
+          יעל שולחת פולס בודד לאורך $6\,\text{m}$ של החבל הראשון, והוא מגיע לקצה אחרי $3.3\,\text{s}$. חברתה אומרת:
+          "אם תנערי חזק יותר, הפולס יגיע מהר יותר". האם החברה צודקת? נמקו, והציעו דרך שבה הפולס באמת יגיע מהר יותר.
+        solution:
+          - kind: formula
+            text: 'מהירות הפולס: $v = \dfrac{d}{t} = \dfrac{6\,\text{m}}{3.3\,\text{s}} \approx 1.8\,\text{m/s}$, אותה מהירות כמו של הגל המחזורי.'
+          - kind: reasoning
+            text: 'מהירות של גל נקבעת על ידי התווך: כמה החבל מתוח וכמה הוא כבד. ניעור חזק יותר יוצר פולס גבוה יותר, אבל לא מהיר יותר.'
+          - kind: result
+            text: 'החברה טועה: הפולס יגיע שוב אחרי כ־$3.3\,\text{s}$. כדי שיגיע מהר יותר צריך לשנות את התווך, למשל למתוח את החבל חזק יותר או להשתמש בחבל קל יותר.'
+        rubric:
+          - text: 'חישוב מהירות הפולס, כ־$1.8\,\text{m/s}$'
+            weight: 2
+          - text: 'המהירות נקבעת על ידי התווך ולא על ידי עוצמת הניעור'
+            weight: 3
+          - text: 'הצעה נכונה: מתיחות גדולה יותר או חבל קל יותר'
+            weight: 2

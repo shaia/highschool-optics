@@ -1,5 +1,5 @@
 /**
- * Prisms of total reflection for lesson 3.4: a right-angle (45°–45°–90°) prism that turns a beam by 90°,
+ * Prisms of total reflection for lesson 4.4: a right-angle (45°–45°–90°) prism that turns a beam by 90°,
  * the same prism turned to send the beam back by 180°, and two prisms as a periscope.
  *
  * The beam meets every face it crosses at normal incidence and every face it is turned by at 45°. Whether

@@ -2,12 +2,22 @@
 # title and channel as below) on the `verified` date. Never add an id that was not checked:
 # `npm run check:videos` re-checks them all.
 
-- id: khan-glass-slab
-  youtubeId: YIYnSAb9Q9Y
-  title: 'Refraction through glass slab'
-  channel: Khan Academy India - English
+- id: minutephysics-mirror-flip
+  youtubeId: 1t4dOPxKgrY
+  title: 'Why Do Mirrors Flip Left & Right (but not up & down)?'
+  channel: minutephysics
   lang: en
   captions: []
-  minutes: 11
-  why: קרן עוברת דרך לוח שפאותיו מקבילות, יוצאת מקבילה לקרן הפוגעת ומוסטת הצידה (לפי תיאור הסרטון).
-  verified: '2026-12-14'
+  minutes: 3.4
+  why: למה כתב מתהפך במראה ימינה ושמאלה ולא למעלה ולמטה, ומה המראה הופכת באמת (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-15'
+
+- id: anderson-full-length-mirror
+  youtubeId: sx0bKvbaivA
+  title: 'Full Length Mirror - How Far Back to See Your Shoes? | Physics with Professor Matt Anderson | M27-04'
+  channel: Physics with Professor Matt Anderson
+  lang: en
+  captions: []
+  minutes: 3.4
+  why: הקצה התחתון של המראה גבוה מדי, ושואלים כמה צריך להתרחק כדי לראות את הנעליים (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-15'

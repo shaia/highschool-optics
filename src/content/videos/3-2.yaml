@@ -1,12 +1,13 @@
-# Lesson 3.2. Checked with scripts/check-videos.ts (oEmbed: exists, embeddable; title and channel as
-# below) and the length read from the watch page, on the `verified` date.
+# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date. Never add an id that was not checked:
+# `npm run check:videos` re-checks them all.
 
-- id: khan-snell-law
-  youtubeId: y55tzg_jW9I
-  title: 'Refraction and Snell''s law | Geometric optics | Physics | Khan Academy'
-  channel: Khan Academy
+- id: physicsclassroom-plane-mirror-image
+  youtubeId: Vnp52OuuCjE
+  title: 'Image Formation for Plane Mirrors'
+  channel: The Physics Classroom
   lang: en
   captions: []
-  minutes: 14
-  why: הסבר של השבירה ושל חוק השבירה, n₁ sin θ₁ = n₂ sin θ₂ (לפי כותרת הסרטון ותיאורו).
-  verified: '2026-12-14'
+  minutes: 7
+  why: הנפשות ותרשימים שמסבירים מהי דמות ולמה היא נוצרת במראה מישורית (לפי תיאור הסרטון), בדיוק נושא השיעור.
+  verified: '2026-12-15'

@@ -1,5 +1,5 @@
 /**
- * The prism bench of lesson 3.5: one monochromatic laser ray through a triangular glass prism (apex up).
+ * The prism bench of lesson 4.5: one monochromatic laser ray through a triangular glass prism (apex up).
  *
  * The ray is traced with traceRay through prismPoly (physics/prism-data prismBench); the readouts are the
  * analytic angles of physics/refraction prism(). At both faces the normal is drawn and the angles i₁, r₁

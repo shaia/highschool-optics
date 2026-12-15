@@ -1,5 +1,5 @@
 /**
- * Plane mirrors (chapter 2).
+ * Plane mirrors (chapter 3).
  *
  * A mirror is a segment a → b. Its reflecting face is the LEFT side of a → b (the side the normal
  * `frontNormal` points to); `traceMirrors` reflects from either face unless `oneSided` is set, the

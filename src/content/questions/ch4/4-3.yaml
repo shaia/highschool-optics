@@ -1,353 +1,326 @@
 # Lesson 4.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
 # rendered at build time, so a broken formula fails the build with the question id.
 # YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
-# Every number was computed with src/physics/lens.ts (imageDistance, objectDistance, focalLength,
-# magnification, lensPositionsForScreen) and src/physics/lens-data.ts (magnificationAt, productSumPoints),
-# in the "real is positive" convention: 1/u + 1/v = 1/f, m = −v/u.
+# Every number was computed with src/physics/refraction.ts (apparentDepth, slabShift, snell) and
+# src/physics/depth.ts (layeredApparentDepth, slabPath).
 
 chapter: 4
 questions:
-  # ------------------------------------------------- OBJ-4.3-1: the lens equation and its signs
-  - id: Q-4.3-find-v
-    type: numeric
-    objectives: [OBJ-4.3-1]
-    prompt: >-
-      עצם עומד $25\,\text{cm}$ מעדשה מרכזת שרוחק המוקד שלה $15\,\text{cm}$. באיזה מרחק מהעדשה תתקבל הדמות?
-    answer: 37.5
-    unit: cm
-    correctFeedback: 'נכון: $\dfrac{1}{v} = \dfrac{1}{15} - \dfrac{1}{25} = 0.0267\,\text{cm}^{-1}$, ולכן $v = 37.5\,\text{cm}$. הדמות ממשית, מעבר לעדשה.'
-    wrongFeedback: 'מבודדים את $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u}$, מציבים, ובסוף הופכים את המספר שיצא.'
-    commonWrong:
-      - value: 0.0267
-        feedback: 'זה $1/v$, ביחידות $\text{cm}^{-1}$. צריך עוד להפוך אותו: $v = 1/0.0267$.'
-        misconception: MC-lenseq-no-invert
-      - value: 10
-        feedback: 'חיסרתם את המרחקים עצמם, $25 - 15$. המשוואה מחברת **הופכיים**: $\frac{1}{u} + \frac{1}{v} = \frac{1}{f}$.'
-        misconception: MC-lenseq-sum
-      - value: 9.375
-        feedback: 'חיברתם את ההופכיים של $u$ ושל $f$. מבודדים: $\frac{1}{v} = \frac{1}{f} - \frac{1}{u}$, עם מינוס.'
-    hints:
-      - 'הדמות צריכה לצאת רחוקה מהעדשה יותר מ־$f$, כי העצם רחוק ממנה יותר מ־$f$.'
-
-  - id: Q-4.3-virtual-sign
-    type: numeric
-    objectives: [OBJ-4.3-1]
-    level: mid
-    prompt: >-
-      עצם עומד $12\,\text{cm}$ מעדשה מרכזת שרוחק המוקד שלה $20\,\text{cm}$. מהו מרחק הדמות $v$, לפי מוסכמת הסימנים של הקורס? (כתבו את התשובה עם הסימן שלה.)
-    answer: -30
-    unit: cm
-    tolerance: 0.02
-    correctFeedback: 'נכון: $\dfrac{1}{v} = \dfrac{1}{20} - \dfrac{1}{12} = -0.0333\,\text{cm}^{-1}$, ולכן $v = -30\,\text{cm}$: דמות מדומה, $30\,\text{cm}$ מהעדשה, בצד של העצם.'
-    wrongFeedback: 'מציבים $\dfrac{1}{v} = \dfrac{1}{f} - \dfrac{1}{u}$ ושומרים על הסימן של התוצאה.'
-    commonWrong:
-      - value: 30
-        feedback: 'הגודל נכון, אבל הסימן חשוב: $1/v$ יצא שלילי, ולכן $v = -30\,\text{cm}$. הדמות מדומה, בצד של העצם.'
-        misconception: MC-lenseq-virtual-positive
-      - value: 7.5
-        feedback: 'חיברתם את ההופכיים של $u$ ושל $f$. מבודדים: $\frac{1}{v} = \frac{1}{f} - \frac{1}{u}$.'
-    hints:
-      - 'העצם בין המוקד לעדשה. איזו דמות נוצרת שם, ומה זה אומר על הסימן של $v$?'
-
-  - id: Q-4.3-find-f
-    type: numeric
-    objectives: [OBJ-4.3-1]
-    prompt: >-
-      עצם במרחק $30\,\text{cm}$ מעדשה יוצר דמות חדה על מסך שנמצא $20\,\text{cm}$ מאחורי העדשה. מהו רוחק המוקד של העדשה?
-    answer: 12
-    unit: cm
-    correctFeedback: 'נכון: $\dfrac{1}{f} = \dfrac{1}{30} + \dfrac{1}{20} = 0.0833\,\text{cm}^{-1}$, ולכן $f = 12\,\text{cm}$. אפשר גם בקיצור: $f = \dfrac{uv}{u + v} = \dfrac{600}{50}$.'
-    wrongFeedback: 'הדמות על מסך היא ממשית, ולכן $v = +20\,\text{cm}$. מחברים את ההופכיים והופכים.'
-    commonWrong:
-      - value: 50
-        feedback: 'חיברתם את המרחקים, $30 + 20$. המשוואה מחברת את ההופכיים שלהם. בדיקה: $f$ צריך לצאת **קטן** מכל אחד מהמרחקים.'
-        misconception: MC-lenseq-sum
-      - value: 0.0833
-        feedback: 'זה $1/f$. הפכו אותו כדי לקבל את $f$.'
-        misconception: MC-lenseq-no-invert
-      - value: 60
-        feedback: 'זה $-60\,\text{cm}$ בלי הסימן, מה שיוצא אם מציבים $v = -20\,\text{cm}$. דמות על מסך היא ממשית: $v = +20\,\text{cm}$.'
-        misconception: MC-lenseq-virtual-positive
-
-  - id: Q-4.3-find-u
-    type: numeric
-    objectives: [OBJ-4.3-1]
-    level: mid
-    prompt: >-
-      עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$ צריכה ליצור דמות חדה על מסך שנמצא $40\,\text{cm}$ מאחוריה. באיזה מרחק מהעדשה צריך לשים את העצם?
-    answer: 13.33
-    unit: cm
-    correctFeedback: 'נכון: $\dfrac{1}{u} = \dfrac{1}{10} - \dfrac{1}{40} = 0.075\,\text{cm}^{-1}$, ולכן $u = 13.3\,\text{cm}$: בין F ל־2F, כמו שצריך לדמות ממשית ומוגדלת.'
-    wrongFeedback: 'בודדו את $\dfrac{1}{u} = \dfrac{1}{f} - \dfrac{1}{v}$ עם $v = +40\,\text{cm}$, והפכו.'
-    commonWrong:
-      - value: 30
-        feedback: 'חיסרתם את המרחקים עצמם. המשוואה מחברת הופכיים.'
-        misconception: MC-lenseq-sum
-      - value: 8
-        feedback: 'זה יוצא אם מציבים $v = -40\,\text{cm}$, כאילו הדמות מדומה. דמות על מסך היא ממשית: $v$ חיובי.'
-        misconception: MC-lenseq-virtual-positive
-
-  - id: Q-4.3-units
-    type: numeric
-    objectives: [OBJ-4.3-1]
-    level: mid
-    prompt: >-
-      רוחק המוקד של עדשה הוא $0.20\,\text{m}$, ועצם עומד $30\,\text{cm}$ ממנה. באיזה מרחק מהעדשה תתקבל הדמות? (תשובה בסנטימטרים.)
-    answer: 60
-    unit: cm
-    correctFeedback: 'נכון. ממירים קודם: $f = 20\,\text{cm}$. אז $\dfrac{1}{v} = \dfrac{1}{20} - \dfrac{1}{30} = \dfrac{1}{60}$, ו־$v = 60\,\text{cm}$.'
-    wrongFeedback: 'לפני הצבה כל המרחקים צריכים להיות באותה יחידה.'
-    commonWrong:
-      - value: 0.2013
-        feedback: 'הצבתם $f = 0.20$ (מטרים) ו־$u = 30$ (סנטימטרים) באותה משוואה. המירו קודם את $f$ ל־$20\,\text{cm}$.'
-        misconception: MC-lenseq-mixed-units
-    hints:
-      - 'כמה סנטימטרים הם $0.20\,\text{m}$?'
-
-  - id: Q-4.3-negative-v-meaning
+  # ------------------------------------------------- OBJ-4.3-1: why it looks closer (ray diagrams)
+  - id: Q-4.3-where-image
     type: mc
     objectives: [OBJ-4.3-1]
     qualitative: true
     prompt: >-
-      תלמיד פתר שאלה על עצם מול עדשה מרכזת, וקיבל $v = -18\,\text{cm}$. מה פירוש התוצאה?
+      מטבע מונח בתחתית של כוס מים, ומביטים בו כמעט מלמעלה. איפה העין רואה את המטבע?
     choices:
-      - text: הדמות מדומה, $18\,\text{cm}$ מהעדשה, באותו צד שבו נמצא העצם.
+      - text: מעל המטבע, בנקודה שבה נפגשים ההמשכים לאחור של הקרניים שמגיעות לעין.
         correct: true
-        feedback: נכון. במוסכמה "ממשי חיובי", $v$ שלילי פירושו דמות מדומה בצד של העצם. אי אפשר לקבל אותה על מסך.
-      - text: התלמיד טעה, כי מרחק לא יכול להיות שלילי.
-        feedback: מרחק בסרגל לא יכול להיות שלילי, אבל $v$ במשוואה הוא מרחק עם כיוון. הסימן אומר באיזה צד של העדשה נמצאת הדמות.
-        misconception: MC-lenseq-virtual-positive
-      - text: הדמות ממשית, $18\,\text{cm}$ מאחורי העדשה, והמינוס רק אומר שהיא הפוכה.
-        feedback: על כיוון הדמות אומר הסימן של $m$, לא של $v$. הסימן של $v$ אומר אם היא ממשית או מדומה.
-        misconception: MC-mag-sign-meaningless
-      - text: אין דמות בכלל, כי העצם במוקד.
-        feedback: כשהעצם במוקד $v$ שואף לאינסוף, ולא יוצא מספר כמו $-18$. כאן יש דמות, והיא מדומה.
+        feedback: נכון. העין מאריכה את הקרניים לאחור בקו ישר. הן נפגשות מעל המטבע, ושם נמצאת הדמות המדומה.
+      - text: בדיוק במקום שבו הוא נמצא, כי האור יוצא ממנו.
+        feedback: האור יוצא מהמטבע, אבל משנה כיוון בפני המים. העין לא יודעת על השבירה, ומאריכה לאחור את הכיוון שבו האור הגיע אליה.
+      - text: על פני המים, בנקודה שבה הקרן יוצאת מהמים.
+        feedback: בנקודה הזאת הקרן רק משנה כיוון. ההמשך שלה לאחור ממשיך מתחת לפני המים, עד שהוא פוגש את האנך שעובר דרך המטבע.
+        misconception: MC-image-at-surface
+      - text: מתחת למטבע, כי האור מאט במים.
+        feedback: האור אכן איטי יותר במים, אבל הקרן מתרחקת מהאנך כשהיא יוצאת לאוויר, וההמשך שלה לאחור פוגש את האנך **מעל** המטבע.
+        misconception: MC-apparent-deeper
+    hints:
+      - 'שרטטו קרן אחת שעולה ישר למעלה, וקרן שנייה באלכסון. לאן ממשיכה השנייה אם מאריכים אותה לאחור?'
 
-  - id: Q-4.3-object-near-f
-    type: twotier
+  - id: Q-4.3-where-real
+    type: vector
     objectives: [OBJ-4.3-1]
     qualitative: true
     level: mid
     prompt: >-
-      עצם נמצא מעט מעבר למוקד F של עדשה מרכזת, ומקרבים אותו עוד קצת אל F (אבל לא עוברים אותו). מה קורה למרחק הדמות $v$?
-    choices:
-      - text: הוא גדל מאוד.
-        correct: true
-        feedback: נכון. ככל שהעצם קרוב יותר ל־F, הדמות רחוקה יותר, ובלי גבול.
-      - text: הוא קטן, כמו מרחק העצם.
-        feedback: 'במשוואה מופיעים ההופכיים: כש־$u$ קטן, $v$ דווקא גדל.'
-        misconception: MC-lenseq-sum
-      - text: הוא כמעט לא משתנה, כי הדמות תמיד ליד F′.
-        feedback: הדמות ליד F′ רק כשהעצם **רחוק** מאוד. ליד F היא בורחת למרחק גדול.
-    reasonPrompt: ומה הנימוק?
-    reasons:
-      - text: '$\frac{1}{v} = \frac{1}{f} - \frac{1}{u}$, וכש־$u$ מתקרב ל־$f$ ההפרש מתקרב לאפס, ולכן $v$ גדל בלי גבול.'
-        correct: true
-        feedback: 'בדיוק. בגרף של $v$ כפונקציה של $u$ זו האסימפטוטה $u = f$.'
-      - text: '$u + v = f$, ולכן כש־$u$ קטן, $v$ גדל באותה מידה.'
-        feedback: 'המשוואה מחברת הופכיים, לא מרחקים. ולפי $u + v = f$ לא הייתה שום דמות ממשית, כי גם $u$ וגם $v$ גדולים מ־$f$.'
-        misconception: MC-lenseq-sum
-      - text: הקרניים שיוצאות מהעדשה נעשות מקבילות יותר לציר, ולכן הדמות מתקרבת לעדשה.
-        feedback: הקרניים אכן נעשות כמעט מקבילות זו לזו, אבל לכן הן נפגשות **רחוק** יותר, לא קרוב יותר.
+      מביטים כמעט ישר למטה אל אבן בקרקעית של נחל, ורואים את הדמות שלה בנקודה I.
+      באיזה כיוון מ־I נמצאת האבן עצמה? (בחתך: למעלה הוא כלפי השמיים.)
+    answer: s
+    correctFeedback: 'נכון. במבט ניצב הדמות נמצאת על האנך שעובר דרך האבן, מעליה. האבן נמצאת ישר מתחתיה, עמוק יותר.'
+    wrongFeedback: 'הדמות נמצאת על האנך שעובר דרך האבן. שאלו: האבן עמוקה יותר מהדמות, או רדודה יותר?'
+    wrong:
+      - dir: n
+        feedback: 'זה המצב ההפוך. מהאוויר, גוף במים נראה **קרוב** יותר לפני המים, ולכן הוא עצמו עמוק יותר מהדמות.'
+        misconception: MC-apparent-deeper
+      - dir: zero
+        feedback: 'האבן לא נמצאת במקום הדמות. האור רק נראה כאילו הוא יוצא משם. האבן עמוקה יותר.'
+        misconception: MC-image-is-real-position
+    hints:
+      - 'שרטטו את הקרן שעולה מהאבן ישר למעלה. על איזה קו נמצאות האבן והדמות?'
 
-  # ------------------------------------------------- OBJ-4.3-2: linear magnification
-  - id: Q-4.3-m-from-distances
-    type: numeric
-    objectives: [OBJ-4.3-2]
-    prompt: >-
-      עצם במרחק $15\,\text{cm}$ מעדשה יוצר דמות ממשית במרחק $45\,\text{cm}$ מעבר לעדשה. מהי ההגדלה הקווית $m$? (כתבו אותה עם הסימן שלה.)
-    answer: -3
-    unit: ''
-    tolerance: 0.01
-    correctFeedback: 'נכון: $m = -\dfrac{v}{u} = -\dfrac{45}{15} = -3$. הדמות הפוכה, וגדולה פי 3.'
-    wrongFeedback: 'ההגדלה היא $m = -\dfrac{v}{u}$, עם $v = +45\,\text{cm}$ לדמות ממשית.'
-    commonWrong:
-      - value: 3
-        feedback: 'הגודל נכון, אבל דמות ממשית של עצם ממשי היא הפוכה, ולכן $m$ שלילי: $m = -3$.'
-        misconception: MC-mag-sign-meaningless
-      - value: -0.333
-        feedback: 'חילקתם את $u$ ב־$v$. מרחק הדמות במונה: $m = -v/u$.'
-        misconception: MC-mag-u-over-v
-      - value: 0.333
-        feedback: 'חילקתם את $u$ ב־$v$ והשמטתם את הסימן. $m = -v/u = -3$.'
-        misconception: MC-mag-u-over-v
-
-  - id: Q-4.3-m-from-heights
-    type: numeric
-    objectives: [OBJ-4.3-2]
-    prompt: >-
-      עצם שגובהו $4\,\text{cm}$ עומד מול עדשה, ועל מסך מתקבלת דמות הפוכה שגובהה $10\,\text{cm}$. מהי ההגדלה הקווית?
-    answer: -2.5
-    unit: ''
-    tolerance: 0.01
-    correctFeedback: 'נכון: הדמות הפוכה, ולכן $h'' = -10\,\text{cm}$, ו־$m = h''/h = -10/4 = -2.5$.'
-    wrongFeedback: 'ההגדלה היא $m = h''/h$, וגובה של דמות הפוכה נכתב עם מינוס.'
-    commonWrong:
-      - value: 2.5
-        feedback: 'הדמות **הפוכה**, ולכן $h''$ שלילי ו־$m = -2.5$.'
-        misconception: MC-mag-sign-meaningless
-      - value: -0.4
-        feedback: 'הפכתם את היחס. ההגדלה היא גובה הדמות חלקי גובה העצם.'
-        misconception: MC-mag-u-over-v
-
-  - id: Q-4.3-m-sign-meaning
-    type: multi
-    objectives: [OBJ-4.3-2]
+  - id: Q-4.3-fisher
+    type: mc
+    objectives: [OBJ-4.3-1]
     qualitative: true
     level: mid
     prompt: >-
-      בחישוב של עצם ממשי מול עדשה מרכזת יצא $m = +2.5$. סמנו את **כל** המשפטים הנכונים.
+      ילד עומד על שפת בריכה ורואה צעצוע על הקרקעית, באלכסון. הוא רוצה לפגוע בצעצוע במקל ארוך וישר שהוא מכניס למים.
+      לאן עליו לכוון את המקל?
     choices:
-      - text: הדמות ישרה.
+      - text: מתחת למקום שבו הוא רואה את הצעצוע.
         correct: true
-        feedback: 'נכון: $m > 0$.'
-      - text: הדמות גדולה מהעצם פי 2.5.
-        correct: true
-        feedback: 'נכון: $|m| = 2.5 > 1$.'
-      - text: הדמות מדומה, ונמצאת באותו צד של העצם.
-        correct: true
-        feedback: 'נכון. $m = -v/u > 0$ עם $u > 0$ אפשרי רק כש־$v < 0$.'
-      - text: אפשר לקבל את הדמות על מסך.
-        feedback: 'על מסך מתקבלת רק דמות ממשית ($v > 0$), ואז $m$ שלילי. כאן $m$ חיובי.'
-        misconception: MC-mag-sign-meaningless
-      - text: העצם רחוק מהעדשה יותר מרוחק המוקד.
-        feedback: 'עצם מחוץ למוקד יוצר דמות ממשית והפוכה, עם $m < 0$. דמות ישרה ומוגדלת מתקבלת רק כשהעצם בתוך המוקד.'
+        feedback: נכון. הצעצוע נמצא מתחת לדמות שלו. המקל נע בקו ישר ולא נשבר בפני המים.
+      - text: בדיוק אל המקום שבו הוא רואה את הצעצוע.
+        feedback: שם נמצאת הדמות, לא הצעצוע. המקל יעבור מעל הצעצוע.
+        misconception: MC-image-is-real-position
+      - text: מעל המקום שבו הוא רואה את הצעצוע.
+        feedback: הצעצוע עמוק יותר מהדמות שלו, לא רדוד יותר.
+        misconception: MC-apparent-deeper
+    hints:
+      - 'המקל לא נשבר במים, אבל האור כן. מה נמצא איפה: הדמות או הצעצוע?'
 
-  - id: Q-4.3-image-height
-    type: numeric
-    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+  - id: Q-4.3-stick
+    type: twotier
+    objectives: [OBJ-4.3-1]
+    qualitative: true
     level: bagrut
     prompt: >-
-      עצם שגובהו $3\,\text{cm}$ עומד $14\,\text{cm}$ מעדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$. מה גובה הדמות? (כתבו אותו עם סימן: חיובי מעל הציר, שלילי מתחתיו.)
-    answer: -7.5
+      מקל ישר עומד באלכסון בבריכה, וחלקו התחתון בתוך המים. מביטים בו מלמעלה ומהצד. איך נראה החלק השקוע?
+    choices:
+      - text: מורם וקצר יותר, כך שהמקל נראה שבור בגובה פני המים, והחלק השקוע נוטה יותר לכיוון האופקי.
+        correct: true
+        feedback: נכון. כל נקודה בחלק השקוע נראית מעל מקומה האמיתי, והנקודות העמוקות מורמות יותר.
+      - text: ישר, בהמשך לחלק שמעל המים.
+        feedback: אם כל הנקודות היו מורמות באותו מרחק, אולי. אבל נקודה עמוקה יותר מורמת יותר, ולכן הנטייה של החלק השקוע משתנה.
+        misconception: MC-image-is-real-position
+      - text: ארוך יותר ותלול יותר, כי הוא נראה עמוק יותר.
+        feedback: מהאוויר, מה שבמים נראה **רדוד** יותר, לא עמוק יותר.
+        misconception: MC-apparent-deeper
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: לכל נקודה במים יש דמות מעליה, והמרחק שבו היא מורמת גדל עם העומק שלה.
+        correct: true
+        feedback: 'בדיוק. במבט ניצב כל נקודה נראית בעומק $0.75\,h$, ולכן היא עולה ב־$0.25\,h$: נקודה עמוקה פי שניים עולה פי שניים.'
+      - text: המים מכופפים את המקל מעט, והוא חוזר להיות ישר כשמוציאים אותו.
+        feedback: המקל לא משתנה בכלל. מה שמשתנה הוא הכיוון של האור ממנו, בפני המים.
+        misconception: MC-image-is-real-position
+      - text: הדמות של כל נקודה נמצאת על פני המים, בנקודה שבה הקרן ממנה יוצאת.
+        feedback: הדמות נמצאת בנקודת המפגש של ההמשכים לאחור, מתחת לפני המים, ולא בנקודת היציאה.
+        misconception: MC-image-at-surface
+
+  # ------------------------------------------------- OBJ-4.3-2: calculating the apparent depth
+  - id: Q-4.3-pool
+    type: numeric
+    objectives: [OBJ-4.3-2]
+    prompt: >-
+      בריכה עמוקה $2.4\,\text{m}$. מביטים בקרקעית כמעט ישר למטה. באיזה עומק היא נראית? (מקדם השבירה של מים $1.33$.)
+    answer: 1.80
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון: $h'' = h\,n_2/n_1 = 2.4 \cdot 1/1.33 = 1.80\,\text{m}$.'
+    wrongFeedback: 'במבט כמעט ניצב $h'' = h\,n_2/n_1$, כש־$n_1$ בתווך של הקרקעית (מים) ו־$n_2$ בתווך של הצופה (אוויר).'
+    commonWrong:
+      - value: 3.19
+        feedback: 'כפלתם ב־$1.33$. מהאוויר, הקרקעית נראית **רדודה** יותר: מחלקים במקדם השבירה של המים.'
+        misconception: MC-apparent-deeper
+    hints:
+      - 'האם התשובה צריכה לצאת גדולה או קטנה מ־$2.4\,\text{m}$?'
+
+  - id: Q-4.3-block-index
+    type: numeric
+    objectives: [OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      גוש שקוף שעוביו $4.5\,\text{cm}$ מונח על דף, ומביטים מלמעלה על נקודה שמסומנת על הדף, מתחת לגוש.
+      הנקודה נראית $3.0\,\text{cm}$ מתחת לפאה העליונה של הגוש. מהו מקדם השבירה של הגוש?
+    answer: 1.5
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: 'נכון: $h'' = h/n$, ולכן $n = h/h'' = 4.5/3.0 = 1.5$.'
+    wrongFeedback: 'במבט מהאוויר $h'' = h/n$. בודדו את $n$.'
+    commonWrong:
+      - value: 0.667
+        feedback: 'חילקתם את העומק המדומה בעומק האמיתי. מקדם שבירה תמיד גדול מ־1.'
+        misconception: MC-index-less-than-one
+      - value: 3
+        feedback: '$1.5\,\text{cm}$ הוא כמה הנקודה **עלתה**, $h - h''$. העומק המדומה עצמו הוא $3.0\,\text{cm}$.'
+
+  - id: Q-4.3-diver
+    type: numeric
+    objectives: [OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      צולל מתחת למים מביט ישר למעלה אל שחף שמרחף $3.0\,\text{m}$ מעל פני המים. בכמה מטרים מעל פני המים נראה לו השחף? (מקדם השבירה של מים $1.33$.)
+    answer: 3.99
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון: השחף באוויר ($n_1 = 1$) והצולל במים ($n_2 = 1.33$), ולכן $h'' = 3.0 \cdot 1.33/1 = 3.99\,\text{m}$. בשבילו השחף נראה רחוק יותר.'
+    wrongFeedback: 'הציבו ב־$h'' = h\,n_2/n_1$: $n_1$ של התווך שבו נמצא השחף, ו־$n_2$ של התווך שבו נמצא הצולל.'
+    commonWrong:
+      - value: 2.26
+        feedback: 'זה נכון לצופה באוויר שמביט אל המים. כאן הצופה במים, והגוף באוויר: הכיוון של האור הפוך.'
+        misconception: MC-closer-both-ways
+    hints:
+      - 'האור יוצא מהשחף, באוויר, ומגיע לצולל, במים. מאיזה תווך לאיזה?'
+
+  - id: Q-4.3-oil-layer
+    type: numeric
+    objectives: [OBJ-4.3-2]
+    level: bagrut
+    prompt: >-
+      בכוס יש $6.0\,\text{cm}$ מים ($n = 1.33$), ומעליהם שכבת שמן בעובי $2.0\,\text{cm}$ ($n = 1.47$). על הקרקעית מונח מטבע.
+      מביטים מלמעלה, כמעט ישר למטה. באיזה עומק מתחת לפני השמן נראה המטבע?
+    answer: 5.87
     unit: cm
     tolerance: 0.02
-    correctFeedback: 'נכון: $v = \dfrac{14\cdot10}{14 - 10} = 35\,\text{cm}$, $m = -35/14 = -2.5$, ו־$h'' = -2.5\cdot3 = -7.5\,\text{cm}$: דמות הפוכה בגובה $7.5\,\text{cm}$.'
-    wrongFeedback: 'קודם מוצאים את $v$ ממשוואת העדשה, אחר כך $m = -v/u$, ובסוף $h'' = m\,h$.'
+    correctFeedback: 'נכון: כל שכבה תורמת את העומק המדומה שלה, $h'' = 2.0/1.47 + 6.0/1.33 = 1.36 + 4.51 = 5.87\,\text{cm}$.'
+    wrongFeedback: 'בכמה שכבות העומקים המדומים מתחברים: $h'' = t_A/n_A + t_B/n_B$.'
     commonWrong:
-      - value: 7.5
-        feedback: 'הגודל נכון, אבל הדמות ממשית ולכן הפוכה: $h'' = -7.5\,\text{cm}$.'
-        misconception: MC-mag-sign-meaningless
-      - value: -1.2
-        feedback: 'השתמשתם ב־$u/v$ במקום $v/u$. ההגדלה היא $m = -v/u = -2.5$.'
-        misconception: MC-mag-u-over-v
+      - value: 6.02
+        feedback: 'חילקתם את כל $8.0\,\text{cm}$ ב־$1.33$, כאילו הכול מים. לשכבת השמן יש מקדם שבירה משלה.'
+      - value: 1.36
+        feedback: 'זה העומק המדומה של שכבת השמן בלבד. המטבע נמצא מתחת לשתי השכבות.'
     hints:
-      - 'שני שלבים: משוואת העדשה נותנת את $v$, וההגדלה נותנת את $h''$.'
+      - 'חשבו את העומק המדומה של כל שכבה לבד, וחברו.'
 
-  - id: Q-4.3-rank-m
+  - id: Q-4.3-rank-liquids
     type: rank
     objectives: [OBJ-4.3-2]
     qualitative: true
+    prompt: >-
+      ארבע כוסות זהות מלאות עד אותו גובה בנוזלים שונים, ובתחתית של כל אחת מונח מטבע. מביטים מלמעלה.
+      סדרו את הכוסות לפי העומק שבו נראה המטבע, מהעמוק לרדוד.
+    items:
+      - { id: air, label: 'כוס ריקה (אוויר, $n = 1$)' }
+      - { id: water, label: 'מים ($n = 1.33$)' }
+      - { id: glycerol, label: 'גליצרול ($n = 1.47$)' }
+      - { id: cinnamon, label: 'שמן קינמון ($n = 1.62$)' }
+    order: [air, water, glycerol, cinnamon]
+    correctFeedback: 'נכון. $h'' = h/n$: ככל שמקדם השבירה גדול יותר, המטבע נראה רדוד יותר. בכוס הריקה הוא נראה במקומו.'
+    wrongFeedback: 'במבט מהאוויר $h'' = h/n$, כלומר העומק המדומה **קטן** כשמקדם השבירה גדל.'
+
+  - id: Q-4.3-angle
+    type: twotier
+    objectives: [OBJ-4.3-2, OBJ-4.3-1]
+    qualitative: true
     level: mid
     prompt: >-
-      עצם עומד מול עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$, בכל פעם במרחק אחר. סדרו את המצבים לפי **גובה הדמות**, מהגבוהה לנמוכה.
-    items:
-      - { id: u20, label: 'העצם ב־$20\,\text{cm}$' }
-      - { id: u60, label: 'העצם ב־$60\,\text{cm}$' }
-      - { id: u12, label: 'העצם ב־$12\,\text{cm}$' }
-      - { id: u40, label: 'העצם ב־$40\,\text{cm}$' }
-    order: [u12, u20, u40, u60]
-    correctFeedback: 'נכון. $|m| = \dfrac{f}{u - f}$: $5$, $1$, $0.33$ ו־$0.2$. ככל שהעצם קרוב יותר ל־F, הדמות גדולה יותר.'
-    wrongFeedback: 'חשבו לכל מצב את $v$ ואת $|m| = v/u$. ב־$20\,\text{cm}$ (שהם 2F) $|m| = 1$, וזו נקודת אחיזה טובה.'
+      מטבע מונח בעומק $1.5\,\text{m}$ בבריכה. מלמעלה הוא נראה בעומק $1.13\,\text{m}$.
+      עכשיו מביטים בו מהצד, בזווית של $45^\circ$ לאנך. מה קורה לעומק שבו הוא נראה?
+    choices:
+      - text: הוא קטן מ־$1.13\,\text{m}$. המטבע נראה גבוה יותר.
+        correct: true
+        feedback: 'נכון. בזווית $45^\circ$ הוא נראה בעומק $0.94\,\text{m}$ בלבד.'
+      - text: הוא נשאר $1.13\,\text{m}$, כי העומק המדומה הוא $h/n$.
+        feedback: '$h/n$ הוא קירוב למבט כמעט ניצב. באלכסון הקירוב $\tan \approx \sin$ כבר לא מתקיים.'
+        misconception: MC-depth-angle-free
+      - text: הוא גדל, ומתקרב ל־$1.5\,\text{m}$.
+        feedback: 'במבט באלכסון הקרן משנה כיוון יותר, וההמשך שלה לאחור פוגש את האנך גבוה יותר, לא נמוך יותר.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ככל שהקרן יוצאת באלכסון רב יותר, ההמשך שלה לאחור פוגש את האנך שמעל המטבע קרוב יותר לפני המים.
+        correct: true
+        feedback: 'בדיוק. $h'' = h\tan\theta_1/\tan\theta_2$, והיחס הזה קטן כשהזוויות גדלות.'
+      - text: מקדם השבירה של המים תלוי בזווית הצפייה.
+        feedback: מקדם השבירה הוא תכונה של המים, ולא של הכיוון שממנו מביטים.
+      - text: העומק המדומה תלוי רק במקדמי השבירה, ולכן הוא לא משתנה.
+        feedback: 'זה נכון רק בקירוב לזוויות קטנות. הנוסחה המלאה, $h'' = h\tan\theta_1/\tan\theta_2$, תלויה בזווית.'
+        misconception: MC-depth-angle-free
 
-  # ------------------------------------------------- OBJ-4.3-3: linear graphs of measurements
-  - id: Q-4.3-graph-axes
+  # ------------------------------------------------- OBJ-4.3-3: the parallel-sided slab
+  - id: Q-4.3-slab-parallel
     type: mc
     objectives: [OBJ-4.3-3]
     qualitative: true
     prompt: >-
-      במעבדה מדדו זוגות של מרחק עצם $u$ ומרחק דמות $v$ לאותה עדשה מרכזת. איזה גרף ייתן קו ישר, שממנו קל למצוא את $f$?
+      אלומה פוגעת באלכסון בגוש זכוכית מלבני, עוברת בו ויוצאת מהפאה שמול הפאה שבה נכנסה. מה נכון לגבי האלומה היוצאת?
     choices:
-      - text: '$1/v$ כפונקציה של $1/u$.'
+      - text: היא מקבילה לאלומה הפוגעת, ומוסטת ממנה הצידה.
         correct: true
-        feedback: 'נכון. $\frac{1}{v} = -\frac{1}{u} + \frac{1}{f}$: קו ישר שהשיפוע שלו $-1$ ושני החיתוכים שלו $1/f$.'
-      - text: '$v$ כפונקציה של $u$.'
-        feedback: 'זו היפרבולה, ואין לה שיפוע אחד. מעקומה כזאת אי אפשר לקרוא את $f$ בקלות.'
-        misconception: MC-linear-curve-slope
-      - text: '$v$ כפונקציה של $1/u$.'
-        feedback: 'גם זו עקומה. צריך להפוך את **שני** המרחקים כדי שהמשוואה תהיה קו ישר.'
-        misconception: MC-linear-curve-slope
-      - text: '$u + v$ כפונקציה של $u$.'
-        feedback: 'גם זו עקומה. קו ישר נוסף שכן עובד הוא $uv$ כפונקציה של $u + v$.'
-        misconception: MC-lenseq-sum
+        feedback: נכון. השבירה בפאה השנייה מבטלת את השבירה בפאה הראשונה, כי הפאות מקבילות. נשארת רק הסטה צידית.
+      - text: היא נוטה יותר לאנך מהאלומה הפוגעת, כי הזכוכית קירבה אותה לאנך.
+        feedback: בתוך הזכוכית האלומה קרובה יותר לאנך, אבל ביציאה היא מתרחקת ממנו באותה מידה.
+        misconception: MC-slab-deviates
+      - text: היא ממשיכה על אותו קו בדיוק כמו האלומה הפוגעת, כאילו אין זכוכית.
+        feedback: הכיוון אותו כיוון, אבל הקו זז הצידה. רק בפגיעה ניצבת אין הסטה.
+        misconception: MC-shift-thickness-free
+      - text: היא נשברת פעמיים לאותו צד, ולכן סוטה מהכיוון המקורי בזווית כפולה.
+        feedback: 'שתי השבירות הפוכות זו לזו: בכניסה הקרן מתקרבת לאנך, וביציאה מתרחקת ממנו.'
+        misconception: MC-slab-deviates
 
-  - id: Q-4.3-intercept
+  - id: Q-4.3-slab-shift
     type: numeric
     objectives: [OBJ-4.3-3]
+    level: mid
     prompt: >-
-      תלמידה שרטטה את $1/v$ כפונקציה של $1/u$ (שני הצירים ב־$\text{cm}^{-1}$). הקו הישר שהעבירה חותך את ציר $1/v$ ב־$0.050\,\text{cm}^{-1}$. מהו רוחק המוקד של העדשה?
-    answer: 20
+      אלומה פוגעת בזווית של $45^\circ$ בגוש זכוכית שעוביו $4.0\,\text{cm}$ ומקדם השבירה שלו $1.5$. מהי ההסטה הצידית של האלומה היוצאת?
+    answer: 1.32
     unit: cm
-    correctFeedback: 'נכון. החיתוך הוא $1/f$, ולכן $f = 1/0.050 = 20\,\text{cm}$.'
-    wrongFeedback: 'מה מופיע על ציר $1/v$? הציבו $1/u = 0$ במשוואת העדשה.'
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. $\sin\theta_2 = \sin 45^\circ/1.5$, ולכן $\theta_2 = 28.1^\circ$.
+      $d = \dfrac{4.0\,\sin(45^\circ - 28.1^\circ)}{\cos 28.1^\circ} = 1.32\,\text{cm}$.
+    wrongFeedback: 'מצאו קודם את $\theta_2$ מחוק השבירה, והציבו ב־$d = t\sin(\theta_1 - \theta_2)/\cos\theta_2$.'
     commonWrong:
-      - value: 0.05
-        feedback: 'זה $1/f$, ביחידות $\text{cm}^{-1}$. הפכו אותו.'
-        misconception: MC-linear-intercept-is-f
+      - value: 1.16
+        feedback: 'שכחתם לחלק ב־$\cos\theta_2$. הניצב שמול הזווית $\theta_1 - \theta_2$ נשען על הדרך בתוך הזכוכית, $t/\cos\theta_2$, ולא על העובי.'
+      - value: 1.86
+        feedback: 'זה המרחק **לאורך הפאה** בין נקודת היציאה לבין ההמשך של האלומה. ההסטה נמדדת בניצב לקרניים.'
     hints:
-      - 'כש־$1/u = 0$ המשוואה נותנת $1/v = 1/f$.'
+      - 'שרטטו את הדרך בתוך הזכוכית ואת ההמשך של האלומה הפוגעת. מהי הזווית ביניהם?'
 
-  - id: Q-4.3-slope
+  - id: Q-4.3-double-thickness
+    type: mc
+    objectives: [OBJ-4.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אלומה עוברת דרך לוח זכוכית בזווית פגיעה קבועה. מחליפים את הלוח בלוח מאותה זכוכית, עבה פי שניים. מה קורה להסטה הצידית?
+    choices:
+      - text: היא גדלה פי שניים.
+        correct: true
+        feedback: נכון. הזוויות לא השתנו, והדרך בתוך הזכוכית ארוכה פי שניים. לפי $d = t\sin(\theta_1 - \theta_2)/\cos\theta_2$, $d$ עומד ביחס ישר ל־$t$.
+      - text: היא לא משתנה, כי היא תלויה רק במקדם השבירה.
+        feedback: מקדם השבירה קובע את הזוויות, אבל העובי קובע כמה זמן הקרן "מתרחקת" מהקו המקורי.
+        misconception: MC-shift-thickness-free
+      - text: היא גדלה פי ארבעה.
+        feedback: ההסטה עומדת ביחס ישר לעובי, לא לריבוע שלו.
+      - text: האלומה יוצאת עכשיו בזווית אחרת.
+        feedback: גם הלוח העבה תחום בין פאות מקבילות, ולכן האלומה יוצאת מקבילה לאלומה הפוגעת.
+        misconception: MC-slab-deviates
+
+  - id: Q-4.3-normal-slab
+    type: mc
+    objectives: [OBJ-4.3-3]
+    qualitative: true
+    prompt: >-
+      אלומה פוגעת **בניצב** בשמשת חלון עבה. מה ההסטה הצידית של האלומה שעוברת?
+    choices:
+      - text: אפס. האלומה ממשיכה על אותו קו.
+        correct: true
+        feedback: נכון. בפגיעה ניצבת $\theta_1 = \theta_2 = 0$, ואין שבירה באף פאה.
+      - text: היא שווה לעובי השמשה.
+        feedback: ההסטה מתקרבת לעובי רק בזווית פגיעה של כמעט $90^\circ$. בפגיעה ניצבת היא אפס.
+      - text: היא קטנה, אבל לא אפס, כי האלומה נשברת בכניסה לזכוכית.
+        feedback: אלומה ניצבת לא נשברת בכלל, לא בכניסה ולא ביציאה.
+        misconception: MC-normal-incidence-bends
+
+  - id: Q-4.3-stacked
     type: twotier
     objectives: [OBJ-4.3-3]
     qualitative: true
-    level: mid
+    level: bagrut
     prompt: >-
-      בגרף של $1/v$ כפונקציה של $1/u$, מה צריך להיות השיפוע של הקו הישר אם המדידות טובות?
+      לוח זכוכית ($n = 1.5$) מונח על שכבת מים ($n = 1.33$) שבתוך כלי שקוף ודק, כך שהגבולות כולם אופקיים. מסביב אוויר.
+      אלומה פוגעת בפאה העליונה בזווית $30^\circ$ ויוצאת מהפאה התחתונה לאוויר. באיזו זווית היא יוצאת?
     choices:
-      - text: '$-1$, לכל עדשה.'
+      - text: '$30^\circ$, מקבילה לאלומה הפוגעת.'
         correct: true
-        feedback: נכון. השיפוע לא תלוי בעדשה. לכן שיפוע רחוק מ־$-1$ הוא סימן לשגיאה במדידות.
-      - text: '$1/f$.'
-        feedback: '$1/f$ הוא החיתוך עם הצירים, לא השיפוע.'
-        misconception: MC-linear-intercept-is-f
-      - text: '$f$.'
-        feedback: 'שיפוע $f$ יש לגרף אחר: $uv$ כפונקציה של $u + v$. כאן השיפוע $-1$.'
-        misconception: MC-linear-curve-slope
+        feedback: 'נכון. גם כאן האלומה יוצאת מקבילה, ורק מוסטת הצידה.'
+      - text: זווית שונה מ־$30^\circ$, כי שני החומרים שונים.
+        feedback: 'בכל גבול שטוח $n\sin\theta$ נשמר. האלומה מתחילה באוויר ומסיימת באוויר, ולכן היא יוצאת באותה זווית.'
+        misconception: MC-slab-deviates
+      - text: אי אפשר לדעת בלי העוביים של השכבות.
+        feedback: 'העוביים קובעים את ההסטה, לא את זווית היציאה.'
+        misconception: MC-shift-thickness-free
     reasonPrompt: ומה הנימוק?
     reasons:
-      - text: 'מבודדים $\frac{1}{v} = -1\cdot\frac{1}{u} + \frac{1}{f}$. המקדם של $\frac{1}{u}$ הוא $-1$, והאיבר הקבוע הוא $\frac{1}{f}$.'
+      - text: לפי חוק השבירה, $n\sin\theta$ שווה בכל השכבות. באוויר שמתחת $1\cdot\sin\theta = 1\cdot\sin 30^\circ$.
         correct: true
-        feedback: 'בדיוק: זו הצורה $y = ax + b$ עם $a = -1$ ו־$b = 1/f$.'
-      - text: 'כש־$u$ גדל, $v$ קטן באותה מידה.'
-        feedback: 'זה לא נכון: $v$ משתנה לאט כשהעצם רחוק, ומהר מאוד ליד F. רק ההופכיים משתנים "באותה מידה".'
-        misconception: MC-lenseq-sum
-      - text: 'בגרף כזה השיפוע הוא תמיד הגודל שמחפשים.'
-        feedback: 'הגודל שמחפשים מופיע כאן בחיתוך, לא בשיפוע. תמיד בודקים את המשוואה של הקו.'
-        misconception: MC-linear-intercept-is-f
-
-  - id: Q-4.3-uv-graph
-    type: numeric
-    objectives: [OBJ-4.3-3]
-    level: bagrut
-    prompt: >-
-      תלמיד שרטט את $uv$ כפונקציה של $u + v$ לעדשה מרכזת. שתי נקודות על הקו הישר שלו הן $(60\,\text{cm},\ 900\,\text{cm}^2)$ ו־$(80\,\text{cm},\ 1200\,\text{cm}^2)$. מהו רוחק המוקד?
-    answer: 15
-    unit: cm
-    correctFeedback: 'נכון. מ־$\frac{1}{u} + \frac{1}{v} = \frac{1}{f}$ מקבלים $uv = f(u + v)$, ולכן השיפוע הוא $f$: $\dfrac{1200 - 900}{80 - 60} = 15\,\text{cm}$.'
-    wrongFeedback: 'כפלו את משוואת העדשה ב־$uvf$, וזהו מה תפקידו של $f$ בקו $uv = f\,(u + v)$.'
-    commonWrong:
-      - value: 0.0667
-        feedback: 'בגרף הזה השיפוע הוא $f$ עצמו, לא $1/f$. אין צורך להפוך.'
-        misconception: MC-linear-intercept-is-f
-
-  - id: Q-4.3-fixed-distance
-    type: mc
-    objectives: [OBJ-4.3-3, OBJ-4.3-1]
-    qualitative: true
-    level: bagrut
-    prompt: >-
-      עצם ומסך עומדים במרחק קבוע של $50\,\text{cm}$ זה מזה. ביניהם מזיזים עדשה מרכזת שרוחק המוקד שלה $15\,\text{cm}$. בכמה מקומות של העדשה תתקבל על המסך דמות חדה?
-    choices:
-      - text: באף מקום.
-        correct: true
-        feedback: 'נכון. צריך $D \ge 4f = 60\,\text{cm}$, וכאן $D = 50\,\text{cm}$ בלבד.'
-      - text: במקום אחד, באמצע.
-        feedback: 'מקום אחד יש רק כש־$D = 4f$, כלומר $60\,\text{cm}$. כאן המסך קרוב מדי.'
-      - text: בשני מקומות.
-        feedback: 'שני מקומות יש כש־$D > 4f = 60\,\text{cm}$. כאן $D = 50\,\text{cm}$.'
-      - text: 'בכל מקום שבו $u + v = 50\,\text{cm}$.'
-        feedback: '$u + v = D$ נכון תמיד כאן, אבל הוא לא מספיק: גם משוואת העדשה צריכה להתקיים, ולשתיהן יחד אין פתרון.'
-        misconception: MC-lenseq-sum
-    hints:
-      - 'מה המרחק הקטן ביותר בין עצם לדמות ממשית שלו? חשבו על $u = v = 2f$.'
+        feedback: 'בדיוק: $1\cdot\sin 30^\circ = 1.5\sin\theta_{\text{glass}} = 1.33\sin\theta_{\text{water}} = 1\cdot\sin\theta_{\text{out}}$.'
+      - text: בכל מעבר הקרן מתקרבת לאנך, ולכן היא יוצאת קרוב יותר לאנך.
+        feedback: 'מזכוכית למים ומים לאוויר הקרן **מתרחקת** מהאנך. בסך הכול היא חוזרת לזווית שבה התחילה.'
+        misconception: MC-slab-deviates
+      - text: מקדמי השבירה של שני החומרים מתבטלים זה עם זה כי הם קרובים.
+        feedback: 'הם לא צריכים להיות קרובים. כל מה שחשוב הוא שהאלומה מתחילה ומסיימת באותו תווך, והגבולות מקבילים.'

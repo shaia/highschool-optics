@@ -36,7 +36,7 @@ const lessons = defineCollection({
     order: z.number().int().min(1),
     title: z.string(),
     subtitle: z.string().optional(),
-    // the 60-minute cap applies to the Bagrut chapters only and lives in lint-content; chapter 10 has no cap
+    // the 60-minute cap applies to the Bagrut chapters only and lives in lint-content; chapter 11 has no cap
     minutes: z.number().int().min(5).max(180),
     objectives: z.array(objective).min(1),
     prerequisites: z.array(z.string()).default([]),
@@ -147,8 +147,9 @@ const openBody = {
   type: z.literal('open'),
   /** the model solution in Bagrut format, one step per entry */
   solution: z
-    // `law`, `limit` and `units` are the steps of the chapter beyond the Bagrut: general law, limit check, unit check
-    .array(z.object({ kind: z.enum(['formula', 'law', 'manipulation', 'substitution', 'limit', 'units', 'result']), text: z.string() }))
+    // `law`, `limit` and `units` are the steps of the chapter beyond the Bagrut: general law, limit check, unit check;
+    // `reasoning` is the step of a qualitative part, an argument rather than a formula
+    .array(z.object({ kind: z.enum(['formula', 'law', 'manipulation', 'substitution', 'reasoning', 'limit', 'units', 'result']), text: z.string() }))
     .min(1),
   /** the checklist the student ticks against their own work */
   rubric: z.array(z.object({ text: z.string(), weight: z.number().positive().default(1) })).min(2),

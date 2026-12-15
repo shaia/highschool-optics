@@ -1,75 +1,37 @@
-# Lesson 2.1 owns the basic ray vocabulary of the course (moved here from 3.1 when chapter 2 was written).
+# Lesson 2.1 owns the first words of the waves chapter. `medium` (תווך) belongs to 1.1; 2.1 uses it.
+# Chapter 6 builds on `pulse`; wave speed is 2.2's, sound 2.3's, frequency and wavelength 2.5's.
 
-- id: incident-ray
-  term: קרן פוגעת
-  en: incident ray
-  definition: הקרן שמגיעה אל הגבול בין שני תווכים, או אל מראה.
-  reject: [קרן נכנסת]
-  lesson: '2.1'
-
-- id: reflected-ray
-  term: קרן מוחזרת
-  en: reflected ray
-  definition: הקרן שחוזרת מהגבול אל התווך שממנו הגיע האור. היא יוצרת עם האנך זווית שווה לזווית הפגיעה.
-  reject: [קרן משתקפת]
-  lesson: '2.1'
-
-- id: normal
-  term: אנך
-  en: normal
-  definition: קו שניצב למשטח הגבול (או למראה) בנקודת הפגיעה. ממנו מודדים את זווית הפגיעה, את זווית ההחזרה ואת זווית השבירה.
-  reject: [נורמל]
-  lesson: '2.1'
-
-- id: angle-of-incidence
-  term: זווית הפגיעה
-  en: angle of incidence
-  symbol: θ₁
-  unit: °
-  definition: הזווית בין הקרן הפוגעת לבין האנך בנקודת הפגיעה. לא הזווית בין הקרן לבין המשטח.
-  reject: [זווית הכניסה]
-  lesson: '2.1'
-
-- id: angle-of-reflection
-  term: זווית ההחזרה
-  en: angle of reflection
-  symbol: \theta_1'
-  unit: °
-  definition: הזווית בין הקרן המוחזרת לבין האנך בנקודת הפגיעה. לפי חוקי ההחזרה היא שווה לזווית הפגיעה.
-  reject: [זווית ההשתקפות]
-  lesson: '2.1'
-
-- id: plane-of-incidence
-  term: מישור הפגיעה
-  en: plane of incidence
-  definition: המישור שבו נמצאים הקרן הפוגעת והאנך בנקודת הפגיעה. הקרן המוחזרת (וגם הקרן השבורה) נמצאת תמיד במישור הזה. כשמשרטטים החזרה על דף, הדף הוא מישור הפגיעה.
+- id: wave
+  term: גל
+  en: wave
+  definition: הפרעה שמתקדמת בתווך (או, באור, גם בריק) ומעבירה אנרגיה ממקום למקום, בלי להעביר את החומר. כל חלק של התווך זז מעט סביב מקומו, מעביר את ההפרעה לשכן שלו, וחוזר.
   reject: []
   lesson: '2.1'
 
-- id: law-of-reflection
-  term: חוקי ההחזרה
-  en: law of reflection
-  definition: 'שני כללים שקובעים לאן הולכת קרן שפוגעת במשטח מחזיר: (1) הקרן המוחזרת נמצאת במישור אחד עם הקרן הפוגעת ועם האנך, בצד השני של האנך; (2) זווית ההחזרה שווה לזווית הפגיעה.'
-  reject: [חוקי השיקוף]
+- id: pulse
+  term: פולס
+  en: pulse
+  definition: הפרעה אחת וקצרה שמתקדמת בתווך, כמו גבנון אחד שרץ לאורך חבל אחרי ניעור יחיד של הקצה. כל נקודה בתווך זזה רק בזמן שהפולס עובר דרכה.
+  reject: []
   lesson: '2.1'
 
-- id: plane-mirror
-  term: מראה מישורית
-  en: plane mirror
-  definition: משטח ישר וחלק שמחזיר כמעט את כל האור שפוגע בו, בהחזרה סדירה. לכל נקודה עליה יש אותו אנך.
-  reject: [מראה שטוחה]
+- id: mechanical-wave
+  term: גל מכני
+  en: mechanical wave
+  definition: גל שהוא תנועה של חומר, כמו גל בחבל, בקפיץ, על פני מים, או קול. הוא צריך תווך, כי כל חלק של החומר מעביר את ההפרעה לשכן שלו, ולכן הוא לא עובר בריק.
+  reject: []
   lesson: '2.1'
 
-- id: specular-reflection
-  term: החזרה סדירה
-  en: specular reflection
-  definition: החזרה ממשטח חלק. אלומה של קרניים מקבילות נשארת אחרי ההחזרה אלומה מקבילה, ויוצאת לכיוון אחד בלבד. כך מחזירות מראה ומים שקטים.
-  reject: [החזרה ספקולרית]
+- id: transverse-wave
+  term: גל רוחב
+  en: transverse wave
+  definition: גל שבו החלקים של התווך זזים בניצב לכיוון שבו הגל מתקדם, כמו חבל שמנערים למעלה ולמטה.
+  reject: [גל רוחבי, גל טרנסברסלי]
   lesson: '2.1'
 
-- id: diffuse-reflection
-  term: החזרה מפוזרת
-  en: diffuse reflection
-  definition: החזרה ממשטח מחוספס. כל פיסה זעירה של המשטח מקיימת את חוקי ההחזרה, אבל הפיסות נוטות לכיוונים שונים, ולכן האור יוצא מכל נקודה לכל הכיוונים. בזכותה רואים גוף מכל מקום.
-  reject: [החזרה דיפוזית, החזרה דיפוסית]
+- id: longitudinal-wave
+  term: גל אורך
+  en: longitudinal wave
+  definition: גל שבו החלקים של התווך זזים קדימה ואחורה לאורך הכיוון שבו הגל מתקדם, כמו קפיץ שדוחפים ומושכים. נוצרים בו דחיסות (חלקים צפופים) ומיהולים (חלקים דלילים). הקול הוא גל אורך.
+  reject: [גל אורכי, גל לונגיטודינלי]
   lesson: '2.1'

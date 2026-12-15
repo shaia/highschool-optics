@@ -1,12 +1,13 @@
-# Lesson 4.4 clip. Checked with scripts/check-videos.ts (oEmbed title and channel copied verbatim)
-# and its length read from the watch page on the `verified` date.
+# Curated YouTube clips for lesson 4.4. Every id was checked with scripts/check-videos.ts (oEmbed:
+# exists, embeddable; title and channel copied verbatim) and its length read from the watch page on
+# the `verified` date. Never add an id that was not checked.
 
-- id: pc-diverging-lenses
-  youtubeId: Sane5H-PO08
-  title: 'Diverging Lenses'
-  channel: The Physics Classroom
+- id: harvard-bucket-of-light
+  youtubeId: XrWB0KLXpn8
+  title: 'Total Internal Reflection in Water "Bucket of Light"'
+  channel: Harvard Natural Sciences Lecture Demonstrations
   lang: en
   captions: []
-  minutes: 8.6
-  why: שרטוט הקרניים המיוחדות של עדשה מפזרת ותיאור הדמות שהיא יוצרת (לפי תיאור הסרטון).
+  minutes: 2
+  why: אלומת לייזר נכלאת בסילון מים שנופל מבקבוק לדלי, בהחזרות מלאות, כמו בסיב אופטי (לפי תיאור הסרטון של מעבדת ההדגמות).
   verified: '2026-12-14'

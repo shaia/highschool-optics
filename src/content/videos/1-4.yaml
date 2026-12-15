@@ -1,0 +1,23 @@
+# Curated YouTube clips for lesson 1.4. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
+
+- id: natgeo-room-camera-obscura
+  youtubeId: gvzpu0Q9RTU
+  title: 'Making Your Own Room With a View | National Geographic'
+  channel: National Geographic
+  lang: en
+  captions: []
+  minutes: 1.6
+  why: צוות של נשיונל ג'יאוגרפיק מחשיך חדר שלם, משאיר חור קטן בחלון, ועל הקיר שממול מופיעה דמות הפוכה של הרחוב. זו לשכה אפלה בגודל של חדר, כמו בפתיחת השיעור.
+  verified: '2026-12-15'
+
+- id: fuseschool-shadows
+  youtubeId: qNDH1MHkRyk
+  title: 'Shadows | Waves | Physics | FuseSchool'
+  channel: FuseSchool - Global Education
+  lang: en
+  captions: []
+  minutes: 2.9
+  why: >-
+      סרטון אנימציה קצר: האור נע בקו ישר, גוף אטום יוצר צל, ולצל של מקור רחב יש צל מלא במרכז וצל חלקי סביבו (לפי תיאור הסרטון).
+  verified: '2026-12-15'

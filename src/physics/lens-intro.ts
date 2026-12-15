@@ -1,5 +1,5 @@
 /**
- * Lesson 4.1, pure and unit-tested (tests/physics/lens-intro.test.ts): real glass lenses of every common
+ * Lesson 5.1, pure and unit-tested (tests/physics/lens-intro.test.ts): real glass lenses of every common
  * shape, traced ray by ray with traceRay, and the small results the lesson computes around the focus.
  *
  * lens.ts has the ideal thin lens (the chapter's convention: f > 0 converging, f < 0 diverging) and the

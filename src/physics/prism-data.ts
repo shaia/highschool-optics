@@ -1,5 +1,5 @@
 /**
- * The triangular prism of lesson 3.5, pure and unit-tested (tests/physics/prism-data.test.ts).
+ * The triangular prism of lesson 4.5, pure and unit-tested (tests/physics/prism-data.test.ts).
  *
  * refraction.ts has the analytic path (prism, minDeviation, indexFromMinDeviation) and the ray tracer
  * (traceRay, prismPoly). This file adds what the lesson needs on top of them: the limit of emergence at the

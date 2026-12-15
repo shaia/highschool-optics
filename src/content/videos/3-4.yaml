@@ -1,13 +1,13 @@
-# Curated YouTube clips for lesson 3.4. Every id was checked with scripts/check-videos.ts (oEmbed:
-# exists, embeddable; title and channel copied verbatim) and its length read from the watch page on
-# the `verified` date. Never add an id that was not checked.
+# Curated YouTube clips for lesson 3.4. The id was checked with scripts/check-videos.ts (YouTube oEmbed:
+# exists, embeddable; title and channel copied verbatim) and its length read from the watch page
+# (lengthSeconds 151) on the `verified` date.
 
-- id: harvard-bucket-of-light
-  youtubeId: XrWB0KLXpn8
-  title: 'Total Internal Reflection in Water "Bucket of Light"'
-  channel: Harvard Natural Sciences Lecture Demonstrations
+- id: physicsclassroom-who-can-see-who
+  youtubeId: E5FwMPv--ho
+  title: 'Who Can See Who? Concept Builder Video'
+  channel: The Physics Classroom
   lang: en
   captions: []
-  minutes: 2
-  why: אלומת לייזר נכלאת בסילון מים שנופל מבקבוק לדלי, בהחזרות מלאות, כמו בסיב אופטי (לפי תיאור הסרטון של מעבדת ההדגמות).
-  verified: '2026-12-14'
+  minutes: 2.5
+  why: מורה מ־The Physics Classroom מראה דרך של שני צעדים להחליט אילו תלמידים צופה רואה במראה מישורית (לפי תיאור הסרטון).
+  verified: '2026-12-15'

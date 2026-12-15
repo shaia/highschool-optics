@@ -1,12 +1,13 @@
-# Curated YouTube clips for lesson 4.3. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date, and its length read from the watch page.
+# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date. Never add an id that was not checked:
+# `npm run check:videos` re-checks them all.
 
-- id: ka-thin-lens-equation
-  youtubeId: 7GV1UZSTNJg
-  title: 'Thin lens equation and problem solving | Geometric optics | Physics | Khan Academy'
-  channel: khanacademymedicine
+- id: khan-glass-slab
+  youtubeId: YIYnSAb9Q9Y
+  title: 'Refraction through glass slab'
+  channel: Khan Academy India - English
   lang: en
   captions: []
-  minutes: 13
-  why: דוגמאות לפתרון בעיות בעזרת משוואת העדשה הדקה (לפי כותרת הסרטון ותיאורו).
+  minutes: 11
+  why: קרן עוברת דרך לוח שפאותיו מקבילות, יוצאת מקבילה לקרן הפוגעת ומוסטת הצידה (לפי תיאור הסרטון).
   verified: '2026-12-14'

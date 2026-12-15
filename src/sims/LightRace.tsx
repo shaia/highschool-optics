@@ -2,7 +2,7 @@
  * A race of light pulses along 3-metre lanes of vacuum, water, glass, diamond and one "unknown"
  * material whose index the student sets. Each pulse moves at v = c/n, so the lanes turn the
  * definition of the refractive index into distances: the index is how many times longer light takes.
- * Built for lesson 3.1. Time runs in nanoseconds; a still setting (or reduced motion) skips the
+ * Built for lesson 4.1. Time runs in nanoseconds; a still setting (or reduced motion) skips the
  * animation and lets the time slider do the work.
  *
  * Steps drive it with { t } (ns), { unknown } (n of the last lane) and { play }.

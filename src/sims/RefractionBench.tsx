@@ -1,5 +1,5 @@
 /**
- * The refraction bench of lesson 3.1, in two modes.
+ * The refraction bench of lesson 4.1, in two modes.
  *
  * `interface`: a laser at a flat boundary between two media the student picks. The incident ray, the
  * reflected ray and the refracted ray are drawn with their angles to the normal; their brightness is

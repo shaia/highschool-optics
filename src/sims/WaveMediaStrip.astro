@@ -1,0 +1,7 @@
+---
+/** Lesson-2.5 figure: <Spread figure={WaveMediaStrip} figureProps={{…}}>. */
+import WaveMediaStrip, { type WaveMediaStripProps } from './WaveMediaStrip';
+type Props = WaveMediaStripProps;
+---
+
+<WaveMediaStrip client:visible {...Astro.props} />

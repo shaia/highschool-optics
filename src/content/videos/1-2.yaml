@@ -1,0 +1,12 @@
+# Curated YouTube clip for lesson 1.2. Checked against YouTube oEmbed (exists, embeddable; title and channel
+# as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (233 s).
+
+- id: scishow-sunbeams
+  youtubeId: KNYd5PV77hs
+  title: 'The Science of Sunbeams'
+  channel: SciShow
+  lang: en
+  captions: []
+  minutes: 3.9
+  why: האנק גרין מסביר מה רואים כשקרני שמש בוקעות מבין העננים, ולמה הן נראות כמו מניפה אף שהן מגיעות מהשמש הרחוקה (לפי תיאור הסרטון).
+  verified: '2026-12-15'

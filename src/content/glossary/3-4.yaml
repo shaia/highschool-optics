@@ -1,32 +1,10 @@
-# Terms owned by lesson 3.4. One spelling per concept, course-wide, as in the Ministry syllabus.
+# Lesson 3.4 owns the field of view of a plane mirror. `field-of-view` (4.5) is the region from which an eye
+# sees a lens image; this is the mirror's own term, kept apart so neither definition has to cover both.
 # `reject` lists spellings that must not appear in course text (lint-content enforces it).
 
-- id: critical-angle
-  term: זווית גבול
-  en: critical angle
-  symbol: θc
-  unit: °
-  definition: זווית הפגיעה שבה הקרן השבורה יוצאת בזווית של 90° מהאנך, לאורך הגבול. היא קיימת רק כשהאור עובר לתווך דליל יותר מבחינה אופטית, ומתקיים sin θc = n₂/n₁.
-  reject: [זווית קריטית]
-  lesson: '3.4'
-
-- id: total-reflection
-  term: החזרה מלאה
-  en: total (internal) reflection
-  definition: החזרה של כל האור בגבול, בלי קרן שבורה. קורית כשהאור עובר מתווך צפוף יותר מבחינה אופטית לתווך דליל יותר, וזווית הפגיעה גדולה מזווית הגבול.
-  reject: [החזרה טוטלית]
-  lesson: '3.4'
-
-- id: optical-fibre
-  term: סיב אופטי
-  en: optical fibre
-  definition: חוט זכוכית דק שמוליך אור בהחזרות מלאות. הוא בנוי מליבה ומעטפת שמקדם השבירה שלה קטן משל הליבה.
-  reject: [סיב אופטיקה]
-  lesson: '3.4'
-
-- id: tir-prism
-  term: מנסרה של החזרה מלאה
-  en: total-reflection prism
-  definition: מנסרת זכוכית ישרת זווית (45°, 45°, 90°) שמסובבת אלומה ב־90° או ב־180°. האור פוגע בפאה המחזירה בזווית 45°, גדולה מזווית הגבול, ומוחזר כולו. משמשת במשקפות ובפריסקופים.
-  reject: []
+- id: mirror-field
+  term: שדה הראייה במראה
+  en: field of view in a mirror
+  definition: האזור שלפני מראה מישורית שהעין רואה בה. הוא תחום בין שני הקווים שיוצאים מהדמות של העין, מאחורי המראה, ועוברים דרך שני קצות המראה. עצם שנמצא בתוכו נראה במראה, ועצם שמחוץ לו לא נראה.
+  reject: [שדה ראות]
   lesson: '3.4'

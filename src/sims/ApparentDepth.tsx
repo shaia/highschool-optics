@@ -1,5 +1,5 @@
 /**
- * Apparent depth (lesson 3.3): a cross-section of a pool with a coin on the bottom and an eye above the water.
+ * Apparent depth (lesson 4.3): a cross-section of a pool with a coin on the bottom and an eye above the water.
  *
  * Two rays leave the coin: one straight up along the vertical (it crosses the surface without bending), and
  * the one that reaches the eye (it bends away from the normal as it leaves the water). Extended back, the
@@ -30,7 +30,7 @@ const XC = -0.95;
 /** the eye moves on a horizontal line this high above the surface */
 const EYE_H = 0.8;
 const EYE_MAX = 2.6;
-/** the oil the course uses (3.1): lighter than water, optically denser */
+/** the oil the course uses (4.1): lighter than water, optically denser */
 const OIL_N = 1.47;
 const OIL_T = 0.3;
 const H_MIN = 0.4;

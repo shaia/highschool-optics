@@ -1,11 +1,11 @@
 /**
- * Lesson 2.4: the field of view of an eye in a plane mirror, built on ./mirror.
+ * Lesson 3.4: the field of view of an eye in a plane mirror, built on ./mirror.
  *
  * The eye E sees a point P in the mirror when the line from E to P's image P′ crosses the mirror
  * (mirror.seesInMirror). Reflecting the whole picture across the mirror turns that into the same test
  * for the line from E′ (the eye's image) to P: so the eye sees exactly the points of the region in front
  * of the mirror between the two rays that start at E′ and pass through the mirror's ends
- * (mirror.fieldOfView). This file adds what lesson 2.4 measures on that region:
+ * (mirror.fieldOfView). This file adds what lesson 3.4 measures on that region:
  *
  *  - fieldRegion: the region as a polygon, for drawing;
  *  - fieldAngleDeg: its opening angle at E′ (equal to the angle the mirror subtends at the eye);

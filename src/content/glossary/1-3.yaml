@@ -1,0 +1,25 @@
+# Lesson 1.3 owns the words of the speed of light: c itself, the light year, and scientific notation,
+# which the lesson teaches gently because every number in it is a power of ten.
+
+- id: speed-of-light
+  term: מהירות האור
+  en: speed of light
+  symbol: c
+  unit: m/s
+  definition: המהירות שבה האור נע בריק, כ־3·10⁸ מטרים בשנייה (בדיוק 299,792,458 m/s). באוויר האור נע כמעט באותה מהירות. שום גוף ושום אות לא נעים מהר יותר.
+  lesson: '1.3'
+
+- id: light-year
+  term: שנת אור
+  en: light year
+  unit: m
+  definition: המרחק שהאור עובר בריק בשנה אחת, כ־9.46·10¹⁵ מטרים. זו יחידה של מרחק, לא של זמן.
+  reject: [שנות־אור, שנת־אור]
+  lesson: '1.3'
+
+- id: scientific-notation
+  term: כתיב מדעי
+  en: scientific notation
+  definition: דרך לכתוב מספר גדול מאוד או קטן מאוד כמכפלה של מספר בין 1 ל־10 בחזקה של 10. למשל 300,000,000 = 3·10⁸, ו־0.0004 = 4·10⁻⁴.
+  reject: [סימון מדעי]
+  lesson: '1.3'

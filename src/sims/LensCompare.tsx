@@ -1,5 +1,5 @@
 /**
- * Two lenses with the same |f|, one above the other, for the same object (lesson 4.4): a converging
+ * Two lenses with the same |f|, one above the other, for the same object (lesson 5.4): a converging
  * lens (f > 0) on top, a diverging lens (f < 0) below. The student drags the object (in either panel,
  * or with the arrow keys) and compares the images: the converging lens gives a real inverted image
  * beyond F, nothing at F and a virtual enlarged one inside F; the diverging lens gives a virtual,

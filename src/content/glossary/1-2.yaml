@@ -1,0 +1,51 @@
+# Lesson 1.2 owns the words for light that goes in straight lines: the ray (a model, not a thing), the beam and
+# its three kinds, and the point source. The incident and reflected rays of chapter 3 build on these.
+
+- id: straight-line-propagation
+  term: התפשטות האור בקווים ישרים
+  en: rectilinear propagation of light
+  definition: בתווך אחיד, כמו אוויר, מים או ריק, האור מתקדם בקווים ישרים. לכן רואים מקור אור רק אם קו ישר שעובר דרך החומרים השקופים מחבר אותו לעין, ולכן אפשר לשרטט את דרכו של האור בסרגל.
+  reject: [התפשטות ישרה של האור]
+  lesson: '1.2'
+
+- id: light-ray
+  term: קרן אור
+  en: light ray
+  definition: קו ישר עם חץ שמראה לאן האור הולך. קרן היא מודל, כלי לשרטוט, ולא דבר ממשי. אין באור "חוטים"; קרן מתארת את הכיוון שבו מתקדם האור, ואלומה צרה מאוד היא הדבר הקרוב ביותר אליה.
+  reject: [קרן אורית]
+  lesson: '1.2'
+
+- id: beam
+  term: אלומה
+  en: beam (of light)
+  definition: אור שעובר דרך פתח, או יוצא מפנס, ותופס חלק מוגבל מהמרחב. משרטטים אותה כאוסף של קרניים, בדרך כלל רק את שתי הקרניים שבשוליים. לפי מה שקורה לרוחבה בהמשך הדרך היא מקבילה, מתבדרת או מתכנסת.
+  reject: []
+  lesson: '1.2'
+
+- id: point-source
+  term: מקור נקודתי
+  en: point source
+  definition: מקור אור שגודלו קטן מאוד לעומת המרחקים בבעיה, כך שאפשר לצייר את כל הקרניים כאילו הן יוצאות מנקודה אחת, לכל הכיוונים. אותה נורה יכולה להיחשב נקודתית ממרחק של כמה מטרים ולא ממרחק של כמה סנטימטרים.
+  reject: []
+  lesson: '1.2'
+
+- id: parallel-beam
+  term: אלומה מקבילה
+  en: parallel beam
+  definition: אלומה שכל הקרניים בה מקבילות, ולכן רוחבה לא משתנה בדרך. כזה הוא בקירוב האור שמגיע מהשמש או מכוכב, שהם רחוקים מאוד, ובקירוב טוב גם קרן לייזר.
+  reject: [אלומה מקבלית]
+  lesson: '1.2'
+
+- id: diverging-beam
+  term: אלומה מתבדרת
+  en: diverging beam
+  definition: אלומה שהקרניים בה מתרחקות זו מזו, ולכן היא הולכת ומתרחבת. כך יוצא האור ממקור נקודתי, למשל מנורה קטנה או מנר.
+  reject: [אלומה מתפזרת]
+  lesson: '1.2'
+
+- id: converging-beam
+  term: אלומה מתכנסת
+  en: converging beam
+  definition: אלומה שהקרניים בה מתקרבות זו לזו, ולכן היא הולכת ונעשית צרה. הקרניים נפגשות בנקודה אחת, ממשיכות ישר ומתבדרות אחריה. כך יוצא אור שמש מזכוכית מגדלת (איך היא עושה זאת, נלמד בפרק 5).
+  reject: [אלומה מרוכזת]
+  lesson: '1.2'

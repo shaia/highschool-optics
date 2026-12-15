@@ -1,5 +1,5 @@
 /**
- * Lesson 4.5: an arbitrary ray through a thin lens, the region from which an eye sees an image, and
+ * Lesson 5.5: an arbitrary ray through a thin lens, the region from which an eye sees an image, and
  * the magnifying glass. Built on the ideal thin lens of ./lens ("real is positive", light toward +x,
  * the lens is the plane x = lens.x, the optical axis is y = 0).
  *

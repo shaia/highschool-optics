@@ -1,5 +1,5 @@
 /**
- * The lens bench of lesson 4.1: a parallel beam (or a small lamp on the axis) and one lens, drawn two ways.
+ * The lens bench of lesson 5.1: a parallel beam (or a small lamp on the axis) and one lens, drawn two ways.
  *
  *  - `glass`: a real glass lens of one of six shapes (physics/lens-intro lensPoly), every ray traced with
  *    traceRay, so it visibly bends twice, at the front face and at the back face;

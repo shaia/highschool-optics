@@ -1,5 +1,5 @@
 /**
- * The ray builder of lesson 4.2: an object arrow in front of a converging lens on a 5 cm grid.
+ * The ray builder of lesson 5.2: an object arrow in front of a converging lens on a 5 cm grid.
  *
  * The student drags the tip of the object (or moves it with the arrow keys) along the axis and across it,
  * and switches on each of the three special rays from the tip: (1) parallel to the axis, out through F′;

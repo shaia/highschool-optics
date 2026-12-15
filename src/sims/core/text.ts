@@ -38,7 +38,7 @@ export function label(ctx: CanvasRenderingContext2D, p: Palette, text: string, x
   ctx.textAlign = s.align ?? 'center';
   ctx.textBaseline = s.baseline ?? 'middle';
   ctx.direction = rtl ? 'rtl' : 'ltr';
-  ctx.fillText(text, x, y);
+  ctx.fillText(rtl ? bidi(text) : text, x, y);
   ctx.restore();
 }
 
@@ -47,3 +47,29 @@ export function label(ctx: CanvasRenderingContext2D, p: Palette, text: string, x
  * canvas label a leading minus or plus stays in front of its number instead of jumping to the end ("10−").
  */
 export const ltr = (s: string) => `⁦${s}⁩`;
+
+/**
+ * A run of Latin or math text inside a Hebrew label: letters (Latin and Greek), digits, sub- and superscripts,
+ * primes, degree and percent signs and the operators of a short formula, possibly signed. "d = 170 m", "−2 cm",
+ * "3·10⁸ m/s", "Δt = 5.9 s", "−30°", "2F". Brackets and colons stay outside, so they keep their right-to-left
+ * mirroring.
+ */
+const LATIN_RUN =
+  /(?:[−+-]\s?)?[A-Za-z0-9\u0370-\u03ff](?:[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹⁻²³′'°% =·×/+−.,:-]*[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹²³′'°%])?/g;
+
+/**
+ * Isolate every Latin/math run of a Hebrew string, so the bidi algorithm keeps it in reading order: without it
+ * "במרחק 1 m" shows as "במרחק m 1" and "הלוך: d = 170 m" as "170 m = d :הלוך". Strings with no Hebrew come
+ * back unchanged. `label` applies it to every right-to-left label; use it on strings that go into the DOM
+ * (task lists, toggles, hints) as well. Runs already wrapped with `ltr` are left as they are.
+ */
+export function bidi(s: string): string {
+  if (!/[\u05d0-\u05ea]/.test(s)) return s;
+  // unwrap isolates that hold nothing but a Latin run, so "d = ⁦170 m⁩" becomes one run; keep the others
+  s = s.replace(/\u2066([^\u2069]*)\u2069/g, (all, inner: string) => (new RegExp(`^${LATIN_RUN.source}$`).test(inner) ? inner : all));
+  // split on the isolates that are left and only touch the parts outside them
+  return s
+    .split(/(\u2066[^\u2069]*\u2069)/)
+    .map((part) => (part.startsWith('\u2066') ? part : part.replace(LATIN_RUN, (m) => ltr(m))))
+    .join('');
+}

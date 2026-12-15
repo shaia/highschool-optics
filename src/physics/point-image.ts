@@ -1,5 +1,5 @@
 /**
- * Lesson 2.2: the image of a point in a plane mirror, found the way a student draws it.
+ * Lesson 3.2: the image of a point in a plane mirror, found the way a student draws it.
  *
  *  - Rays leave the object point P, meet the mirror at hit points and reflect (mirror.reflectDir).
  *    The backward extensions of any two reflected rays meet at one point, P′ (extensionsMeet); it is
@@ -66,7 +66,7 @@ export function extensionsMeet(p: Vec2, m: Mirror, hitA: Vec2, hitB: Vec2): Vec2
 }
 
 /**
- * The proof of lesson 2.2: the backward extension of the ray reflected at `hit` crosses the normal through p
+ * The proof of lesson 3.2: the backward extension of the ray reflected at `hit` crosses the normal through p
  * at `point`; `behind` is how far that point is behind the mirror. For every hit point, behind = d.
  */
 export function extensionOnNormal(p: Vec2, m: Mirror, hit: Vec2): { point: Vec2; behind: number } | null {

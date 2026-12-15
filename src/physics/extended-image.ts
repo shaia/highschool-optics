@@ -1,5 +1,5 @@
 /**
- * Lesson 2.3: the image of an extended object in a plane mirror, a moving mirror, and the full-length mirror.
+ * Lesson 3.3: the image of an extended object in a plane mirror, a moving mirror, and the full-length mirror.
  *
  *  - An extended object is many points; its image is the image of each point (mirror.imageOfPoint), so the
  *    image of a shape is the shape of the images (imageOfShape). Every length is kept (imageSize), and the

@@ -1,0 +1,30 @@
+# Terms owned by lesson 5.2. One spelling per concept, course-wide; `reject` lists spellings that must
+# not appear in course text (lint-content enforces it). דמות (image) and דמות מדומה (virtual-image) live in 3-2.yaml.
+
+- id: real-image
+  term: דמות ממשית
+  en: real image
+  definition: דמות שהקרניים עצמן נפגשות בה. אפשר לקבל אותה על מסך, אבל רק כשהמסך נמצא בדיוק במקומה. דמות ממשית של עצם ממשי בעדשה מרכזת היא תמיד הפוכה.
+  reject: [דמות אמיתית]
+  lesson: '5.2'
+
+- id: special-rays
+  term: קרניים מיוחדות
+  en: special (principal) rays
+  definition: 'שלוש קרניים שמשרטטים בלי חישוב כדי למצוא דמות בעדשה מרכזת: קרן מקבילה לציר האופטי, שיוצאת דרך המוקד שמאחורי העדשה; קרן דרך המרכז האופטי, שממשיכה בלי לשנות כיוון; וקרן דרך המוקד שלפני העדשה, שיוצאת מקבילה לציר. שתיים מספיקות.'
+  reject: [קרניים עיקריות]
+  lesson: '5.2'
+
+- id: upright-image
+  term: דמות ישרה
+  en: upright (erect) image
+  definition: דמות שמצביעה לאותו כיוון כמו העצם, בצד שלו של הציר האופטי.
+  reject: [דמות זקופה]
+  lesson: '5.2'
+
+- id: inverted-image
+  term: דמות הפוכה
+  en: inverted image
+  definition: דמות שמצביעה לכיוון ההפוך מהעצם, בצד השני של הציר האופטי.
+  reject: [דמות מהופכת]
+  lesson: '5.2'

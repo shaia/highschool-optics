@@ -4,7 +4,7 @@ import { apertureSamples, fan, isOpen, landing, openArea, openSpan, screenHit, s
 
 const lens: ThinLens = { x: 0, f: 10, half: 8 };
 
-describe('special rays on a grid (lesson 4.2 examples)', () => {
+describe('special rays on a grid (lesson 5.2 examples)', () => {
   it('u = 30, h = 2, f = 10: the parallel and centre rays cross at (15, −1)', () => {
     const s = specialRays(lens, [-30, 2]);
     const X = crossing(s.parallel, s.centre)!;

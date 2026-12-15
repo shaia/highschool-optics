@@ -1,0 +1,7 @@
+---
+/** Lesson-2.1 figure: <Spread figure={WaveRope} figureProps={{…}}>. */
+import WaveRope, { type WaveRopeProps } from './WaveRope';
+type Props = WaveRopeProps;
+---
+
+<WaveRope client:visible {...Astro.props} />

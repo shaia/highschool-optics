@@ -1,5 +1,5 @@
 /**
- * The dispersion bench of lesson 3.6, in three modes. Light of each colour is traced separately with
+ * The dispersion bench of lesson 4.6, in three modes. Light of each colour is traced separately with
  * traceRay through bodies whose index is a function of the colour (dispersiveIndex from
  * physics/dispersion), so the fan of colours is the physics, not a picture of it.
  *

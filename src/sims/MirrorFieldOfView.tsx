@@ -1,5 +1,5 @@
 /**
- * The field of view in a plane mirror, lesson 2.4: a top view of a room. A mirror hangs on the front wall
+ * The field of view in a plane mirror, lesson 3.4: a top view of a room. A mirror hangs on the front wall
  * (y = 0, its face toward the room); the back wall is at distance D. The student drags the eye (or the
  * objects in the room) with the pointer, or moves the eye with the arrow keys.
  *

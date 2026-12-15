@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 1.3. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
+
+- id: tedEd-light-years
+  youtubeId: Op3AYaJc0Xw
+  title: 'Light seconds, light years, light centuries: How to measure extreme distances - Yuan-Sen Ting'
+  channel: TED-Ed
+  lang: en
+  captions: []
+  minutes: 5.5
+  why: שיעור מונפש של TED-Ed שמסביר שניית אור ושנת אור כיחידות של מרחק, ואיך אסטרונומים מודדים מרחקים לכוכבים ולגלקסיות (לפי תיאור הסרטון).
+  verified: '2026-12-15'

@@ -1,12 +1,12 @@
 # Curated YouTube clips for lesson 4.5. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) and its length read from the watch page on the `verified` date.
+# title and channel as below) on the `verified` date with scripts/check-videos.ts.
 
-- id: cc-optical-instruments
-  youtubeId: SddBPTcmqOk
-  title: 'Optical Instruments: Crash Course Physics #41'
-  channel: CrashCourse
+- id: ka-prism-min-deviation
+  youtubeId: H23aQBhWVdg
+  title: 'Minimum deviation in prism | Class 12 (India) | Physics | Khan Academy'
+  channel: Khan Academy India - English
   lang: en
   captions: []
-  minutes: 11
-  why: פרק של Crash Course Physics על מכשירים אופטיים ועל האופן שבו עדשות מאפשרות הגדלה (לפי תיאור הסרטון).
+  minutes: 10
+  why: 'מסבירים איך זווית ההסחה של מנסרה תלויה בזווית הפגיעה ולמה יש לה מינימום, במסלול הסימטרי (לפי תיאור הסרטון: "let''s explore the concept of minimum deviation in a prism").'
   verified: '2026-12-14'

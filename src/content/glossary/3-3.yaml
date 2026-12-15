@@ -1,36 +1,15 @@
-# Terms owned by lesson 3.3. One spelling per concept, course-wide; `reject` lists spellings that must
-# not appear in course text (lint-content enforces it).
+# Lesson 3.3 owns the vocabulary of the image of a whole object in a plane mirror.
 
-- id: real-depth
-  term: עומק אמיתי
-  en: real depth
-  symbol: h
-  unit: m
-  definition: המרחק של גוף מתחת לפני המים (או מתחת לפאה של לוח שקוף), כפי שהיה נמדד בסרגל.
-  reject: []
+- id: extended-object
+  term: עצם קווי
+  en: extended object
+  definition: עצם שיש לו אורך, ולא רק מקום, כמו חץ, עיפרון או אדם. הוא בנוי מהרבה נקודות, והדמות שלו בנויה מהדמויות של כל הנקודות שלו.
+  reject: [עצם מורחב]
   lesson: '3.3'
 
-- id: apparent-depth
-  term: עומק מדומה
-  en: apparent depth
-  symbol: "h'"
-  unit: m
-  definition: העומק שבו נמצאת הדמות של גוף שקוע, כפי שהיא נראית מהצד השני של פני המים. במבט כמעט ניצב h′ = h·n₂/n₁, כש־n₁ מקדם השבירה בצד של הגוף ו־n₂ בצד של הצופה.
-  reject: [עומק נדמה]
-  lesson: '3.3'
-
-- id: parallel-slab
-  term: לוח שפאותיו מקבילות
-  en: parallel-sided slab
-  definition: 'גוף שקוף שתחום בין שתי פאות שטוחות ומקבילות, כמו שמשת חלון או גוש זכוכית מלבני. בקיצור: לוח מקביל. קרן שעוברת דרכו יוצאת מקבילה לקרן הפוגעת.'
-  reject: []
-  lesson: '3.3'
-
-- id: lateral-shift
-  term: הסטה צידית
-  en: lateral shift
-  symbol: d
-  unit: m
-  definition: המרחק בין הקרן שיוצאת מלוח שפאותיו מקבילות לבין ההמשך של הקרן הפוגעת, נמדד בניצב לשתיהן. d = t·sin(θ₁ − θ₂)/cos θ₂.
-  reject: [העתק צידי]
+- id: lateral-inversion
+  term: היפוך ימין־שמאל
+  en: lateral inversion
+  definition: ההבדל בין עצם לבין הדמות שלו במראה מישורית. כתב נראה במראה הפוך, ויד ימין נראית כמו יד שמאל. המראה עצמה הופכת רק את הכיוון שניצב לה, קדימה ואחורה, ואנחנו מפרשים את זה כהחלפה בין ימין לשמאל.
+  reject: [היפוך צידי, היפוך לטרלי]
   lesson: '3.3'

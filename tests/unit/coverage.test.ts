@@ -19,8 +19,9 @@ describe('course map', () => {
   });
   it('gives the Bagrut chapters the syllabus hours: 19 for geometric optics, 28 for waves', () => {
     const hours = (from: number, to: number) => chapters.filter((c) => c.n >= from && c.n <= to).reduce((s, c) => s + (c.hours ?? 0), 0);
-    expect(hours(1, 4)).toBe(19);
-    expect(hours(5, 9)).toBe(28);
+    // chapter 2 (waves for 10th grade) is an entry chapter with no syllabus hours of its own
+    expect(hours(1, 5)).toBe(19);
+    expect(hours(6, 10)).toBe(28);
   });
 });
 

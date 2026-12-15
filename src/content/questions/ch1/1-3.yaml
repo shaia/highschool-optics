@@ -1,0 +1,382 @@
+# Lesson 1.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/kinematics.ts (speed, distance, time, echoTime, kmhToMs,
+# msToKmh), src/physics/light-basics.ts (C, DIST, lightTime, LIGHT_YEAR) and src/physics/light-speed.ts
+# (SPEED, TRIP, timeIn, minutesSeconds, timesSlower, signalRoundTrip, galileoRatio, sciParts).
+
+chapter: 1
+questions:
+  # ------------------------------------------------- OBJ-1.3-1: v = d/t, units, scientific notation
+  - id: Q-1.3-plane-ms
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    prompt: >-
+      מטוס נוסעים טס במהירות $900\,\text{km/h}$. מהי מהירותו במטרים לשנייה?
+    answer: 250
+    unit: m/s
+    tolerance: 0.01
+    correctFeedback: 'נכון. $900\,\text{km/h} = 900{,}000\,\text{m} / 3600\,\text{s} = 250\,\text{m/s}$. מקמ"ש ל־m/s מחלקים ב־$3.6$.'
+    wrongFeedback: 'בקילומטר $1000$ מטרים ובשעה $3600$ שניות. כתבו את $900$ קילומטרים במטרים, וחלקו במספר השניות בשעה.'
+    commonWrong:
+      - value: 3240
+        feedback: 'כפלתם ב־$3.6$. מקמ"ש ל־m/s **מחלקים** ב־$3.6$. בדיקה: המספר ב־m/s תמיד קטן מאותה מהירות בקמ"ש.'
+        misconception: MC-kmh-times-3-6
+      - value: 15
+        feedback: 'חילקתם ב־$60$ בלבד, וקיבלתם קילומטרים לדקה. צריך מטרים לשנייה: כפול $1000$, חלקי $3600$.'
+      - value: 900000
+        feedback: 'המרתם את הקילומטרים למטרים, אבל לא את השעה לשניות. $900{,}000$ מטרים עוברים בשעה, לא בשנייה.'
+    hints:
+      - 'כמה מטרים בקילומטר, וכמה שניות בשעה?'
+
+  - id: Q-1.3-sun-distance
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    prompt: >-
+      אור השמש נוסע אלינו $500\,\text{s}$ במהירות $3\cdot10^{8}\,\text{m/s}$. מהו המרחק לשמש? כתבו את התשובה במטרים (אפשר בכתיב מדעי, למשל 2.5*10^9 או 2.5e9).
+    answer: 1.5e11
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. $d = v\cdot t = 3\cdot10^{8}\cdot5\cdot10^{2} = 15\cdot10^{10} = 1.5\cdot10^{11}\,\text{m}$.'
+    wrongFeedback: 'השתמשו ב־$d = v\cdot t$. כתבו את $500$ בכתיב מדעי, כפלו את המספרים וחברו את החזקות.'
+    commonWrong:
+      - value: 1.5e17
+        feedback: 'כפלתם את החזקות: $8\cdot2 = 16$. בכפל **מחברים** אותן: $10^{8}\cdot10^{2} = 10^{10}$.'
+        misconception: MC-sci-multiply-exponents
+      - value: 6.0e5
+        feedback: 'חילקתם במקום לכפול. מרחק הוא מהירות **כפול** זמן.'
+      - value: 1.5e10
+        feedback: 'שכחתם לתקן את החזקה כשהעברתם את $15$ ל־$1.5$: $15\cdot10^{10} = 1.5\cdot10^{11}$.'
+    hints:
+      - '$500 = 5\cdot10^{2}$.'
+
+  - id: Q-1.3-which-formula
+    type: mc
+    objectives: [OBJ-1.3-1]
+    qualitative: true
+    prompt: >-
+      ידועים המרחק $d$ לכוכב לכת ומהירות האור $c$. איזו נוסחה נותנת את הזמן $t$ שהאור נוסע ממנו?
+    choices:
+      - text: '$t = d/c$'
+        correct: true
+        feedback: 'נכון. מ־$v = d/t$ מקבלים $t = d/v$: מרחק לחלק במהירות.'
+      - text: '$t = c/d$'
+        feedback: 'בדקו ביחידות: $\text{(m/s)}/\text{m}$ נותן $1/\text{s}$, לא שניות. זמן הוא מרחק לחלק במהירות.'
+      - text: '$t = c\cdot d$'
+        feedback: 'ביחידות זה $\text{m}^2/\text{s}$, לא שניות. ובהיגיון: ככל שהאור מהיר יותר, הזמן צריך להיות **קצר** יותר.'
+      - text: 'אין צורך בנוסחה. האור מגיע מיד, ולכן $t = 0$.'
+        feedback: 'לאור יש מהירות סופית. מהירח הוא מגיע אחרי $1.28\,\text{s}$, ומהשמש אחרי $500\,\text{s}$.'
+        misconception: MC-light-instant
+    hints:
+      - 'בדקו איזו נוסחה נותנת שניות כשמציבים מטרים ומטרים לשנייה.'
+
+  - id: Q-1.3-rank-distances
+    type: rank
+    objectives: [OBJ-1.3-1, OBJ-1.3-2]
+    qualitative: true
+    prompt: >-
+      סדרו את המרחקים מהגדול לקטן.
+    items:
+      - { id: ly, label: 'שנת אור, $9.46\cdot10^{15}\,\text{m}$' }
+      - { id: proxima, label: 'עד פרוקסימה קנטאורי, $4.0\cdot10^{16}\,\text{m}$' }
+      - { id: sun, label: 'עד השמש, $1.5\cdot10^{11}\,\text{m}$' }
+      - { id: moon, label: 'עד הירח, $3.84\cdot10^{8}\,\text{m}$' }
+    order: [proxima, ly, sun, moon]
+    correctFeedback: 'נכון. בכתיב מדעי משווים קודם את החזקות: $10^{16} > 10^{15} > 10^{11} > 10^{8}$. ופרוקסימה רחוקה כ־$4.2$ שנות אור.'
+    wrongFeedback: 'השוו קודם את החזקות של 10. רק כשהחזקות שוות משווים את המספרים שלפניהן. ושימו לב: שנת אור היא מרחק, ואפשר להשוות אותה לשאר המרחקים.'
+
+  - id: Q-1.3-train
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    level: mid
+    prompt: >-
+      רכבת עוברת $72\,\text{km}$ ב־$40$ דקות. מהי מהירותה הממוצעת במטרים לשנייה?
+    answer: 30
+    unit: m/s
+    tolerance: 0.01
+    correctFeedback: 'נכון. $d = 72{,}000\,\text{m}$, $t = 40\cdot60 = 2400\,\text{s}$, ולכן $v = 72{,}000/2400 = 30\,\text{m/s}$, שהם $108\,\text{km/h}$.'
+    wrongFeedback: 'המירו קודם: קילומטרים למטרים (כפול $1000$), דקות לשניות (כפול $60$). אחר כך $v = d/t$.'
+    commonWrong:
+      - value: 1.8
+        feedback: 'זה $72/40$, בקילומטרים לדקה. צריך להמיר למטרים ולשניות לפני החלוקה.'
+      - value: 108
+        feedback: 'זו המהירות בקמ"ש. השאלה מבקשת מטרים לשנייה: מחלקים ב־$3.6$.'
+      - value: 388.8
+        feedback: 'המרתם מקמ"ש ל־m/s בכפל ב־$3.6$. מחלקים ב־$3.6$.'
+        misconception: MC-kmh-times-3-6
+    hints:
+      - 'כמה שניות יש ב־$40$ דקות?'
+
+  # ------------------------------------------------- OBJ-1.3-2: Moon, Sun, stars; the light year
+  - id: Q-1.3-moon-time
+    type: numeric
+    objectives: [OBJ-1.3-2]
+    prompt: >-
+      המרחק לירח $3.84\cdot10^{8}\,\text{m}$. כמה שניות נוסע האור מהירח לכדור הארץ?
+    answer: 1.28
+    unit: s
+    tolerance: 0.01
+    correctFeedback: 'נכון. $t = d/c = 3.84\cdot10^{8} / 3\cdot10^{8} = 1.28\,\text{s}$. זמן שאפשר למדוד בשעון עצר.'
+    wrongFeedback: 'השתמשו ב־$t = d/c$. החזקות שוות, ולכן הן מבטלות זו את זו.'
+    commonWrong:
+      - value: 0
+        feedback: 'לאור יש מהירות סופית, $3\cdot10^{8}\,\text{m/s}$. למרחק של הירח הוא צריך יותר משנייה.'
+        misconception: MC-light-instant
+      - value: 0.78
+        feedback: 'חילקתם את המהירות במרחק. זמן הוא מרחק לחלק במהירות: $d/c$.'
+      - value: 2.56
+        feedback: 'זה זמן הלוך ושוב. השאלה שואלת על הדרך בכיוון אחד, מהירח אלינו.'
+    hints:
+      - 'כתבו $t = d/c$ והציבו.'
+
+  - id: Q-1.3-sun-minutes
+    type: numeric
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: >-
+      המרחק לשמש $1.5\cdot10^{11}\,\text{m}$. כמה **דקות** נוסע האור מהשמש אלינו? (תנו מספר עשרוני, למשל 3.5)
+    answer: 8.333
+    unit: min
+    tolerance: 0.01
+    correctFeedback: 'נכון. $t = 1.5\cdot10^{11} / 3\cdot10^{8} = 500\,\text{s}$, ו־$500/60 = 8.33$ דקות: $8$ דקות ו־$20$ שניות.'
+    wrongFeedback: 'חשבו קודם את הזמן בשניות, $t = d/c$, ואחר כך חלקו ב־$60$.'
+    commonWrong:
+      - value: 500
+        feedback: '$500$ הוא הזמן בשניות. כדי לקבל דקות מחלקים ב־$60$.'
+      - value: 8.2
+        feedback: '$8$ דקות ו־$20$ שניות הן לא $8.2$ דקות. $20$ שניות הן שליש דקה: $8.33$.'
+      - value: 0
+        feedback: 'האור לא מגיע מהשמש מיד. בדרך הזאת הוא נוסע כמה דקות.'
+        misconception: MC-light-instant
+    hints:
+      - 'בדקה $60$ שניות.'
+
+  - id: Q-1.3-light-year-what
+    type: twotier
+    objectives: [OBJ-1.3-2]
+    qualitative: true
+    prompt: >-
+      מהי שנת אור?
+    choices:
+      - text: המרחק שהאור עובר בשנה אחת.
+        correct: true
+        feedback: 'נכון. שנת אור היא יחידה של מרחק, כ־$9.46\cdot10^{15}\,\text{m}$.'
+      - text: הזמן שלוקח לאור להגיע מהכוכב הקרוב אלינו.
+        feedback: 'שנת אור היא לא זמן. ואת הכוכב הקרוב, פרוקסימה קנטאורי, האור עובר בכ־$4.2$ שנים, לא בשנה.'
+        misconception: MC-light-year-is-time
+      - text: שנה שנמדדת בחלל, שבה הזמן עובר אחרת.
+        feedback: 'אין כאן שום "זמן אחר". שנת אור היא פשוט מרחק: מהירות האור כפול שנה.'
+        misconception: MC-light-year-is-time
+      - text: הזמן שהאור עובר מהשמש אלינו.
+        feedback: 'מהשמש האור מגיע ב־$500\,\text{s}$ בלבד. ושנת אור היא בכלל לא זמן.'
+        misconception: MC-light-year-is-time
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'מכפילים את מהירות האור במספר השניות בשנה: $d = c\cdot t$.'
+        correct: true
+        feedback: 'בדיוק. $3\cdot10^{8}\,\text{m/s}$ כפול כ־$3.16\cdot10^{7}\,\text{s}$ נותן כ־$9.5\cdot10^{15}\,\text{m}$.'
+      - text: 'מחלקים מרחק במהירות, ולכן התוצאה היא זמן.'
+        feedback: 'בהגדרה של שנת אור לא מחלקים. כופלים מהירות בזמן, ולכן מקבלים מרחק.'
+        misconception: MC-light-year-is-time
+      - text: 'האור מגיע מיד, ולכן מודדים אותו בשנים ולא במטרים.'
+        feedback: 'לאור יש מהירות סופית, ולכן הוא עובר בשנה מרחק מסוים. המרחק הזה הוא שנת האור.'
+        misconception: MC-light-instant
+
+  - id: Q-1.3-sun-vanish
+    type: twotier
+    objectives: [OBJ-1.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נניח שהשמש הייתה כבה ברגע זה. מתי היינו רואים שהיא כבתה?
+    choices:
+      - text: אחרי כ־8 דקות ו־20 שניות.
+        correct: true
+        feedback: נכון. עד אז ממשיך להגיע אלינו האור שכבר יצא ממנה.
+      - text: מיד, באותו רגע.
+        feedback: 'האור האחרון שיצא מהשמש נמצא עדיין בדרך. הוא ימשיך להגיע אלינו עוד $500\,\text{s}$.'
+        misconception: MC-see-sky-now
+      - text: אחרי כשנייה אחת.
+        feedback: 'שנייה וקצת זה הזמן מהירח. השמש רחוקה ממנו פי כ־$400$.'
+      - text: אחרי שנה, כי השמש רחוקה שנת אור.
+        feedback: 'השמש רחוקה רק $500$ "שניות אור". שנת אור היא מרחק גדול פי עשרות אלפים.'
+        misconception: MC-light-year-is-time
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'אנחנו רואים את השמש בעזרת אור שיצא ממנה, והוא נוסע אלינו $1.5\cdot10^{11} / 3\cdot10^{8} = 500\,\text{s}$.'
+        correct: true
+        feedback: 'בדיוק. את השמש אנחנו תמיד רואים כפי שהייתה לפני $8$ דקות ו־$20$ שניות.'
+      - text: 'האור מגיע מיד, ולכן מה שרואים בשמיים קורה עכשיו.'
+        feedback: 'האור צריך זמן. מה שרואים בשמיים קרה לפני הזמן שהאור היה בדרך.'
+        misconception: MC-light-instant
+      - text: 'האור צריך זמן רק בחלל הרחוק, לא במערכת השמש.'
+        feedback: 'האור צריך זמן בכל מרחק, גם בכיתה. במערכת השמש זה כבר דקות.'
+        misconception: MC-light-time-only-far
+
+  - id: Q-1.3-proxima-ly
+    type: numeric
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: >-
+      הכוכב פרוקסימה קנטאורי נמצא במרחק $4.0\cdot10^{16}\,\text{m}$ מאיתנו. שנת אור היא $9.46\cdot10^{15}\,\text{m}$. כמה שנות אור רחוקה פרוקסימה?
+    answer: 4.23
+    unit: שנות אור
+    tolerance: 0.02
+    correctFeedback: 'נכון. $4.0\cdot10^{16} / 9.46\cdot10^{15} = 4.23$. האור ממנה בדרך כ־$4.2$ שנים.'
+    wrongFeedback: 'מחלקים את המרחק במטרים בגודל של שנת אור במטרים, כמו שממירים מטרים לקילומטרים.'
+    commonWrong:
+      - value: 0.236
+        feedback: 'הפכתם את החלוקה. המרחק לכוכב גדול משנת אור, ולכן התשובה גדולה מ־1.'
+      - value: 0.423
+        feedback: 'טעות בחזקות: $10^{16}/10^{15} = 10^{1} = 10$, ולא $1$.'
+        misconception: MC-sci-multiply-exponents
+    hints:
+      - 'כמה פעמים נכנסת שנת אור במרחק הזה?'
+
+  - id: Q-1.3-satellite
+    type: numeric
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: >-
+      שידור טלוויזיה עולה מתחנה על הקרקע ללוויין תקשורת בגובה $3.6\cdot10^{7}\,\text{m}$, ויורד ממנו לצופה. האות נע במהירות האור. כמה זמן לוקחת כל הדרך? (הניחו שהתחנה והצופה נמצאים ממש מתחת ללוויין.)
+    answer: 0.24
+    unit: s
+    tolerance: 0.01
+    correctFeedback: 'נכון. למעלה: $3.6\cdot10^{7}/3\cdot10^{8} = 0.12\,\text{s}$, ועוד $0.12\,\text{s}$ למטה. יחד $0.24\,\text{s}$, רבע שנייה.'
+    wrongFeedback: 'האות עובר את הגובה פעמיים: למעלה ולמטה. $t = 2d/c$.'
+    commonWrong:
+      - value: 0.12
+        feedback: 'זה רק החלק של העלייה. האות צריך גם לרדת אל הצופה.'
+      - value: 0
+        feedback: 'גם לאות רדיו יש זמן נסיעה. הוא נע במהירות האור, לא מהר יותר.'
+        misconception: MC-light-time-only-far
+    hints:
+      - 'כמה פעמים עובר האות את הגובה של הלוויין?'
+
+  - id: Q-1.3-rover-delay
+    type: numeric
+    objectives: [OBJ-1.3-2, OBJ-1.3-1]
+    level: bagrut
+    prompt: >-
+      מאדים נמצא במרחק $2.4\cdot10^{11}\,\text{m}$. רכב שטח שולח תמונה לכדור הארץ, והצוות עונה מיד בפקודה. כמה **דקות** עוברות מהרגע שהתמונה נשלחה ועד שהפקודה מגיעה לרכב?
+    answer: 26.67
+    unit: min
+    tolerance: 0.01
+    correctFeedback: 'נכון. בכיוון אחד $2.4\cdot10^{11}/3\cdot10^{8} = 800\,\text{s}$. הלוך ושוב $1600\,\text{s}$, ו־$1600/60 = 26.7$ דקות.'
+    wrongFeedback: 'יש כאן שתי נסיעות של אות: התמונה לכדור הארץ, והפקודה חזרה. חשבו בשניות והמירו לדקות.'
+    commonWrong:
+      - value: 13.33
+        feedback: 'זו נסיעה אחת. הפקודה צריכה גם לחזור אל הרכב.'
+      - value: 1600
+        feedback: 'זה הזמן בשניות. השאלה מבקשת דקות.'
+      - value: 0
+        feedback: 'אותות רדיו נעים במהירות האור, וזו מהירות סופית. במרחקים של מערכת השמש העיכוב הוא דקות.'
+        misconception: MC-light-instant
+    hints:
+      - 'חשבו קודם כמה זמן לוקחת נסיעה אחת של האות.'
+
+  - id: Q-1.3-star-explosion
+    type: mc
+    objectives: [OBJ-1.3-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      הלילה רואים אסטרונומים פיצוץ של כוכב שנמצא במרחק $1000$ שנות אור מאיתנו. מתי קרה הפיצוץ?
+    choices:
+      - text: לפני כ־1000 שנים.
+        correct: true
+        feedback: 'נכון. האור מהפיצוץ עבר $1000$ שנות אור, ולכן היה בדרך $1000$ שנים.'
+      - text: הלילה, ברגע שראו אותו.
+        feedback: 'את מה שקרה רחוק רואים באיחור: האור צריך זמן כדי להגיע. כאן הזמן הוא אלף שנים.'
+        misconception: MC-see-sky-now
+      - text: לפני שנה אחת, כי זה מה שמודדת שנת אור.
+        feedback: 'שנת אור היא מרחק, לא זמן. כוכב במרחק $1000$ שנות אור שולח אור שנוסע $1000$ שנים.'
+        misconception: MC-light-year-is-time
+      - text: הפיצוץ יקרה בעוד 1000 שנים.
+        feedback: 'אי אפשר לראות משהו לפני שקרה. האור שהגיע עכשיו יצא מהכוכב בעבר.'
+
+  # ------------------------------------------------- OBJ-1.3-3: why light seems instant; comparing speeds
+  - id: Q-1.3-rank-speeds
+    type: rank
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    prompt: >-
+      סדרו מהמהיר לאיטי.
+    items:
+      - { id: car, label: 'מכונית בכביש מהיר' }
+      - { id: light, label: 'אור' }
+      - { id: plane, label: 'מטוס נוסעים' }
+      - { id: sound, label: 'קול באוויר' }
+      - { id: bullet, label: 'כדור של רובה' }
+    order: [light, bullet, sound, plane, car]
+    correctFeedback: 'נכון. אור $3\cdot10^{8}\,\text{m/s}$, כדור כ־$1000\,\text{m/s}$, קול $340\,\text{m/s}$, מטוס $250\,\text{m/s}$, מכונית $28\,\text{m/s}$. האור מהיר מכולם בפער עצום: כמעט פי מיליון מהקול.'
+    wrongFeedback: 'המירו את כולם ל־m/s: מכונית $100\,\text{km/h}$, מטוס $900\,\text{km/h}$, קול $340\,\text{m/s}$, כדור כ־$1000\,\text{m/s}$, אור $3\cdot10^{8}\,\text{m/s}$.'
+
+  - id: Q-1.3-room-time
+    type: twotier
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    prompt: >-
+      מדליקים מנורה במרחק $3\,\text{m}$ מכם. מה נכון לגבי הזמן שעובר עד שהאור ממנה מגיע אליכם?
+    choices:
+      - text: 'הוא כ־$10^{-8}\,\text{s}$: קיים, אבל קצר מכדי שנבחין בו.'
+        correct: true
+        feedback: 'נכון. $3/3\cdot10^{8} = 10^{-8}\,\text{s}$, פי מיליונים פחות מהזמן שהעין צריכה כדי להבחין בשינוי.'
+      - text: הוא אפס בדיוק. בחדר האור מגיע מיד.
+        feedback: 'האור נע באותה מהירות בחדר ובחלל. לשלושה מטרים הוא צריך $10^{-8}\,\text{s}$.'
+        misconception: MC-light-time-only-far
+      - text: 'הוא כעשירית שנייה, ולכן רואים את האור קצת אחרי שהמנורה נדלקת.'
+        feedback: 'עשירית שנייה זה הזמן שהעין והמוח צריכים. לאור עצמו לוקח פי עשרה מיליון פחות.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'האור צריך זמן לכל מרחק, $t = d/c$. כאן המרחק קטן מאוד, ולכן גם הזמן.'
+        correct: true
+        feedback: בדיוק. "מיד" היא תחושה, לא מדידה.
+      - text: 'לאור יש זמן נסיעה רק במרחקים של כוכבים.'
+        feedback: 'אותה נוסחה נכונה בכל מרחק. במרחקים קטנים היא פשוט נותנת זמנים קטנים.'
+        misconception: MC-light-time-only-far
+      - text: 'לאור אין מהירות. הוא נמצא בכל מקום ברגע שהמנורה נדלקת.'
+        feedback: 'לאור יש מהירות, $3\cdot10^{8}\,\text{m/s}$, ומדדו אותה כבר במאה ה־17.'
+        misconception: MC-light-instant
+
+  - id: Q-1.3-times-sound
+    type: numeric
+    objectives: [OBJ-1.3-3, OBJ-1.3-1]
+    level: mid
+    prompt: >-
+      מהירות הקול באוויר $340\,\text{m/s}$. פי כמה האור מהיר מהקול?
+    answer: 8.82e5
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: 'נכון. $3\cdot10^{8}/340 = 8.8\cdot10^{5}$, כמעט מיליון.'
+    wrongFeedback: 'חלקו את המהירות הגדולה בקטנה. כדי להקל, כתבו $340 = 3.4\cdot10^{2}$.'
+    commonWrong:
+      - value: 1.02e11
+        feedback: 'כפלתם את המהירויות. "פי כמה" מחשבים בחלוקה.'
+      - value: 8.82e6
+        feedback: 'טעות בחזקות: $10^{8}/10^{2} = 10^{6}$, ו־$3/3.4 = 0.88$. יחד $0.88\cdot10^{6} = 8.8\cdot10^{5}$.'
+        misconception: MC-sci-multiply-exponents
+    hints:
+      - '$\dfrac{3\cdot10^{8}}{3.4\cdot10^{2}} = \dfrac{3}{3.4}\cdot10^{8-2}$'
+
+  - id: Q-1.3-galileo
+    type: mc
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      גלילאו ועוזרו עמדו עם פנסים על שתי גבעות במרחק $1.5\,\text{km}$, וניסו למדוד כמה זמן האור הולך וחוזר. למה הניסוי נכשל?
+    choices:
+      - text: 'זמן התגובה של אדם, כ־$0.2\,\text{s}$, ארוך פי $20{,}000$ מזמן הנסיעה של האור, $10^{-5}\,\text{s}$.'
+        correct: true
+        feedback: 'נכון. מה שנמדד היה זמן התגובה של העוזר. זמן הנסיעה של האור נבלע בתוכו.'
+      - text: 'כי לאור אין זמן נסיעה בכלל, ולכן לא היה מה למדוד.'
+        feedback: 'לאור יש זמן נסיעה: $3000\,\text{m}/3\cdot10^{8}\,\text{m/s} = 10^{-5}\,\text{s}$. הוא פשוט קטן מכל מה שאדם יכול למדוד בידיים.'
+        misconception: MC-light-instant
+      - text: 'הגבעות היו קרובות מדי. במרחק של כמה עשרות קילומטרים הניסוי היה מצליח.'
+        feedback: 'גם ב־$15\,\text{km}$ זמן התגובה ארוך פי $2000$ מזמן הנסיעה. צריך $30{,}000\,\text{km}$ כדי שהזמנים ישוו.'
+        misconception: MC-galileo-farther-helps
+      - text: 'האור של הפנסים היה חלש מדי, ולא הגיע לגבעה השנייה.'
+        feedback: 'העוזר ראה את הפנס. הבעיה הייתה בזמנים, לא בבהירות.'
+    hints:
+      - 'חשבו כמה זמן לוקח לאור לעבור $3000\,\text{m}$, והשוו ל־$0.2\,\text{s}$.'

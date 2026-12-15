@@ -1,0 +1,7 @@
+---
+/** Lesson-1.4 figure: <Spread figure={PinholeCamera} figureProps={{…}}>. */
+import PinholeCamera, { type PinholeCameraProps } from './PinholeCamera';
+type Props = PinholeCameraProps;
+---
+
+<PinholeCamera client:visible {...Astro.props} />

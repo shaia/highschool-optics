@@ -1,12 +1,12 @@
-# Curated YouTube clips for lesson 2.5. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date, and its length read from the watch page.
+# Curated YouTube clip for lesson 2.5. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (316 s).
 
-- id: yeany-corner-cube
-  youtubeId: S4vYq31cpyc
-  title: 'Corner cube mirrors & Retroreflectors // Homemade Science with Bruce Yeany'
-  channel: Homemade Science with Bruce Yeany
+- id: khan-sound-properties
+  youtubeId: '-_xZZt99MzY'
+  title: 'Sound Properties (Amplitude, Period, Frequency, Wavelength) | Physics | Khan Academy'
+  channel: khanacademymedicine
   lang: en
   captions: []
-  minutes: 5
-  why: מורה לפיזיקה בונה מחזירים פינתיים ממראות ומראה שהאור חוזר אל המקור, כמו בפנסי אופניים, בשלטי דרכים ובמחזיר שהוצב על הירח (לפי הכותרת ותיאור הסרטון).
+  minutes: 5.3
+  why: דייוויד סנטופייטרו מתאר צליל בעזרת ארבעת הגדלים של השיעור, משרעת, זמן מחזור, תדירות ואורך גל (לפי הכותרת ותיאור הסרטון).
   verified: '2026-12-15'

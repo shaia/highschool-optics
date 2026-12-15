@@ -1,13 +1,12 @@
-# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date. Never add an id that was not checked:
-# `npm run check:videos` re-checks them all.
+# Curated YouTube clips for lesson 2.2. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
 
-- id: physicsclassroom-plane-mirror-image
-  youtubeId: Vnp52OuuCjE
-  title: 'Image Formation for Plane Mirrors'
-  channel: The Physics Classroom
+- id: usu-wave-speed-rope
+  youtubeId: klN2-bCzJb4
+  title: 'Wave Speed Demo: Rope'
+  channel: Physics Demos
   lang: en
-  captions: []
-  minutes: 7
-  why: הנפשות ותרשימים שמסבירים מהי דמות ולמה היא נוצרת במראה מישורית (לפי תיאור הסרטון), בדיוק נושא השיעור.
+  captions: [en]
+  minutes: 1.4
+  why: הדגמה של אוניברסיטת מדינת יוטה (פרופ' בויד אדוארדס) שמראה איך מהירות של פולס רוחב בחבל תלויה במתיחות של החבל (לפי תיאור הסרטון). מתאים לאיור 2.2ג.
   verified: '2026-12-15'

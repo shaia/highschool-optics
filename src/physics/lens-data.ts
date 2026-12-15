@@ -1,5 +1,5 @@
 /**
- * Lesson 4.3: the lens equation at work, in the course's "real is positive" convention (see lens.ts).
+ * Lesson 5.3: the lens equation at work, in the course's "real is positive" convention (see lens.ts).
  *
  * lens.ts has the equation itself (imageDistance, objectDistance, focalLength, magnification), the line
  * fit (fitLine, focalFromReciprocals) and the fixed object–screen distance (lensPositionsForScreen,

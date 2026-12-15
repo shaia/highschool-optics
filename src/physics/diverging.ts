@@ -1,5 +1,5 @@
 /**
- * The diverging lens (lesson 4.4), in the "real is positive" convention of lens.ts: f < 0.
+ * The diverging lens (lesson 5.4), in the "real is positive" convention of lens.ts: f < 0.
  *
  * For a real object (u > 0) the lens equation gives v = uf/(u − f) and m = f/(f − u). Two forms
  * follow that make the image's limits visible:

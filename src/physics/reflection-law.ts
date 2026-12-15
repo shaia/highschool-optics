@@ -1,5 +1,5 @@
 /**
- * The laws of reflection (lesson 2.1), on top of the plane-mirror geometry of ./mirror.
+ * The laws of reflection (lesson 3.1), on top of the plane-mirror geometry of ./mirror.
  *
  *  - the two angles of one reflection, each measured from the normal, and the angle to the surface;
  *  - the same law in space: the reflected ray, the incident ray and the normal lie in one plane;

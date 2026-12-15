@@ -1,30 +1,23 @@
-# Terms owned by lesson 4.2. One spelling per concept, course-wide; `reject` lists spellings that must
-# not appear in course text (lint-content enforces it). דמות (image) and דמות מדומה (virtual-image) live in 2-2.yaml.
+# Terms of lesson 4.2. The course spells the law "חוק השבירה" and names it "(חוק סנל)" once, on first use.
 
-- id: real-image
-  term: דמות ממשית
-  en: real image
-  definition: דמות שהקרניים עצמן נפגשות בה. אפשר לקבל אותה על מסך, אבל רק כשהמסך נמצא בדיוק במקומה. דמות ממשית של עצם ממשי בעדשה מרכזת היא תמיד הפוכה.
-  reject: [דמות אמיתית]
+- id: snell-law
+  term: חוק השבירה
+  en: law of refraction (Snell's law)
+  definition: n₁ sin θ₁ = n₂ sin θ₂. n₁ ו־θ₁ שייכים לתווך שממנו האור מגיע, n₂ ו־θ₂ לתווך שאליו הוא עובר, ושתי הזוויות נמדדות מהאנך. הקרן הפוגעת, האנך והקרן השבורה נמצאים באותו מישור.
+  reject: [חוק סנליוס, חוק סנל־דקארט, חוק סנל-דקארט]
   lesson: '4.2'
 
-- id: special-rays
-  term: קרניים מיוחדות
-  en: special (principal) rays
-  definition: 'שלוש קרניים שמשרטטים בלי חישוב כדי למצוא דמות בעדשה מרכזת: קרן מקבילה לציר האופטי, שיוצאת דרך המוקד שמאחורי העדשה; קרן דרך המרכז האופטי, שממשיכה בלי לשנות כיוון; וקרן דרך המוקד שלפני העדשה, שיוצאת מקבילה לציר. שתיים מספיקות.'
-  reject: [קרניים עיקריות]
+- id: reversibility
+  term: הפיכות מהלך האור
+  en: reversibility of the light path
+  definition: קרן אור שנשלחת בכיוון ההפוך לאורך מסלול של קרן אחרת עוברת באותו מסלול בדיוק, דרך כל השבירות וההחזרות שבדרך.
+  reject: [עקרון ההפיכות, הפיכות הקרן]
   lesson: '4.2'
 
-- id: upright-image
-  term: דמות ישרה
-  en: upright (erect) image
-  definition: דמות שמצביעה לאותו כיוון כמו העצם, בצד שלו של הציר האופטי.
-  reject: [דמות זקופה]
-  lesson: '4.2'
-
-- id: inverted-image
-  term: דמות הפוכה
-  en: inverted image
-  definition: דמות שמצביעה לכיוון ההפוך מהעצם, בצד השני של הציר האופטי.
-  reject: [דמות מהופכת]
+- id: relative-index
+  term: מקדם שבירה יחסי
+  en: relative refractive index
+  symbol: n₂₁
+  definition: מקדם השבירה של תווך 2 ביחס לתווך 1, n₂₁ = n₂/n₁ = sin θ₁ / sin θ₂ = v₁/v₂. כשהתווך הראשון הוא אוויר, הוא שווה למקדם השבירה של תווך 2.
+  reject: [אינדקס שבירה יחסי]
   lesson: '4.2'

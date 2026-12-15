@@ -1,10 +1,30 @@
-# Lesson 2.4 owns the field of view of a plane mirror. `field-of-view` (4.5) is the region from which an eye
-# sees a lens image; this is the mirror's own term, kept apart so neither definition has to cover both.
-# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+# Lesson 2.4 owns the words of measuring distance by an echo. Sound, the speed of sound (2.3) and the
+# speed of light (1.3) are defined in their own lessons; frequency (why ultrasound is too high to hear) is 2.5.
 
-- id: mirror-field
-  term: שדה הראייה במראה
-  en: field of view in a mirror
-  definition: האזור שלפני מראה מישורית שהעין רואה בה. הוא תחום בין שני הקווים שיוצאים מהדמות של העין, מאחורי המראה, ועוברים דרך שני קצות המראה. עצם שנמצא בתוכו נראה במראה, ועצם שמחוץ לו לא נראה.
-  reject: [שדה ראות]
+- id: echo
+  term: הד
+  en: echo
+  definition: קול שפגע במשטח גדול וקשה, כמו צוק או קיר של בניין, וחזר ממנו אל השומע. זה אותו קול שיצא, חלש יותר, שעבר את הדרך פעמיים, הלוך ושוב, באותה מהירות. לכן המרחק למשטח הוא חצי מהדרך שהקול עבר, 2d = vt.
+  reject: []
+  lesson: '2.4'
+
+- id: sonar
+  term: סונאר
+  en: sonar
+  definition: מכשיר שמודד מרחקים מתחת למים בעזרת הד. הוא שולח פולס קצר של קול ("פינג"), מודד אחרי כמה זמן חוזר ההד, ומחשב את המרחק לפי 2d = vt, עם מהירות הקול במים, כ־1500 m/s. כך מודדים את עומק הים ומגלים צוללות, להקות דגים וספינות טבועות.
+  reject: [סונר]
+  lesson: '2.4'
+
+- id: ultrasound
+  term: אולטרסאונד
+  en: ultrasound
+  definition: קול גבוה מדי בשביל האוזן האנושית (על התדירות, ששם הגובה שלה, ראו שיעור 2.5). עטלפים ודולפינים מאתרים בעזרתו טרף לפי ההד, ובבתי חולים מצלמים בעזרתו את פנים הגוף. בעברית תקנית קוראים לו גם על־קול; בקורס כותבים אולטרסאונד.
+  reject: [אולטרה סאונד, אולטרה־סאונד, אולטראסאונד, על־קול]
+  lesson: '2.4'
+
+- id: radar
+  term: מכ"ם
+  en: radar
+  definition: מכשיר שמודד מרחק בעזרת הד של גלי רדיו. הוא שולח פולס קצר, קולט את ההד שחוזר ממטוס, מאונייה או מטיפות גשם, ומחשב את המרחק לפי 2d = ct. גלי רדיו נעים במהירות האור, ולכן ההד חוזר מהר פי מאות אלפים מהד של קול.
+  reject: [רדאר, ראדאר]
   lesson: '2.4'

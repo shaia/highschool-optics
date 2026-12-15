@@ -1,5 +1,5 @@
 /**
- * The critical-angle bench of lesson 3.4: a half-disc block with a laser aimed at the centre of its flat
+ * The critical-angle bench of lesson 4.4: a half-disc block with a laser aimed at the centre of its flat
  * face.
  *
  * From the block side the beam crosses the round face along a radius, so it does not bend there; the only

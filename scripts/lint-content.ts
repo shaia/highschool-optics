@@ -416,7 +416,7 @@ for (const ch of chaptersWithLessons) {
 /* ------------------------------------------------------------- formulas */
 
 // <Formula tex="…"> renders at build time with KaTeX in strict mode; Hebrew inside \text{} is rejected there
-// and only surfaced as a page error, so render each one here too (lesson 4.4 shipped one).
+// and only surfaced as a page error, so render each one here too (lesson 5.4 shipped one).
 for (const doc of [...lessons.map((l) => ({ where: l.file, body: l.body })), ...summaries.map((s) => ({ where: s.file, body: s.body }))]) {
   for (const m of doc.body.matchAll(/<Formula\b[^>]*?\btex="([^"]*)"/g)) {
     try {

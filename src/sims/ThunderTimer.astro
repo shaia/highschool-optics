@@ -1,0 +1,7 @@
+---
+/** Lesson-2.3 figure: <Spread figure={ThunderTimer} figureProps={{…}}>. */
+import ThunderTimer, { type ThunderTimerProps } from './ThunderTimer';
+type Props = ThunderTimerProps;
+---
+
+<ThunderTimer client:visible {...Astro.props} />

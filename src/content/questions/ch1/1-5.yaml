@@ -1,0 +1,399 @@
+# Lesson 1.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/light-basics.ts (litFraction, phaseName, umbraConeLength,
+# angularDiameterDeg) and src/physics/sun-earth-moon.ts (moonRiseHour, equatorSpeed, earthShadowAtMoon,
+# coverDistance, coverSize), with time/speed from src/physics/kinematics.ts (scratch script .shots/l15b.ts).
+
+chapter: 1
+questions:
+  # ------------------------------------------------- OBJ-1.5-1: day and night, the phases of the Moon
+  - id: Q-1.5-night-cause
+    type: mc
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    prompt: >-
+      בישראל עכשיו חצות. מה הסיבה שאצלנו לילה?
+    choices:
+      - text: הארץ מסתובבת סביב עצמה, ועכשיו הצד שלה שבו נמצאת ישראל פונה הרחק מהשמש.
+        correct: true
+        feedback: נכון. בכל רגע חצי מהארץ פונה אל השמש וחצי לא. הסיבוב פעם ב־24 שעות מעביר כל מקום מהחצי האחד לשני.
+      - text: הארץ נמצאת עכשיו בצד של המסלול שלה שרחוק מהשמש.
+        feedback: ההקפה סביב השמש לוקחת שנה, ולא יממה. גם עכשיו חצי מהארץ נמצא ביום, למשל אמריקה.
+        misconception: MC-day-night-orbit
+      - text: השמש עברה לצד השני של הארץ, ותחזור בבוקר.
+        feedback: השמש לא מקיפה את הארץ. הארץ היא שמסתובבת, ובחצות היא עצמה עומדת בינינו לבין השמש.
+        misconception: MC-day-night-orbit
+      - text: הירח עומד עכשיו בין הארץ לשמש ומסתיר אותה.
+        feedback: אילו הירח היה מסתיר את השמש, זה היה ליקוי חמה, נדיר וקצר. הלילה קורה כל יום, בגלל הסיבוב של הארץ.
+        misconception: MC-eclipse-wrong-phase
+    hints:
+      - 'כמה מהארץ מואר בכל רגע? ומה זז במשך יממה?'
+
+  - id: Q-1.5-phase-cause
+    type: twotier
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    prompt: >-
+      ברבע ראשון רואים רק חצי מהדיסק של הירח מואר. כמה מהכדור של הירח מואר באמת ברגע הזה?
+    choices:
+      - text: חצי מהכדור, בדיוק כמו בירח מלא.
+        correct: true
+        feedback: נכון. השמש מאירה תמיד את החצי של הירח שפונה אליה.
+      - text: רבע מהכדור, כי רואים חצי מהחצי שפונה אלינו.
+        feedback: רואים רבע מהכדור, אבל באמת מואר חצי. את החלק המואר שפונה הצידה אנחנו לא רואים מהארץ.
+      - text: פחות מחצי, כי הארץ מסתירה ממנו חלק מאור השמש.
+        feedback: הצל של הארץ נמשך הרחק מהשמש. ברבע ראשון הירח רחוק ממנו, והשמש מאירה אותו בלי הפרעה.
+        misconception: MC-phases-earth-shadow
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'הירח מואר מצד השמש. ברבע ראשון הזווית שמש–ארץ–ירח היא $90^\circ$, ולכן רק חצי מהחצי המואר פונה אל הארץ.'
+        correct: true
+        feedback: בדיוק. המופע תלוי בכמה מהחצי המואר פונה אלינו, לא בכמה מהירח מואר.
+      - text: החצי החשוך נמצא בצל של הארץ.
+        feedback: אילו המופעים היו הצל של הארץ, דווקא הירח המלא, שמאחורי הארץ, היה חשוך. הצל של הארץ מגיע לירח רק בליקוי.
+        misconception: MC-phases-earth-shadow
+      - text: הירח מאיר בעצמו, ובכל לילה חלק אחר שלו דולק.
+        feedback: הירח לא מאיר בעצמו. הוא גוף מואר שמחזיר אור שמש.
+        misconception: MC-moon-own-light
+    hints:
+      - 'איפה השמש ביחס לירח? ואיפה הארץ?'
+
+  - id: Q-1.5-moon-statements
+    type: multi
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    prompt: >-
+      סמנו את **כל** המשפטים הנכונים על הירח.
+    choices:
+      - text: הירח מחזיר אור שמש, ולכן תמיד החצי שלו שפונה אל השמש בהיר.
+        correct: true
+        feedback: נכון. הירח הוא גוף מואר.
+      - text: ברבע אחרון אפשר לראות את הירח בבוקר, כשהשמש כבר בשמיים.
+        correct: true
+        feedback: 'נכון. רבע אחרון זורח בערך בחצות ושוקע בצהריים.'
+      - text: הירח פולט אור משלו, חזק בירח מלא וחלש בסהר.
+        feedback: לירח אין אור משלו. בסהר הוא נראה חלש כי רק פס צר מהחצי המואר פונה אלינו.
+        misconception: MC-moon-own-light
+      - text: את הירח אפשר לראות רק בלילה.
+        feedback: בכל מופע הירח מעל האופק כחצי יממה, וברוב המופעים חלק מהזמן הזה יום.
+        misconception: MC-moon-only-at-night
+      - text: החלק החשוך של סהר הוא הצל של הארץ על הירח.
+        feedback: בסהר הירח קרוב לכיוון השמש, רחוק מאוד מהצל של הארץ. החלק החשוך הוא צד הלילה של הירח.
+        misconception: MC-phases-earth-shadow
+    hints:
+      - 'שני משפטים נכונים.'
+
+  - id: Q-1.5-full-moon-where
+    type: mc
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    prompt: >-
+      איפה הירח בזמן ירח מלא?
+    choices:
+      - text: בצד של הארץ שמול השמש. הזווית שמש–ארץ–ירח $180^\circ$.
+        correct: true
+        feedback: נכון. החצי המואר והחצי שפונה אלינו הם אז אותו חצי.
+      - text: בין הארץ לשמש.
+        feedback: >-
+          שם החצי המואר פונה הרחק מאיתנו: זה מולד.
+        misconception: MC-eclipse-wrong-phase
+      - text: 'בזווית $90^\circ$ מהשמש, כפי שרואים מהארץ.'
+        feedback: 'ב־$90^\circ$ רואים חצי דיסק: רבע ראשון או רבע אחרון.'
+      - text: בכל מקום במסלול, כי בירח מלא הירח מאיר חזק יותר.
+        feedback: הירח לא מאיר בעצמו. המופע תלוי רק במקום שלו ביחס לשמש ולארץ.
+        misconception: MC-moon-own-light
+
+  - id: Q-1.5-lit-fraction
+    type: numeric
+    objectives: [OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      בתוכנה של איור 1.5ב קובעים את הזווית שמש–ארץ–ירח ל־$120^\circ$ (ירח מתמלא). התוכנה מראה שמואר $75\%$ מהדיסק. עכשיו קובעים $60^\circ$. בדקו באיור: כמה אחוזים מהדיסק מוארים?
+    answer: 25
+    unit: '%'
+    tolerance: 0.04
+    correctFeedback: 'נכון. $60^\circ$ ו־$120^\circ$ סימטריים סביב רבע ראשון: מה שחסר ב־$60^\circ$ מחצי הדיסק נוסף ב־$120^\circ$. $50\% - 25\% = 25\%$.'
+    wrongFeedback: 'השוו לרבע ראשון: ב־$90^\circ$ מואר $50\%$. ב־$120^\circ$ מואר $25\%$ יותר, וב־$60^\circ$ אותו הפרש פחות.'
+    commonWrong:
+      - value: 33.3
+        feedback: '$60/180$ מניח שהחלק המואר גדל באופן קווי עם הזווית. זה לא נכון: ראו את ההפרש של $25\%$ בין $90^\circ$ ל־$120^\circ$, וגם בין $60^\circ$ ל־$90^\circ$.'
+      - value: 50
+        feedback: 'תמיד חצי מהכדור מואר, אבל המופע הוא כמה מהחצי הזה פונה אלינו. ב־$60^\circ$ זה פחות מחצי.'
+        misconception: MC-phases-earth-shadow
+    hints:
+      - 'הירח ב־$60^\circ$ וב־$120^\circ$: האם הם במרחק שווה מרבע ראשון?'
+
+  - id: Q-1.5-moon-rise
+    type: mc
+    objectives: [OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      במודל של השיעור השמש זורחת ב־$06:00$ ושוקעת ב־$18:00$. בערך מתי זורח ירח ברבע ראשון?
+    choices:
+      - text: 'ב־$12:00$, בצהריים.'
+        correct: true
+        feedback: 'נכון. הוא $90^\circ$ אחרי השמש, ו־$90^\circ$ הם $6$ שעות של סיבוב. הוא נראה אחר הצהריים ובערב, ושוקע בחצות.'
+      - text: 'ב־$18:00$, בשקיעה.'
+        feedback: 'בשקיעה זורח ירח מלא, $180^\circ$ מהשמש. רבע ראשון כבר גבוה בשמיים בשקיעה.'
+      - text: 'ב־$00:00$, בחצות.'
+        feedback: 'בחצות זורח רבע אחרון. רבע ראשון שוקע בחצות.'
+      - text: הוא לא זורח בשעות היום, כי את הירח רואים רק בלילה.
+        feedback: 'רבע ראשון זורח בצהריים, ונמצא בשמיים כל אחר הצהריים, ביחד עם השמש.'
+        misconception: MC-moon-only-at-night
+    hints:
+      - 'הארץ מסתובבת $15^\circ$ בשעה. כמה שעות אחרי השמש עולה גוף שנמצא $90^\circ$ אחריה?'
+
+  - id: Q-1.5-rank-lit
+    type: rank
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    prompt: >-
+      סדרו את המופעים לפי החלק המואר של הדיסק, כפי שרואים מהארץ, מהגדול לקטן.
+    items:
+      - id: full
+        label: ירח מלא
+      - id: gibbous
+        label: 'ירח מתמלא ($135^\circ$ מהשמש)'
+      - id: quarter
+        label: רבע ראשון
+      - id: crescent
+        label: 'סהר מתמלא ($45^\circ$ מהשמש)'
+    order: [full, gibbous, quarter, crescent]
+    correctFeedback: 'נכון: $100\%$, $85\%$, $50\%$, $15\%$. ככל שהזווית שמש–ארץ–ירח קרובה יותר ל־$180^\circ$, יותר מהחצי המואר פונה אלינו.'
+    wrongFeedback: 'מה שקובע הוא הזווית שמש–ארץ–ירח: ב־$180^\circ$ כל החצי המואר פונה אלינו, וב־$0^\circ$ אף חלק ממנו.'
+
+  - id: Q-1.5-equator-speed
+    type: numeric
+    objectives: [OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      הקוטר של הארץ $1.27\cdot10^{7}\,\text{m}$, והיא מסתובבת פעם ב־$24$ שעות. באיזו מהירות נע אדם שעומד על קו המשווה, בגלל הסיבוב?
+    answer: 462
+    unit: m/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. בכל יממה הוא עובר את ההיקף: $v = \dfrac{\pi D}{t} = \dfrac{\pi\cdot1.27\cdot10^{7}}{86\,400} = 462\,\text{m/s}$.'
+    wrongFeedback: 'הדרך שהאדם עובר ביממה היא היקף הארץ, $\pi D$, והזמן הוא $24\,\text{h} = 86\,400\,\text{s}$.'
+    commonWrong:
+      - value: 147
+        feedback: 'זה הקוטר חלקי היממה. ביממה האדם עובר את **ההיקף**, $\pi D$, שגדול פי $3.14$.'
+      - value: 1.66e6
+        feedback: 'חילקתם בשעות, וקיבלתם מטרים לשעה. המירו את היממה לשניות: $24\cdot3600 = 86\,400\,\text{s}$.'
+    hints:
+      - 'איזו דרך עובר האדם בסיבוב אחד?'
+
+  # ------------------------------------------------- OBJ-1.5-2: eclipses as shadow and partial shadow
+  - id: Q-1.5-lunar-phase
+    type: mc
+    objectives: [OBJ-1.5-2]
+    qualitative: true
+    prompt: >-
+      באיזה מופע של הירח יכול לקרות ליקוי ירח?
+    choices:
+      - text: רק בירח מלא.
+        correct: true
+        feedback: נכון. רק אז הירח מאחורי הארץ, בכיוון שבו נמשך הצל שלה.
+      - text: רק במולד.
+        feedback: במולד הירח בין הארץ לשמש, הרחק מהצל של הארץ. במולד יכול לקרות ליקוי **חמה**.
+        misconception: MC-eclipse-wrong-phase
+      - text: בכל מופע, כי מופעי הירח הם בעצמם ליקויים קטנים.
+        feedback: המופעים אינם צל. ליקוי ירח קורה רק כשהירח נכנס לצל של הארץ, וזה אפשרי רק בירח מלא.
+        misconception: MC-phases-earth-shadow
+      - text: ברבע ראשון ובאחרון, כשחצי מהירח בצל.
+        feedback: ברבע ראשון ובאחרון הירח $90^\circ$ מהשמש, רחוק מהצל של הארץ.
+        misconception: MC-phases-earth-shadow
+
+  - id: Q-1.5-every-month
+    type: twotier
+    objectives: [OBJ-1.5-2]
+    qualitative: true
+    prompt: >-
+      בכל חודש יש ירח מלא. האם בכל חודש יש ליקוי ירח?
+    choices:
+      - text: לא. ברוב החודשים אין ליקוי.
+        correct: true
+        feedback: נכון. יש רק כמה ליקויים בשנה.
+      - text: כן, אבל חצי מהם קורים ביום ולכן לא רואים אותם.
+        feedback: ליקוי ירח נראה מכל צד הלילה, וירח מלא בשמיים כל הלילה. אילו היה ליקוי בכל ירח מלא, היו רואים אותו כמעט כל חודש.
+        misconception: MC-eclipse-every-month
+      - text: כן, בכל ירח מלא הירח עובר בצל של הארץ.
+        feedback: הירח מאחורי הארץ בכל ירח מלא, אבל לא בהכרח בגובה של הצל.
+        misconception: MC-eclipse-every-month
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'המסלול של הירח נטוי בכ־$5^\circ$, ולכן ברוב החודשים הירח המלא עובר מעל הצל של הארץ או מתחתיו.'
+        correct: true
+        feedback: 'בדיוק. במרחק של הירח הנטייה שווה לעד $34\,000\,\text{km}$, והצל רחב רק כ־$9\,000\,\text{km}$.'
+      - text: הצל של הארץ קצר מדי ולא מגיע לירח.
+        feedback: 'הצל המלא של הארץ ארוך פי $3.6$ מהמרחק לירח. כשהירח בגובה הנכון, הוא תמיד נכנס אליו.'
+      - text: הירח מאיר בעצמו, ולכן הצל לא משפיע עליו ברוב החודשים.
+        feedback: הירח לא מאיר בעצמו. כשהוא בצל המלא, אור השמש כמעט לא מגיע אליו.
+        misconception: MC-moon-own-light
+    hints:
+      - 'הסתכלו באיור 1.5ג על הירח במקום הגבוה ביותר.'
+
+  - id: Q-1.5-who-sees-lunar
+    type: mc
+    objectives: [OBJ-1.5-2]
+    qualitative: true
+    prompt: >-
+      הלילה יש ליקוי ירח מלא. מאילו מקומות על הארץ רואים אותו?
+    choices:
+      - text: מכל המקומות שבהם הירח מעל האופק, כלומר מכל צד הלילה של הארץ.
+        correct: true
+        feedback: נכון. הירח עצמו מחשיך, ולכן כל מי שרואה את הירח רואה את הליקוי.
+      - text: רק מרצועה צרה, שבה הצל של הירח נופל על הארץ.
+        feedback: 'זה ליקוי **חמה**. בליקוי ירח הצל נופל על הירח, לא על הארץ.'
+        misconception: MC-eclipse-wrong-phase
+      - text: רק ממקומות שבהם השמש בשמיים.
+        feedback: בליקוי ירח הירח מלא, ולכן הוא בשמיים בלילה, מול השמש. מהצד של היום לא רואים אותו.
+        misconception: MC-moon-only-at-night
+      - text: רק מהמקום שנמצא בדיוק מתחת לירח.
+        feedback: מכל מקום שבו הירח מעל האופק רואים אותו מחשיך, גם אם הוא נמוך.
+
+  - id: Q-1.5-who-sees-solar
+    type: mc
+    objectives: [OBJ-1.5-2]
+    qualitative: true
+    prompt: >-
+      ליקוי חמה מלא נראה הבוקר באינדונזיה. בישראל אותו בוקר, והשמש בשמיים. האם רואים בישראל ליקוי מלא?
+    choices:
+      - text: 'כנראה שלא. ליקוי מלא נראה רק מרצועה צרה שבתוך הצל המלא של הירח, ברוחב של עד כמה מאות קילומטרים.'
+        correct: true
+        feedback: נכון. בישראל אפשר לכל היותר להיות בצל החלקי ולראות ליקוי חלקי, ואם היא רחוקה מספיק, לא רואים ליקוי בכלל.
+      - text: כן, כי בליקוי חמה כל צד היום של הארץ רואה את השמש מוסתרת.
+        feedback: בליקוי חמה השמש לא משתנה. הירח מסתיר אותה רק ממקומות שבצל שלו, והצל המלא קטן מאוד.
+        misconception: MC-solar-eclipse-everywhere
+      - text: כן, כי הצל המלא של הירח גדול יותר מהארץ.
+        feedback: 'הצל המלא של הירח בקושי מגיע לארץ: אורכו $3.74\cdot10^{8}\,\text{m}$, כמעט בדיוק המרחק לירח.'
+        misconception: MC-solar-eclipse-everywhere
+      - text: לא, כי ליקוי חמה רואים רק בלילה.
+        feedback: בליקוי חמה הירח מסתיר את השמש, ולכן הוא תמיד קורה ביום.
+        misconception: MC-eclipse-wrong-phase
+
+  - id: Q-1.5-annular
+    type: twotier
+    objectives: [OBJ-1.5-2, OBJ-1.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בליקוי טבעתי הירח עובר בדיוק מול מרכז השמש, ובכל זאת נשארת סביבו טבעת של אור. מה ההבדל בין ליקוי טבעתי לליקוי מלא?
+    choices:
+      - text: בליקוי טבעתי הירח רחוק יותר מהארץ.
+        correct: true
+        feedback: נכון. המרחק של הירח משתנה בין כ־$3.63\cdot10^{8}\,\text{m}$ לכ־$4.06\cdot10^{8}\,\text{m}$.
+      - text: בליקוי טבעתי הירח קרוב יותר לארץ.
+        feedback: ירח קרוב נראה גדול יותר ומכסה את השמש כולה. ליקוי טבעתי קורה כשהוא רחוק.
+      - text: בליקוי טבעתי הצל של הארץ מכסה חלק מהירח.
+        feedback: הצל של הארץ לא קשור לליקוי חמה. בליקוי חמה הירח בין השמש לארץ.
+        misconception: MC-phases-earth-shadow
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הצל המלא של הירח ארוך כמעט בדיוק כמו המרחק לארץ. כשהירח רחוק, קצה הצל המלא נגמר לפני הארץ, ומשם רואים את הירח קטן מהשמש.
+        correct: true
+        feedback: בדיוק. ובמילים של דמיון משולשים, היחס קוטר/מרחק של הירח קטן אז מזה של השמש.
+      - text: הירח והשמש באותו גודל, ולכן הירח מכסה אותה בדיוק רק כשהם צמודים.
+        feedback: 'השמש רחבה פי $400$ מהירח. הם נראים באותו גודל רק כי השמש גם רחוקה פי $390$.'
+        misconception: MC-sun-moon-same-size
+      - text: בליקוי טבעתי הירח שקוף בשוליים, ואור השמש עובר דרכו.
+        feedback: הירח אטום. הטבעת היא החלק של השמש שהירח, הקטן מדי באותו רגע, לא מכסה.
+    hints:
+      - 'הזיזו באיור 1.5ד את הירח בין המרחק הקטן לגדול, והסתכלו על קצה הצל המלא.'
+
+  - id: Q-1.5-umbra-at-moon
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: bagrut
+    prompt: >-
+      הצל המלא של הארץ הוא חרוט: רוחבו ליד הארץ שווה לקוטר שלה, $1.27\cdot10^{7}\,\text{m}$, והוא נגמר בקצה במרחק $1.38\cdot10^{9}\,\text{m}$ מהארץ. הירח עובר בצל במרחק $3.84\cdot10^{8}\,\text{m}$ מהארץ. מה רוחב הצל המלא במקום שבו עובר הירח?
+    answer: 9.17e6
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. לפי דמיון משולשים $w = 1.27\cdot10^{7}\cdot\dfrac{1.383\cdot10^{9} - 3.84\cdot10^{8}}{1.383\cdot10^{9}} = 9.17\cdot10^{6}\,\text{m}$, כ־$2.6$ קוטרי ירח.'
+    wrongFeedback: 'הצל המלא הוא משולש שרוחבו יורד בקו ישר מ־$1.27\cdot10^{7}\,\text{m}$ ל־$0$. כמה מהדרך עד הקצה עוד נשארה במקום של הירח?'
+    commonWrong:
+      - value: 1.27e7
+        feedback: 'זה הרוחב ליד הארץ. הצל המלא מצטר, כי השמש היא מקור רחב (שיעור 1.4). רק ממקור נקודתי רחוק הוא היה נשאר ברוחב הזה.'
+      - value: 3.53e6
+        feedback: 'זה הרוחב שהצל **איבד** בדרך: $1.27\cdot10^{7}\cdot\dfrac{3.84\cdot10^{8}}{1.383\cdot10^{9}}$. הרוחב שנשאר הוא ההפרש.'
+    hints:
+      - 'במרחק $3.84\cdot10^{8}\,\text{m}$ מהארץ, כמה נשאר עד הקצה של החרוט?'
+
+  # ------------------------------------------------- OBJ-1.5-3: similar triangles, the Sun and the Moon look the same size
+  - id: Q-1.5-same-size
+    type: mc
+    objectives: [OBJ-1.5-3]
+    qualitative: true
+    prompt: >-
+      בשמיים השמש והירח נראים באותו גודל. מה ההסבר?
+    choices:
+      - text: השמש רחבה פי $400$ בערך מהירח, ורחוקה מאיתנו פי $390$ בערך. היחס בין הקוטר למרחק כמעט שווה בשניהם.
+        correct: true
+        feedback: נכון. לפי דמיון משולשים, גוף נראה בגודל שנקבע על ידי היחס קוטר/מרחק.
+      - text: השמש והירח באמת באותו גודל בערך.
+        feedback: 'השמש רחבה פי $400$ מהירח, ופי $109$ מהארץ. היא נראית קטנה כי היא רחוקה מאוד.'
+        misconception: MC-sun-moon-same-size
+      - text: השמש והירח באותו מרחק מאיתנו.
+        feedback: 'השמש רחוקה $1.5\cdot10^{11}\,\text{m}$, פי $390$ מהירח. אור מהירח מגיע בשנייה וקצת, מהשמש בשמונה דקות.'
+        misconception: MC-sun-moon-same-size
+      - text: זה צירוף מקרים שקורה רק בזמן ליקוי.
+        feedback: השמש והירח נראים כמעט באותו גודל בכל יום. בליקוי פשוט רואים אותם אחד על השני.
+
+  - id: Q-1.5-coin-distance
+    type: numeric
+    objectives: [OBJ-1.5-3]
+    prompt: >-
+      הקוטר של הירח $3.47\cdot10^{6}\,\text{m}$, והוא רחוק $3.84\cdot10^{8}\,\text{m}$. באיזה מרחק מהעין צריך להחזיק מטבע בקוטר $2.0\,\text{cm}$ כדי שיכסה בדיוק את הירח?
+    answer: 2.21
+    unit: m
+    tolerance: 0.03
+    correctFeedback: 'נכון. משולשים דומים: $\dfrac{0.020}{x} = \dfrac{3.47\cdot10^{6}}{3.84\cdot10^{8}}$, ולכן $x = \dfrac{0.020\cdot3.84\cdot10^{8}}{3.47\cdot10^{6}} = 2.21\,\text{m}$.'
+    wrongFeedback: 'ציירו את העין, את המטבע ואת הירח, ואת הקווים מהעין לשני הקצוות. היחס קוטר/מרחק שווה במטבע ובירח.'
+    commonWrong:
+      - value: 1.81e-4
+        feedback: 'הפכתם את היחס: $0.020\cdot\dfrac{3.47\cdot10^{6}}{3.84\cdot10^{8}}$. מטבע קטן מכסה ירח גדול רק כשהוא **קרוב** פי אותו מספר, לא רחוק.'
+    hints:
+      - 'פי כמה המרחק לירח גדול מהקוטר שלו? אותו יחס צריך להיות במטבע.'
+
+  - id: Q-1.5-sun-diameter
+    type: numeric
+    objectives: [OBJ-1.5-3]
+    level: mid
+    prompt: >-
+      בליקוי חמה קצר מאוד הירח מכסה בדיוק את השמש. הקוטר של הירח $3.47\cdot10^{6}\,\text{m}$ והוא רחוק $3.84\cdot10^{8}\,\text{m}$. השמש רחוקה $1.5\cdot10^{11}\,\text{m}$. מה הקוטר של השמש, לפי המדידה הזו?
+    answer: 1.36e9
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. $D_s = D_m\cdot\dfrac{d_s}{d_m} = 3.47\cdot10^{6}\cdot\dfrac{1.5\cdot10^{11}}{3.84\cdot10^{8}} = 1.36\cdot10^{9}\,\text{m}$. הערך המקובל, $1.39\cdot10^{9}\,\text{m}$, קרוב מאוד.'
+    wrongFeedback: 'הירח מכסה בדיוק את השמש כש־$\dfrac{D_m}{d_m} = \dfrac{D_s}{d_s}$.'
+    commonWrong:
+      - value: 8.88e3
+        feedback: 'הפכתם את יחס המרחקים. השמש רחוקה יותר, ולכן היא צריכה להיות **גדולה** יותר פי אותו מספר כדי להיראות באותו גודל.'
+        misconception: MC-sun-moon-same-size
+      - value: 3.47e6
+        feedback: 'זה הקוטר של הירח. הם נראים באותו גודל, אבל השמש רחוקה פי $390$, ולכן גדולה פי $390$.'
+        misconception: MC-sun-moon-same-size
+    hints:
+      - 'אותו יחס קוטר/מרחק לשניהם.'
+
+  - id: Q-1.5-moon-farther
+    type: mc
+    objectives: [OBJ-1.5-3, OBJ-1.5-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      נניח שהירח היה רחוק מהארץ פי $2$ מהיום, בלי לשנות את הגודל שלו. מה היה קורה לליקויי החמה?
+    choices:
+      - text: לא היו ליקויים מלאים, רק טבעתיים וחלקיים.
+        correct: true
+        feedback: 'נכון. היחס קוטר/מרחק של הירח היה קטן פי $2$, והירח היה נראה בחצי מהגודל של השמש. הצל המלא שלו, באורך $3.74\cdot10^{8}\,\text{m}$, לא היה מגיע לארץ.'
+      - text: הירח היה עדיין מכסה בדיוק את השמש, כי הם באותו גודל.
+        feedback: הם רק נראים באותו גודל, בגלל המרחקים של היום. ירח רחוק פי שניים נראה קטן פי שניים.
+        misconception: MC-sun-moon-same-size
+      - text: הליקויים המלאים היו נראים מאזור רחב יותר על הארץ.
+        feedback: ככל שהירח רחוק יותר, הצל המלא שלו נגמר רחוק יותר מהארץ. הרצועה של הליקוי המלא נעלמת, לא מתרחבת.
+        misconception: MC-solar-eclipse-everywhere
+      - text: לא היו ליקויי חמה בכלל, גם לא חלקיים.
+        feedback: הצל החלקי של הירח עדיין היה מגיע לארץ, ומשם רואים חלק מהשמש מכוסה.
+    hints:
+      - 'מה קורה ליחס קוטר/מרחק של הירח כשהמרחק גדל פי $2$?'

@@ -1,0 +1,7 @@
+---
+/** Lesson-2.1 figure: <Spread figure={CorkRipple} figureProps={{…}}>. */
+import CorkRipple, { type CorkRippleProps } from './CorkRipple';
+type Props = CorkRippleProps;
+---
+
+<CorkRipple client:visible {...Astro.props} />

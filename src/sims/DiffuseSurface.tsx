@@ -1,5 +1,5 @@
 /**
- * Smooth and rough surfaces (lesson 2.1). A lamp sends a wide parallel beam onto a surface at 35° from
+ * Smooth and rough surfaces (lesson 3.1). A lamp sends a wide parallel beam onto a surface at 35° from
  * the normal. A smooth surface is one plane mirror: every ray leaves in the same direction, so an eye sees
  * light only inside the reflected beam (a glare: the lamp seen in the surface), and nothing elsewhere. A
  * rough surface is a row of tiny plane mirrors, seeded facets tilted by up to `rough` degrees

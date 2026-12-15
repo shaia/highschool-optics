@@ -1,7 +1,7 @@
 /**
- * Total reflection for lesson 3.4, built on refraction.ts and unit-tested in tests/physics/tir.test.ts.
+ * Total reflection for lesson 4.4, built on refraction.ts and unit-tested in tests/physics/tir.test.ts.
  *
- * Angles are in radians from the normal, as everywhere in chapter 3. The shapes (a straight or bent
+ * Angles are in radians from the normal, as everywhere in chapter 4. The shapes (a straight or bent
  * light guide, a right-angle prism) are polygons for traceRay, so the figures of the lesson trace
  * their rays with the same code that the tests check.
  */

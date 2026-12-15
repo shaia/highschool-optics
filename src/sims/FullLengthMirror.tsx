@@ -1,5 +1,5 @@
 /**
- * The full-length mirror of lesson 2.3, side view, in metres. A vertical mirror hangs on a wall at x = 0 (its
+ * The full-length mirror of lesson 3.3, side view, in metres. A vertical mirror hangs on a wall at x = 0 (its
  * face toward +x) between heights `bottom` and `top`; a person of height H, eyes at height e, stands D in front
  * of it, and their image (dashed) stands D behind it.
  *

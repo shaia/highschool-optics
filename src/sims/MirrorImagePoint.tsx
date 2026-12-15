@@ -1,5 +1,5 @@
 /**
- * The image of a point in a plane mirror (lesson 2.2). Units are centimetres; a vertical mirror stands on
+ * The image of a point in a plane mirror (lesson 3.2). Units are centimetres; a vertical mirror stands on
  * x = 0 from y = −24 to y = 24 and reflects toward +x. The object point P is in front of it.
  *
  *  - `rays: 'fan'`: rays leave P toward the whole mirror and reflect; with `ext` their backward extensions

@@ -1,5 +1,5 @@
 /**
- * The image of an extended object in a plane mirror (lesson 2.3). Units are centimetres; a vertical mirror stands
+ * The image of an extended object in a plane mirror (lesson 3.3). Units are centimetres; a vertical mirror stands
  * at x = shift (its reflecting face toward +x), and an object stands in front of it: an arrow, or the letter F
  * drawn as three strokes. The student drags the object, tilts it, and slides the mirror.
  *

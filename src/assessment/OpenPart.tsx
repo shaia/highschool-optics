@@ -15,6 +15,7 @@ const STEP_LABEL: Record<OpenPartData['solution'][number]['kind'], string> = {
   law: 'החוק הכללי',
   manipulation: 'סידור הביטוי',
   substitution: 'הצבה עם יחידות',
+  reasoning: 'נימוק',
   limit: 'בדיקת גבולות',
   units: 'בדיקת יחידות',
   result: 'תוצאה: ספרות משמעותיות ויחידות',

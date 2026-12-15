@@ -1,0 +1,7 @@
+---
+/** Lesson-1.5 figure: <Spread figure={EclipseView} figureProps={{…}}>. */
+import EclipseView, { type EclipseViewProps } from './EclipseView';
+type Props = EclipseViewProps;
+---
+
+<EclipseView client:visible {...Astro.props} />

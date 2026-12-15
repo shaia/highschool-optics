@@ -1,5 +1,5 @@
 /**
- * The arbitrary-ray builder of lesson 4.5, in two modes. Units are centimetres; the lens is at x = 0.
+ * The arbitrary-ray builder of lesson 5.5, in two modes. Units are centimetres; the lens is at x = 0.
  *
  * `ray`: one ray that is neither parallel to the axis, nor through a focal point, nor through the centre.
  * The student drags its start A (on the left) and the point H where it meets the lens. Layers, each a

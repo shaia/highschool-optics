@@ -1,5 +1,5 @@
 /**
- * The laws of reflection (lesson 2.1), in two modes.
+ * The laws of reflection (lesson 3.1), in two modes.
  *
  * `plane`: a laser shines on a plane mirror. The normal at the hit point is dashed; the angle of incidence
  * θ₁ and the angle of reflection θ₁′ are marked from it, and (on request) the angles to the mirror's surface

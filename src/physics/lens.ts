@@ -1,5 +1,5 @@
 /**
- * Thin spherical lenses (chapter 4), in the "real is positive" convention the course uses:
+ * Thin spherical lenses (chapter 5), in the "real is positive" convention the course uses:
  *
  *     1/u + 1/v = 1/f        m = h'/h = −v/u
  *
@@ -194,7 +194,7 @@ export function imagePoint(lens: ThinLens, P: Vec2): Vec2 {
 }
 
 /**
- * Construction of an arbitrary ray (lesson 4.5): the helper ray through the centre parallel to it
+ * Construction of an arbitrary ray (lesson 5.5): the helper ray through the centre parallel to it
  * meets the back focal plane at this point, and the refracted ray passes through it too.
  */
 export const focalPlanePoint = (lens: ThinLens, slope: number): Vec2 => [lens.x + lens.f, slope * lens.f];
@@ -217,7 +217,7 @@ export function seesImage(lens: ThinLens, I: Vec2, eye: Vec2): boolean {
   return Math.abs(y) <= lens.half;
 }
 
-// ---------------------------------------------------------------- measured data (lesson 4.3)
+// ---------------------------------------------------------------- measured data (lesson 5.3)
 
 export interface Fit {
   slope: number;
@@ -252,7 +252,7 @@ export function focalFromReciprocals(pairs: readonly (readonly [number, number])
   return { ...fit, f: 2 / (yInt + xInt) };
 }
 
-// ---------------------------------------------------------------- real glass shapes (lesson 4.1)
+// ---------------------------------------------------------------- real glass shapes (lesson 5.1)
 
 /**
  * A symmetric biconvex lens as a polygon for traceRay: centre (cx, 0), surface radius R, centre

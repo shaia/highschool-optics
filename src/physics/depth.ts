@@ -1,5 +1,5 @@
 /**
- * Apparent depth and the parallel-sided slab (lesson 3.3), pure and unit-tested (tests/physics/depth.test.ts).
+ * Apparent depth and the parallel-sided slab (lesson 4.3), pure and unit-tested (tests/physics/depth.test.ts).
  *
  * Builds on refraction.ts (snell, apparentDepth, slabShift). Angles are in radians from the normal;
  * lengths are in whatever unit the caller uses. The water surface (or the top face of a slab) is the

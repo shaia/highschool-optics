@@ -1,0 +1,52 @@
+# Lesson 1.1 owns the first words of the course. `medium` moved here from 4.1 when the 10th-grade chapters
+# were added: light meets it in chapter 1 and waves in chapter 2, long before refraction.
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+
+- id: medium
+  term: תווך
+  en: medium
+  definition: החומר שבו מתקדמים האור או גל אחר, כמו אוויר, מים, זכוכית או חבל. אור מתקדם גם בריק, ולכן גם ריק נחשב תווך. לכל תווך שקוף יש מקדם שבירה (פרק 4).
+  reject: [מדיום]
+  lesson: '1.1'
+
+- id: light-source
+  term: מקור אור
+  en: light source
+  definition: גוף שפולט אור בעצמו, גם בחדר חשוך לגמרי. גופים חמים מאוד (השמש, תיל להט בנורה, להבה), גז שעובר בו זרם חשמלי (נורת ניאון, נורה פלואורסצנטית, ברק), ונורות לד ומסכים.
+  reject: [גוף מאיר]
+  lesson: '1.1'
+
+- id: illuminated-body
+  term: גוף מואר
+  en: illuminated (non-luminous) body
+  definition: גוף שלא פולט אור בעצמו. רואים אותו רק כשאור ממקור אור פוגע בו, והוא מחזיר חלק מהאור הזה אל העין. רוב הגופים סביבנו הם גופים מוארים, וגם הירח.
+  reject: []
+  lesson: '1.1'
+
+- id: transparent
+  term: שקוף
+  en: transparent
+  definition: גוף שמעביר את רוב האור שפוגע בו בלי לפזר אותו, כך שרואים דרכו בבירור את מה שמאחוריו. למשל זכוכית של חלון, מים צלולים ואוויר.
+  reject: []
+  lesson: '1.1'
+
+- id: translucent
+  term: עמום
+  en: translucent
+  definition: גוף שמעביר אור אבל מפזר אותו לכל הכיוונים, ולכן דרכו לא רואים צורות, רק אור. למשל זכוכית חלבית, נייר אפייה ווילון דק. יש שקוראים לו "שקוף למחצה".
+  reject: [חצי שקוף]
+  lesson: '1.1'
+
+- id: opaque
+  term: אטום
+  en: opaque
+  definition: גוף שלא מעביר אור בכלל. את כל האור שפוגע בו הוא מחזיר או בולע. למשל עץ, מתכת, אבן וגוף האדם.
+  reject: []
+  lesson: '1.1'
+
+- id: retina
+  term: רשתית
+  en: retina
+  definition: שכבת תאים רגישים לאור בדופן האחורית של העין. הקרנית והעדשה יוצרות עליה תמונה הפוכה של מה שמולנו, והתאים שלה הופכים את האור לאותות חשמליים שעצב הראייה מוביל אל המוח.
+  reject: [רטינה]
+  lesson: '1.1'

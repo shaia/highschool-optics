@@ -1,5 +1,5 @@
 /**
- * The viewing region of lesson 4.5. Units are centimetres; a converging lens of finite aperture sits at
+ * The viewing region of lesson 5.5. Units are centimetres; a converging lens of finite aperture sits at
  * x = 0, an object arrow stands at x = −u, and its image (real or virtual) is drawn from the lens equation.
  *
  * Light from the tip of the object fills the lens and leaves it as a cone: for a real image the cone

@@ -1,5 +1,5 @@
 /**
- * The magnifying glass of lesson 4.5. Units are centimetres; a converging lens at x = 0, an eye just behind
+ * The magnifying glass of lesson 5.5. Units are centimetres; a converging lens at x = 0, an eye just behind
  * it, a small object arrow at x = −u. Inside the focal length the image is virtual, upright and enlarged
  * (physics/lens imageOf): two special rays from the tip leave the lens diverging, their dotted backward
  * extensions meet at the image, and the ray that reaches the eye is drawn bold. Outside the focal length the

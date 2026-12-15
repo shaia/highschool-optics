@@ -1,5 +1,5 @@
 /**
- * An optical fibre for lesson 3.4, seen from the side, in two modes.
+ * An optical fibre for lesson 4.4, seen from the side, in two modes.
  *
  * `straight`: a glass core (n = 1.50) in a cladding whose index the student sets, inside an opaque coating.
  * A laser in the air sends one ray into the end face at an entry angle α. The ray zig-zags along the core

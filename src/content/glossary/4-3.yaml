@@ -1,43 +1,36 @@
-# Terms owned by lesson 4.3 (lens equation and magnification). One spelling per concept, course-wide;
-# `reject` lists spellings that must not appear in course text (lint-content enforces it).
-# The lens words, F/F′ and the special rays belong to lessons 4.1–4.2; דמות מדומה to 3.3.
+# Terms owned by lesson 4.3. One spelling per concept, course-wide; `reject` lists spellings that must
+# not appear in course text (lint-content enforces it).
 
-- id: lens-equation
-  term: משוואת העדשה
-  en: thin lens equation
-  definition: הקשר 1/u + 1/v = 1/f בין מרחק העצם u, מרחק הדמות v ורוחק המוקד f של עדשה דקה. כשידועים שניים מהשלושה, היא נותנת את השלישי. מציבים בה כל מרחק עם הסימן שלו, לפי מוסכמת הסימנים.
-  reject: [נוסחת העדשות, משוואת העדשות]
-  lesson: '4.3'
-
-- id: object-distance
-  term: מרחק העצם
-  en: object distance
-  symbol: u
+- id: real-depth
+  term: עומק אמיתי
+  en: real depth
+  symbol: h
   unit: m
-  definition: המרחק מהעצם עד העדשה, לאורך הציר האופטי. לעצם ממשי, שעומד בצד שממנו מגיע האור, u חיובי.
-  reject: [מרחק האובייקט]
+  definition: המרחק של גוף מתחת לפני המים (או מתחת לפאה של לוח שקוף), כפי שהיה נמדד בסרגל.
+  reject: []
   lesson: '4.3'
 
-- id: image-distance
-  term: מרחק הדמות
-  en: image distance
-  symbol: v
+- id: apparent-depth
+  term: עומק מדומה
+  en: apparent depth
+  symbol: "h'"
   unit: m
-  definition: המרחק מהעדשה עד הדמות, לאורך הציר האופטי, עם סימן. v חיובי לדמות ממשית, מאחורי העדשה, ושלילי לדמות מדומה, באותו צד של העצם.
-  reject: [מרחק התמונה]
+  definition: העומק שבו נמצאת הדמות של גוף שקוע, כפי שהיא נראית מהצד השני של פני המים. במבט כמעט ניצב h′ = h·n₂/n₁, כש־n₁ מקדם השבירה בצד של הגוף ו־n₂ בצד של הצופה.
+  reject: [עומק נדמה]
   lesson: '4.3'
 
-- id: magnification
-  term: הגדלה קווית
-  en: linear magnification
-  symbol: m
-  definition: היחס בין גובה הדמות לגובה העצם, m = h′/h = −v/u. הסימן אומר את הכיוון (m < 0 דמות הפוכה, m > 0 ישרה), והגודל |m| אומר פי כמה הדמות גדולה או קטנה מהעצם. אין לה יחידות.
-  reject: [הגדלה ליניארית, הגדלה לינארית]
+- id: parallel-slab
+  term: לוח שפאותיו מקבילות
+  en: parallel-sided slab
+  definition: 'גוף שקוף שתחום בין שתי פאות שטוחות ומקבילות, כמו שמשת חלון או גוש זכוכית מלבני. בקיצור: לוח מקביל. קרן שעוברת דרכו יוצאת מקבילה לקרן הפוגעת.'
+  reject: []
   lesson: '4.3'
 
-- id: sign-convention
-  term: מוסכמת הסימנים
-  en: sign convention
-  definition: 'הכלל שקובע איזה סימן מקבל כל מרחק במשוואת העדשה. בקורס הזה: "ממשי חיובי". u > 0 לעצם ממשי, v > 0 לדמות ממשית ו־v < 0 לדמות מדומה, f > 0 לעדשה מרכזת ו־f < 0 לעדשה מפזרת.'
-  reject: [כלל הסימנים]
+- id: lateral-shift
+  term: הסטה צידית
+  en: lateral shift
+  symbol: d
+  unit: m
+  definition: המרחק בין הקרן שיוצאת מלוח שפאותיו מקבילות לבין ההמשך של הקרן הפוגעת, נמדד בניצב לשתיהן. d = t·sin(θ₁ − θ₂)/cos θ₂.
+  reject: [העתק צידי]
   lesson: '4.3'

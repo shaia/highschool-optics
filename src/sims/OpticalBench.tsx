@@ -1,5 +1,5 @@
 /**
- * The optical bench of lesson 4.3: finding the focal length of a converging lens from measurements.
+ * The optical bench of lesson 5.3: finding the focal length of a converging lens from measurements.
  * Units are centimetres. A lit object (an arrow) stands at x = 0 on a rail; the lens and a screen slide
  * along it. Light travels left to right.
  *

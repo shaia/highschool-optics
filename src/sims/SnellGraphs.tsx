@@ -1,5 +1,5 @@
 /**
- * Angle against angle, sine against sine: why the law of refraction is written with sines (lesson 3.2).
+ * Angle against angle, sine against sine: why the law of refraction is written with sines (lesson 4.2).
  *
  * Left: θ₂ against θ₁ for light going from air into a medium of index n. The curve bends away from the
  * dotted line θ₂ = θ₁/n that a "proportional" law would give, so the ratio θ₁/θ₂ is not constant.

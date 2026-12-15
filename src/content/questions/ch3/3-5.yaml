@@ -1,361 +1,329 @@
-# Lesson 3.5 question bank (the prism). Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# Lesson 3.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
 # rendered at build time, so a broken formula fails the build with the question id.
 # YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
-# Every number was computed with src/physics/refraction.ts (prism, minDeviation, indexFromMinDeviation,
-# criticalAngle, snell) and src/physics/prism-data.ts (limitIncidence, maxApex); the script is .shots/p35-numbers*.ts.
+# Every number was computed with src/physics/mirror.ts (imagesInTwoMirrors, imageCount,
+# parallelImageDistances, rotateMirror, reflectDir, rotationDeg, twoMirrorDeviationDeg) and
+# src/physics/mirror-pair.ts (lightChains, leverShift, secondIncidenceDeg, raysAngleDeg).
 
 chapter: 3
 questions:
-  # ------------------------------------------------- OBJ-3.5-1: tracing the ray through both faces
-  - id: Q-3.5-two-bends
+  # ------------------------------------------------- OBJ-3.5-1: images in two mirrors
+  - id: Q-3.5-perp-count
     type: mc
     objectives: [OBJ-3.5-1]
     qualitative: true
     prompt: >-
-      קרן אור נכנסת למנסרת זכוכית דרך הפאה הראשונה, ופוגעת בפאה השנייה בזווית קטנה מזווית הגבול.
-      מה קורה לקרן כשהיא יוצאת לאוויר דרך הפאה השנייה?
+      שתי מראות מישוריות עומדות בזווית ישרה זו לזו, ומטבע מונח ביניהן. כמה דמויות של המטבע יש במערכת?
     choices:
-      - text: היא מתרחקת מהאנך לפאה השנייה.
+      - text: שתיים, אחת בכל מראה.
+        feedback: גם לדמות שבמראה אחת יש דמות במראה השנייה. כך נוצרת דמות שלישית, מעבר לפינה.
+        misconception: MC-two-mirrors-two-images
+      - text: שלוש.
         correct: true
-        feedback: נכון. האור עובר מזכוכית לאוויר, לתווך דליל יותר מבחינה אופטית, ולכן מתרחק מהאנך של הפאה שבה הוא נמצא.
-      - text: היא מתקרבת לאנך לפאה השנייה, כמו בפאה הראשונה.
-        feedback: בפאה הראשונה האור **נכנס** לזכוכית. בפאה השנייה הוא **יוצא** ממנה, ולכן הכיוון הפוך.
-        misconception: MC-prism-second-face-toward-normal
-      - text: היא ממשיכה בלי לשנות כיוון, כי היא כבר נשברה בפאה הראשונה.
-        feedback: כל גבול שבו מקדם השבירה משתנה שובר קרן שפוגעת בו באלכסון. גם הפאה השנייה היא גבול כזה.
-      - text: היא מסתובבת לכיוון ראש המנסרה.
-        feedback: במנסרת זכוכית באוויר גם השבירה בפאה השנייה מסובבת את הקרן אל הבסיס, כמו הראשונה.
-        misconception: MC-prism-bends-toward-apex
+        feedback: 'נכון. "1", "2", ועוד דמות אחת מעבר לפינה: "12" ו־"21" נופלות על אותה נקודה. $360^\circ/90^\circ - 1 = 3$.'
+      - text: ארבע.
+        feedback: '$360^\circ/90^\circ = 4$ סופר גם את המטבע עצמו. בנוסף, "12" ו־"21" הן אותה דמות.'
+        misconception: MC-image-count-includes-object
+      - text: אינסוף.
+        feedback: אינסוף דמויות יש רק במראות מקבילות. כאן הדמות "12" נמצאת מאחורי שתי המראות, והבנייה נעצרת.
     hints:
-      - 'בכל פאה שאלו: מאיזה תווך לאיזה תווך האור עובר?'
+      - 'בנו את הדמות של המטבע בכל מראה. האם לאחת מהדמויות האלה יש דמות במראה השנייה?'
 
-  - id: Q-3.5-exit-direction
-    type: vector
+  - id: Q-3.5-corner-distance
+    type: numeric
     objectives: [OBJ-3.5-1]
-    qualitative: true
+    level: mid
     prompt: >-
-      מנסרת זכוכית ($n = 1.5$) עומדת כשראשה למעלה ובסיסה אופקי למטה. זווית הראש $60^\circ$.
-      קרן אופקית מגיעה משמאל ($\rightarrow$), נכנסת דרך הפאה השמאלית ויוצאת דרך הפאה הימנית.
-      באיזה כיוון, בקירוב, נעה הקרן אחרי שהיא יוצאת?
-    answer: se
-    correctFeedback: >-
-      נכון. שתי השבירות מסובבות את הקרן אל הבסיס. בחישוב: $i_1 = 30^\circ$, $r_1 = 19.5^\circ$, $r_2 = 40.5^\circ$,
-      $i_2 = 77.1^\circ$, ולכן $\delta = 47.1^\circ$: הקרן נעה ימינה ולמטה.
-    wrong:
-      - dir: ne
-        feedback: מנסרה צפופה מהאוויר מסובבת את הקרן אל **הבסיס**, לא אל הראש.
-        misconception: MC-prism-bends-toward-apex
-      - dir: e
-        feedback: קרן יוצאת מקבילה לעצמה רק מלוח שפאותיו מקבילות. כאן הפאות נפגשות בזווית של $60^\circ$.
-        misconception: MC-prism-exits-parallel
-    wrongFeedback: 'עקבו אחרי הקרן: בכל פאה שרטטו את האנך, ובדקו לאיזה צד היא מסתובבת.'
+      שתי מראות מאונכות נפגשות בפינה. נורה קטנה נמצאת $30\,\text{cm}$ ממראה אחת ו־$20\,\text{cm}$ מהשנייה.
+      מה המרחק בין הנורה לבין הדמות שנוצרת משתי החזרות?
+    answer: 72.1
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות נמצאת מול הנורה מעבר לפינה: $\sqrt{60^2 + 40^2} = 72.1\,\text{cm}$.'
+    wrongFeedback: 'הדמות "12" נמצאת $30\,\text{cm}$ מאחורי מראה אחת ו־$20\,\text{cm}$ מאחורי השנייה. היא רחוקה מהנורה $60\,\text{cm}$ בכיוון אחד ו־$40\,\text{cm}$ בכיוון הניצב לו.'
+    commonWrong:
+      - value: 36.06
+        feedback: 'זה המרחק של הנורה מהפינה, $\sqrt{30^2 + 20^2}$. הדמות נמצאת באותו מרחק **מעבר** לפינה, ולכן רחוקה ממנה פי שניים.'
+      - value: 100
+        feedback: 'חיברתם $60 + 40$. אלה שני ניצבים של משולש ישר זווית: המרחק הוא היתר.'
+    hints:
+      - 'שרטטו את הפינה כראשית צירים. מה הקואורדינטות של הנורה, ומה של הדמות שמולה?'
 
-  - id: Q-3.5-r1
+  - id: Q-3.5-sixty-count
     type: numeric
     objectives: [OBJ-3.5-1]
     prompt: >-
-      קרן פוגעת בזווית של $50^\circ$ בפאה של מנסרה שמקדם השבירה שלה $1.6$. מהי זווית השבירה בפאה הראשונה?
-    answer: 28.6
-    unit: °
+      בקליידוסקופ שתי מראות נפגשות בזווית של $60^\circ$. כמה דמויות יש לחרוז שנמצא ביניהן?
+    answer: 5
+    unit: ''
     tolerance: 0.01
-    correctFeedback: 'נכון: $\sin r_1 = \sin 50^\circ / 1.6 = 0.479$, ולכן $r_1 = 28.6^\circ$.'
-    wrongFeedback: 'חוק השבירה בפאה הראשונה: $\sin i_1 = n \sin r_1$. חלקו את הסינוס, לא את הזווית.'
+    correctFeedback: 'נכון: $N = 360^\circ/60^\circ - 1 = 5$. יחד עם החרוז עצמו יש שישה עותקים על המעגל.'
+    wrongFeedback: 'השתמשו ב־$N = 360^\circ/\theta - 1$: המעגל מתחלק ל־$360^\circ/\theta$ חלקים, ובאחד מהם נמצא החרוז עצמו.'
     commonWrong:
-      - value: 31.25
-        feedback: 'חילקתם את הזווית במקדם השבירה. חוק השבירה מדבר על **הסינוסים** של הזוויות.'
-    hints:
-      - 'האור נכנס לתווך צפוף יותר. התשובה צריכה לצאת קטנה מ־$50^\circ$.'
+      - value: 6
+        feedback: 'ספרתם גם את החרוז עצמו. $360^\circ/60^\circ = 6$ הם כל העותקים על המעגל, והחרוז אחד מהם.'
+        misconception: MC-image-count-includes-object
+      - value: 2
+        feedback: 'ספרתם רק את הדמות שבכל מראה. גם לדמויות יש דמויות במראה השנייה.'
+        misconception: MC-two-mirrors-two-images
 
-  - id: Q-3.5-perpendicular-entry
-    type: twotier
-    objectives: [OBJ-3.5-1, OBJ-3.5-2]
-    qualitative: true
+  - id: Q-3.5-parallel-gap
+    type: numeric
+    objectives: [OBJ-3.5-1]
     level: mid
     prompt: >-
-      קרן פוגעת **בניצב** בפאה הראשונה של מנסרת זכוכית ($n = 1.5$) שזווית הראש שלה $30^\circ$. מה קורה לקרן?
-    choices:
-      - text: היא לא נשברת בפאה הראשונה, אבל נשברת בפאה השנייה.
-        correct: true
-        feedback: 'נכון. $r_1 = 0$, ולכן $r_2 = 30^\circ$, והקרן יוצאת בזווית $i_2 = 48.6^\circ$.'
-      - text: היא לא נשברת באף אחת מהפאות, ויוצאת באותו כיוון שבו נכנסה.
-        feedback: 'בפאה השנייה הקרן כבר לא ניצבת: האנך שם נוטה ב־$30^\circ$ מהקרן.'
-        misconception: MC-prism-r2-equals-r1
-      - text: היא נשברת בשתי הפאות, כמו כל קרן שעוברת במנסרה.
-        feedback: בפגיעה ניצבת אין שבירה, ולכן בפאה הראשונה הקרן ממשיכה ישר.
-        misconception: MC-normal-incidence-bends
-    reasonPrompt: ומה הנימוק?
-    reasons:
-      - text: 'בפאה הראשונה $i_1 = 0$, ולכן $r_1 = 0$. בפאה השנייה $r_2 = A - r_1 = 30^\circ$.'
-        correct: true
-        feedback: בדיוק. הקרן "רואה" את הפאה השנייה בזווית ששווה לזווית הראש.
-      - text: 'האנכים לשתי הפאות מקבילים, ולכן אם הקרן ניצבת לאחת, היא ניצבת גם לשנייה.'
-        feedback: 'האנכים לשתי הפאות נוטים זה לזה. הם נפגשים בתוך המנסרה בזווית $180^\circ - A$.'
-        misconception: MC-prism-r2-equals-r1
-      - text: קרן שעוברת לזכוכית תמיד משנה כיוון.
-        feedback: לא בפגיעה ניצבת. אין סיבה שהקרן תסטה לצד אחד של האנך ולא לשני.
-        misconception: MC-normal-incidence-bends
-
-  # ------------------------------------------------- OBJ-3.5-2: r1 + r2 = A
-  - id: Q-3.5-r2-from-r1
-    type: numeric
-    objectives: [OBJ-3.5-2]
-    prompt: >-
-      זווית הראש של מנסרה היא $50^\circ$. זווית השבירה של קרן בפאה הראשונה היא $r_1 = 18^\circ$. באיזו זווית $r_2$ היא פוגעת בפאה השנייה?
-    answer: 32
-    unit: °
+      שתי מראות מקבילות עומדות זו מול זו במרחק $30\,\text{cm}$. נורה קטנה נמצאת $10\,\text{cm}$ לפני מראה 1.
+      מה המרחק בין הנורה לבין הדמות **השנייה** הכי קרובה למראה 1 מאחוריה (הדמות "21")?
+    answer: 60
+    unit: cm
     tolerance: 0.01
-    correctFeedback: 'נכון: $r_2 = A - r_1 = 50^\circ - 18^\circ = 32^\circ$.'
-    wrongFeedback: 'השתמשו בקשר הגאומטרי של המנסרה, $r_1 + r_2 = A$.'
+    correctFeedback: 'נכון. הדמות "2" נמצאת $20\,\text{cm}$ מאחורי מראה 2, כלומר $50\,\text{cm}$ ממראה 1. הדמות שלה במראה 1 נמצאת $50\,\text{cm}$ מאחורי מראה 1, ו־$60\,\text{cm}$ מהנורה.'
+    wrongFeedback: 'בנו קודם את הדמות "2" של הנורה במראה 2, ואחר כך את הדמות שלה במראה 1. המקום שלה הוא $x = -(2L - a)$.'
     commonWrong:
-      - value: 18
-        feedback: 'במנסרה $r_2 \ne r_1$, כי האנכים לשתי הפאות לא מקבילים. $r_2 = A - r_1$.'
-        misconception: MC-prism-r2-equals-r1
-      - value: 68
-        feedback: 'חיברתם את $r_1$ לזווית הראש. הקשר הוא $r_1 + r_2 = A$, ולכן מחסירים.'
-
-  - id: Q-3.5-normals-angle
-    type: numeric
-    objectives: [OBJ-3.5-2]
-    level: mid
-    prompt: >-
-      זווית הראש של מנסרה היא $70^\circ$. ממשיכים את האנכים לשתי הפאות, בנקודות הפגיעה של קרן, לתוך המנסרה, עד שהם נפגשים.
-      מהי הזווית במרובע שקודקודיו הם ראש המנסרה, שתי נקודות הפגיעה ונקודת המפגש של האנכים, בקודקוד של נקודת המפגש?
-    answer: 110
-    unit: °
-    tolerance: 0.01
-    correctFeedback: 'נכון: במרובע יש שתי זוויות ישרות, ולכן $360^\circ - 90^\circ - 90^\circ - 70^\circ = 110^\circ = 180^\circ - A$.'
-    wrongFeedback: 'בנקודות הפגיעה הזוויות במרובע ישרות, כי אנך ניצב לפאה. סכום הזוויות במרובע הוא $360^\circ$.'
-    commonWrong:
-      - value: 70
-        feedback: 'הזווית במפגש האנכים משלימה את $A$ ל־$180^\circ$, ולא שווה לה.'
-        misconception: MC-prism-normals-meet-at-A
+      - value: 40
+        feedback: 'הנחתם שהדמויות נמצאות במרווחים של $L$. המרווחים מתחלפים: $2a = 20\,\text{cm}$ ואחר כך $2(L - a) = 40\,\text{cm}$.'
+        misconception: MC-parallel-images-every-L
       - value: 20
-        feedback: 'בדקו שוב: $360^\circ - 90^\circ - 90^\circ - 70^\circ$.'
+        feedback: 'זו הדמות "1", הקרובה ביותר. השאלה שואלת על הדמות שאחריה.'
     hints:
-      - 'שרטטו את המרובע וסמנו בו את כל הזוויות שאתם יודעים.'
+      - 'מקמו את מראה 1 ב־$x = 0$ ואת מראה 2 ב־$x = 30$. איפה הדמות "2"?'
 
-  - id: Q-3.5-sum-depends
+  - id: Q-3.5-rank-parallel
+    type: rank
+    objectives: [OBJ-3.5-1]
+    level: mid
+    prompt: >-
+      שתי מראות מקבילות, המרחק ביניהן $L = 30\,\text{cm}$, ונורה במרחק $10\,\text{cm}$ ממראה 1. סדרו את הדמויות לפי המרחק שלהן מהנורה, מהגדול לקטן.
+    items:
+      - { id: i1, label: 'הדמות "1"' }
+      - { id: i2, label: 'הדמות "2"' }
+      - { id: i12, label: 'הדמות "12"' }
+      - { id: i21, label: 'הדמות "21"' }
+    order: [i12, i21, i2, i1]
+    correctFeedback: 'נכון. המקומות: "1" ב־$-10$, "2" ב־$50$, "21" ב־$-50$, "12" ב־$70\,\text{cm}$. מהנורה: $80$, $60$, $40$, $20\,\text{cm}$.'
+    wrongFeedback: 'השתמשו ב־$x = 2kL \pm a$: "1" ב־$-a$, "2" ב־$2L - a$, "21" ב־$-(2L - a)$, "12" ב־$2L + a$. חשבו את המרחק של כל אחת מ־$x = 10\,\text{cm}$.'
+
+  - id: Q-3.5-true-mirror
+    type: twotier
+    objectives: [OBJ-3.5-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      דנה עומדת מול פינה של שתי מראות מאונכות ומרימה את יד ימין. היא מסתכלת בדמות שנוצרת משתי החזרות, מעבר לפינה.
+      באיזו יד הדמות מרימה, מבחינת הדמות עצמה?
+    choices:
+      - text: ביד ימין, כמו שדנה נראית לאדם שעומד מולה.
+        correct: true
+        feedback: 'נכון. זו "מראה אמיתית": היא מראה לדנה את עצמה כמו שאחרים רואים אותה.'
+      - text: ביד שמאל, כמו בכל מראה.
+        feedback: דמות של החזרה אחת אכן הפוכה. אבל כאן יש שתי החזרות.
+        misconception: MC-double-image-reversed
+      - text: אי אפשר לדעת, כי הדמות מעבר לפינה.
+        feedback: 'אפשר לדעת: סופרים כמה פעמים הדמות התהפכה.'
+    reasons:
+      - text: כל החזרה הופכת ימין ושמאל פעם אחת, ושני היפוכים מבטלים זה את זה.
+        correct: true
+        feedback: בדיוק. דמות של מספר זוגי של החזרות לא הפוכה.
+      - text: כל דמות במראה הפוכה ימין־שמאל, בלי קשר למספר ההחזרות.
+        feedback: היפוך אחד לכל החזרה. דמות של שתי החזרות הפוכה פעמיים.
+        misconception: MC-double-image-reversed
+      - text: הדמות שמעבר לפינה היא דמות ממשית, ודמות ממשית לא הפוכה.
+        feedback: 'גם הדמות הזאת מדומה: רק ההמשכים של הקרניים נפגשים בה.'
+
+  # ------------------------------------------------- OBJ-3.5-2: a turning mirror
+  - id: Q-3.5-rotate-10
+    type: numeric
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      קרן לייזר קבועה פוגעת במראה. מסובבים את המראה ב־$10^\circ$. בכמה מעלות מסתובבת הקרן המוחזרת?
+    answer: 20
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. האנך מסתובב ב־$10^\circ$, ולכן גם זווית הפגיעה וגם זווית ההחזרה משתנות ב־$10^\circ$: הקרן המוחזרת מסתובבת ב־$2\alpha = 20^\circ$.'
+    wrongFeedback: 'מה קורה לאנך כשהמראה מסתובבת? ומה קורה לשתי הזוויות שנמדדות ממנו?'
+    commonWrong:
+      - value: 10
+        feedback: 'גם זווית הפגיעה וגם זווית ההחזרה גדלו ב־$10^\circ$. הזווית בין הקרניים גדלה ב־$20^\circ$, והקרן הפוגעת לא זזה.'
+        misconception: MC-mirror-turn-ray-same
+      - value: 5
+        feedback: 'הקרן מסתובבת יותר מהמראה, לא פחות: $2\alpha$.'
+
+  - id: Q-3.5-lever-spot
+    type: numeric
+    objectives: [OBJ-3.5-2]
+    level: mid
+    prompt: >-
+      במנוף אופטי הקרן המוחזרת פוגעת בסרגל שנמצא $2.0\,\text{m}$ מהמראה, ניצב לקרן. המראה מסתובבת ב־$1.5^\circ$.
+      כמה סנטימטרים זז הכתם על הסרגל?
+    answer: 10.48
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון: $x = D\tan 2\alpha = 2.0 \cdot \tan 3^\circ = 0.1048\,\text{m} = 10.5\,\text{cm}$.'
+    wrongFeedback: 'הקרן מסתובבת ב־$2\alpha$, והכתם זז $x = D \tan 2\alpha$.'
+    commonWrong:
+      - value: 5.24
+        feedback: 'השתמשתם ב־$\tan 1.5^\circ$. הקרן המוחזרת מסתובבת פי שניים מהמראה, $3^\circ$.'
+        misconception: MC-mirror-turn-ray-same
+    hints:
+      - 'קודם מצאו בכמה הסתובבה הקרן, ואחר כך כמה זז הכתם במרחק $2.0\,\text{m}$.'
+
+  - id: Q-3.5-turn-laser
     type: mc
     objectives: [OBJ-3.5-2]
     qualitative: true
     prompt: >-
-      במנסרה שזווית הראש שלה $A$, מה נכון לגבי הסכום $r_1 + r_2$ של זווית השבירה בפאה הראשונה וזווית הפגיעה בפאה השנייה?
+      מראה קבועה במקומה. מסובבים את הלייזר שמאיר עליה ב־$8^\circ$, כך שזווית הפגיעה גדלה. מה קורה לקרן המוחזרת?
     choices:
-      - text: 'הוא תמיד $A$, בכל זווית פגיעה ובכל מקדם שבירה.'
+      - text: היא מסתובבת ב־$8^\circ$, בכיוון ההפוך לסיבוב של הלייזר.
         correct: true
-        feedback: נכון. הקשר נובע מהמשולש שהקרן יוצרת עם שני האנכים, ולא מחוק השבירה.
-      - text: 'הוא $A$ רק במסלול הסימטרי, שבו הקרן בתוך המנסרה מקבילה לבסיס.'
-        feedback: 'במסלול הסימטרי שתי הזוויות **שוות**, $A/2$ כל אחת. אבל הסכום שווה ל־$A$ בכל מסלול.'
-        misconception: MC-prism-r2-equals-r1
-      - text: 'הוא תלוי במקדם השבירה: בזכוכית צפופה יותר הסכום קטן יותר.'
-        feedback: 'מקדם השבירה קובע את $r_1$, אבל אז $r_2 = A - r_1$. הסכום נקבע רק בזווית בין הפאות.'
-      - text: 'הוא $180^\circ - A$.'
-        feedback: 'זו הזווית שבה נפגשים האנכים. במשולש שלה עם הקרן, $r_1 + r_2 = 180^\circ - (180^\circ - A) = A$.'
-        misconception: MC-prism-normals-meet-at-A
+        feedback: נכון. האנך לא זז, וזווית ההחזרה גדלה ב־$8^\circ$ בצד השני של האנך.
+      - text: היא מסתובבת ב־$16^\circ$.
+        feedback: ההכפלה שייכת לסיבוב של המראה, שמזיז את האנך. כאן האנך לא זז.
+        misconception: MC-laser-turn-doubles
+      - text: היא מסתובבת ב־$8^\circ$, באותו כיוון כמו הלייזר.
+        feedback: 'זווית ההחזרה גדלה בצד השני של האנך: אם הקרן הפוגעת מתרחקת מהאנך לצד אחד, המוחזרת מתרחקת ממנו לצד השני.'
+      - text: היא לא זזה, כי המראה לא זזה.
+        feedback: הקרן המוחזרת יוצאת בזווית השווה לזווית הפגיעה. כשזווית הפגיעה משתנה, גם היא משתנה.
 
-  # ------------------------------------------------- OBJ-3.5-3: the deviation
-  - id: Q-3.5-deviation-calc
+  - id: Q-3.5-why-double
+    type: twotier
+    objectives: [OBJ-3.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קרן פוגעת במראה בזווית $20^\circ$. מסובבים את המראה ב־$5^\circ$, כך שזווית הפגיעה גדלה. מה הזווית בין הקרן הפוגעת לקרן המוחזרת אחרי הסיבוב?
+    choices:
+      - text: $50^\circ$.
+        correct: true
+        feedback: 'נכון: זווית הפגיעה עכשיו $25^\circ$, והזווית בין הקרניים $2 \cdot 25^\circ = 50^\circ$, $10^\circ$ יותר מקודם.'
+      - text: $45^\circ$.
+        feedback: 'הוספתם $5^\circ$ לזווית שבין הקרניים ($40^\circ$). אבל $5^\circ$ נוספים גם לזווית הפגיעה וגם לזווית ההחזרה.'
+        misconception: MC-mirror-turn-ray-same
+      - text: $25^\circ$.
+        feedback: זו זווית הפגיעה החדשה. הזווית בין הקרניים היא סכום של זווית הפגיעה וזווית ההחזרה.
+    reasons:
+      - text: האנך מסתובב עם המראה, ולכן זווית הפגיעה וזווית ההחזרה גדלות שתיהן ב־$5^\circ$.
+        correct: true
+        feedback: בדיוק. לכן הקרן המוחזרת מסתובבת ב־$2\alpha$.
+      - text: הקרן המוחזרת צמודה למראה, ולכן היא מסתובבת בדיוק כמוה.
+        feedback: הקרן המוחזרת נקבעת לפי האנך ולפי הקרן הפוגעת, ולא "צמודה" למראה.
+        misconception: MC-mirror-turn-ray-same
+      - text: כשמסובבים מראה, זווית ההחזרה משתנה פי שניים מזווית הפגיעה.
+        feedback: זווית ההחזרה תמיד שווה לזווית הפגיעה. שתיהן משתנות באותה מידה.
+
+  - id: Q-3.5-rotation-true
+    type: multi
+    objectives: [OBJ-3.5-2]
+    level: bagrut
+    prompt: >-
+      סמנו את **כל** המשפטים הנכונים. בכל המקרים קרן אור פוגעת במראה מישורית ומוחזרת.
+    choices:
+      - text: 'סיבוב של המראה ב־$3^\circ$, כשהקרן הפוגעת קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
+        correct: true
+        feedback: 'נכון: $2\alpha$.'
+      - text: 'סיבוב של הקרן הפוגעת ב־$3^\circ$, כשהמראה קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
+        feedback: 'כשהמראה קבועה, האנך לא זז, והקרן המוחזרת מסתובבת רק ב־$3^\circ$.'
+        misconception: MC-laser-turn-doubles
+      - text: 'במנוף אופטי, אם מרחיקים את הסרגל פי שניים, הכתם זז פי שניים באותו סיבוב של המראה.'
+        correct: true
+        feedback: 'נכון: $x = D \tan 2\alpha$ יחסי ל־$D$.'
+      - text: 'מראה שמסתובבת ב־$45^\circ$ מסובבת את הקרן המוחזרת ב־$45^\circ$.'
+        feedback: 'הקרן מסתובבת ב־$90^\circ$. הכלל $2\alpha$ נכון בכל זווית, גם גדולה.'
+        misconception: MC-mirror-turn-ray-same
+
+  # ------------------------------------------------- OBJ-3.5-3: two reflections
+  - id: Q-3.5-dev-60
     type: numeric
     objectives: [OBJ-3.5-3]
     prompt: >-
-      קרן פוגעת בזווית $50^\circ$ במנסרה שזווית הראש שלה $45^\circ$, ויוצאת מהפאה השנייה בזווית $40^\circ$ מהאנך. מהי זווית ההסחה?
+      קרן מוחזרת משתי מראות שביניהן זווית $60^\circ$, קודם מאחת ואחר כך מהשנייה. מה הזווית (בין $0^\circ$ ל־$180^\circ$) בין כיוון הקרן היוצאת לבין כיוון הקרן הפוגעת?
+    answer: 120
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\delta = 360^\circ - 2 \cdot 60^\circ = 240^\circ$, וסיבוב של $240^\circ$ לצד אחד הוא סיבוב של $120^\circ$ לצד השני.'
+    wrongFeedback: 'הקרן מסתובבת ב־$\delta = 360^\circ - 2\theta$. אם יצא יותר מ־$180^\circ$, הזווית בין הכיוונים היא $360^\circ - \delta$.'
+    commonWrong:
+      - value: 60
+        feedback: 'זו הזווית בין המראות, לא בין הקרניים. חשבו $\delta = 360^\circ - 2\theta$.'
+      - value: 240
+        feedback: '$240^\circ$ הוא הסיבוב, נכון. אבל הזווית בין שני כיוונים היא לכל היותר $180^\circ$: $360^\circ - 240^\circ$.'
+
+  - id: Q-3.5-gamma
+    type: numeric
+    objectives: [OBJ-3.5-3]
+    level: mid
+    prompt: >-
+      שתי מראות נפגשות בזווית $70^\circ$. קרן פוגעת במראה הראשונה בזווית פגיעה של $25^\circ$ ומוחזרת אל השנייה. מהי זווית הפגיעה במראה השנייה?
     answer: 45
     unit: °
     tolerance: 0.01
-    correctFeedback: 'נכון: $\delta = i_1 + i_2 - A = 50^\circ + 40^\circ - 45^\circ = 45^\circ$.'
-    wrongFeedback: 'זווית ההסחה של מנסרה: $\delta = i_1 + i_2 - A$.'
+    correctFeedback: 'נכון: $\gamma = \theta - \theta_1 = 70^\circ - 25^\circ = 45^\circ$, מהמשולש שבין הציר לשתי נקודות הפגיעה.'
+    wrongFeedback: 'במשולש שבין הציר לשתי נקודות הפגיעה הזוויות הן $\theta$, $90^\circ - \theta_1$ ו־$90^\circ - \gamma$. סכומן $180^\circ$.'
     commonWrong:
-      - value: 90
-        feedback: 'חיברתם רק את שתי הזוויות החיצוניות. צריך גם להחסיר את זווית הראש.'
-        misconception: MC-prism-deviation-forgets-apex
-      - value: 10
-        feedback: 'ההסחה היא לא ההפרש בין זווית הפגיעה לזווית היציאה. בשתי הפאות הקרן מסתובבת לאותו צד, והסיבובים מתחברים.'
-        misconception: MC-prism-deviation-forgets-apex
+      - value: 65
+        feedback: 'חישבתם $90^\circ - 25^\circ$, כאילו המראות מאונכות. כאן $\theta = 70^\circ$.'
+      - value: 25
+        feedback: 'זווית הפגיעה במראה השנייה לא שווה לזו שבראשונה, אלא אם $\theta = 2\theta_1$.'
 
-  - id: Q-3.5-deviation-full
+  - id: Q-3.5-corner-any
+    type: twotier
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    prompt: >-
+      פנס אחורי של אופניים בנוי מהרבה פינות של מראות מאונכות. אור של מכונית פוגע בו פעם בזווית $20^\circ$ ופעם בזווית $50^\circ$. לאן הולך האור המוחזר בשני המקרים?
+    choices:
+      - text: בשני המקרים בחזרה אל המכונית, במקביל לאור שהגיע.
+        correct: true
+        feedback: נכון. במראות מאונכות $\delta = 180^\circ$ בכל זווית פגיעה.
+      - text: רק בזווית $20^\circ$ הוא חוזר אל המכונית. בזווית $50^\circ$ הוא הולך הצידה.
+        feedback: 'זווית ההסחה בשתי מראות היא $360^\circ - 2\theta$, ואין בה זווית פגיעה.'
+        misconception: MC-deviation-depends-incidence
+      - text: הוא חוזר אל המכונית רק אם האור פוגע בניצב לפנס.
+        feedback: גם בפגיעה אלכסונית האור חוזר במקביל לעצמו. זה כל היתרון של מחזיר פינתי.
+        misconception: MC-reflection-returns-to-source
+    reasons:
+      - text: 'כל החזרה מסיטה את הקרן ב־$180^\circ - 2\times$(זווית הפגיעה), וסכום שתי זוויות הפגיעה הוא תמיד $90^\circ$.'
+        correct: true
+        feedback: 'בדיוק: $360^\circ - 2 \cdot 90^\circ = 180^\circ$.'
+      - text: כל מראה מחזירה את האור אל המקור שלו.
+        feedback: 'מראה אחת מחזירה אל המקור רק בפגיעה ניצבת. הפינה עושה זאת בזכות שתי ההחזרות יחד.'
+        misconception: MC-reflection-returns-to-source
+      - text: ככל שזווית הפגיעה גדלה, ההסחה בכל מראה קטנה, ולכן הקרן נוטה הצידה.
+        feedback: 'ההסחה במראה הראשונה קטנה, אבל במראה השנייה היא גדלה באותה מידה. הסכום קבוע.'
+        misconception: MC-deviation-depends-incidence
+
+  - id: Q-3.5-perpendicular-out
     type: numeric
-    objectives: [OBJ-3.5-3, OBJ-3.5-1, OBJ-3.5-2]
+    objectives: [OBJ-3.5-3]
     level: bagrut
     prompt: >-
-      קרן פוגעת בזווית $40^\circ$ במנסרה שזווית הראש שלה $45^\circ$ ומקדם השבירה שלה $1.6$. המנסרה באוויר. מהי זווית ההסחה?
-    answer: 30.6
+      רוצים לבנות זוג מראות שמסובב כל קרן שפוגעת בשתיהן כך שהקרן היוצאת **ניצבת** לקרן הפוגעת. מה צריכה להיות הזווית בין המראות, אם היא קטנה מ־$90^\circ$?
+    answer: 45
     unit: °
     tolerance: 0.01
-    correctFeedback: >-
-      נכון: $r_1 = 23.7^\circ$, $r_2 = 45^\circ - 23.7^\circ = 21.3^\circ$, $\sin i_2 = 1.6\sin 21.3^\circ$ ולכן $i_2 = 35.6^\circ$,
-      ו־$\delta = 40^\circ + 35.6^\circ - 45^\circ = 30.6^\circ$.
-    wrongFeedback: 'ארבעה צעדים: חוק השבירה בפאה הראשונה, $r_2 = A - r_1$, חוק השבירה בפאה השנייה, ו־$\delta = i_1 + i_2 - A$.'
+    correctFeedback: 'נכון. סיבוב של $270^\circ$ לצד אחד הוא סיבוב של $90^\circ$ לצד השני: $360^\circ - 2\theta = 270^\circ$, ולכן $\theta = 45^\circ$.'
+    wrongFeedback: 'הקרן ניצבת לפוגעת אם היא הסתובבה ב־$90^\circ$ או ב־$270^\circ$. פתרו $360^\circ - 2\theta$ לכל אחד מהם.'
     commonWrong:
-      - value: 75.6
-        feedback: 'זה $i_1 + i_2$. שכחתם להחסיר את זווית הראש.'
-        misconception: MC-prism-deviation-forgets-apex
-      - value: 35
-        feedback: 'הנחתם ש־$r_2 = r_1$, ולכן גם $i_2 = i_1$. במנסרה $r_2 = A - r_1$.'
-        misconception: MC-prism-r2-equals-r1
-    hints:
-      - 'לפני שמחשבים את $i_2$, בדקו ש־$r_2$ קטנה מזווית הגבול, $38.7^\circ$.'
+      - value: 90
+        feedback: 'במראות מאונכות הקרן חוזרת **במקביל** לעצמה, $\delta = 180^\circ$, ולא ניצבת.'
+      - value: 135
+        feedback: '$135^\circ$ גם נותן קרן ניצבת, אבל השאלה מבקשת זווית קטנה מ־$90^\circ$.'
 
-  - id: Q-3.5-deviation-graph
+  - id: Q-3.5-periscope
     type: mc
     objectives: [OBJ-3.5-3]
     qualitative: true
     level: mid
     prompt: >-
-      מגדילים בהדרגה את זווית הפגיעה של קרן במנסרת זכוכית, מהזווית הקטנה ביותר שבה הקרן עוד יוצאת ועד כמעט $90^\circ$. מה קורה לזווית ההסחה?
+      בפריסקופ שתי מראות מקבילות שפונות זו אל זו, כל אחת בזווית $45^\circ$ לצינור. קרן אופקית פוגעת במראה העליונה. איך היא יוצאת למטה?
     choices:
-      - text: היא קטנה בהתחלה, מגיעה למינימום, ואחר כך גדלה.
+      - text: אופקית, ובאותו כיוון שבו נכנסה.
         correct: true
-        feedback: נכון. המינימום מתקבל במסלול הסימטרי, שבו הקרן בתוך המנסרה מקבילה לבסיס.
-      - text: היא גדלה כל הזמן, כי קרן שפוגעת בזווית גדולה יותר נשברת יותר.
-        feedback: 'בפאה הראשונה הקרן אכן מסתובבת יותר, אבל בפאה השנייה היא מסתובבת פחות. בתחילת הדרך הירידה בפאה השנייה גוברת.'
-        misconception: MC-prism-deviation-monotonic
-      - text: היא קטנה כל הזמן.
-        feedback: 'בסוף הדרך ההסחה שוב גדלה. בזכוכית עם $A = 60^\circ$ היא יורדת מ־$57.9^\circ$ ל־$37.2^\circ$ ועולה שוב ל־$57.9^\circ$.'
-        misconception: MC-prism-deviation-monotonic
-      - text: היא לא משתנה, כי היא תלויה רק בזווית הראש ובמקדם השבירה.
-        feedback: 'זווית ההסחה תלויה גם בזווית הפגיעה: $\delta = i_1 + i_2 - A$, ו־$i_2$ משתנה עם $i_1$.'
-
-  - id: Q-3.5-min-dev-index
-    type: numeric
-    objectives: [OBJ-3.5-3]
-    level: mid
-    prompt: >-
-      זווית ההסחה המינימלית של מנסרה שזווית הראש שלה $60^\circ$ היא $40^\circ$. מהו מקדם השבירה של המנסרה?
-    answer: 1.532
-    unit: ''
-    correctFeedback: 'נכון: $n = \dfrac{\sin\left(\frac{60^\circ + 40^\circ}{2}\right)}{\sin 30^\circ} = \dfrac{\sin 50^\circ}{0.5} = 1.53$.'
-    wrongFeedback: 'בהסחה המינימלית $r_1 = A/2$ ו־$i_1 = (A + \delta_{\min})/2$. הציבו בחוק השבירה בפאה הראשונה.'
-    commonWrong:
-      - value: 1.137
-        feedback: 'הצבתם את הזוויות המלאות, $\sin 100^\circ / \sin 60^\circ$. במסלול הסימטרי כל זווית מתחלקת בשתיים.'
-    hints:
-      - 'במסלול הסימטרי האור נכנס ויוצא באותה זווית, ולכן $\delta_{\min} = 2i_1 - A$.'
-
-  - id: Q-3.5-rank-deviation
-    type: rank
-    objectives: [OBJ-3.5-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      לשלוש מנסרות יש אותה זווית ראש, $50^\circ$, והן עשויות מחומרים שונים. בכל אחת קרן פוגעת בזווית $45^\circ$.
-      סדרו את המנסרות לפי זווית ההסחה, מהגדולה לקטנה.
-    items:
-      - { id: n14, label: 'מנסרה של פלסטיק, $n = 1.4$' }
-      - { id: n17, label: 'מנסרה של זכוכית צפופה, $n = 1.7$' }
-      - { id: n15, label: 'מנסרה של זכוכית רגילה, $n = 1.5$' }
-    order: [n17, n15, n14]
-    correctFeedback: 'נכון. ככל שמקדם השבירה גדול יותר, האור נשבר יותר בכל פאה: $\delta = 41.9^\circ$, $29.0^\circ$ ו־$23.1^\circ$.'
-    wrongFeedback: 'בכל פאה הקרן מסתובבת יותר כשההפרש בין מקדמי השבירה גדול יותר. איזו מנסרה שונה הכי הרבה מהאוויר?'
-
-  # ------------------------------------------------- OBJ-3.5-4: no exit through the second face
-  - id: Q-3.5-small-incidence
-    type: twotier
-    objectives: [OBJ-3.5-4]
-    qualitative: true
-    level: mid
-    prompt: >-
-      קרן עוברת דרך מנסרת זכוכית ויוצאת מהפאה השנייה. משנים לאט את זווית הפגיעה בפאה הראשונה, ובשלב מסוים הקרן מפסיקה לצאת מהפאה השנייה.
-      האם הגדילו את זווית הפגיעה, או הקטינו אותה?
-    choices:
-      - text: הקטינו אותה.
-        correct: true
-        feedback: נכון. זווית פגיעה קטנה בפאה הראשונה פירושה זווית פגיעה גדולה בפאה השנייה.
-      - text: הגדילו אותה.
-        feedback: 'כשמגדילים את $i_1$, גם $r_1$ גדלה, ולכן $r_2 = A - r_1$ **קטנה**. הקרן יוצאת בקלות רבה יותר.'
-        misconception: MC-prism-tir-at-large-incidence
-      - text: אי אפשר לדעת בלי לחשב.
-        feedback: 'את הכיוון אפשר לקבוע בלי מספרים, מהקשר $r_1 + r_2 = A$.'
-    reasonPrompt: ומה הנימוק?
-    reasons:
-      - text: 'כש־$i_1$ קטנה, גם $r_1$ קטנה, ולכן $r_2 = A - r_1$ גדלה עד שהיא עוברת את זווית הגבול.'
-        correct: true
-        feedback: בדיוק. החזרה מלאה בפאה השנייה תלויה רק ב־$r_2$.
-      - text: קרן שפוגעת בזווית גדולה, כמעט משיקה, מוחזרת כבר בפאה הראשונה.
-        feedback: 'בפאה הראשונה האור נכנס לתווך צפוף, ושם אין החזרה מלאה בכלל, בשום זווית.'
-        misconception: MC-prism-tir-at-large-incidence
-      - text: 'הקרן היוצאת מסתובבת יותר מ־$90^\circ$, ולכן חוזרת לתוך המנסרה.'
-        feedback: 'זווית היציאה לא יכולה לעבור את $90^\circ$. כשאין פתרון לחוק השבירה בפאה השנייה, יש החזרה מלאה.'
-
-  - id: Q-3.5-which-exit
-    type: multi
-    objectives: [OBJ-3.5-4]
-    level: mid
-    prompt: >-
-      חמש קרניים פוגעות בפאה של מנסרת זכוכית ($n = 1.5$, זווית גבול $41.8^\circ$) שזווית הראש שלה $60^\circ$.
-      סמנו את **כל** זוויות הפגיעה שבהן הקרן יוצאת מהפאה השנייה.
-    choices:
-      - text: '$10^\circ$'
-        feedback: '$r_1 = 6.7^\circ$, ולכן $r_2 = 53.4^\circ > 41.8^\circ$: החזרה מלאה.'
-      - text: '$25^\circ$'
-        feedback: '$r_1 = 16.4^\circ$, ולכן $r_2 = 43.6^\circ$, קצת יותר מזווית הגבול: החזרה מלאה.'
-      - text: '$35^\circ$'
-        correct: true
-        feedback: '$r_1 = 22.5^\circ$, $r_2 = 37.5^\circ < 41.8^\circ$: הקרן יוצאת.'
-      - text: '$60^\circ$'
-        correct: true
-        feedback: '$r_1 = 35.3^\circ$, $r_2 = 24.7^\circ$: הקרן יוצאת.'
-      - text: '$80^\circ$'
-        correct: true
-        feedback: '$r_1 = 41.0^\circ$, $r_2 = 19.0^\circ$: הקרן יוצאת. זווית פגיעה גדולה דווקא עוזרת לקרן לצאת.'
-    hints:
-      - 'לכל קרן: $r_1$ מחוק השבירה, $r_2 = 60^\circ - r_1$, והשוואה לזווית הגבול.'
-
-  - id: Q-3.5-limit-incidence
-    type: numeric
-    objectives: [OBJ-3.5-4, OBJ-3.5-2]
-    level: bagrut
-    prompt: >-
-      מנסרה שזווית הראש שלה $50^\circ$ עשויה מזכוכית שמקדם השבירה שלה $1.6$. מהי זווית הפגיעה הקטנה ביותר בפאה הראשונה שבה הקרן עוד יוצאת מהפאה השנייה?
-    answer: 18.3
-    unit: °
-    tolerance: 0.01
-    correctFeedback: >-
-      נכון: $\theta_c = 38.7^\circ$. בגבול $r_2 = \theta_c$, ולכן $r_1 = 50^\circ - 38.7^\circ = 11.3^\circ$, ו־$\sin i_1 = 1.6\sin 11.3^\circ = 0.314$, כלומר $i_1 = 18.3^\circ$.
-    wrongFeedback: 'בגבול הקרן יוצאת צמוד לפאה השנייה: $r_2 = \theta_c$. מצאו את $r_1 = A - \theta_c$, ואז את $i_1$ מחוק השבירה.'
-    commonWrong:
-      - value: 38.7
-        feedback: 'זו זווית הגבול עצמה, והיא שייכת לפאה השנייה. השאלה שואלת על זווית הפגיעה בפאה הראשונה.'
-      - value: 11.3
-        feedback: 'זו $r_1$, הזווית **בתוך** הזכוכית. נשאר להשתמש בחוק השבירה כדי למצוא את $i_1$ באוויר.'
-
-  - id: Q-3.5-max-apex
-    type: numeric
-    objectives: [OBJ-3.5-4]
-    level: bagrut
-    prompt: >-
-      מכינים מנסרות מזכוכית שמקדם השבירה שלה $1.5$. מהי זווית הראש הגדולה ביותר שבה קרן כלשהי עוד יכולה לצאת מהפאה השנייה?
-    answer: 83.6
-    unit: °
-    tolerance: 0.01
-    correctFeedback: 'נכון: $r_1$ לא יכולה לעבור את $\theta_c = 41.8^\circ$, וגם $r_2$ לא, ולכן $A = r_1 + r_2 \le 2\theta_c = 83.6^\circ$.'
-    wrongFeedback: 'כדי שהקרן תצא, גם $r_1$ וגם $r_2$ צריכות להיות לכל היותר $\theta_c$. מה זה אומר על $A = r_1 + r_2$?'
-    commonWrong:
-      - value: 41.8
-        feedback: 'זו זווית הגבול. אבל $A = r_1 + r_2$, ושתי הזוויות יכולות להגיע עד $\theta_c$.'
-
-  - id: Q-3.5-water-helps
-    type: twotier
-    objectives: [OBJ-3.5-4]
-    qualitative: true
-    level: bagrut
-    prompt: >-
-      במנסרת זכוכית ($n = 1.5$, $A = 60^\circ$) באוויר, קרן שפוגעת בזווית $20^\circ$ מוחזרת בפאה השנייה החזרה מלאה.
-      טובלים את המנסרה במים ($n = 1.33$) ושולחים קרן באותה זווית פגיעה. מה יקרה בפאה השנייה?
-    choices:
-      - text: הקרן תצא מהפאה השנייה למים.
-        correct: true
-        feedback: 'נכון. בחישוב: $r_2 = 42.4^\circ$, וזווית הגבול בין זכוכית למים היא $62.5^\circ$. הקרן יוצאת בזווית $49.4^\circ$.'
-      - text: הקרן תוחזר החזרה מלאה, כמו באוויר.
-        feedback: 'זווית הגבול תלויה בשני התווכים. בין זכוכית למים היא גדולה בהרבה מאשר בין זכוכית לאוויר.'
-      - text: הקרן תוחזר כבר בפאה הראשונה, כי המים צפופים.
-        feedback: בפאה הראשונה האור עובר ממים לזכוכית, לתווך צפוף יותר, ושם אין החזרה מלאה.
-    reasonPrompt: ומה הנימוק?
-    reasons:
-      - text: 'זווית הגבול בפאה השנייה היא $\sin\theta_c = n_{\text{water}}/n_{\text{glass}}$. ההפרש בין מקדמי השבירה קטן, ולכן $\theta_c$ גדולה יותר.'
-        correct: true
-        feedback: בדיוק. במים יש יותר זוויות פגיעה שבהן הקרן יוצאת.
-      - text: 'במים $r_1 + r_2$ כבר לא שווה ל־$A$.'
-        feedback: 'הקשר $r_1 + r_2 = A$ גאומטרי, והוא לא תלוי בתווך שמסביב.'
-        misconception: MC-prism-r2-equals-r1
-      - text: המים מאטים את האור, ולכן הוא לא מספיק להיות מוחזר.
-        feedback: 'המהירות לא "מונעת" החזרה. מה שקובע הוא היחס בין מקדמי השבירה משני צידי הפאה.'
+        feedback: נכון. כל מראה מסובבת את הקרן ב־$90^\circ$, אבל לצדדים הפוכים, והסיבובים מתבטלים.
+      - text: אופקית, בכיוון ההפוך, כמו במחזיר פינתי.
+        feedback: במחזיר פינתי המראות מאונכות זו לזו. כאן הן מקבילות.
+      - text: אנכית, כלפי מטה.
+        feedback: אחרי המראה העליונה הקרן אכן יורדת, אבל המראה התחתונה מסובבת אותה שוב.
+      - text: תלוי בזווית שבה הקרן פוגעת.
+        feedback: 'זה נכון לגבי **מקום** היציאה. הכיוון נקבע רק לפי הזווית בין המראות.'
+        misconception: MC-deviation-depends-incidence

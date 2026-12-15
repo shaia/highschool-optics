@@ -1,5 +1,5 @@
 /**
- * Finding the focus in the lab (lesson 4.1): a converging lens, a far window (or the Sun) on the left, and a
+ * Finding the focus in the lab (lesson 5.1): a converging lens, a far window (or the Sun) on the left, and a
  * paper screen the student slides along the bench until the picture on it is sharp.
  *
  * The light from one point of the window converges behind the lens to the distance v = imageDistance(u, f)

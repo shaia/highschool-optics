@@ -1,29 +1,60 @@
-# Terms owned by lesson 2.5. One spelling per concept, course-wide; `reject` lists spellings that must
-# not appear in course text (lint-content enforces it).
+# Lesson 2.5 owns the words of the periodic wave: period, frequency (and its unit), wavelength, amplitude
+# and pitch. The words of waves in general (wave, pulse, wave speed, sound) belong to lessons 2.1–2.4.
 
-- id: reflection-order
-  term: סדר ההחזרות
-  en: order of reflections
-  definition: >-
-    רשימת המראות שהאור פוגע בהן בדרכו מהעצם אל העין, לפי הסדר. במערכת של שתי מראות כותבים אותה במספרי המראות:
-    הדמות "12" נוצרת מאור שפגע קודם במראה 1 ואחר כך במראה 2. כל החזרה נוספת יוצרת דמות של הדמות הקודמת.
+- id: periodic-wave
+  term: גל מחזורי
+  en: periodic wave
+  definition: גל שנוצר כשהמקור חוזר על אותה תנועה שוב ושוב, בקצב קבוע. כל נקודה בתווך חוזרת על התנועה שלה בכל זמן מחזור, והצורה של הגל חוזרת על עצמה בכל אורך גל.
+  reject: [גל פריודי]
+  lesson: '2.5'
+
+- id: period
+  term: זמן מחזור
+  en: period
+  symbol: T
+  unit: s
+  definition: 'הזמן של תנודה אחת שלמה של המקור, או של כל נקודה בתווך: עד שהיא חוזרת בדיוק למצב שבו התחילה. הוא ההפך של התדירות: T = 1/f.'
+  reject: [פריודה]
+  lesson: '2.5'
+
+- id: frequency
+  term: תדירות
+  en: frequency
+  symbol: f
+  unit: Hz
+  definition: 'מספר התנודות השלמות בשנייה אחת. נמדדת בהרץ. סופרים n תנודות בזמן t: f = n/t. את התדירות של גל קובע המקור, והיא לא משתנה כשהגל עובר לתווך אחר.'
   reject: []
   lesson: '2.5'
 
-- id: corner-reflector
-  term: מחזיר פינתי
-  en: corner reflector
-  definition: >-
-    שתי מראות מאונכות זו לזו (או שלוש, בפינה של קובייה). קרן שפוגעת בשתיהן חוזרת במקביל לקרן הפוגעת ובכיוון
-    הפוך, בכל זווית פגיעה. משתמשים בו בפנסי אופניים, בשלטי דרכים ובמחזירים שהוצבו על הירח.
-  reject: [רטרורפלקטור, מחזיר זוויתי]
+- id: hertz
+  term: הרץ
+  en: hertz
+  symbol: \text{Hz}
+  definition: 'היחידה של תדירות: תנודה אחת בשנייה, 1 Hz = 1/s. אלף הרץ הם קילוהרץ (kHz), ומיליון הרץ הם מגההרץ (MHz).'
+  reject: [הרטז]
   lesson: '2.5'
 
-- id: optical-lever
-  term: מנוף אופטי
-  en: optical lever
-  definition: >-
-    שיטה למדוד סיבוב קטן מאוד: מצמידים מראה לגוף שמסתובב, ומודדים את התזוזה של הכתם שהקרן המוחזרת יוצרת על
-    סרגל רחוק. סיבוב של המראה בזווית α מסובב את הקרן בזווית 2α, והכתם זז D·tan 2α על סרגל שנמצא במרחק D.
+- id: wavelength
+  term: אורך גל
+  en: wavelength
+  symbol: \lambda
+  unit: m
+  definition: 'המרחק בין שני רכסים שכנים של גל מחזורי (או שני שקעים שכנים, או שתי דחיסות שכנות בקול). זה המרחק שהגל מתקדם בזמן מחזור אחד, ולכן λ = v/f. הוא לא הגובה של הגל.'
+  reject: []
+  lesson: '2.5'
+
+- id: amplitude
+  term: משרעת
+  en: amplitude
+  symbol: A
+  unit: m
+  definition: המרחק הגדול ביותר של נקודה בתווך ממצב המנוחה שלה. בחבל, הגובה של רכס מעל קו המנוחה. משרעת גדולה יותר פירושה גל חזק יותר, אבל היא לא משנה את אורך הגל ולא את התדירות.
+  reject: [אמפליטודה]
+  lesson: '2.5'
+
+- id: pitch
+  term: גובה צליל
+  en: pitch
+  definition: מה שהאוזן שומעת כצליל גבוה או נמוך. הוא נקבע לפי התדירות של הצליל, לא לפי העוצמה שלו. תו גבוה באוקטבה הוא תו בתדירות כפולה.
   reject: []
   lesson: '2.5'

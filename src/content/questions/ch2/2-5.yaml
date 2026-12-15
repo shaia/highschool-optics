@@ -1,329 +1,383 @@
 # Lesson 2.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
 # rendered at build time, so a broken formula fails the build with the question id.
 # YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
-# Every number was computed with src/physics/mirror.ts (imagesInTwoMirrors, imageCount,
-# parallelImageDistances, rotateMirror, reflectDir, rotationDeg, twoMirrorDeviationDeg) and
-# src/physics/mirror-pair.ts (lightChains, leverShift, secondIncidenceDeg, raysAngleDeg).
+# Every number was computed with src/physics/wave-basics.ts (SOUND, period, frequencyFromCount,
+# wavelengthFromCount, waveSpeed, wavelength, frequencyOf), src/physics/light-basics.ts (C) and
+# src/physics/kinematics.ts (time), in .shots/2-5/numbers.ts.
 
 chapter: 2
 questions:
-  # ------------------------------------------------- OBJ-2.5-1: images in two mirrors
-  - id: Q-2.5-perp-count
+  # ------------------------------------------------- OBJ-2.5-1: period, frequency, wavelength, amplitude
+  - id: Q-2.5-period-def
     type: mc
     objectives: [OBJ-2.5-1]
     qualitative: true
     prompt: >-
-      שתי מראות מישוריות עומדות בזווית ישרה זו לזו, ומטבע מונח ביניהן. כמה דמויות של המטבע יש במערכת?
+      מצוף קטן עולה ויורד על גלים בים, בקצב קבוע. מהו **זמן המחזור** של הגל?
     choices:
-      - text: שתיים, אחת בכל מראה.
-        feedback: גם לדמות שבמראה אחת יש דמות במראה השנייה. כך נוצרת דמות שלישית, מעבר לפינה.
-        misconception: MC-two-mirrors-two-images
-      - text: שלוש.
+      - text: הזמן מהרגע שבו המצוף בנקודה הגבוהה ביותר עד הפעם הבאה שבה הוא שוב בנקודה הגבוהה ביותר.
         correct: true
-        feedback: 'נכון. "1", "2", ועוד דמות אחת מעבר לפינה: "12" ו־"21" נופלות על אותה נקודה. $360^\circ/90^\circ - 1 = 3$.'
-      - text: ארבע.
-        feedback: '$360^\circ/90^\circ = 4$ סופר גם את המטבע עצמו. בנוסף, "12" ו־"21" הן אותה דמות.'
-        misconception: MC-image-count-includes-object
-      - text: אינסוף.
-        feedback: אינסוף דמויות יש רק במראות מקבילות. כאן הדמות "12" נמצאת מאחורי שתי המראות, והבנייה נעצרת.
+        feedback: נכון. זה הזמן של תנודה אחת שלמה.
+      - text: מספר הפעמים שהמצוף עולה ויורד בשנייה אחת.
+        feedback: זו התדירות, מספר התנודות בשנייה. זמן המחזור הוא הזמן של תנודה אחת, ההפך שלה.
+        misconception: MC-period-is-frequency
+      - text: הזמן מהרגע שבו המצוף בנקודה הגבוהה ביותר עד שהוא בנקודה הנמוכה ביותר.
+        feedback: מלמעלה עד למטה זו רק חצי תנודה. תנודה שלמה מסתיימת כשהמצוף חוזר למעלה.
+      - text: הזמן שלוקח לגל להגיע מהמצוף אל החוף.
+        feedback: זה תלוי במרחק אל החוף ובמהירות הגל. זמן המחזור הוא תכונה של התנודה, לא של הדרך.
     hints:
-      - 'בנו את הדמות של המטבע בכל מראה. האם לאחת מהדמויות האלה יש דמות במראה השנייה?'
+      - 'תנודה אחת שלמה נגמרת כשהמצוף חוזר בדיוק למצב שבו התחיל.'
 
-  - id: Q-2.5-corner-distance
+  - id: Q-2.5-count-frequency
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      תלמידה סופרת שהקצה של קפיץ ארוך עולה ויורד $24$ פעמים בזמן $8\,\text{s}$. מהי התדירות של התנודות?
+    answer: 3
+    unit: Hz
+    tolerance: 0.01
+    correctFeedback: 'נכון. $f = n/t = 24/8 = 3\,\text{Hz}$: שלוש תנודות בכל שנייה.'
+    wrongFeedback: 'תדירות היא מספר התנודות בשנייה אחת. חלקו את מספר התנודות בזמן.'
+    commonWrong:
+      - value: 0.333
+        feedback: 'חילקתם זמן במספר תנודות, $8/24$. זה זמן המחזור, $T = 0.33\,\text{s}$. התדירות היא ההפך: $24/8$.'
+        misconception: MC-period-is-frequency
+      - value: 192
+        feedback: 'כפלתם $24\cdot8$. התדירות היא מספר התנודות **בשנייה**, ולכן מחלקים בזמן.'
+    hints:
+      - 'כמה תנודות יש בשנייה אחת, אם בשמונה שניות יש 24?'
+
+  - id: Q-2.5-period-from-f
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      זרם החשמל בבית מתחלף בתדירות של $50\,\text{Hz}$. מהו זמן המחזור?
+    answer: 0.02
+    unit: s
+    tolerance: 0.01
+    correctFeedback: 'נכון. $T = 1/f = 1/50 = 0.02\,\text{s}$: חמישים מחזורים בשנייה, כל אחד שתי מאיות שנייה.'
+    wrongFeedback: 'זמן המחזור הפוך לתדירות: $T = 1/f$.'
+    commonWrong:
+      - value: 50
+        feedback: '$50$ היא התדירות: מחזורים בשנייה. זמן המחזור הוא שניות למחזור אחד, $1/50$.'
+        misconception: MC-period-is-frequency
+    hints:
+      - 'אם יש 50 מחזורים בשנייה אחת, כמה זמן לוקח כל אחד?'
+
+  - id: Q-2.5-wavelength-photo
     type: numeric
     objectives: [OBJ-2.5-1]
     level: mid
     prompt: >-
-      שתי מראות מאונכות נפגשות בפינה. נורה קטנה נמצאת $30\,\text{cm}$ ממראה אחת ו־$20\,\text{cm}$ מהשנייה.
-      מה המרחק בין הנורה לבין הדמות שנוצרת משתי החזרות?
-    answer: 72.1
-    unit: cm
+      בתמונה של גל מחזורי בחבל, המרחק מהרכס הראשון עד הרכס החמישי הוא $2.4\,\text{m}$. מהו אורך הגל?
+    answer: 0.6
+    unit: m
     tolerance: 0.01
-    correctFeedback: 'נכון. הדמות נמצאת מול הנורה מעבר לפינה: $\sqrt{60^2 + 40^2} = 72.1\,\text{cm}$.'
-    wrongFeedback: 'הדמות "12" נמצאת $30\,\text{cm}$ מאחורי מראה אחת ו־$20\,\text{cm}$ מאחורי השנייה. היא רחוקה מהנורה $60\,\text{cm}$ בכיוון אחד ו־$40\,\text{cm}$ בכיוון הניצב לו.'
+    correctFeedback: 'נכון. בין הרכס הראשון לחמישי יש ארבעה אורכי גל שלמים: $\lambda = 2.4/4 = 0.6\,\text{m}$.'
+    wrongFeedback: 'אורך גל אחד הוא המרחק בין שני רכסים **שכנים**. כמה מרווחים כאלה יש בין הרכס הראשון לחמישי?'
     commonWrong:
-      - value: 36.06
-        feedback: 'זה המרחק של הנורה מהפינה, $\sqrt{30^2 + 20^2}$. הדמות נמצאת באותו מרחק **מעבר** לפינה, ולכן רחוקה ממנה פי שניים.'
-      - value: 100
-        feedback: 'חיברתם $60 + 40$. אלה שני ניצבים של משולש ישר זווית: המרחק הוא היתר.'
+      - value: 0.48
+        feedback: 'חילקתם בחמישה, מספר הרכסים. אבל בין חמישה רכסים יש רק ארבעה מרווחים, ארבעה אורכי גל.'
+      - value: 2.4
+        feedback: 'זה המרחק בין הרכס הראשון לחמישי, ארבעה אורכי גל. אורך גל אחד הוא בין רכסים שכנים.'
+      - value: 0.3
+        feedback: 'חילקתם בשמונה, כאילו אורך גל הוא מרכס עד שקע. מרכס עד שקע יש רק חצי אורך גל.'
+        misconception: MC-lambda-crest-to-trough
     hints:
-      - 'שרטטו את הפינה כראשית צירים. מה הקואורדינטות של הנורה, ומה של הדמות שמולה?'
+      - 'שרטטו חמישה רכסים בשורה, וספרו את המרווחים ביניהם.'
 
-  - id: Q-2.5-sixty-count
-    type: numeric
+  - id: Q-2.5-what-is-lambda
+    type: multi
     objectives: [OBJ-2.5-1]
-    prompt: >-
-      בקליידוסקופ שתי מראות נפגשות בזווית של $60^\circ$. כמה דמויות יש לחרוז שנמצא ביניהן?
-    answer: 5
-    unit: ''
-    tolerance: 0.01
-    correctFeedback: 'נכון: $N = 360^\circ/60^\circ - 1 = 5$. יחד עם החרוז עצמו יש שישה עותקים על המעגל.'
-    wrongFeedback: 'השתמשו ב־$N = 360^\circ/\theta - 1$: המעגל מתחלק ל־$360^\circ/\theta$ חלקים, ובאחד מהם נמצא החרוז עצמו.'
-    commonWrong:
-      - value: 6
-        feedback: 'ספרתם גם את החרוז עצמו. $360^\circ/60^\circ = 6$ הם כל העותקים על המעגל, והחרוז אחד מהם.'
-        misconception: MC-image-count-includes-object
-      - value: 2
-        feedback: 'ספרתם רק את הדמות שבכל מראה. גם לדמויות יש דמויות במראה השנייה.'
-        misconception: MC-two-mirrors-two-images
-
-  - id: Q-2.5-parallel-gap
-    type: numeric
-    objectives: [OBJ-2.5-1]
+    qualitative: true
     level: mid
     prompt: >-
-      שתי מראות מקבילות עומדות זו מול זו במרחק $30\,\text{cm}$. נורה קטנה נמצאת $10\,\text{cm}$ לפני מראה 1.
-      מה המרחק בין הנורה לבין הדמות **השנייה** הכי קרובה למראה 1 מאחוריה (הדמות "21")?
-    answer: 60
-    unit: cm
-    tolerance: 0.01
-    correctFeedback: 'נכון. הדמות "2" נמצאת $20\,\text{cm}$ מאחורי מראה 2, כלומר $50\,\text{cm}$ ממראה 1. הדמות שלה במראה 1 נמצאת $50\,\text{cm}$ מאחורי מראה 1, ו־$60\,\text{cm}$ מהנורה.'
-    wrongFeedback: 'בנו קודם את הדמות "2" של הנורה במראה 2, ואחר כך את הדמות שלה במראה 1. המקום שלה הוא $x = -(2L - a)$.'
-    commonWrong:
-      - value: 40
-        feedback: 'הנחתם שהדמויות נמצאות במרווחים של $L$. המרווחים מתחלפים: $2a = 20\,\text{cm}$ ואחר כך $2(L - a) = 40\,\text{cm}$.'
-        misconception: MC-parallel-images-every-L
-      - value: 20
-        feedback: 'זו הדמות "1", הקרובה ביותר. השאלה שואלת על הדמות שאחריה.'
+      סמנו את **כל** המרחקים ששווים לאורך הגל של גל מחזורי.
+    choices:
+      - text: המרחק בין שני רכסים שכנים.
+        correct: true
+        feedback: נכון. זו ההגדרה.
+      - text: המרחק בין שני שקעים שכנים.
+        correct: true
+        feedback: נכון. גם בין שני שקעים הצורה חוזרת על עצמה בדיוק.
+      - text: בגל קול, המרחק בין שתי דחיסות שכנות.
+        correct: true
+        feedback: נכון. בקול אין רכסים, ואורך הגל נמדד בין דחיסות.
+      - text: המרחק מרכס עד השקע שאחריו.
+        feedback: זה רק חצי אורך גל. אורך גל שלם הוא עד הרכס הבא.
+        misconception: MC-lambda-crest-to-trough
+      - text: הגובה של רכס מעל קו המנוחה.
+        feedback: זו המשרעת. אורך הגל נמדד לאורך הגל, לא לגובה.
+        misconception: MC-wavelength-is-height
+      - text: המרחק שהגל עובר בשנייה אחת.
+        feedback: 'זו מהירות הגל. אורך הגל הוא המרחק שהגל עובר בזמן מחזור **אחד**.'
     hints:
-      - 'מקמו את מראה 1 ב־$x = 0$ ואת מראה 2 ב־$x = 30$. איפה הדמות "2"?'
+      - 'אורך גל הוא המרחק שאחריו הצורה של הגל חוזרת על עצמה.'
 
-  - id: Q-2.5-rank-parallel
-    type: rank
-    objectives: [OBJ-2.5-1]
-    level: mid
-    prompt: >-
-      שתי מראות מקבילות, המרחק ביניהן $L = 30\,\text{cm}$, ונורה במרחק $10\,\text{cm}$ ממראה 1. סדרו את הדמויות לפי המרחק שלהן מהנורה, מהגדול לקטן.
-    items:
-      - { id: i1, label: 'הדמות "1"' }
-      - { id: i2, label: 'הדמות "2"' }
-      - { id: i12, label: 'הדמות "12"' }
-      - { id: i21, label: 'הדמות "21"' }
-    order: [i12, i21, i2, i1]
-    correctFeedback: 'נכון. המקומות: "1" ב־$-10$, "2" ב־$50$, "21" ב־$-50$, "12" ב־$70\,\text{cm}$. מהנורה: $80$, $60$, $40$, $20\,\text{cm}$.'
-    wrongFeedback: 'השתמשו ב־$x = 2kL \pm a$: "1" ב־$-a$, "2" ב־$2L - a$, "21" ב־$-(2L - a)$, "12" ב־$2L + a$. חשבו את המרחק של כל אחת מ־$x = 10\,\text{cm}$.'
-
-  - id: Q-2.5-true-mirror
+  - id: Q-2.5-amplitude-lambda
     type: twotier
     objectives: [OBJ-2.5-1]
     qualitative: true
-    level: bagrut
+    level: mid
     prompt: >-
-      דנה עומדת מול פינה של שתי מראות מאונכות ומרימה את יד ימין. היא מסתכלת בדמות שנוצרת משתי החזרות, מעבר לפינה.
-      באיזו יד הדמות מרימה, מבחינת הדמות עצמה?
+      יואב מזיז את הקצה של חבל למעלה ולמטה, פעמיים בשנייה. בלי לשנות את הקצב, הוא מתחיל להזיז את היד גבוה פי שניים. מה קורה לאורך הגל?
     choices:
-      - text: ביד ימין, כמו שדנה נראית לאדם שעומד מולה.
+      - text: הוא לא משתנה.
         correct: true
-        feedback: 'נכון. זו "מראה אמיתית": היא מראה לדנה את עצמה כמו שאחרים רואים אותה.'
-      - text: ביד שמאל, כמו בכל מראה.
-        feedback: דמות של החזרה אחת אכן הפוכה. אבל כאן יש שתי החזרות.
-        misconception: MC-double-image-reversed
-      - text: אי אפשר לדעת, כי הדמות מעבר לפינה.
-        feedback: 'אפשר לדעת: סופרים כמה פעמים הדמות התהפכה.'
+        feedback: נכון. הרכסים גבוהים יותר, אבל המרחק ביניהם לא השתנה.
+      - text: הוא גדל פי שניים.
+        feedback: הגובה של הרכסים גדל, לא המרחק ביניהם. אורך הגל לא תלוי במשרעת.
+        misconception: MC-amplitude-sets-wavelength
+      - text: הוא קטן לחצי.
+        feedback: אורך הגל משתנה רק כשמשתנה המהירות או התדירות. כאן שתיהן נשארו כמו שהיו.
+    reasonPrompt: ומה הנימוק?
     reasons:
-      - text: כל החזרה הופכת ימין ושמאל פעם אחת, ושני היפוכים מבטלים זה את זה.
+      - text: 'אורך הגל הוא $\lambda = v/f$. אותו חבל, ולכן אותה מהירות. אותו קצב, ולכן אותה תדירות.'
         correct: true
-        feedback: בדיוק. דמות של מספר זוגי של החזרות לא הפוכה.
-      - text: כל דמות במראה הפוכה ימין־שמאל, בלי קשר למספר ההחזרות.
-        feedback: היפוך אחד לכל החזרה. דמות של שתי החזרות הפוכה פעמיים.
-        misconception: MC-double-image-reversed
-      - text: הדמות שמעבר לפינה היא דמות ממשית, ודמות ממשית לא הפוכה.
-        feedback: 'גם הדמות הזאת מדומה: רק ההמשכים של הקרניים נפגשים בה.'
+        feedback: בדיוק. המשרעת לא מופיעה בקשר הזה.
+      - text: 'יד שעולה גבוה יותר שולחת גלים גדולים יותר, וגל גדול הוא גל ארוך.'
+        feedback: '"גדול" לגובה ו"ארוך" לאורך החבל הם שני כיוונים שונים. המשרעת היא גובה.'
+        misconception: MC-amplitude-sets-wavelength
+      - text: 'אורך הגל הוא הגובה של הרכס, ולכן הוא גדל.'
+        feedback: הגובה של הרכס הוא המשרעת. אורך הגל הוא המרחק בין רכסים שכנים.
+        misconception: MC-wavelength-is-height
 
-  # ------------------------------------------------- OBJ-2.5-2: a turning mirror
-  - id: Q-2.5-rotate-10
+  # ------------------------------------------------- OBJ-2.5-2: v = fλ
+  - id: Q-2.5-one-period
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    prompt: >-
+      ברגע מסוים רכס של גל בחבל נמצא בדיוק על חרוז שקשור לחבל. איפה יהיה הרכס הזה אחרי זמן מחזור אחד?
+    choices:
+      - text: במרחק אורך גל אחד מהחרוז, בכיוון שבו נע הגל.
+        correct: true
+        feedback: 'נכון. בזמן מחזור אחד הגל מתקדם אורך גל אחד, והרכס הבא מגיע אל החרוז. לכן $v = \lambda/T$.'
+      - text: שוב על החרוז, כי החרוז עשה תנודה שלמה.
+        feedback: על החרוז יהיה רכס, אבל זה **הרכס הבא**. הרכס שסימנו המשיך הלאה.
+      - text: במרחק חצי אורך גל מהחרוז.
+        feedback: חצי אורך גל הגל עובר בחצי זמן מחזור. אחרי זמן מחזור שלם הוא עבר אורך גל שלם.
+      - text: במרחק משרעת אחת מהחרוז.
+        feedback: המשרעת היא גובה, לרוחב החבל. היא לא קובעת כמה רחוק מתקדם הרכס.
+        misconception: MC-wavelength-is-height
+    hints:
+      - 'אחרי זמן מחזור אחד החרוז שוב למעלה. איזה רכס נמצא עליו עכשיו?'
+
+  - id: Q-2.5-speed-calc
     type: numeric
     objectives: [OBJ-2.5-2]
     prompt: >-
-      קרן לייזר קבועה פוגעת במראה. מסובבים את המראה ב־$10^\circ$. בכמה מעלות מסתובבת הקרן המוחזרת?
-    answer: 20
-    unit: °
+      גל בקפיץ ארוך הוא בתדירות $4\,\text{Hz}$, ואורך הגל שלו $0.5\,\text{m}$. מהי מהירות הגל?
+    answer: 2
+    unit: m/s
     tolerance: 0.01
-    correctFeedback: 'נכון. האנך מסתובב ב־$10^\circ$, ולכן גם זווית הפגיעה וגם זווית ההחזרה משתנות ב־$10^\circ$: הקרן המוחזרת מסתובבת ב־$2\alpha = 20^\circ$.'
-    wrongFeedback: 'מה קורה לאנך כשהמראה מסתובבת? ומה קורה לשתי הזוויות שנמדדות ממנו?'
+    correctFeedback: 'נכון. $v = f\lambda = 4\cdot0.5 = 2\,\text{m/s}$: ארבעה אורכי גל של חצי מטר בכל שנייה.'
+    wrongFeedback: 'בכל שנייה עוברים $f$ מחזורים, ובכל מחזור הגל מתקדם $\lambda$. כפלו.'
+    commonWrong:
+      - value: 8
+        feedback: 'חילקתם $4/0.5$. המהירות היא מכפלה: $v = f\lambda$.'
+      - value: 0.125
+        feedback: 'חילקתם $0.5/4$. זה היה נכון אילו $4$ היה זמן המחזור. כאן הוא התדירות, ולכן $v = f\lambda$.'
+        misconception: MC-period-is-frequency
+    hints:
+      - 'כמה אורכי גל עוברים בשנייה אחת, וכמה מטרים זה?'
+
+  - id: Q-2.5-lambda-calc
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      בחבל מתוח גלים נעים במהירות $3\,\text{m/s}$. יד מזיזה את הקצה של החבל בתדירות $1.5\,\text{Hz}$. מהו אורך הגל?
+    answer: 2
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\lambda = v/f = 3/1.5 = 2\,\text{m}$.'
+    wrongFeedback: 'מתוך $v = f\lambda$: $\lambda = v/f$.'
+    commonWrong:
+      - value: 4.5
+        feedback: 'כפלתם $3\cdot1.5$. זה היה נכון לו $1.5$ היה זמן המחזור. עם תדירות מחלקים: $\lambda = v/f$.'
+        misconception: MC-period-is-frequency
+      - value: 0.5
+        feedback: 'חילקתם $1.5/3$, תדירות במהירות. יחידות: $\text{Hz}/(\text{m/s})$ זה לא מטרים.'
+    hints:
+      - 'בזמן מחזור אחד הגל מתקדם אורך גל אחד. מהו זמן המחזור, וכמה מתקדם הגל בזמן הזה?'
+
+  - id: Q-2.5-double-f
+    type: twotier
+    objectives: [OBJ-2.5-2, OBJ-2.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מכפילים את התדירות של היד שמניעה את הקצה של חבל. מה קורה למהירות הגל בחבל?
+    choices:
+      - text: היא לא משתנה.
+        correct: true
+        feedback: נכון. את המהירות קובע החבל.
+      - text: היא גדלה פי שניים.
+        feedback: לפי $v = f\lambda$ זה היה נכון רק אילו אורך הגל היה נשאר. אבל אורך הגל קטן לחצי.
+        misconception: MC-high-f-travels-faster
+      - text: היא קטנה לחצי.
+        feedback: המהירות לא תלויה ביד. אורך הגל הוא שקטן לחצי, לא המהירות.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'התווך קובע את המהירות. התדירות גדלה פי שניים, ואורך הגל קטן לחצי, כך ש־$f\lambda$ לא משתנה.'
+        correct: true
+        feedback: בדיוק. המקור קובע את $f$, התווך קובע את $v$, ו־$\lambda$ נובע משניהם.
+      - text: 'לפי $v = f\lambda$, המהירות פרופורציונית לתדירות.'
+        feedback: 'זה נכון רק כשאורך הגל קבוע. כאן אורך הגל משתנה, כי $\lambda = v/f$.'
+        misconception: MC-high-f-travels-faster
+      - text: יד מהירה יותר דוחפת את החבל חזק יותר.
+        feedback: היד קובעת כמה פעמים בשנייה החבל עולה ויורד, לא כמה מהר הגל רץ לאורכו.
+        misconception: MC-high-f-travels-faster
+
+  - id: Q-2.5-harbour
+    type: numeric
+    objectives: [OBJ-2.5-1, OBJ-2.5-2]
+    level: bagrut
+    prompt: >-
+      סירה עוגנת בנמל. היא עולה ויורדת $10$ פעמים בזמן $50\,\text{s}$, והמרחק בין רכסים שכנים של הגלים הוא $12\,\text{m}$.
+      כמה זמן לוקח לרכס אחד לעבור $120\,\text{m}$, מהסירה עד החוף?
+    answer: 50
+    unit: s
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. $f = 10/50 = 0.2\,\text{Hz}$, ולכן $v = f\lambda = 0.2\cdot12 = 2.4\,\text{m/s}$, ו־$t = 120/2.4 = 50\,\text{s}$.
+      דרך קצרה: $120\,\text{m}$ הם עשרה אורכי גל, והגל עובר אורך גל אחד בכל זמן מחזור של $5\,\text{s}$.
+    wrongFeedback: 'מצאו קודם את התדירות מהספירה, אחר כך את המהירות מ־$v = f\lambda$, ורק אז את הזמן.'
     commonWrong:
       - value: 10
-        feedback: 'גם זווית הפגיעה וגם זווית ההחזרה גדלו ב־$10^\circ$. הזווית בין הקרניים גדלה ב־$20^\circ$, והקרן הפוגעת לא זזה.'
-        misconception: MC-mirror-turn-ray-same
-      - value: 5
-        feedback: 'הקרן מסתובבת יותר מהמראה, לא פחות: $2\alpha$.'
-
-  - id: Q-2.5-lever-spot
-    type: numeric
-    objectives: [OBJ-2.5-2]
-    level: mid
-    prompt: >-
-      במנוף אופטי הקרן המוחזרת פוגעת בסרגל שנמצא $2.0\,\text{m}$ מהמראה, ניצב לקרן. המראה מסתובבת ב־$1.5^\circ$.
-      כמה סנטימטרים זז הכתם על הסרגל?
-    answer: 10.48
-    unit: cm
-    tolerance: 0.01
-    correctFeedback: 'נכון: $x = D\tan 2\alpha = 2.0 \cdot \tan 3^\circ = 0.1048\,\text{m} = 10.5\,\text{cm}$.'
-    wrongFeedback: 'הקרן מסתובבת ב־$2\alpha$, והכתם זז $x = D \tan 2\alpha$.'
-    commonWrong:
-      - value: 5.24
-        feedback: 'השתמשתם ב־$\tan 1.5^\circ$. הקרן המוחזרת מסתובבת פי שניים מהמראה, $3^\circ$.'
-        misconception: MC-mirror-turn-ray-same
+        feedback: 'עשרה הוא מספר אורכי הגל בין הסירה לחוף. כל אחד מהם הגל עובר בזמן מחזור שלם, $5\,\text{s}$.'
+      - value: 500
+        feedback: 'השתמשתם ב־$50\,\text{s}$ כזמן מחזור. זה הזמן של עשר תנודות. תנודה אחת היא $5\,\text{s}$.'
+        misconception: MC-period-is-frequency
     hints:
-      - 'קודם מצאו בכמה הסתובבה הקרן, ואחר כך כמה זז הכתם במרחק $2.0\,\text{m}$.'
+      - 'מהו זמן המחזור? כמה אורכי גל יש ב־120 מטר?'
 
-  - id: Q-2.5-turn-laser
-    type: mc
-    objectives: [OBJ-2.5-2]
-    qualitative: true
-    prompt: >-
-      מראה קבועה במקומה. מסובבים את הלייזר שמאיר עליה ב־$8^\circ$, כך שזווית הפגיעה גדלה. מה קורה לקרן המוחזרת?
-    choices:
-      - text: היא מסתובבת ב־$8^\circ$, בכיוון ההפוך לסיבוב של הלייזר.
-        correct: true
-        feedback: נכון. האנך לא זז, וזווית ההחזרה גדלה ב־$8^\circ$ בצד השני של האנך.
-      - text: היא מסתובבת ב־$16^\circ$.
-        feedback: ההכפלה שייכת לסיבוב של המראה, שמזיז את האנך. כאן האנך לא זז.
-        misconception: MC-laser-turn-doubles
-      - text: היא מסתובבת ב־$8^\circ$, באותו כיוון כמו הלייזר.
-        feedback: 'זווית ההחזרה גדלה בצד השני של האנך: אם הקרן הפוגעת מתרחקת מהאנך לצד אחד, המוחזרת מתרחקת ממנו לצד השני.'
-      - text: היא לא זזה, כי המראה לא זזה.
-        feedback: הקרן המוחזרת יוצאת בזווית השווה לזווית הפגיעה. כשזווית הפגיעה משתנה, גם היא משתנה.
-
-  - id: Q-2.5-why-double
-    type: twotier
-    objectives: [OBJ-2.5-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      קרן פוגעת במראה בזווית $20^\circ$. מסובבים את המראה ב־$5^\circ$, כך שזווית הפגיעה גדלה. מה הזווית בין הקרן הפוגעת לקרן המוחזרת אחרי הסיבוב?
-    choices:
-      - text: $50^\circ$.
-        correct: true
-        feedback: 'נכון: זווית הפגיעה עכשיו $25^\circ$, והזווית בין הקרניים $2 \cdot 25^\circ = 50^\circ$, $10^\circ$ יותר מקודם.'
-      - text: $45^\circ$.
-        feedback: 'הוספתם $5^\circ$ לזווית שבין הקרניים ($40^\circ$). אבל $5^\circ$ נוספים גם לזווית הפגיעה וגם לזווית ההחזרה.'
-        misconception: MC-mirror-turn-ray-same
-      - text: $25^\circ$.
-        feedback: זו זווית הפגיעה החדשה. הזווית בין הקרניים היא סכום של זווית הפגיעה וזווית ההחזרה.
-    reasons:
-      - text: האנך מסתובב עם המראה, ולכן זווית הפגיעה וזווית ההחזרה גדלות שתיהן ב־$5^\circ$.
-        correct: true
-        feedback: בדיוק. לכן הקרן המוחזרת מסתובבת ב־$2\alpha$.
-      - text: הקרן המוחזרת צמודה למראה, ולכן היא מסתובבת בדיוק כמוה.
-        feedback: הקרן המוחזרת נקבעת לפי האנך ולפי הקרן הפוגעת, ולא "צמודה" למראה.
-        misconception: MC-mirror-turn-ray-same
-      - text: כשמסובבים מראה, זווית ההחזרה משתנה פי שניים מזווית הפגיעה.
-        feedback: זווית ההחזרה תמיד שווה לזווית הפגיעה. שתיהן משתנות באותה מידה.
-
-  - id: Q-2.5-rotation-true
-    type: multi
-    objectives: [OBJ-2.5-2]
-    level: bagrut
-    prompt: >-
-      סמנו את **כל** המשפטים הנכונים. בכל המקרים קרן אור פוגעת במראה מישורית ומוחזרת.
-    choices:
-      - text: 'סיבוב של המראה ב־$3^\circ$, כשהקרן הפוגעת קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
-        correct: true
-        feedback: 'נכון: $2\alpha$.'
-      - text: 'סיבוב של הקרן הפוגעת ב־$3^\circ$, כשהמראה קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
-        feedback: 'כשהמראה קבועה, האנך לא זז, והקרן המוחזרת מסתובבת רק ב־$3^\circ$.'
-        misconception: MC-laser-turn-doubles
-      - text: 'במנוף אופטי, אם מרחיקים את הסרגל פי שניים, הכתם זז פי שניים באותו סיבוב של המראה.'
-        correct: true
-        feedback: 'נכון: $x = D \tan 2\alpha$ יחסי ל־$D$.'
-      - text: 'מראה שמסתובבת ב־$45^\circ$ מסובבת את הקרן המוחזרת ב־$45^\circ$.'
-        feedback: 'הקרן מסתובבת ב־$90^\circ$. הכלל $2\alpha$ נכון בכל זווית, גם גדולה.'
-        misconception: MC-mirror-turn-ray-same
-
-  # ------------------------------------------------- OBJ-2.5-3: two reflections
-  - id: Q-2.5-dev-60
+  # ------------------------------------------------- OBJ-2.5-3: sounds and radio
+  - id: Q-2.5-hearing-range
     type: numeric
     objectives: [OBJ-2.5-3]
     prompt: >-
-      קרן מוחזרת משתי מראות שביניהן זווית $60^\circ$, קודם מאחת ואחר כך מהשנייה. מה הזווית (בין $0^\circ$ ל־$180^\circ$) בין כיוון הקרן היוצאת לבין כיוון הקרן הפוגעת?
-    answer: 120
-    unit: °
+      הצליל הגבוה ביותר שאדם צעיר שומע הוא בתדירות $20\,\text{kHz}$. מהו אורך הגל שלו באוויר? מהירות הקול באוויר $340\,\text{m/s}$.
+    answer: 0.017
+    unit: m
     tolerance: 0.01
-    correctFeedback: 'נכון. $\delta = 360^\circ - 2 \cdot 60^\circ = 240^\circ$, וסיבוב של $240^\circ$ לצד אחד הוא סיבוב של $120^\circ$ לצד השני.'
-    wrongFeedback: 'הקרן מסתובבת ב־$\delta = 360^\circ - 2\theta$. אם יצא יותר מ־$180^\circ$, הזווית בין הכיוונים היא $360^\circ - \delta$.'
+    correctFeedback: 'נכון. $\lambda = v/f = 340/20\,000 = 0.017\,\text{m} = 1.7\,\text{cm}$, בערך רוחב של אצבע.'
+    wrongFeedback: 'המירו קודם קילוהרץ להרץ, ואחר כך $\lambda = v/f$.'
     commonWrong:
-      - value: 60
-        feedback: 'זו הזווית בין המראות, לא בין הקרניים. חשבו $\delta = 360^\circ - 2\theta$.'
-      - value: 240
-        feedback: '$240^\circ$ הוא הסיבוב, נכון. אבל הזווית בין שני כיוונים היא לכל היותר $180^\circ$: $360^\circ - 240^\circ$.'
+      - value: 6800000
+        feedback: 'כפלתם מהירות בתדירות. התוצאה היא לא אורך גל. מתוך $v = f\lambda$: $\lambda = v/f$.'
+      - value: 17
+        feedback: 'הצבתם $20$ במקום $20\,000$. זה אורך הגל של הצליל הנמוך ביותר שהאוזן שומעת, $20\,\text{Hz}$.'
+      - value: 58.8
+        feedback: 'חילקתם תדירות במהירות. בדיקת יחידות: $\text{Hz}/(\text{m/s})$ זה לא מטר.'
+    hints:
+      - '$20\,\text{kHz} = 20\,000\,\text{Hz}$.'
 
-  - id: Q-2.5-gamma
-    type: numeric
-    objectives: [OBJ-2.5-3]
-    level: mid
-    prompt: >-
-      שתי מראות נפגשות בזווית $70^\circ$. קרן פוגעת במראה הראשונה בזווית פגיעה של $25^\circ$ ומוחזרת אל השנייה. מהי זווית הפגיעה במראה השנייה?
-    answer: 45
-    unit: °
-    tolerance: 0.01
-    correctFeedback: 'נכון: $\gamma = \theta - \theta_1 = 70^\circ - 25^\circ = 45^\circ$, מהמשולש שבין הציר לשתי נקודות הפגיעה.'
-    wrongFeedback: 'במשולש שבין הציר לשתי נקודות הפגיעה הזוויות הן $\theta$, $90^\circ - \theta_1$ ו־$90^\circ - \gamma$. סכומן $180^\circ$.'
-    commonWrong:
-      - value: 65
-        feedback: 'חישבתם $90^\circ - 25^\circ$, כאילו המראות מאונכות. כאן $\theta = 70^\circ$.'
-      - value: 25
-        feedback: 'זווית הפגיעה במראה השנייה לא שווה לזו שבראשונה, אלא אם $\theta = 2\theta_1$.'
-
-  - id: Q-2.5-corner-any
+  - id: Q-2.5-into-water
     type: twotier
     objectives: [OBJ-2.5-3]
     qualitative: true
     prompt: >-
-      פנס אחורי של אופניים בנוי מהרבה פינות של מראות מאונכות. אור של מכונית פוגע בו פעם בזווית $20^\circ$ ופעם בזווית $50^\circ$. לאן הולך האור המוחזר בשני המקרים?
+      צופרת שולחת צליל של $680\,\text{Hz}$. הצליל עובר מהאוויר אל מי בריכה, שבהם הוא מהיר יותר. מה קורה לתדירות שלו במים?
     choices:
-      - text: בשני המקרים בחזרה אל המכונית, במקביל לאור שהגיע.
+      - text: היא נשארת $680\,\text{Hz}$.
         correct: true
-        feedback: נכון. במראות מאונכות $\delta = 180^\circ$ בכל זווית פגיעה.
-      - text: רק בזווית $20^\circ$ הוא חוזר אל המכונית. בזווית $50^\circ$ הוא הולך הצידה.
-        feedback: 'זווית ההסחה בשתי מראות היא $360^\circ - 2\theta$, ואין בה זווית פגיעה.'
-        misconception: MC-deviation-depends-incidence
-      - text: הוא חוזר אל המכונית רק אם האור פוגע בניצב לפנס.
-        feedback: גם בפגיעה אלכסונית האור חוזר במקביל לעצמו. זה כל היתרון של מחזיר פינתי.
-        misconception: MC-reflection-returns-to-source
+        feedback: נכון. במים משתנים המהירות ואורך הגל, לא התדירות.
+      - text: היא גדלה, כי במים הקול מהיר יותר.
+        feedback: המהירות גדלה, אבל את התדירות קבעה הצופרת. אורך הגל הוא שגדל.
+        misconception: MC-frequency-changes-in-water
+      - text: היא קטנה, כי המים צפופים מהאוויר.
+        feedback: התדירות לא תלויה בתווך. מספר הדחיסות בשנייה שנכנסות למים שווה למספר שמגיע מהאוויר.
+        misconception: MC-frequency-changes-in-water
+    reasonPrompt: ומה הנימוק?
     reasons:
-      - text: 'כל החזרה מסיטה את הקרן ב־$180^\circ - 2\times$(זווית הפגיעה), וסכום שתי זוויות הפגיעה הוא תמיד $90^\circ$.'
+      - text: 'כל דחיסה שמגיעה לגבול ממשיכה למים. לכן בכל שנייה עוברות במים בדיוק $680$ דחיסות, כמו באוויר. אורך הגל גדל מ־$0.5\,\text{m}$ ל־$2.2\,\text{m}$.'
         correct: true
-        feedback: 'בדיוק: $360^\circ - 2 \cdot 90^\circ = 180^\circ$.'
-      - text: כל מראה מחזירה את האור אל המקור שלו.
-        feedback: 'מראה אחת מחזירה אל המקור רק בפגיעה ניצבת. הפינה עושה זאת בזכות שתי ההחזרות יחד.'
-        misconception: MC-reflection-returns-to-source
-      - text: ככל שזווית הפגיעה גדלה, ההסחה בכל מראה קטנה, ולכן הקרן נוטה הצידה.
-        feedback: 'ההסחה במראה הראשונה קטנה, אבל במראה השנייה היא גדלה באותה מידה. הסכום קבוע.'
-        misconception: MC-deviation-depends-incidence
+        feedback: בדיוק. המקור קובע את התדירות, והתווך קובע את המהירות.
+      - text: 'אורך הגל לא משתנה, ולכן לפי $v = f\lambda$ התדירות גדלה יחד עם המהירות.'
+        feedback: 'אורך הגל הוא שמשתנה. במים $\lambda = 1500/680 = 2.2\,\text{m}$, לעומת $0.5\,\text{m}$ באוויר.'
+        misconception: MC-frequency-changes-in-water
+      - text: גל בתדירות גבוהה יותר נע מהר יותר, ולכן במים התדירות גבוהה יותר.
+        feedback: המהירות לא נקבעת לפי התדירות אלא לפי התווך.
+        misconception: MC-high-f-travels-faster
 
-  - id: Q-2.5-perpendicular-out
+  - id: Q-2.5-air-to-water-lambda
     type: numeric
     objectives: [OBJ-2.5-3]
     level: bagrut
     prompt: >-
-      רוצים לבנות זוג מראות שמסובב כל קרן שפוגעת בשתיהן כך שהקרן היוצאת **ניצבת** לקרן הפוגעת. מה צריכה להיות הזווית בין המראות, אם היא קטנה מ־$90^\circ$?
-    answer: 45
-    unit: °
+      אורך הגל של צליל באוויר הוא $0.5\,\text{m}$. הצליל נכנס למים. מהו אורך הגל שלו במים?
+      מהירות הקול באוויר $340\,\text{m/s}$, ובמים $1500\,\text{m/s}$.
+    answer: 2.206
+    unit: m
     tolerance: 0.01
-    correctFeedback: 'נכון. סיבוב של $270^\circ$ לצד אחד הוא סיבוב של $90^\circ$ לצד השני: $360^\circ - 2\theta = 270^\circ$, ולכן $\theta = 45^\circ$.'
-    wrongFeedback: 'הקרן ניצבת לפוגעת אם היא הסתובבה ב־$90^\circ$ או ב־$270^\circ$. פתרו $360^\circ - 2\theta$ לכל אחד מהם.'
+    correctFeedback: >-
+      נכון. באוויר $f = v/\lambda = 340/0.5 = 680\,\text{Hz}$. התדירות לא משתנה, ולכן במים $\lambda = 1500/680 = 2.21\,\text{m}$.
+      בקיצור: $\lambda$ גדל פי $1500/340 = 4.4$, כמו המהירות.
+    wrongFeedback: 'מצאו קודם את התדירות מהנתונים של האוויר. היא לא משתנה במעבר למים.'
     commonWrong:
-      - value: 90
-        feedback: 'במראות מאונכות הקרן חוזרת **במקביל** לעצמה, $\delta = 180^\circ$, ולא ניצבת.'
-      - value: 135
-        feedback: '$135^\circ$ גם נותן קרן ניצבת, אבל השאלה מבקשת זווית קטנה מ־$90^\circ$.'
+      - value: 0.5
+        feedback: 'אם אורך הגל היה נשאר $0.5\,\text{m}$, במים התדירות הייתה צריכה לגדול ל־$3000\,\text{Hz}$. אבל את התדירות קובע המקור.'
+        misconception: MC-frequency-changes-in-water
+      - value: 0.113
+        feedback: 'הפכתם את היחס. במים הקול מהיר יותר, ולכן באותה תדירות אורך הגל **גדול** יותר.'
+    hints:
+      - 'מה לא משתנה כשהקול עובר מתווך לתווך?'
 
-  - id: Q-2.5-periscope
-    type: mc
+  - id: Q-2.5-rank-lambda
+    type: rank
     objectives: [OBJ-2.5-3]
     qualitative: true
     level: mid
     prompt: >-
-      בפריסקופ שתי מראות מקבילות שפונות זו אל זו, כל אחת בזווית $45^\circ$ לצינור. קרן אופקית פוגעת במראה העליונה. איך היא יוצאת למטה?
+      סדרו את הצלילים לפי אורך הגל שלהם, מהארוך לקצר. מהירות הקול באוויר $340\,\text{m/s}$, ובמים $1500\,\text{m/s}$.
+    items:
+      - { id: w1000, label: 'צליל של $1000\,\text{Hz}$ במים' }
+      - { id: a200, label: 'צליל של $200\,\text{Hz}$ באוויר' }
+      - { id: a440, label: 'צליל של $440\,\text{Hz}$ באוויר' }
+      - { id: w5000, label: 'צליל של $5000\,\text{Hz}$ במים' }
+    order: [a200, w1000, a440, w5000]
+    correctFeedback: >-
+      נכון. $\lambda = v/f$: $200\,\text{Hz}$ באוויר $1.7\,\text{m}$, $1000\,\text{Hz}$ במים $1.5\,\text{m}$,
+      $440\,\text{Hz}$ באוויר $0.77\,\text{m}$, ו־$5000\,\text{Hz}$ במים $0.3\,\text{m}$.
+    wrongFeedback: 'בתוך אותו תווך, תדירות גבוהה פירושה אורך גל קצר. בין התווכים, חשבו $\lambda = v/f$ לכל אחד.'
+
+  - id: Q-2.5-fm-radio
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      תחנת רדיו משדרת בתדירות $100\,\text{MHz}$ ($1\,\text{MHz} = 10^{6}\,\text{Hz}$). גלי רדיו נעים במהירות האור, $3\cdot10^{8}\,\text{m/s}$. מהו אורך הגל של התחנה?
+    answer: 3
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\lambda = c/f = 3\cdot10^{8}/10^{8} = 3\,\text{m}$.'
+    wrongFeedback: 'גל רדיו נע במהירות האור. $\lambda = c/f$, אחרי המרה של מגההרץ להרץ.'
+    commonWrong:
+      - value: 0.0000034
+        feedback: 'הצבתם את מהירות הקול. גלי רדיו הם לא קול: הם נעים במהירות האור.'
+      - value: 0.333
+        feedback: 'חילקתם תדירות במהירות. $\lambda = c/f$.'
+      - value: 3000000
+        feedback: 'הצבתם $100$ במקום $10^{8}$. המירו קודם מגההרץ להרץ.'
+    hints:
+      - '$100\,\text{MHz} = 1\cdot10^{8}\,\text{Hz}$.'
+
+  - id: Q-2.5-pitch
+    type: mc
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    prompt: >-
+      פסנתרן מנגן באוויר תו נמוך ואחר כך תו גבוה, באותה עוצמה. במה התו הגבוה שונה מהנמוך?
     choices:
-      - text: אופקית, ובאותו כיוון שבו נכנסה.
+      - text: התדירות שלו גבוהה יותר, ואורך הגל שלו קצר יותר. המהירות שווה.
         correct: true
-        feedback: נכון. כל מראה מסובבת את הקרן ב־$90^\circ$, אבל לצדדים הפוכים, והסיבובים מתבטלים.
-      - text: אופקית, בכיוון ההפוך, כמו במחזיר פינתי.
-        feedback: במחזיר פינתי המראות מאונכות זו לזו. כאן הן מקבילות.
-      - text: אנכית, כלפי מטה.
-        feedback: אחרי המראה העליונה הקרן אכן יורדת, אבל המראה התחתונה מסובבת אותה שוב.
-      - text: תלוי בזווית שבה הקרן פוגעת.
-        feedback: 'זה נכון לגבי **מקום** היציאה. הכיוון נקבע רק לפי הזווית בין המראות.'
-        misconception: MC-deviation-depends-incidence
+        feedback: נכון. גובה הצליל הוא התדירות, ובאותו תווך תדירות גבוהה פירושה אורך גל קצר.
+      - text: הוא נע מהר יותר, ולכן מגיע לאוזן קודם.
+        feedback: שני התווים עוברים באוויר, ולכן נעים באותה מהירות ומגיעים יחד.
+        misconception: MC-high-f-travels-faster
+      - text: אורך הגל שלו ארוך יותר.
+        feedback: 'באותו תווך $\lambda = v/f$: תדירות גבוהה יותר נותנת אורך גל **קצר** יותר.'
+      - text: המשרעת שלו גדולה יותר.
+        feedback: המשרעת קובעת כמה חזק הצליל, לא כמה גבוה. כאן העוצמה שווה.
+    hints:
+      - 'גובה צליל הוא איזה גודל של הגל?'

@@ -1,0 +1,12 @@
+# Curated YouTube clip for lesson 1.1. Checked against YouTube oEmbed (exists, embeddable; title and channel
+# as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length (140 s) from the watch page.
+
+- id: nei-how-eyes-work
+  youtubeId: TY1giZgddAs
+  title: 'The Visual System: How Your Eyes Work'
+  channel: National Eye Institute, NIH
+  lang: en
+  captions: []
+  minutes: 2.3
+  why: סרטון קצר של המכון הלאומי לעיניים בארה"ב. הוא מראה איך חלקי העין עובדים יחד כדי שנראה (לפי תיאור הסרטון), ומתאים לחלק של השיעור על הקרנית, העדשה והרשתית.
+  verified: '2026-12-15'

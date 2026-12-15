@@ -1,0 +1,50 @@
+# Misconceptions of lesson 5.3 (lens equation, magnification, linear graphs). Each entry is detected by at
+# least one distractor in questions/ch5/5-3.yaml and has a remedy in the lesson; lint-content enforces both.
+
+- id: MC-lenseq-sum
+  title: מחברים את המרחקים עצמם
+  belief: משוואת העדשה אומרת ש־u + v = f, או ש־f = u·v בלי לחלק.
+  truth: המשוואה מחברת הופכיים, 1/u + 1/v = 1/f. לדמות ממשית גם u וגם v גדולים מ־f, ולא קטנים ממנו.
+  remedy: { lesson: '5.3', anchor: derive, label: 'איור 5.3ב: המשוואה משני זוגות של משולשים דומים' }
+
+- id: MC-lenseq-no-invert
+  title: שוכחים להפוך בסוף
+  belief: אחרי שמחשבים 1/f − 1/u, המספר שיצא הוא מרחק הדמות.
+  truth: החישוב נותן את 1/v, ביחידות של 1/ס"מ. צריך להפוך אותו כדי לקבל את v. מרחק של חלקית ס"מ לעדשה של 15 ס"מ הוא סימן לשכחה.
+  remedy: { lesson: '5.3', anchor: numbers, label: 'איור 5.3ב: ההצבה במספרים, עד ההיפוך' }
+
+- id: MC-lenseq-virtual-positive
+  title: מרחק הוא תמיד חיובי
+  belief: מרחק לא יכול להיות שלילי, ולכן את המינוס של v משמיטים, או מציבים מרחק של דמות מדומה כמספר חיובי.
+  truth: במשוואת העדשה v הוא מרחק עם כיוון. v < 0 פירושו דמות מדומה בצד של העצם, ומציבים אותו עם המינוס. השמטת המינוס מתארת מצב אחר לגמרי.
+  remedy: { lesson: '5.3', anchor: sign-convention, label: 'איור 5.3ב: מוסכמת הסימנים "ממשי חיובי"' }
+
+- id: MC-lenseq-mixed-units
+  title: מערבבים ס"מ ומטרים
+  belief: אפשר להציב במשוואת העדשה מרחק אחד במטרים ואחר בסנטימטרים, כמו שהם נתונים בשאלה.
+  truth: במשוואה מחברים הופכיים של מרחקים, ולכן כולם חייבים להיות באותה יחידה. לפני הצבה ממירים הכול לס"מ, או הכול למטרים.
+  remedy: { lesson: '5.3', anchor: ex-5-3-1, label: 'דוגמה 4.3.1: המקרן, ומסך במרחק 3 מטר' }
+
+- id: MC-mag-u-over-v
+  title: ההגדלה היא u/v
+  belief: ההגדלה היא היחס בין מרחק העצם למרחק הדמות, u/v.
+  truth: 'm = h′/h = −v/u. מרחק הדמות במונה: דמות רחוקה מהעדשה היא דמות גדולה.'
+  remedy: { lesson: '5.3', anchor: magnification, label: 'איור 5.3ג: ההגדלה כשהעצם זז' }
+
+- id: MC-mag-sign-meaningless
+  title: לסימן של ההגדלה אין משמעות
+  belief: ההגדלה היא רק "פי כמה", ולכן תמיד חיובית, והמינוס בנוסחה הוא פרט טכני.
+  truth: הסימן של m אומר את כיוון הדמות. m < 0 דמות הפוכה, m > 0 ישרה. עצם ממשי ודמות ממשית נותנים תמיד m שלילי.
+  remedy: { lesson: '5.3', anchor: m-sign, label: 'איור 5.3ג: גבהים עם סימן' }
+
+- id: MC-linear-curve-slope
+  title: קוראים שיפוע מעקומה
+  belief: אפשר למצוא את f מהשיפוע של הגרף של v כפונקציה של u, או מקו ישר דרך שתי נקודות שלו.
+  truth: הגרף של v כפונקציה של u הוא היפרבולה, ואין לה שיפוע אחד. משרטטים קו ישר, 1/v כפונקציה של 1/u, ומעבירים קו שמתאים לכל הנקודות.
+  remedy: { lesson: '5.3', anchor: linearise, label: 'איור 5.3ד: מעקומה לקו ישר' }
+
+- id: MC-linear-intercept-is-f
+  title: החיתוך הוא f
+  belief: בגרף של 1/v כפונקציה של 1/u, הנקודה שבה הקו חותך את הציר היא רוחק המוקד.
+  truth: על הצירים יש הופכיים, ולכן החיתוך הוא 1/f, ביחידות של 1/ס"מ. צריך להפוך אותו.
+  remedy: { lesson: '5.3', anchor: intercepts, label: 'איור 5.3ד: החיתוכים עם הצירים' }

@@ -1,5 +1,5 @@
 /**
- * The turning mirror of lesson 2.5, in two modes. Units are centimetres.
+ * The turning mirror of lesson 3.5, in two modes. Units are centimetres.
  *
  * `lever` (optical lever): a fixed laser shines along +x on a mirror at 45° that sends the beam straight
  * down to a scale D below. The student turns the mirror by α (drag it, or ←/→): the normal turns by α, the

@@ -1,13 +1,12 @@
-# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date. Never add an id that was not checked:
-# `npm run check:videos` re-checks them all.
+# Curated YouTube clips for lesson 3.1. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
 
-- id: bbc-invisible-glass
-  youtubeId: OZxtwIc3ieM
-  title: 'How to make glass completely invisible | Live Experiments (Ep 33) | Head Squeeze'
-  channel: BBC Earth Science
+- id: bozeman-specular-reflection
+  youtubeId: 2cFvJkc4pQk
+  title: 'Specular Reflection'
+  channel: Bozeman Science
   lang: en
   captions: []
-  minutes: 4
-  why: כלי זכוכית נעלם בתוך שמן שמקדם השבירה שלו שווה לשל הזכוכית (לפי כותרת הסרטון ותיאורו).
-  verified: '2026-12-14'
+  minutes: 4.5
+  why: פול אנדרסן מסביר שזווית הפגיעה שווה לזווית ההחזרה, ושמשטח לא סדיר מחזיר בהחזרה מפוזרת ולא סדירה (לפי תיאור הסרטון).
+  verified: '2026-12-15'

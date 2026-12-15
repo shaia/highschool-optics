@@ -1,0 +1,7 @@
+---
+/** Lesson-2.5 figure: <Spread figure={PeriodicRope} figureProps={{…}}>. */
+import PeriodicRope, { type PeriodicRopeProps } from './PeriodicRope';
+type Props = PeriodicRopeProps;
+---
+
+<PeriodicRope client:visible {...Astro.props} />

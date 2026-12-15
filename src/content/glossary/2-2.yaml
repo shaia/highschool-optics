@@ -1,14 +1,18 @@
-# Lesson 2.2 owns `image` (from 4.2) and `virtual-image` (from 3.3): the plane mirror is where both first appear.
+# Lesson 2.2 owns the words of measuring a wave's speed: the wave speed itself and the position–time graph.
+# Speed of sound is 2.3's, echo 2.4's, frequency and wavelength 2.5's.
 
-- id: image
-  term: דמות
-  en: image
-  definition: הנקודה שבה נפגשות הקרניים שיצאו מנקודה אחת של העצם אחרי שהוחזרו ממראה או עברו בעדשה, או שבה נפגשים ההמשכים שלהן לאחור. הדמות של עצם שלם מורכבת מהדמויות של כל הנקודות שלו.
+- id: wave-speed
+  term: מהירות הגל
+  en: wave speed
+  symbol: v
+  unit: m/s
+  definition: 'המרחק שההפרעה עוברת בתווך בכל שנייה: v = d/t. היא נקבעת על ידי התווך, למשל כמה כבד החבל וכמה חזק הוא מתוח, ולא על ידי הגודל או הצורה של ההפרעה.'
+  reject: [מהירות ההפרעה של הגל]
   lesson: '2.2'
 
-- id: virtual-image
-  term: דמות מדומה
-  en: virtual image
-  definition: הנקודה שממנה האור נראה לעין יוצא. הקרניים עצמן לא עוברות בה, רק ההמשכים שלהן לאחור נפגשים בה. אי אפשר לקבל אותה על מסך.
-  reject: [דמות וירטואלית]
+- id: position-time-graph
+  term: גרף מקום־זמן
+  en: position–time graph
+  definition: 'גרף שבו הזמן t על הציר האופקי והמקום x על הציר האנכי. כל נקודה אומרת מתי הגוף או ההפרעה היו איפה. כשהמהירות קבועה הגרף הוא קו ישר, והשיפוע שלו, Δx/Δt, הוא המהירות. הוא לא תמונה של המסלול.'
+  reject: [גרף מיקום־זמן, גרף מיקום-זמן, גרף מקום-זמן]
   lesson: '2.2'

@@ -1,0 +1,7 @@
+---
+/** Lesson-1.4 figure: <Spread figure={ShadowBench} figureProps={{…}}>. */
+import ShadowBench, { type ShadowBenchProps } from './ShadowBench';
+type Props = ShadowBenchProps;
+---
+
+<ShadowBench client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson-1.2 figure: <Spread figure={HoleCards} figureProps={{…}}>. */
+import HoleCards, { type HoleCardsProps } from './HoleCards';
+type Props = HoleCardsProps;
+---
+
+<HoleCards client:visible {...Astro.props} />

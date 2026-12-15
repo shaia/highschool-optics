@@ -1,23 +1,12 @@
-# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
-# title and channel as below) on the `verified` date. Never add an id that was not checked:
-# `npm run check:videos` re-checks them all.
+# Curated YouTube clips for lesson 2.3. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
 
-- id: minutephysics-mirror-flip
-  youtubeId: 1t4dOPxKgrY
-  title: 'Why Do Mirrors Flip Left & Right (but not up & down)?'
-  channel: minutephysics
+- id: ri-sound-vacuum
+  youtubeId: YxUERaXBAU8
+  title: 'Why sound can''t travel in a vacuum – Christmas Lecture with Charles Taylor'
+  channel: The Royal Institution
   lang: en
   captions: []
-  minutes: 3.4
-  why: למה כתב מתהפך במראה ימינה ושמאלה ולא למעלה ולמטה, ומה המראה הופכת באמת (לפי כותרת הסרטון ותיאורו).
-  verified: '2026-12-15'
-
-- id: anderson-full-length-mirror
-  youtubeId: sx0bKvbaivA
-  title: 'Full Length Mirror - How Far Back to See Your Shoes? | Physics with Professor Matt Anderson | M27-04'
-  channel: Physics with Professor Matt Anderson
-  lang: en
-  captions: []
-  minutes: 3.4
-  why: הקצה התחתון של המראה גבוה מדי, ושואלים כמה צריך להתרחק כדי לראות את הנעליים (לפי כותרת הסרטון ותיאורו).
+  minutes: 2.2
+  why: קטע קצר מהרצאות חג המולד של ה־Royal Institution, שבו צ'רלס טיילור מראה למה קול לא עובר בריק (לפי כותרת הסרטון).
   verified: '2026-12-15'

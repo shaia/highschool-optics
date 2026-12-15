@@ -1,0 +1,7 @@
+---
+/** Lesson-2.3 figure: <Spread figure={SoundLayers} figureProps={{…}}>. */
+import SoundLayers, { type SoundLayersProps } from './SoundLayers';
+type Props = SoundLayersProps;
+---
+
+<SoundLayers client:visible {...Astro.props} />

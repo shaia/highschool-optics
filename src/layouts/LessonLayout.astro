@@ -38,6 +38,7 @@ const [ch, n] = id.split('.');
         <p class="lesson-meta">
           <span class="chip">כ-{minutes} דקות</span>
           {chapter?.beyondBagrut && <span class="chip">מעבר לבגרות</span>}
+          {chapter?.grade10 && <span class="chip">מבוא לכיתה י'</span>}
           {enrichment && <span class="chip">העשרה</span>}
         </p>
       </div>

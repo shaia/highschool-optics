@@ -1,0 +1,7 @@
+---
+/** Lesson-1.1 figure: <Spread figure={EyeSection} figureProps={{…}}>. */
+import EyeSection, { type EyeSectionProps } from './EyeSection';
+type Props = EyeSectionProps;
+---
+
+<EyeSection client:visible {...Astro.props} />

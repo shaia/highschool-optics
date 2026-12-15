@@ -1,0 +1,13 @@
+# Curated YouTube clips for lesson 5.2. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date with scripts/check-videos.ts, and its length read
+# from the watch page. Never add an id that was not checked.
+
+- id: anderson-half-lens
+  youtubeId: au_Ff_bJ39s
+  title: 'What Happens if you Block Half a Lens? | Physics with Professor Matt Anderson | M27-14'
+  channel: Physics with Professor Matt Anderson
+  lang: en
+  captions: []
+  minutes: 2
+  why: הדגמה אמיתית של עדשה שיוצרת דמות על מסך, ושל מה שקורה לדמות כשחוסמים חצי מהעדשה (לפי כותרת הסרטון ותיאורו).
+  verified: '2026-12-14'

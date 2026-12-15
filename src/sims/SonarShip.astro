@@ -1,0 +1,7 @@
+---
+/** Lesson-2.4 figure: <Spread figure={SonarShip} figureProps={{…}}>. */
+import SonarShip, { type SonarShipProps } from './SonarShip';
+type Props = SonarShipProps;
+---
+
+<SonarShip client:visible {...Astro.props} />

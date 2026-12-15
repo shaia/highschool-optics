@@ -1,5 +1,5 @@
 /**
- * Snell's window, for lesson 3.4: what a diver at depth h sees when looking up at a calm surface.
+ * Snell's window, for lesson 4.4: what a diver at depth h sees when looking up at a calm surface.
  *
  * Light from the whole sky, from straight overhead down to the horizon, refracts at the surface and
  * reaches the eye inside a cone whose half-angle is the critical angle of water; on the surface the cone

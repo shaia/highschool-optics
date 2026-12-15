@@ -1,0 +1,43 @@
+# Lesson 1.5 owns the words of the Moon's phases and of eclipses. It uses, and does not redefine, the
+# shadow words of lesson 1.4 (`shadow`, `umbra`, `penumbra`, `extended-source`).
+
+- id: moon-phases
+  term: מופעי הירח
+  en: phases of the Moon
+  definition: הצורות שבהן הירח נראה מהארץ במשך חודש, ממולד (לא רואים אותו) דרך רבע ראשון וירח מלא ועד רבע אחרון ומולד חדש, בכל 29.5 ימים. השמש מאירה תמיד חצי מהירח, והמופע הוא החלק של החצי המואר שפונה אל הארץ. המופעים אינם הצל של הארץ.
+  reject: [שלבי הירח]
+  lesson: '1.5'
+
+- id: lunar-eclipse
+  term: ליקוי ירח
+  en: lunar eclipse
+  definition: הירח עובר בצל של הארץ, ואור השמש לא מגיע אליו (או מגיע רק מחלק מהשמש). קורה רק בירח מלא, כשהשמש, הארץ והירח בקו אחד, ורואים אותו מכל צד הלילה של הארץ.
+  reject: [ליקוי לבנה]
+  lesson: '1.5'
+
+- id: solar-eclipse
+  term: ליקוי חמה
+  en: solar eclipse
+  definition: הירח עובר בין השמש לארץ ומסתיר את השמש, והצל שלו נופל על הארץ. קורה רק במולד. רואים אותו רק מהמקומות שבתוך הצל של הירח.
+  reject: [ליקוי שמש]
+  lesson: '1.5'
+
+- id: total-eclipse
+  term: ליקוי מלא
+  en: total eclipse
+  definition: בליקוי ירח, כל הירח בצל המלא של הארץ. בליקוי חמה, הצופה בצל המלא של הירח, והירח מסתיר את כל השמש. ליקוי חמה מלא נראה רק ברצועה צרה על הארץ.
+  reject: [ליקוי שלם]
+  lesson: '1.5'
+
+- id: partial-eclipse
+  term: ליקוי חלקי
+  en: partial eclipse
+  definition: בליקוי ירח, רק חלק מהירח בצל המלא של הארץ. בליקוי חמה, הצופה בצל החלקי של הירח, והירח מסתיר רק חלק מהשמש.
+  lesson: '1.5'
+
+- id: annular-eclipse
+  term: ליקוי טבעתי
+  en: annular eclipse
+  definition: ליקוי חמה שבו הירח רחוק מדי כדי לכסות את כל השמש. הצל המלא שלו לא מגיע לארץ, ומי שעומד על הקו שמש–ירח רואה את הירח כעיגול כהה עם טבעת של אור מסביבו.
+  reject: [ליקוי עגול]
+  lesson: '1.5'

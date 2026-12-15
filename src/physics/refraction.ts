@@ -1,9 +1,9 @@
 /**
- * Refraction physics for chapter 3, pure and unit-tested (tests/physics/refraction.test.ts).
+ * Refraction physics for chapter 4, pure and unit-tested (tests/physics/refraction.test.ts).
  *
  * Angles are in radians and measured from the normal, as the course measures them. Lengths are in
  * whatever unit the caller uses (metres in the sims). Every number printed in a lesson, a question or a
- * workbook solution of chapter 3 is computed with these functions, not by hand.
+ * workbook solution of chapter 4 is computed with these functions, not by hand.
  */
 
 import type { Vec2 } from './vec';

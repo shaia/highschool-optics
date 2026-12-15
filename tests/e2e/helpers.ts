@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-export const progress = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('highschool-optics:v2') ?? 'null'));
+export const progress = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('highschool-optics:v3') ?? 'null'));
 
 /** Count of inked pixels (sampled) on a canvas: zero means the figure drew nothing. */
 export const inked = (c: Locator) =>

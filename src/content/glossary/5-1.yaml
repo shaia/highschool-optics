@@ -1,0 +1,48 @@
+# Terms owned by lesson 5.1. One spelling per concept, course-wide, as in the Ministry syllabus and the
+# Bagrut papers; `reject` lists spellings that must not appear in course text (lint-content enforces it).
+# מישור המוקד belongs to 5.5, דמות to 3.2, the lens equation and its distances to 5.3, מוקד מדומה to 5.4.
+
+- id: converging-lens
+  term: עדשה מרכזת
+  en: converging lens
+  definition: עדשה שמקבצת אלומה של קרניים מקבילות לציר האופטי לנקודה אחת, המוקד. עדשת זכוכית באוויר היא מרכזת כשהיא עבה במרכז ודקה בשוליים. רוחק המוקד שלה חיובי.
+  reject: [עדשה מכנסת, עדשה מתכנסת]
+  lesson: '5.1'
+
+- id: diverging-lens
+  term: עדשה מפזרת
+  en: diverging lens
+  definition: עדשה שמפזרת אלומה של קרניים מקבילות לציר, כך שהן יוצאות ממנה כאילו באו מנקודה אחת לפניה, המוקד. עדשת זכוכית באוויר היא מפזרת כשהיא דקה במרכז ועבה בשוליים. רוחק המוקד שלה שלילי.
+  reject: [עדשה מבדרת, עדשה מתבדרת]
+  lesson: '5.1'
+
+- id: optical-axis
+  term: ציר אופטי
+  en: optical axis (principal axis)
+  definition: הקו הישר שעובר דרך מרכזי העקמומיות של שתי הפאות של העדשה. הוא ציר הסימטריה של העדשה, חוצה את שתי הפאות בניצב, ועובר במרכז העדשה.
+  reject: [ציר ראשי]
+  lesson: '5.1'
+
+- id: optical-centre
+  term: מרכז העדשה
+  en: optical centre
+  symbol: O
+  definition: הנקודה שבה הציר האופטי חוצה את אמצע העדשה. קרן שעוברת דרך מרכז של עדשה דקה ממשיכה בלי לשנות כיוון. ממנה מודדים את רוחק המוקד.
+  lesson: '5.1'
+
+- id: focus
+  term: מוקד
+  en: focal point (focus)
+  symbol: "F, F'"
+  definition: הנקודה על הציר האופטי שבה נפגשות, אחרי עדשה מרכזת, קרניים שהגיעו במקביל לציר (ובעדשה מפזרת, הנקודה שממנה הן נראות יוצאות). לכל עדשה שני מוקדים, F לפניה ו־F′ אחריה, באותו מרחק ממרכזה.
+  reject: [פוקוס]
+  lesson: '5.1'
+
+- id: focal-length
+  term: רוחק מוקד
+  en: focal length
+  symbol: f
+  unit: m (בדרך כלל ס"מ)
+  definition: המרחק ממרכז העדשה אל המוקד. בעדשה מרכזת f > 0, ובעדשה מפזרת f < 0. ככל שהעדשה מעוקמת יותר או צפופה יותר אופטית מהסביבה, רוחק המוקד שלה קצר יותר.
+  reject: [אורך מוקד]
+  lesson: '5.1'

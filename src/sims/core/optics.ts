@@ -165,7 +165,7 @@ export function laser(ctx: CanvasRenderingContext2D, p: Palette, at: Pt, dir: nu
   ctx.restore();
 }
 
-/* ------------------------------------------------------------ lenses (chapter 4) */
+/* ------------------------------------------------------------ lenses (chapter 5) */
 
 /**
  * A thin lens at screen x from yTop to yBot. `glass` draws the outline of a real biconvex or
@@ -295,7 +295,7 @@ export function objectArrow(ctx: CanvasRenderingContext2D, p: Palette, base: Pt,
   ctx.restore();
 }
 
-// ── plane mirrors (chapter 2) ────────────────────────────────────────────────────────────────
+// ── plane mirrors (chapter 3) ────────────────────────────────────────────────────────────────
 
 /**
  * A plane mirror from a to b (screen px): a solid silvered line, hatched on its back. The front
@@ -379,4 +379,84 @@ export function pointMark(ctx: CanvasRenderingContext2D, p: Palette, at: Pt, kin
   }
   ctx.restore();
   if (text) label(ctx, p, text, at[0] - 12, at[1] + 18, { color: kind === 'object' ? p.ink : p.accent, size: 13, weight: 700 }, false);
+}
+
+// ── light sources, screens and opaque bodies (chapter 1) ─────────────────────────────────────
+
+/**
+ * A light source. A point source is a small filled disc with short radiating strokes; an extended
+ * source (from a to b, screen px) is a thick glowing bar with the same strokes along it. Both are in
+ * the `ray` colour, so a source reads as "where the rays start".
+ */
+export function lampGlyph(ctx: CanvasRenderingContext2D, p: Palette, a: Pt, b: Pt | null = null, focused = false) {
+  ctx.save();
+  const glow = (x: number, y: number) => {
+    ctx.strokeStyle = withAlpha(p.ray, 0.55);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const t = (k * Math.PI) / 4;
+      ctx.moveTo(x + Math.cos(t) * 9, y + Math.sin(t) * 9);
+      ctx.lineTo(x + Math.cos(t) * 14, y + Math.sin(t) * 14);
+    }
+    ctx.stroke();
+  };
+  if (!b) {
+    glow(a[0], a[1]);
+    ctx.fillStyle = p.ray;
+    ctx.beginPath();
+    ctx.arc(a[0], a[1], focused ? 7.5 : 6, 0, Math.PI * 2);
+    ctx.fill();
+    if (focused) {
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  } else {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let s = 0; s <= L; s += 14) glow(a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L);
+    ctx.strokeStyle = focused ? p.accent : p.ray;
+    ctx.lineWidth = focused ? 9 : 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** A screen from a to b (screen px): a thick light-grey bar with an ink edge. */
+export function screenGlyph(ctx: CanvasRenderingContext2D, p: Palette, a: Pt, b: Pt, focused = false) {
+  ctx.save();
+  ctx.lineCap = 'butt';
+  ctx.strokeStyle = focused ? p.accent : p.ink2;
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.lineTo(b[0], b[1]);
+  ctx.stroke();
+  ctx.strokeStyle = p.paper2;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * An opaque body: a polygon filled solid in ink, so it reads as "light does not pass" without colour.
+ * `focused` outlines it in the accent colour.
+ */
+export function opaqueBody(ctx: CanvasRenderingContext2D, p: Palette, pts: readonly Pt[], focused = false) {
+  if (pts.length < 2) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]);
+  ctx.closePath();
+  ctx.fillStyle = p.ink2;
+  ctx.fill();
+  ctx.strokeStyle = focused ? p.accent : p.ink;
+  ctx.lineWidth = focused ? 3 : 1.5;
+  ctx.stroke();
+  ctx.restore();
 }

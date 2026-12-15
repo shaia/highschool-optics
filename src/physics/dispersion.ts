@@ -1,9 +1,9 @@
 /**
- * Dispersion physics for lesson 3.6, pure and unit-tested (tests/physics/dispersion.test.ts).
+ * Dispersion physics for lesson 4.6, pure and unit-tested (tests/physics/dispersion.test.ts).
  *
  * The index of a transparent material depends on the colour of the light (Cauchy's fit, CAUCHY in
  * refraction.ts). Everything here is built on snell(), prism() and slabShift(): a colour is only a label
- * that picks an index. The course does not use the wave model before chapter 7, so a colour's `nm` is
+ * that picks an index. The course does not use the wave model before chapter 8, so a colour's `nm` is
  * used as a name ("red light, about 700 nm"), never as a wavelength in a formula shown to the student.
  *
  * Angles are in radians. The rainbow functions follow the ray of Descartes: into a round drop, k

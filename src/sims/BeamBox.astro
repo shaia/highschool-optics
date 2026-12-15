@@ -1,0 +1,7 @@
+---
+/** Lesson-1.2 figure: <Spread figure={BeamBox} figureProps={{…}}>. */
+import BeamBox, { type BeamBoxProps } from './BeamBox';
+type Props = BeamBoxProps;
+---
+
+<BeamBox client:visible {...Astro.props} />

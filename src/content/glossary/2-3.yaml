@@ -1,15 +1,40 @@
-# Lesson 2.3 owns the vocabulary of the image of a whole object in a plane mirror.
+# Lesson 2.3 owns the words of sound: sound itself, its speed, the vacuum it cannot cross, and the
+# compressions and rarefactions of a longitudinal wave. Echo (2.4) and frequency, pitch and wavelength (2.5)
+# belong to the lessons that follow.
 
-- id: extended-object
-  term: עצם קווי
-  en: extended object
-  definition: עצם שיש לו אורך, ולא רק מקום, כמו חץ, עיפרון או אדם. הוא בנוי מהרבה נקודות, והדמות שלו בנויה מהדמויות של כל הנקודות שלו.
-  reject: [עצם מורחב]
+- id: sound
+  term: קול
+  en: sound
+  definition: גל אורך שעובר בתווך, למשל באוויר, במים או במוצק. גוף רוטט דוחף את השכבות של התווך שלידו, וכל שכבה דוחפת את הבאה. בריק אין מה שידחוף, ולכן קול לא עובר בו.
+  reject: []
   lesson: '2.3'
 
-- id: lateral-inversion
-  term: היפוך ימין־שמאל
-  en: lateral inversion
-  definition: ההבדל בין עצם לבין הדמות שלו במראה מישורית. כתב נראה במראה הפוך, ויד ימין נראית כמו יד שמאל. המראה עצמה הופכת רק את הכיוון שניצב לה, קדימה ואחורה, ואנחנו מפרשים את זה כהחלפה בין ימין לשמאל.
-  reject: [היפוך צידי, היפוך לטרלי]
+- id: speed-of-sound
+  term: מהירות הקול
+  en: speed of sound
+  symbol: v
+  unit: m/s
+  definition: 'המהירות שבה מתקדם קול בתווך. היא נקבעת על ידי התווך, לא על ידי העוצמה: באוויר בערך 340 m/s, במים בערך 1500 m/s, בפלדה בערך 5000 m/s. באוויר חם היא גדלה מעט.'
+  reject: [מהירות הצליל]
+  lesson: '2.3'
+
+- id: vacuum
+  term: ריק
+  en: vacuum
+  definition: מקום שאין בו חומר כלל, גם לא אוויר, כמו החלל שבין הכוכבים. אור עובר בריק, וקול לא עובר בו.
+  reject: [ואקום]
+  lesson: '2.3'
+
+- id: compression
+  term: דחיסה
+  en: compression
+  definition: אזור בגל אורך שבו השכבות של התווך צפופות יותר מבמנוחה. בקול באוויר, זה אזור שבו הלחץ גבוה מעט מהרגיל.
+  reject: [קומפרסיה]
+  lesson: '2.3'
+
+- id: rarefaction
+  term: מיהול
+  en: rarefaction
+  definition: אזור בגל אורך שבו השכבות של התווך מרווחות יותר מבמנוחה. בקול באוויר, זה אזור שבו הלחץ נמוך מעט מהרגיל. מיהולים ודחיסות באים לסירוגין.
+  reject: [הקלשה, דילול]
   lesson: '2.3'

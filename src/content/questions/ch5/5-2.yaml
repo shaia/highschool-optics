@@ -1,0 +1,372 @@
+# Lesson 5.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/lens.ts (specialRays, crossing, imageOf, zone) and
+# src/physics/ray-diagram.ts (openArea, spot), in a scratch script (.shots/n42.ts).
+
+chapter: 5
+questions:
+  # ------------------------------------------------- OBJ-5.2-1: the special rays, locating the image
+  - id: Q-5.2-parallel-ray
+    type: mc
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    prompt: >-
+      קרן אור פוגעת בעדשה מרכזת במקביל לציר האופטי, מעל הציר. לאן היא ממשיכה אחרי העדשה?
+    choices:
+      - text: דרך המוקד $F'$ שמאחורי העדשה.
+        correct: true
+        feedback: נכון. אלומה מקבילה לציר מתרכזת במוקד שמאחורי העדשה, וכל קרן בה עוברת דרכו.
+      - text: ממשיכה במקביל לציר, באותו גובה.
+        feedback: 'כך קורה רק לקרן שנכנסת **דרך** $F$. קרן שמקבילה לציר נשברת בעדשה מרכזת ופונה אל הציר.'
+        misconception: MC-focal-ray-through-far-focus
+      - text: דרך המרכז האופטי של העדשה.
+        feedback: הקרן פוגעת בעדשה מעל המרכז, ולא יכולה לעבור בו. אחרי העדשה היא פונה אל המוקד $F'$.
+      - text: היא מתרחקת מהציר.
+        feedback: כך מתנהגת עדשה **מפזרת**. עדשה מרכזת מקרבת את הקרן אל הציר.
+    hints:
+      - 'מה עושה עדשה מרכזת לאלומה רחבה של אור שמש, שמקבילה לציר?'
+
+  - id: Q-5.2-centre-ray
+    type: mc
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    prompt: >-
+      קרן אור יוצאת מקצה של עצם ועוברת דרך המרכז האופטי של עדשה מרכזת דקה. איך היא ממשיכה?
+    choices:
+      - text: באותו כיוון, בלי להישבר.
+        correct: true
+        feedback: נכון. ליד המרכז שתי הפאות כמעט מקבילות, והעדשה מתנהגת כמו לוח מקביל דק.
+      - text: היא נשברת ועוברת דרך המוקד $F'$.
+        feedback: רק קרן שמגיעה **במקביל לציר** יוצאת דרך $F'$. קרן דרך המרכז לא משנה כיוון.
+        misconception: MC-centre-ray-bends
+      - text: היא יוצאת במקביל לציר.
+        feedback: כך יוצאת קרן שנכנסת דרך המוקד $F$. קרן דרך המרכז ממשיכה ישר.
+        misconception: MC-focal-ray-through-far-focus
+      - text: היא חוזרת לאחור.
+        feedback: עדשה מעבירה את האור. רק חלק קטן מאוד מוחזר מהפאות, וזה לא מה שקובע את מהלך הקרן.
+
+  - id: Q-5.2-focal-ray
+    type: twotier
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קרן מקצה של עצם עוברת דרך המוקד $F$ שלפני עדשה מרכזת, ופוגעת בעדשה. איך היא יוצאת מהעדשה?
+    choices:
+      - text: במקביל לציר האופטי.
+        correct: true
+        feedback: נכון. זו הקרן השלישית מבין הקרניים המיוחדות.
+      - text: דרך המוקד $F'$ שמאחורי העדשה.
+        feedback: 'דרך $F''$ יוצאת הקרן שנכנסה **במקביל** לציר. שתי הקרניים הן זו של זו בכיוון ההפוך.'
+        misconception: MC-focal-ray-through-far-focus
+      - text: בלי לשנות כיוון.
+        feedback: רק הקרן דרך המרכז האופטי לא משנה כיוון. הקרן הזאת פוגעת בעדשה הרחק מהמרכז.
+        misconception: MC-centre-ray-bends
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: לפי הפיכות מהלך האור. קרן שנכנסת במקביל לציר יוצאת דרך המוקד, ולכן קרן שמגיעה דרך המוקד יוצאת במקביל לציר.
+        correct: true
+        feedback: בדיוק. אותו מסלול, בכיוון ההפוך.
+      - text: כל קרן שעוברת בעדשה מרכזת מתכנסת אל המוקד שמאחוריה.
+        feedback: רק קרניים מקבילות לציר מתכנסות אל המוקד. קרן שכבר עוברת דרך מוקד לפני העדשה יוצאת מקבילה.
+        misconception: MC-image-at-focus
+      - text: העדשה דקה, ולכן היא לא משנה את כיוון הקרניים.
+        feedback: עדשה דקה משנה את הכיוון של כל קרן שלא עוברת במרכז שלה. אחרת לא הייתה נוצרת דמות.
+        misconception: MC-centre-ray-bends
+
+  - id: Q-5.2-two-rays
+    type: mc
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    prompt: >-
+      כמה קרניים, לכל הפחות, צריך לשרטט מקצה של עצם כדי למצוא את הדמות של הקצה בעדשה מרכזת?
+    choices:
+      - text: שתיים.
+        correct: true
+        feedback: נכון. שתי קרניים נחתכות בנקודה אחת. השלישית עוברת באותה נקודה, והיא בדיקה לשרטוט.
+      - text: שלוש, כי הדמות נוצרת רק מהקרניים המיוחדות.
+        feedback: הדמות נוצרת מכל הקרניים שעוברות בעדשה. הקרניים המיוחדות הן רק קווים שקל לשרטט, ושתיים מהן מספיקות.
+        misconception: MC-image-only-special-rays
+      - text: אחת, הקרן דרך המרכז.
+        feedback: על הקרן דרך המרכז הדמות נמצאת, אבל קרן אחת לא אומרת **איפה** עליה. צריך קרן שנייה שתחתוך אותה.
+      - text: אין צורך בקרניים, כי הדמות תמיד ב־$F'$.
+        feedback: רק הדמות של עצם רחוק מאוד נמצאת ליד $F'$. בכל מקרה אחר צריך בנייה.
+        misconception: MC-image-at-focus
+
+  - id: Q-5.2-grid-image
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      עצם בגובה $2\,\text{cm}$ עומד $30\,\text{cm}$ לפני עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$.
+      שרטטו את קרן 1 ואת קרן 2 על רשת. באיזה מרחק מהעדשה הן נחתכות?
+    answer: 15
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. קרן 1 אחרי העדשה: $y = 2 - 0.2x$. קרן 2: $y = -\tfrac{2}{30}x$. הן נחתכות ב־$x = 15\,\text{cm}$, בגובה $-1\,\text{cm}$.'
+    wrongFeedback: 'כתבו את שתי הקרניים כקווים על הרשת. קרן 1 עוברת מ־$(0, 2)$ ל־$F''$ שב־$(10, 0)$, וקרן 2 עוברת מ־$(-30, 2)$ דרך הראשית. מצאו את ה־$x$ שבו הן באותו גובה.'
+    commonWrong:
+      - value: 10
+        feedback: 'ב־$F''$ חוצה את הציר רק קרן 1. קרן 2 עוד לא פגשה אותה שם.'
+        misconception: MC-image-at-focus
+      - value: 30
+        feedback: 'הדמות באותו מרחק כמו העצם רק כשהעצם ב־$2F$. כאן העצם רחוק יותר, והדמות קרובה יותר.'
+    hints:
+      - 'קרן 1 יורדת $2\,\text{cm}$ לאורך $10\,\text{cm}$. קרן 2 יורדת $2\,\text{cm}$ לאורך $30\,\text{cm}$.'
+
+  - id: Q-5.2-image-height
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      עצם בגובה $3\,\text{cm}$ עומד $15\,\text{cm}$ לפני עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$. הבנייה מראה שהדמות נמצאת $30\,\text{cm}$ מאחורי העדשה.
+      מה גובה הדמות (בערך מוחלט)?
+    answer: 6
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. המשולשים הדומים של קרן 2 נותנים $\dfrac{h''}{h} = \dfrac{v}{u} = \dfrac{30}{15} = 2$, ולכן $h'' = 6\,\text{cm}$, כלפי מטה.'
+    wrongFeedback: 'קרן 2 עוברת ישר מקצה העצם דרך המרכז אל קצה הדמות. השוו בין המשולש שלה בצד העצם למשולש בצד הדמות.'
+    commonWrong:
+      - value: 3
+        feedback: 'הדמות שווה בגודלה לעצם רק כשהעצם ב־$2F$. כאן הדמות רחוקה מהעדשה פי שניים מהעצם.'
+      - value: 1.5
+        feedback: 'הפכתם את היחס. הדמות **רחוקה** יותר מהעדשה, ולכן היא **גדולה** יותר: $h'' = h \cdot v/u$.'
+
+  - id: Q-5.2-find-focus
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: bagrut
+    prompt: >-
+      עצם בגובה $4\,\text{cm}$ עומד $12\,\text{cm}$ לפני עדשה מרכזת, ודמות חדה שלו מתקבלת על מסך $24\,\text{cm}$ מאחורי העדשה.
+      בעזרת קרן 1 (מקבילה לציר), מצאו את רוחק המוקד של העדשה.
+    answer: 8
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. הדמות בגובה $-8\,\text{cm}$. קרן 1 יורדת מ־$(0, 4)$ אל $(24, -8)$, חצי סנטימטר לכל סנטימטר, וחוצה את הציר אחרי $8\,\text{cm}$: שם $F''$.'
+    wrongFeedback: 'מצאו קודם את קצה הדמות בעזרת קרן 2. אחר כך שרטטו את קרן 1 מהעדשה אל קצה הדמות, ומצאו איפה היא חוצה את הציר.'
+    commonWrong:
+      - value: 12
+        feedback: 'שמתם את $F''$ באמצע הדרך לדמות. קרן 1 לא מגיעה לגובה $0$ באמצע הדרך, כי היא צריכה לרדת מ־$4$ ל־$-8$.'
+        misconception: MC-image-at-focus
+      - value: 24
+        feedback: 'הדמות נמצאת ב־$F''$ רק לעצם רחוק מאוד. כאן העצם קרוב, והדמות רחוקה מהמוקד.'
+        misconception: MC-image-at-focus
+    hints:
+      - 'מה גובה הדמות? השתמשו במשולשים הדומים של הקרן דרך המרכז.'
+
+  - id: Q-5.2-screen-blur
+    type: mc
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      על מסך מתקבלת דמות חדה של נורה, דרך עדשה מרכזת. מרחיקים את המסך עוד $10\,\text{cm}$ מהעדשה, בלי להזיז את הנורה ואת העדשה. מה יופיע על המסך?
+    choices:
+      - text: דמות מטושטשת של הנורה.
+        correct: true
+        feedback: נכון. הקרניים מכל נקודה כבר נפגשו, ועכשיו הן שוב מתרחקות זו מזו. כל נקודה יוצרת כתם, והכתמים חופפים.
+      - text: דמות חדה וגדולה יותר.
+        feedback: הדמות החדה נמצאת במרחק אחד בלבד. מסך רחוק יותר לא מגדיל אותה, אלא מטשטש אותה.
+        misconception: MC-screen-any-distance
+      - text: דמות חדה וישרה.
+        feedback: הדמות לא מתהפכת כשמזיזים מסך. וגם לא נשארת חדה מחוץ למקום שבו הקרניים נפגשות.
+        misconception: MC-screen-any-distance
+      - text: כלום, חושך מוחלט.
+        feedback: האור ממשיך להגיע למסך. הוא רק פרוס על שטח גדול יותר, ולכן התמונה מטושטשת.
+
+  # ------------------------------------------------- OBJ-5.2-2: the nature of the image by zone
+  - id: Q-5.2-beyond-2f
+    type: mc
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    prompt: >-
+      עצם נמצא רחוק מהנקודה $2F$ של עדשה מרכזת. מה נכון לגבי הדמות שלו?
+    choices:
+      - text: ממשית, הפוכה ומוקטנת, בין $F'$ ל־$2F'$.
+        correct: true
+        feedback: נכון. כך עובדת מצלמה שמצלמת נוף רחוק.
+      - text: ממשית, הפוכה ומוגדלת, מעבר ל־$2F'$.
+        feedback: כך נראית הדמות כשהעצם **בין** $F$ ל־$2F$. כשהעצם רחוק מ־$2F$ הדמות קרובה וקטנה.
+      - text: מדומה, ישרה ומוגדלת, בצד של העצם.
+        feedback: דמות כזאת נוצרת רק כשהעצם בתוך המוקד, קרוב לעדשה.
+      - text: בדיוק במוקד $F'$, בכל מרחק של העצם.
+        feedback: רק הדמות של עצם רחוק מאוד נמצאת ליד $F'$. לעצם במרחק סופי הדמות רחוקה יותר מ־$F'$.
+        misconception: MC-image-at-focus
+
+  - id: Q-5.2-magnifier
+    type: twotier
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחזיקים זכוכית מגדלת (עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$) במרחק $5\,\text{cm}$ מדף מודפס, ומסתכלים דרכה. איזו דמות רואים?
+    choices:
+      - text: מדומה, ישרה ומוגדלת.
+        correct: true
+        feedback: נכון. הדף בתוך המוקד.
+      - text: ממשית, הפוכה ומוגדלת.
+        feedback: דמות ממשית נוצרת כשהעצם מחוץ למוקד. כאן הדף בתוך המוקד.
+        misconception: MC-image-always-inverted
+      - text: ממשית, ישרה ומוקטנת.
+        feedback: דמות ממשית של עצם בעדשה מרכזת אף פעם לא ישרה, ודרך זכוכית מגדלת האותיות נראות גדולות.
+        misconception: MC-image-always-inverted
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: אחרי העדשה הקרניים מתרחקות זו מזו. רק ההמשכים שלהן לאחור נפגשים, בצד של הדף ורחוק ממנו מהעדשה.
+        correct: true
+        feedback: בדיוק. הבנייה נותנת דמות $10\,\text{cm}$ לפני העדשה, גבוהה פי שניים מהאותיות.
+      - text: כל דמות של עדשה מרכזת הפוכה, אבל העין הופכת אותה שוב.
+        feedback: הדמות כאן באמת ישרה. בבנייה החץ בדמות מצביע לאותו כיוון כמו העצם.
+        misconception: MC-image-always-inverted
+      - text: הקרניים נפגשות במוקד $F'$, ושם נוצרת הדמות.
+        feedback: הקרניים מהדף לא נפגשות מאחורי העדשה בכלל. הן מתרחקות זו מזו.
+        misconception: MC-image-at-focus
+
+  - id: Q-5.2-always-inverted
+    type: multi
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סמנו את **כל** הטענות הנכונות על הדמות שעדשה מרכזת יוצרת לעצם ממשי.
+    choices:
+      - text: כל דמות ממשית שלה הפוכה.
+        correct: true
+        feedback: נכון. הקרן דרך המרכז עוברת מהקצה של העצם לצד השני של הציר.
+      - text: כל דמות מדומה שלה ישרה ומוגדלת.
+        correct: true
+        feedback: נכון. דמות מדומה נוצרת רק כשהעצם בתוך המוקד, ושם היא תמיד ישרה ומוגדלת.
+      - text: כל הדמויות שלה הפוכות.
+        feedback: עצם בתוך המוקד נותן דמות ישרה. כך עובדת זכוכית מגדלת.
+        misconception: MC-image-always-inverted
+      - text: כל הדמויות שלה ממשיות.
+        feedback: עצם בתוך המוקד נותן דמות מדומה, שלא מתקבלת על מסך.
+        misconception: MC-image-always-inverted
+      - text: הדמות תמיד מוגדלת.
+        feedback: עצם רחוק מ־$2F$ נותן דמות מוקטנת. כך מצלמה מכניסה נוף שלם לחיישן קטן.
+
+  - id: Q-5.2-at-focus
+    type: mc
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    prompt: >-
+      נורה קטנה נמצאת בדיוק במוקד $F$ של עדשה מרכזת. מה יוצא מצידה השני של העדשה?
+    choices:
+      - text: אלומה מקבילה. אין דמות שמתקבלת על מסך.
+        correct: true
+        feedback: נכון. קרן 1 וקרן 2 יוצאות מקבילות זו לזו ולא נפגשות. כך עובד פנס.
+      - text: האור מתרכז ב־$F'$, ושם הדמות.
+        feedback: ב־$F'$ מתרכזות קרניים שמגיעות **במקביל** לציר. מהנורה שבמוקד הן מגיעות באלכסון.
+        misconception: MC-image-at-focus
+      - text: דמות ממשית ב־$2F'$.
+        feedback: ב־$2F'$ נמצאת הדמות של עצם שנמצא ב־$2F$, לא ב־$F$.
+      - text: דמות מדומה, ישרה, ממש ליד העדשה.
+        feedback: דמות מדומה נוצרת כשהעצם **בתוך** המוקד. במוקד עצמו הקרניים יוצאות מקבילות.
+
+  - id: Q-5.2-rank-distance
+    type: rank
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      עצם עומד לפני עדשה מרכזת שרוחק המוקד שלה $10\,\text{cm}$, בכל פעם במרחק אחר. סדרו את המקרים לפי מרחק הדמות מהעדשה, מהגדול לקטן.
+    items:
+      - { id: u50, label: 'העצם $50\,\text{cm}$ מהעדשה' }
+      - { id: u15, label: 'העצם $15\,\text{cm}$ מהעדשה' }
+      - { id: u30, label: 'העצם $30\,\text{cm}$ מהעדשה' }
+      - { id: u20, label: 'העצם $20\,\text{cm}$ מהעדשה' }
+    order: [u15, u20, u30, u50]
+    correctFeedback: 'נכון. ככל שהעצם מתקרב למוקד מבחוץ, הדמות מתרחקת: $30$, $20$, $15$ ו־$12.5\,\text{cm}$.'
+    wrongFeedback: 'עצם קרוב יותר לעדשה (אבל עדיין מחוץ למוקד) נותן דמות **רחוקה** יותר. בדקו באיור 5.2ב: עצם ב־$2F$ נותן דמות ב־$2F''$.'
+
+  - id: Q-5.2-projector
+    type: mc
+    objectives: [OBJ-5.2-2]
+    level: bagrut
+    prompt: >-
+      מקרן יוצר על קיר רחוק תמונה גדולה פי עשרים של שקופית. איפה צריכה השקופית להיות ביחס לעדשת המקרן, ואיך מכניסים אותה?
+    choices:
+      - text: מעט מעבר למוקד $F$, בין $F$ ל־$2F$, והפוכה.
+        correct: true
+        feedback: נכון. עצם בין $F$ ל־$2F$ נותן דמות ממשית, הפוכה ומוגדלת. ככל שהוא קרוב יותר ל־$F$, הדמות גדולה ורחוקה יותר.
+      - text: בתוך המוקד, כדי שהתמונה תהיה מוגדלת.
+        feedback: בתוך המוקד הדמות מדומה, ואי אפשר לקבל אותה על קיר.
+        misconception: MC-virtual-on-screen
+      - text: רחוק מ־$2F$, והפוכה.
+        feedback: עצם רחוק מ־$2F$ נותן דמות **מוקטנת**. למקרן צריך דמות מוגדלת.
+      - text: בין $F$ ל־$2F$, וישרה, כי הדמות ישרה.
+        feedback: דמות ממשית של עדשה מרכזת הפוכה, ולכן מכניסים את השקופית הפוכה כדי שהתמונה תיראה ישרה.
+        misconception: MC-image-always-inverted
+
+  # ------------------------------------------------- OBJ-5.2-3: covering part of the lens
+  - id: Q-5.2-half-cover
+    type: twotier
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    prompt: >-
+      עדשה מרכזת יוצרת על מסך דמות חדה של חץ. מכסים בכרטיס את החצי העליון של העדשה. מה יראו על המסך?
+    choices:
+      - text: את כל החץ, באותו מקום ובאותו גודל, אבל חלש יותר.
+        correct: true
+        feedback: נכון. עובר רק חצי מהאור, ולכן הדמות חלשה פי שניים, אבל היא שלמה.
+      - text: רק את החצי התחתון של החץ.
+        feedback: אף נקודה של החץ לא שולחת אור רק לחצי העליון של העדשה. כל נקודה עדיין מגיעה למסך דרך החצי התחתון.
+        misconception: MC-half-lens-half-image
+      - text: רק את החצי העליון של החץ, כי הדמות הפוכה.
+        feedback: גם בדמות הפוכה, כל נקודה של העצם מקבלת דמות דרך כל חלק פתוח של העדשה. לא נעלם שום חלק של החץ.
+        misconception: MC-half-lens-half-image
+      - text: כלום, כי קרן 1 מהקצה נחסמת.
+        feedback: קרן 1 היא קו בנייה. הקרניים האחרות מהקצה עוברות בחצי הפתוח ונפגשות באותה נקודה.
+        misconception: MC-image-only-special-rays
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: כל נקודה של החץ שולחת אור לכל חלקי העדשה, והקרניים שעוברות בחצי הפתוח נפגשות באותה נקודה על המסך.
+        correct: true
+        feedback: בדיוק. הכיסוי מוריד מהאור של כל נקודה, אבל לא מוחק אף נקודה.
+      - text: האור מהחצי העליון של החץ עובר רק דרך החצי העליון של העדשה.
+        feedback: מכל נקודה יוצא אור לכל הכיוונים, ופוגע בכל העדשה, למעלה ולמטה.
+        misconception: MC-half-lens-half-image
+      - text: הדמות נוצרת רק בעזרת הקרניים המיוחדות, ואחת מהן נחסמת.
+        feedback: הדמות נוצרת מכל הקרניים שעוברות בעדשה. הקרניים המיוחדות הן רק כלי לשרטוט.
+        misconception: MC-image-only-special-rays
+
+  - id: Q-5.2-sticker
+    type: numeric
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      על מרכז של עדשה עגולה שקוטרה $6\,\text{cm}$ מדביקים מדבקה עגולה ואטומה שקוטרה $3\,\text{cm}$. הדמות על המסך נשארת שלמה וחדה.
+      כמה אחוזים מהבהירות המקורית יש לה עכשיו?
+    answer: 75
+    unit: '%'
+    tolerance: 0.02
+    correctFeedback: 'נכון. השטח יחסי לריבוע הקוטר: המדבקה מכסה $\left(\tfrac{3}{6}\right)^2 = \tfrac14$ מהעדשה, ועובר $75\%$ מהאור.'
+    wrongFeedback: 'הבהירות יחסית לשטח הפתוח של העדשה. חשבו איזה חלק משטח העיגול המדבקה מכסה.'
+    commonWrong:
+      - value: 50
+        feedback: 'המדבקה מכסה חצי מה**קוטר**, אבל רק רבע מה**שטח**. השטח של עיגול גדל כמו ריבוע הקוטר.'
+      - value: 0
+        feedback: 'המדבקה לא מוחקת את הדמות ולא חלק ממנה. האור מכל נקודה ממשיך דרך הטבעת הפתוחה.'
+        misconception: MC-half-lens-half-image
+
+  - id: Q-5.2-fly-on-lens
+    type: mc
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בזמן צילום נוף, זבוב נוחת על מרכז העדשה של המצלמה. מה יופיע בתמונה?
+    choices:
+      - text: הנוף כולו, מעט חשוך יותר, בלי זבוב.
+        correct: true
+        feedback: נכון. הזבוב חוסם חלק קטן מהאור של כל נקודה בנוף. והוא עצמו קרוב מדי לעדשה, בתוך המוקד, ולכן אין לו דמות חדה על החיישן.
+      - text: הנוף, ובמרכזו כתם שחור בצורת זבוב.
+        feedback: כתם כזה היה מופיע אם הזבוב היה נוחת על החיישן. על העדשה הוא רק מחליש מעט את כל התמונה.
+        misconception: MC-half-lens-half-image
+      - text: הנוף, וחסר בו החלק שהזבוב הסתיר.
+        feedback: לכל מקום בעדשה מגיע אור מכל נקודות הנוף. הזבוב לא מסתיר אף נקודה, רק מחליש את כולן מעט.
+        misconception: MC-half-lens-half-image
+      - text: זבוב חד וגדול, במקום הנוף.
+        feedback: הזבוב בתוך המוקד של העדשה, ולכן הדמות שלו מדומה ואינה נופלת על החיישן.
+        misconception: MC-virtual-on-screen

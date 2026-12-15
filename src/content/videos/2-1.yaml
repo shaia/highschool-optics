@@ -1,12 +1,13 @@
-# Curated YouTube clips for lesson 2.1. Checked against YouTube oEmbed (exists, embeddable; title and
-# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
+# Curated YouTube clip for lesson 2.1. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page
+# (782 s).
 
-- id: bozeman-specular-reflection
-  youtubeId: 2cFvJkc4pQk
-  title: 'Specular Reflection'
-  channel: Bozeman Science
+- id: khan-intro-to-waves
+  youtubeId: c38H6UKt3_I
+  title: 'Introduction to waves | Mechanical waves and sound | Physics | Khan Academy'
+  channel: Khan Academy
   lang: en
   captions: []
-  minutes: 4.5
-  why: פול אנדרסן מסביר שזווית הפגיעה שווה לזווית ההחזרה, ושמשטח לא סדיר מחזיר בהחזרה מפוזרת ולא סדירה (לפי תיאור הסרטון).
+  minutes: 13
+  why: סאל חאן מציג גלי רוחב וגלי אורך (לפי תיאור הסרטון), ומאפשר להשוות את התנועה של נקודה בתווך לתנועה של הגל עצמו.
   verified: '2026-12-15'

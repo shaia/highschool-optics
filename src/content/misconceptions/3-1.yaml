@@ -1,57 +1,45 @@
-# Misconception register. Each entry is detected by at least one distractor in a question bank
-# (the distractor's `misconception:` tag) and has a remedy: the place in the course that
-# refutes it by experiment. lint-content enforces both directions.
+# Misconceptions of lesson 3.1 (the laws of reflection). Each is detected by at least one distractor in
+# src/content/questions/ch3/3-1.yaml and has a remedy in the lesson that refutes it in a figure.
+# The angle measured from the surface is MC-angle-from-surface (4.1); 3.1 tags it too.
 
-- id: MC-refraction-bends-down
-  title: הקרן נשברת כלפי מטה
-  belief: כשאור נכנס למים או לזכוכית הוא "מתכופף למטה", ובכיוון ההפוך "למעלה".
-  truth: הקרן מתקרבת לאנך או מתרחקת ממנו, לפי היחס בין מקדמי השבירה. הכיוון "למטה" לא משחק תפקיד.
-  remedy: { lesson: '3.1', anchor: toward-away, label: 'איור 3.1ג: שלחו את האור מלמעלה ומלמטה' }
+- id: MC-between-rays-is-incidence
+  title: הזווית בין הקרניים היא זווית הפגיעה
+  belief: זווית הפגיעה היא הזווית בין הקרן הפוגעת לבין הקרן המוחזרת.
+  truth: זווית הפגיעה נמדדת בין הקרן הפוגעת לבין האנך. בין הקרן הפוגעת לקרן המוחזרת יש פי שניים, 2θ₁.
+  remedy: { lesson: '3.1', anchor: angles, label: 'איור 3.1א: θ₁ ו־θ₁′ נמדדות מהאנך' }
 
-- id: MC-angle-from-surface
-  title: מודדים את הזווית מהמשטח
-  belief: זווית הפגיעה היא הזווית בין הקרן לבין המשטח.
-  truth: כל הזוויות באופטיקה נמדדות מהאנך למשטח. זווית של 25° למשטח היא זווית פגיעה של 65°.
-  remedy: { lesson: '3.1', anchor: fig-3-1a, label: 'איור 3.1א: האנך המקווקו וזוויות הקרניים' }
+- id: MC-reflection-returns-to-source
+  title: הקרן חוזרת אל המקור
+  belief: קרן שפוגעת במראה חוזרת על עצמה, אל הלייזר או אל המנורה ששלחו אותה.
+  truth: הקרן חוזרת על עצמה רק בפגיעה לאורך האנך. בכל זווית אחרת היא יוצאת בצד השני של האנך, באותה זווית.
+  remedy: { lesson: '3.1', anchor: normal-hit, label: 'איור 3.1א: זווית פגיעה 0, ואחר כך כל זווית אחרת' }
 
-- id: MC-normal-incidence-bends
-  title: גם קרן ניצבת נשברת
-  belief: כל קרן שעוברת לתווך אחר משנה כיוון, גם כשהיא פוגעת בניצב.
-  truth: בפגיעה ניצבת הקרן ממשיכה באותו כיוון. אין סיבה שתסטה לצד אחד של האנך ולא לשני.
-  remedy: { lesson: '3.1', anchor: normal, label: 'איור 3.1א: זווית פגיעה 0' }
+- id: MC-reflected-leaves-plane
+  title: הקרן המוחזרת יכולה לצאת מהמישור
+  belief: מספיק שזווית ההחזרה שווה לזווית הפגיעה. הקרן המוחזרת יכולה לצאת לכל כיוון שיוצר זווית כזו עם האנך.
+  truth: יש אינסוף כיוונים כאלה, והאור הולך רק לאחד מהם, זה שבמישור הפגיעה, בצד השני של האנך. זה החוק הראשון של ההחזרה.
+  remedy: { lesson: '3.1', anchor: plane, label: 'איור 3.1ב: מישור הפגיעה והקרן שמחוצה לו' }
 
-- id: MC-transparent-no-reflection
-  title: גוף שקוף לא מחזיר אור
-  belief: כשאור פוגע במים או בזכוכית, כל האור עובר, כי החומר שקוף.
-  truth: בכל גבול אופטי חלק מהאור מוחזר. לכן רואים השתקפות בחלון, ולכן רואים בכלל זכוכית שקופה.
-  remedy: { lesson: '3.1', anchor: fig-3-1a, label: 'איור 3.1א: הקרן המוחזרת והאחוז שהיא נושאת' }
+- id: MC-rough-breaks-law
+  title: משטח מחוספס לא מקיים את חוקי ההחזרה
+  belief: חוקי ההחזרה נכונים רק למראות. משטח מחוספס, כמו נייר, מחזיר אור "סתם" לכל כיוון.
+  truth: כל פיסה זעירה של משטח מחוספס היא מראה קטנה ומקיימת את חוקי ההחזרה. האור מתפזר כי האנכים של הפיסות נוטים לכיוונים שונים.
+  remedy: { lesson: '3.1', anchor: zoom, label: 'איור 3.1ד: מבט מקרוב על המשטח המחוספס' }
 
-- id: MC-higher-index-faster
-  title: מקדם שבירה גדול, אור מהיר
-  belief: בחומר שמקדם השבירה שלו גדול האור נע מהר יותר.
-  truth: n = c/v, ולכן מקדם שבירה גדול פירושו מהירות קטנה. ביהלום, n = 2.42, האור איטי יותר מבכל חומר שקוף נפוץ.
-  remedy: { lesson: '3.1', anchor: fig-3-1b, label: 'איור 3.1ב: מרוץ האור' }
+- id: MC-matte-reflects-nothing
+  title: גוף לא מבריק לא מחזיר אור
+  belief: רק מראות ומשטחים מבריקים מחזירים אור. דף לבן או קיר בולעים אותו, או "מאירים" מעצמם.
+  truth: דף לבן מחזיר כמעט את כל האור שפוגע בו, כמו מראה. הוא מחזיר אותו בהחזרה מפוזרת, לכל הכיוונים, ולכן הוא לא מראה דמויות.
+  remedy: { lesson: '3.1', anchor: seen, label: 'איור 3.1ד: משטח מחוספס מואר' }
 
-- id: MC-index-less-than-one
-  title: מקדם שבירה קטן מ־1
-  belief: אפשר לקבל מקדם שבירה קטן מ־1 בחומר רגיל, למשל כשמחלקים את המהירות ב־c.
-  truth: מקדם השבירה הוא c חלקי v, ובחומר האור תמיד איטי מבריק, ולכן n > 1. תשובה קטנה מ־1 מגלה שהשבר הפוך.
-  remedy: { lesson: '3.1', anchor: half, label: 'איור 3.1ב: v = c/n' }
+- id: MC-glare-seen-everywhere
+  title: משטח חלק נראה בהיר מכל מקום
+  belief: משטח חלק ומבריק מחזיר הרבה אור, ולכן הוא נראה בהיר ומסנוור מכל כיוון.
+  truth: משטח חלק שולח אלומה מקבילה לכיוון אחד. הבוהק נראה רק מתוך האלומה המוחזרת, ומכל מקום אחר המשטח נראה כהה.
+  remedy: { lesson: '3.1', anchor: glare, label: 'איור 3.1ד: העין בתוך האלומה המוחזרת ומחוצה לה' }
 
-- id: MC-optical-density-is-mass
-  title: צפיפות אופטית היא צפיפות מסה
-  belief: חומר כבד יותר (צפוף יותר במסה) תמיד שובר את האור יותר.
-  truth: צפיפות אופטית נקבעת רק לפי מקדם השבירה. שמן קל ממים וצף עליהם, אבל מקדם השבירה שלו גדול משלהם.
-  remedy: { lesson: '3.1', anchor: toward-away, label: 'איור 3.1ג: צפוף יותר מבחינה אופטית' }
-
-- id: MC-light-stays-slow
-  title: האור נשאר איטי אחרי שיצא
-  belief: אור שעבר בזכוכית "איבד מהירות", וממשיך לנוע לאט גם באוויר.
-  truth: מהירות האור נקבעת בתווך שהוא נמצא בו עכשיו. כשהוא חוזר לאוויר הוא נע שוב במהירות של אור באוויר.
-  remedy: { lesson: '3.1', anchor: fig-3-1b, label: 'איור 3.1ב: שאלה של נועה' }
-
-- id: MC-invisible-because-clear
-  title: גוף נעלם כי הוא שקוף מאוד
-  belief: מוט זכוכית נעלם בגליצרול כי הגליצרול "מכסה" אותו, או כי הזכוכית שקופה במיוחד.
-  truth: רואים גוף שקוף בזכות השבירה וההחזרה בשפתו. כשמקדמי השבירה שווים אין גבול אופטי, ולכן אין שבירה ואין החזרה.
-  remedy: { lesson: '3.1', anchor: match, label: 'איור 3.1ד: נוזל עם אותו מקדם שבירה' }
+- id: MC-sight-rays-from-eye
+  title: הראייה יוצאת מהעין
+  belief: כדי לראות גוף העין שולחת אליו משהו, ולכן רואים כל גוף שמסתכלים לכיוונו.
+  truth: רואים גוף רק כשאור ממנו נכנס לעין. גוף נראה מנקודה מסוימת רק אם קרניים שיוצאות ממנו מגיעות אליה.
+  remedy: { lesson: '1.1', anchor: light-enters-eye, label: 'איור 1.1א: רואים כשאור נכנס לעין' }

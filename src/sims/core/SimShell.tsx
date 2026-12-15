@@ -7,6 +7,7 @@ import type { ComponentChildren, Ref } from 'preact';
 import { useRef } from 'preact/hooks';
 import { progress } from '~/progress/store';
 import { useMounted } from '~/ui/useMounted';
+import { bidi } from './text';
 import './SimShell.css';
 
 export interface TaskDef {
@@ -80,7 +81,7 @@ export default function SimShell(p: Props) {
                 <span class="tick" aria-hidden="true">
                   {ok ? '✓' : ''}
                 </span>
-                <span>{t.label}</span>
+                <span>{typeof t.label === 'string' ? bidi(t.label) : t.label}</span>
                 {ok && <span class="sr-only"> (הושלם)</span>}
               </li>
             );
@@ -99,7 +100,7 @@ export function Toggle(p: { label: ComponentChildren; on: boolean; onChange: (v:
   return (
     <button type="button" class={`toggle ${p.on ? 'on' : ''}`} aria-pressed={p.on} onClick={() => p.onChange(!p.on)}>
       {p.swatch && <span class="swatch" style={{ background: p.swatch }} aria-hidden="true" />}
-      {p.label}
+      {typeof p.label === 'string' ? bidi(p.label) : p.label}
     </button>
   );
 }
@@ -127,7 +128,7 @@ export function Slider(p: {
         aria-valuetext={p.format(p.value)}
         onInput={(e) => p.onChange(Number((e.target as HTMLInputElement).value))}
       />
-      <output class="q">{p.format(p.value)}</output>
+      <output class="q">{bidi(p.format(p.value))}</output>
     </label>
   );
 }

@@ -1,0 +1,7 @@
+---
+/** Lesson-2.4 figure: <Spread figure={EchoCliff} figureProps={{…}}>. */
+import EchoCliff, { type EchoCliffProps } from './EchoCliff';
+type Props = EchoCliffProps;
+---
+
+<EchoCliff client:visible {...Astro.props} />

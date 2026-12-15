@@ -1,5 +1,5 @@
 /**
- * Who sees whom in a wall mirror, lesson 2.4: a top view of a room with two people, A and B (and, with
+ * Who sees whom in a wall mirror, lesson 3.4: a top view of a room with two people, A and B (and, with
  * `C`, a third). Each person is an eye and an object at once. The student drags them with the pointer,
  * or picks one with the keys A / B / C (or 1 / 2 / 3) and moves it with the arrows.
  *

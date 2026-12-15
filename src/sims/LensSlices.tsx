@@ -1,11 +1,11 @@
 /**
- * The lens as a stack of prisms (lesson 4.1). A glass lens is cut into horizontal slices whose faces are
+ * The lens as a stack of prisms (lesson 5.1). A glass lens is cut into horizontal slices whose faces are
  * chords of the real faces (physics/lens-intro slices, lensPoly with few segments): the middle slice is a
  * parallel slab, every other slice a small prism whose apex angle grows with its distance from the axis.
  * One ray crosses each slice through its middle, traced with traceRay through the faceted glass.
  *
  * In a converging lens every prism has its apex away from the axis, so it turns its ray toward the axis
- * (toward its base, as in lesson 3.5), and the turn grows about in proportion to the height: the rays meet
+ * (toward its base, as in lesson 4.5), and the turn grows about in proportion to the height: the rays meet
  * near one point. With more slices the faces approach the real curved ones. In a diverging lens the
  * apexes point at the axis and the rays fan out.
  *

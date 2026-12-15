@@ -1,5 +1,5 @@
 /**
- * The semicircular-block experiment of lesson 3.2, with its graph.
+ * The semicircular-block experiment of lesson 4.2, with its graph.
  *
  * Left: a laser on a protractor ring is aimed at the centre of the flat face of a half-disc block. The ray
  * that enters travels along a radius, so it leaves the round side along the normal and is not bent again:

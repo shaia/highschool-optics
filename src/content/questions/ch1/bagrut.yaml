@@ -1,0 +1,450 @@
+# Chapter 1 exam-style questions (10th grade): a scenario with lettered parts (א, ב, ג…), 33 points each, in
+# the format of the Bagrut optics questions but at the level of the chapter: arithmetic, powers of ten and
+# similar triangles. Parts are auto-graded (mc, numeric) or `open`: the student writes a solution, reveals the
+# model one (formula → manipulation → substitution with units → result) and ticks the rubric.
+#
+# Every number was computed with src/physics/light-basics.ts (lightTime, metresToLightYears, shadowSize,
+# umbraWidth, penumbraWidth, pinholeImageSize, angularDiameterDeg, umbraConeLength) and
+# src/physics/kinematics.ts (time), not by hand: .shots/bag12.ts.
+# YAML note: never use "…" for TeX.
+
+chapter: 1
+questions:
+  # ------------------------------------------------------------ 1: a rover on Mars
+  - id: Q-1-bagrut-1
+    type: bagrut
+    title: רכב על מאדים
+    prompt: >-
+      רכב שטח על מאדים נשלט מכדור הארץ. הפקודות נשלחות באותות רדיו, והתמונות מהמצלמה שלו חוזרות באותות רדיו.
+      אותות רדיו נעים במהירות האור, $c = 3\cdot10^{8}\,\text{m/s}$. המרחק בין כדור הארץ למאדים משתנה במהלך השנה:
+      הוא קטן ביותר, $7.8\cdot10^{10}\,\text{m}$, כשהשניים באותו צד של השמש, וגדול ביותר, $4.0\cdot10^{11}\,\text{m}$,
+      כשהם בצדדים מנוגדים שלה.
+    diagramAlt: במרכז השמש. קרוב אליה מסלול של כדור הארץ, ומחוץ לו מסלול של מאדים. מסומנים שני מצבים, מאדים קרוב לכדור הארץ ומאדים בצד השני של השמש.
+    diagram: |
+      <svg viewBox="0 0 440 240" width="440" height="240" font-size="14" aria-hidden="true">
+        <circle cx="220" cy="120" r="16" fill="currentColor" opacity="0.85"/>
+        <text x="206" y="152" fill="currentColor">שמש</text>
+        <circle cx="220" cy="120" r="62" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+        <circle cx="220" cy="120" r="104" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+        <circle cx="282" cy="120" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="270" y="106" fill="currentColor">ארץ</text>
+        <circle cx="324" cy="120" r="6" fill="currentColor"/>
+        <text x="332" y="140" fill="currentColor">מאדים (קרוב)</text>
+        <circle cx="116" cy="120" r="6" fill="currentColor"/>
+        <text x="20" y="110" fill="currentColor">מאדים (רחוק)</text>
+        <line x1="289" y1="120" x2="318" y2="120" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="275" y1="126" x2="122" y2="126" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+      </svg>
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.1-1]
+        prompt: בלילה רואים את מאדים בשמים כנקודה אדמדמה. למה אפשר לראות אותו?
+        choices:
+          - text: אור מהשמש פוגע במאדים, וחלק ממנו מוחזר ממנו ומגיע לעין שלנו.
+            correct: true
+            feedback: 'נכון. מאדים הוא גוף מואר, לא מקור אור: רואים אותו כי אור שהוחזר ממנו נכנס לעין.'
+          - text: מאדים פולט אור משלו, כי הוא חם מאוד.
+            feedback: מאדים קר בהרבה מכוכב. כמו הירח, הוא רק מחזיר את אור השמש. הוא גוף מואר, לא מקור אור.
+          - text: העין שולחת קרניים, והן פוגעות במאדים.
+            feedback: העין לא שולחת אור. כדי לראות, אור צריך להגיע **אל** העין, מהגוף שאנחנו רואים.
+          - text: מאדים נראה רק כשהשמים חשוכים, כי החושך מאיר אותו.
+            feedback: חושך הוא היעדר אור, והוא לא מאיר כלום. ביום מאדים מואר באותה מידה, אבל אור השמש שמפוזר בשמים חזק ממנו בהרבה.
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-1.3-2]
+        prompt: כמה זמן לוקח לאות רדיו להגיע מכדור הארץ למאדים כשהם הכי קרובים? תנו את התשובה בשניות.
+        answer: 260
+        unit: s
+        tolerance: 0.01
+        correctFeedback: 'נכון: $t = \dfrac{d}{c} = \dfrac{7.8\cdot10^{10}}{3\cdot10^{8}} = 260\,\text{s}$, יותר מארבע דקות.'
+        wrongFeedback: 'השתמשו ב־$t = \dfrac{d}{c}$, עם המרחק הקטן ביותר. שימו לב לחזקות של 10.'
+        commonWrong:
+          - value: 2.6
+            feedback: 'טעות בחזקות: $\dfrac{10^{10}}{10^{8}} = 10^{2}$, כלומר פי 100. התוצאה היא $260\,\text{s}$.'
+          - value: 520
+            feedback: 'זה זמן הלוך ושוב. השאלה שואלת רק על הדרך מכדור הארץ למאדים.'
+        hints:
+          - 'מהירות, מרחק וזמן: $v = \dfrac{d}{t}$, ולכן $t = \dfrac{d}{v}$.'
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-1.3-1, OBJ-1.3-2]
+        prompt: >-
+          כשמאדים הכי רחוק, המפעיל שולח שאלה לרכב, והרכב עונה מיד. כמה זמן עובר מהשליחה עד שהתשובה מגיעה? תנו את
+          התשובה בדקות.
+        answer: 44.4
+        unit: min
+        tolerance: 0.02
+        correctFeedback: 'נכון: הלוך ושוב $t = \dfrac{2d}{c} = \dfrac{2 \cdot 4.0\cdot10^{11}}{3\cdot10^{8}} \approx 2670\,\text{s}$, ובחלוקה ב־60, כ־$44\,\text{min}$.'
+        wrongFeedback: 'האות עובר את המרחק פעמיים: לשם ובחזרה. חשבו את הזמן בשניות, ואחר כך המירו לדקות.'
+        commonWrong:
+          - value: 22.2
+            feedback: 'זה רק הדרך לכיוון אחד. התשובה צריכה לחזור, ולכן הזמן כפול.'
+          - value: 2667
+            feedback: 'זה הזמן בשניות. השאלה מבקשת דקות: חלקו ב־60.'
+        hints:
+          - 'כמה פעמים האות עובר את המרחק בין כדור הארץ למאדים?'
+
+      - label: ד
+        type: open
+        points: 7
+        level: bagrut
+        objectives: [OBJ-1.3-1]
+        prompt: >-
+          מאדים במרחק הקטן ביותר. במצלמה של הרכב רואים סלע במרחק $10\,\text{m}$ לפניו. הרכב נוסע אליו במהירות
+          $4\,\text{cm/s}$. המפעיל רואה את התמונה ושולח מיד פקודת עצירה. האם הרכב ייעצר לפני הסלע? נמקו בחישוב.
+        solution:
+          - kind: formula
+            text: 'הזמן עד הסלע: $t = \dfrac{d}{v}$. הזמן עד שהפקודה מגיעה: התמונה מגיעה למפעיל אחרי $260\,\text{s}$, והפקודה מגיעה לרכב אחרי עוד $260\,\text{s}$.'
+          - kind: substitution
+            text: '$t_{\text{rock}} = \dfrac{10\,\text{m}}{0.04\,\text{m/s}} = 250\,\text{s}$, ו־$t_{\text{stop}} = 2 \cdot 260\,\text{s} = 520\,\text{s}$.'
+          - kind: result
+            text: 'לא. הפקודה מגיעה אחרי $520\,\text{s}$, אבל הרכב מגיע לסלע כבר אחרי $250\,\text{s}$. בגלל זה רכבים על מאדים נוהגים בעצמם, והמפעילים שולחים להם רק יעדים.'
+        rubric:
+          - text: 'זמן הנסיעה עד הסלע, $250\,\text{s}$, עם המרה של cm/s ל־m/s'
+            weight: 2
+          - text: 'הבנה שהתמונה והפקודה עוברות כל אחת את המרחק, ביחד $520\,\text{s}$'
+            weight: 3
+          - text: 'השוואה ומסקנה: הרכב יפגע בסלע'
+            weight: 2
+
+      - label: ה
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-1.3-2]
+        prompt: >-
+          הכוכב הקרוב ביותר לשמש, פרוקסימה קנטאורי, נמצא במרחק $4.0\cdot10^{16}\,\text{m}$. שנת אור היא
+          $9.46\cdot10^{15}\,\text{m}$. מה המרחק לכוכב בשנות אור?
+        answer: 4.23
+        unit: שנות אור
+        tolerance: 0.02
+        correctFeedback: 'נכון: $\dfrac{4.0\cdot10^{16}}{9.46\cdot10^{15}} \approx 4.2$ שנות אור. האור שאנחנו רואים ממנו הלילה יצא ממנו לפני יותר מארבע שנים.'
+        wrongFeedback: 'מחלקים את המרחק במטרים במספר המטרים שבשנת אור אחת.'
+        commonWrong:
+          - value: 0.24
+            feedback: 'חילקתם הפוך. המרחק לכוכב גדול משנת אור, ולכן התשובה גדולה מ־1.'
+        hints:
+          - 'שנת אור היא מרחק: המרחק שהאור עובר בשנה.'
+
+      - label: ו
+        type: mc
+        points: 6
+        level: mid
+        qualitative: true
+        objectives: [OBJ-1.3-3]
+        prompt: >-
+          במשחק כדורגל צלם עומד $300\,\text{m}$ מהמגרש. האור מהמגרש מגיע אליו אחרי $10^{-6}\,\text{s}$. מה נכון
+          לגבי ההשהיה הזאת?
+        choices:
+          - text: היא קטנה בהרבה מזמן התגובה של אדם (בערך $0.2\,\text{s}$), ולכן נראה לנו שהאור מגיע מיד.
+            correct: true
+            feedback: 'נכון. מיליונית שנייה קטנה פי מאתיים אלף מזמן התגובה. ההשהיה קיימת, אבל אי אפשר להרגיש אותה.'
+          - text: אין השהיה בכלל. האור מגיע מיד לכל מרחק.
+            feedback: 'לאור יש מהירות סופית. אפילו לירח הוא מגיע רק אחרי יותר משנייה. ב־$300\,\text{m}$ ההשהיה קטנה מאוד, אבל היא לא אפס.'
+          - text: ההשהיה מורגשת, ולכן הצלם רואה את השערים באיחור.
+            feedback: 'מיליונית שנייה קטנה בהרבה מכל מה שאדם יכול להבחין בו.'
+          - text: האור מאט באוויר, ולכן ההשהיה גדולה יותר בערב.
+            feedback: האור באוויר כמעט מהיר כמו בריק, וזה לא תלוי בשעה ביום.
+
+  # ------------------------------------------------------------ 2: a shadow and a pinhole camera
+  - id: Q-1-bagrut-2
+    type: bagrut
+    title: צל על הקיר ולשכה אפלה
+    prompt: >-
+      על ספסל אופטי עומדת נורה קטנה מאוד, שאפשר להתייחס אליה כמקור אור נקודתי. במרחק $a = 40\,\text{cm}$ מהנורה
+      תלוי כדור אטום שקוטרו $10\,\text{cm}$. מסך עומד במרחק $L = 120\,\text{cm}$ מהנורה. הנורה, מרכז הכדור ומרכז
+      המסך על קו ישר אחד.
+    diagramAlt: מבט מהצד על ספסל. משמאל נורה, באמצע כדור אטום, ומימין מסך. המרחק מהנורה לכדור 40 סנטימטר, ומהנורה למסך 120 סנטימטר.
+    diagram: |
+      <svg viewBox="0 0 440 220" width="440" height="220" font-size="14" aria-hidden="true">
+        <line x1="30" y1="110" x2="410" y2="110" stroke="currentColor" stroke-dasharray="3 4" opacity="0.5"/>
+        <circle cx="50" cy="110" r="6" fill="currentColor"/>
+        <text x="30" y="90" fill="currentColor">נורה</text>
+        <circle cx="160" cy="110" r="18" fill="currentColor" opacity="0.8"/>
+        <text x="146" y="80" fill="currentColor">כדור</text>
+        <line x1="380" y1="20" x2="380" y2="200" stroke="currentColor" stroke-width="5" opacity="0.6"/>
+        <text x="388" y="30" fill="currentColor">מסך</text>
+        <line x1="50" y1="180" x2="160" y2="180" stroke="currentColor"/>
+        <line x1="50" y1="174" x2="50" y2="186" stroke="currentColor"/>
+        <line x1="160" y1="174" x2="160" y2="186" stroke="currentColor"/>
+        <text x="86" y="174" fill="currentColor">40 cm</text>
+        <line x1="50" y1="205" x2="380" y2="205" stroke="currentColor"/>
+        <line x1="50" y1="199" x2="50" y2="211" stroke="currentColor"/>
+        <line x1="380" y1="199" x2="380" y2="211" stroke="currentColor"/>
+        <text x="196" y="200" fill="currentColor">120 cm</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-1.4-2]
+        prompt: מה קוטר הצל של הכדור על המסך? תנו את התשובה בסנטימטרים.
+        answer: 30
+        unit: cm
+        tolerance: 0.01
+        correctFeedback: 'נכון. לפי דמיון משולשים $\dfrac{h''}{h} = \dfrac{L}{a}$, ולכן $h'' = 10 \cdot \dfrac{120}{40} = 30\,\text{cm}$.'
+        wrongFeedback: 'שרטטו שתי קרניים מהנורה דרך שני קצות הכדור עד המסך, והשתמשו בדמיון משולשים.'
+        commonWrong:
+          - value: 20
+            feedback: 'השתמשתם במרחק מהכדור למסך ($80\,\text{cm}$) במקום במרחק מהנורה למסך. שני המשולשים הדומים יוצאים שניהם מהנורה.'
+          - value: 10
+            feedback: 'הצל גדול מהכדור: הקרניים מתרחקות זו מזו בדרכן מהנורה למסך.'
+        hints:
+          - 'שני משולשים דומים יוצאים מהנורה: אחד עד הכדור ואחד עד המסך.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.4-2]
+        prompt: מזיזים את הכדור לאט מהנורה לכיוון המסך. מה קורה לצל?
+        choices:
+          - text: הוא קטן, עד שבצמוד למסך הוא בגודל של הכדור.
+            correct: true
+            feedback: 'נכון. היחס $\dfrac{L}{a}$ קטן כש־$a$ גדל, וכש־$a = L$ הוא 1.'
+          - text: הוא גדל, כי הכדור מתקרב למסך.
+            feedback: 'הגודל תלוי ביחס $\dfrac{L}{a}$. כשהכדור מתרחק מהנורה, $a$ גדל והיחס קטן.'
+          - text: הוא לא משתנה, כי הכדור לא השתנה.
+            feedback: גודל הצל תלוי במיקום הכדור בין הנורה למסך, לא רק בגודל הכדור.
+          - text: הצל נעשה מטושטש, כי הכדור מתרחק מהנורה.
+            feedback: נורה נקודתית נותנת צל חד בכל מקום. טשטוש מופיע רק כשהמקור רחב.
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-1.4-3]
+        prompt: >-
+          מחליפים את הנורה הקטנה בנורה עגולה שקוטרה $4\,\text{cm}$, באותו מקום. על המסך מופיע עכשיו צל מלא שמוקף
+          בצל חלקי. מה קוטר הצל המלא? תנו את התשובה בסנטימטרים.
+        answer: 22
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: 'נכון. הקרניים שקובעות את הצל המלא יוצאות מהקצה העליון של הנורה דרך הקצה העליון של הכדור (ומהתחתון דרך התחתון). הן נותנות $\dfrac{10 \cdot 120 - 4 \cdot 80}{40} = 22\,\text{cm}$.'
+        wrongFeedback: 'שרטטו קרן מהקצה העליון של הנורה דרך הקצה העליון של הכדור, וקרן מהקצה התחתון דרך הקצה התחתון. הצל המלא נמצא בין המקומות שבהם הן פוגעות במסך.'
+        commonWrong:
+          - value: 30
+            feedback: 'זה הצל ממקור נקודתי. מנורה רחבה, חלק מהאור מגיע מהצדדים אל השוליים של הצל הקודם, והצל המלא קטן יותר.'
+          - value: 38
+            feedback: 'זה הקוטר החיצוני של הצל החלקי, שבו רק חלק מהנורה מוסתר. בצל המלא כל הנורה מוסתרת.'
+        hints:
+          - 'מנקודה בצל המלא אי אפשר לראות אף נקודה של הנורה. אילו קרניים מסמנות את הגבול?'
+
+      - label: ד
+        type: numeric
+        points: 5
+        level: bagrut
+        objectives: [OBJ-1.4-3]
+        prompt: מה הקוטר החיצוני של הצל החלקי, כלומר הקוטר של כל האזור שבו לפחות חלק מהנורה מוסתר? תנו את התשובה בסנטימטרים.
+        answer: 38
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: 'נכון. הגבול החיצוני נקבע בקרניים שמצטלבות: מהקצה העליון של הנורה דרך הקצה התחתון של הכדור, ולהפך. $\dfrac{10 \cdot 120 + 4 \cdot 80}{40} = 38\,\text{cm}$.'
+        wrongFeedback: 'בגבול החיצוני של הצל החלקי רק נקודה אחת של הנורה מוסתרת. הקרן שמסמנת אותו עוברת מקצה אחד של הנורה אל הקצה **השני** של הכדור.'
+        commonWrong:
+          - value: 22
+            feedback: 'זה הצל המלא. הצל החלקי מקיף אותו ורחב ממנו.'
+        hints:
+          - 'הקרניים של הגבול החיצוני מצטלבות בין הנורה לכדור.'
+
+      - label: ה
+        type: open
+        points: 6
+        level: mid
+        qualitative: true
+        objectives: [OBJ-1.4-3]
+        prompt: >-
+          תלמיד אומר: "הצל החלקי הוא אור שמוחזר מהכדור אל המסך". הסבירו בעזרת קרניים מה יוצר את הצל החלקי, ולמה
+          הבהירות בו משתנה בהדרגה מהצל המלא החוצה.
+        solution:
+          - kind: reasoning
+            text: 'הכדור אטום, ואור שמוחזר ממנו חוזר לצד של הנורה, לא אל המסך. מכל נקודה בצל החלקי אפשר לראות רק חלק מהנורה: הכדור מסתיר את השאר.'
+          - kind: reasoning
+            text: 'ככל שמתרחקים מהצל המלא, החלק של הנורה שמוסתר קטן, ויותר אור מגיע לנקודה.'
+          - kind: result
+            text: 'הצל החלקי הוא אזור שאליו מגיע אור רק מחלק מהנורה. בקצה הפנימי שלו כמעט כל הנורה מוסתרת, ובקצה החיצוני כמעט שום דבר, ולכן הבהירות עולה בהדרגה.'
+        rubric:
+          - text: 'דחיית הטענה: הכדור אטום ואינו מחזיר אור אל המסך'
+            weight: 2
+          - text: 'שרטוט של קרניים משני קצות הנורה, והסבר שמהצל החלקי רואים רק חלק מהנורה'
+            weight: 2
+          - text: 'הסבר של השינוי ההדרגתי בבהירות'
+            weight: 2
+
+      - label: ו
+        type: numeric
+        points: 7
+        level: mid
+        objectives: [OBJ-1.4-1]
+        prompt: >-
+          בונים לשכה אפלה מקופסה שעומקה $b = 20\,\text{cm}$, עם חור קטן בדופן אחת. מכוונים את החור אל חלון שגובהו
+          $1.5\,\text{m}$, במרחק $3\,\text{m}$ מהחור. מה גובה התמונה של החלון על הדופן האחורית? תנו את התשובה בסנטימטרים.
+        answer: 10
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: 'נכון: $h'' = h \cdot \dfrac{b}{u} = 150 \cdot \dfrac{20}{300} = 10\,\text{cm}$. התמונה הפוכה.'
+        wrongFeedback: 'הקרניים מקצות החלון עוברות דרך החור ומצטלבות בו. שני המשולשים הדומים נפגשים בחור.'
+        commonWrong:
+          - value: 1000
+            feedback: 'הפכתם את היחס. התמונה בקופסה קטנה מהחלון, כי הקופסה קצרה מהמרחק לחלון.'
+          - value: 0.1
+            feedback: 'זו התשובה במטרים. השאלה מבקשת סנטימטרים.'
+        hints:
+          - 'עבדו באותן יחידות: $1.5\,\text{m} = 150\,\text{cm}$, $3\,\text{m} = 300\,\text{cm}$.'
+
+  # ------------------------------------------------------------ 3: an eclipse of the Sun
+  - id: Q-1-bagrut-3
+    type: bagrut
+    title: ליקוי חמה
+    prompt: >-
+      קוטר השמש $1.39\cdot10^{9}\,\text{m}$ והמרחק אליה $1.5\cdot10^{11}\,\text{m}$. קוטר הירח
+      $3.47\cdot10^{6}\,\text{m}$, והמרחק הממוצע אליו $3.84\cdot10^{8}\,\text{m}$. המסלול של הירח לא מעגלי בדיוק:
+      לפעמים הוא קרוב יותר ולפעמים רחוק יותר מהמרחק הממוצע.
+    diagramAlt: מבט מהצד, לא בקנה מידה. משמאל השמש, באמצע הירח, ומימין כדור הארץ. מהשמש יוצאים קווים שנוגעים בשולי הירח ויוצרים מאחוריו חרוט של צל מלא שמגיע בקירוב עד כדור הארץ.
+    diagram: |
+      <svg viewBox="0 0 440 200" width="440" height="200" font-size="14" aria-hidden="true">
+        <circle cx="40" cy="100" r="40" fill="currentColor" opacity="0.8"/>
+        <text x="24" y="160" fill="currentColor">שמש</text>
+        <circle cx="250" cy="100" r="9" fill="currentColor"/>
+        <text x="238" y="80" fill="currentColor">ירח</text>
+        <circle cx="390" cy="100" r="26" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="372" y="150" fill="currentColor">ארץ</text>
+        <line x1="40" y1="60" x2="364" y2="100" stroke="currentColor" stroke-width="1"/>
+        <line x1="40" y1="140" x2="364" y2="100" stroke="currentColor" stroke-width="1"/>
+        <text x="58" y="190" fill="currentColor">לא בקנה מידה</text>
+      </svg>
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.5-1]
+        prompt: למה רואים את הירח במופעים שונים במהלך החודש?
+        choices:
+          - text: השמש מאירה תמיד חצי מהירח, ובמהלך החודש אנחנו רואים חלק משתנה מהחצי המואר.
+            correct: true
+            feedback: 'נכון. הירח מקיף את כדור הארץ, והזווית שבה אנחנו מסתכלים על החצי המואר משתנה.'
+          - text: הצל של כדור הארץ מכסה חלק משתנה מהירח.
+            feedback: 'הצל של כדור הארץ נופל על הירח רק בליקוי ירח, שקורה בירח מלא, ולא בכל חודש. המופעים קורים כל חודש, בלי שום צל.'
+          - text: הירח פולט פחות אור בחלק מהחודש.
+            feedback: הירח לא פולט אור בכלל. הוא גוף מואר, ורואים אותו באור השמש שמוחזר ממנו.
+          - text: עננים מסתירים חלק מהירח.
+            feedback: 'מופעי הירח זהים מכל מקום על כדור הארץ, גם בשמים בהירים. הם נובעים מהמיקום של הירח ביחס לשמש.'
+
+      - label: ב
+        type: mc
+        points: 4
+        level: basic
+        qualitative: true
+        objectives: [OBJ-1.5-2]
+        prompt: באיזה מופע של הירח יכול להתרחש ליקוי חמה?
+        choices:
+          - text: במולד, כשהירח בין השמש לכדור הארץ.
+            correct: true
+            feedback: 'נכון. רק אז הצל של הירח יכול ליפול על כדור הארץ.'
+          - text: בירח מלא, כשהירח מאחורי כדור הארץ.
+            feedback: 'בירח מלא כדור הארץ בין השמש לירח. אז יכול לקרות ליקוי **ירח**, לא ליקוי חמה.'
+          - text: ברבע ראשון, כשרואים חצי ירח.
+            feedback: 'ברבע ראשון הירח בזווית ישרה לכיוון השמש, והצל שלו לא פוגע בכדור הארץ.'
+          - text: בכל מופע, אם יש עננים.
+            feedback: עננים מסתירים את השמש, אבל זה לא ליקוי. ליקוי חמה הוא הצל של הירח על כדור הארץ.
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-1.5-3]
+        prompt: >-
+          אדם מחזיק מטבע שקוטרו $2.0\,\text{cm}$ מול העין, ומזיז אותו עד שהוא מכסה בדיוק את הירח המלא (מרחק ממוצע).
+          באיזה מרחק מהעין הוא מחזיק את המטבע? תנו את התשובה במטרים.
+        answer: 2.21
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. המטבע והירח נכנסים לאותו משולש שיוצא מהעין: $\dfrac{x}{0.02} = \dfrac{3.84\cdot10^{8}}{3.47\cdot10^{6}}$, ולכן $x \approx 2.2\,\text{m}$. הירח צר מאוד בשמים.'
+        wrongFeedback: 'דמיון משולשים: היחס בין המרחק לקוטר זהה למטבע ולירח.'
+        commonWrong:
+          - value: 0.0181
+            feedback: 'הפכתם את היחס. המרחק למטבע צריך להיות גדול פי כ־110 מהקוטר שלו, כמו לירח.'
+          - value: 221
+            feedback: 'זו התשובה בסנטימטרים. השאלה מבקשת מטרים.'
+        hints:
+          - 'לירח: כמה פעמים המרחק גדול מהקוטר? אותו יחס צריך להיות למטבע.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-1.5-3]
+        prompt: >-
+          באיזה מרחק מהצופה הירח היה נראה בדיוק בגודל של השמש? תנו את התשובה במטרים, בכתיב מדעי (למשל 3.5e8).
+        answer: 3.745e8
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. כדי שהירח והשמש ייראו באותו גודל, היחס בין המרחק לקוטר צריך להיות שווה: $d = 3.47\cdot10^{6} \cdot \dfrac{1.5\cdot10^{11}}{1.39\cdot10^{9}} \approx 3.74\cdot10^{8}\,\text{m}$.'
+        wrongFeedback: 'השוו בין היחסים $\dfrac{d}{D}$ של השמש והירח, ובודדו את המרחק של הירח.'
+        commonWrong:
+          - value: 3.84e8
+            feedback: 'זה המרחק הממוצע הנתון. במרחק הזה הירח נראה קצת **קטן** מהשמש. חשבו את המרחק שבו הם שווים.'
+        hints:
+          - 'השמש רחבה מהירח פי כמה? הירח צריך להיות קרוב מהשמש פי אותו מספר.'
+
+      - label: ה
+        type: open
+        points: 7
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-1.5-2, OBJ-1.5-3]
+        prompt: >-
+          בחלק מליקויי החמה הירח מכסה את כל השמש (ליקוי מלא), ובחלק אחר נשארת סביבו טבעת של אור (ליקוי טבעתי).
+          היעזרו בתוצאה של סעיף ד והסבירו מתי קורה כל אחד מהם.
+        solution:
+          - kind: reasoning
+            text: 'כשהירח קרוב יותר מ־$3.74\cdot10^{8}\,\text{m}$, הוא נראה גדול מעט מהשמש ומכסה אותה כולה: ליקוי מלא.'
+          - kind: reasoning
+            text: 'כשהירח רחוק יותר מהמרחק הזה, הוא נראה קטן מעט מהשמש. גם כשהוא בדיוק מולה, נשארת סביבו טבעת: ליקוי טבעתי.'
+          - kind: result
+            text: 'המרחק הממוצע מהצופה, כ־$3.8\cdot10^{8}\,\text{m}$ (המרחק בין המרכזים פחות רדיוס כדור הארץ), גדול מ־$3.74\cdot10^{8}\,\text{m}$. לכן בממוצע הירח נראה קטן מעט מהשמש, וליקויים טבעתיים נפוצים קצת יותר מליקויים מלאים.'
+        rubric:
+          - text: 'קשר בין המרחק של הירח לבין הגודל שבו הוא נראה'
+            weight: 2
+          - text: 'ליקוי מלא כשהירח קרוב מהמרחק של סעיף ד, וטבעתי כשהוא רחוק ממנו'
+            weight: 3
+          - text: 'השוואה למרחק הממוצע'
+            weight: 2
+
+      - label: ו
+        type: open
+        points: 6
+        level: mid
+        qualitative: true
+        objectives: [OBJ-1.5-2]
+        prompt: >-
+          ליקוי ירח רואים מכל המקומות שבהם לילה באותו זמן, אבל ליקוי חמה מלא רואים רק ברצועה צרה על כדור הארץ.
+          הסבירו למה.
+        solution:
+          - kind: reasoning
+            text: 'בליקוי ירח הירח עצמו נכנס לצל של כדור הארץ, והוא נעשה כהה. כל מי שרואה את הירח באותו רגע, כלומר כל הצד של הלילה, רואה אותו כהה.'
+          - kind: reasoning
+            text: 'בליקוי חמה הצל של הירח נופל על כדור הארץ. הירח קטן בהרבה מכדור הארץ, והצל המלא שלו מגיע לכדור הארץ כמעט בקצה החרוט, ולכן הוא כתם קטן.'
+          - kind: result
+            text: 'רק מי שעומד בתוך הכתם הקטן של הצל המלא רואה ליקוי מלא. הכתם נע על פני כדור הארץ וסורק רצועה צרה. מי שבצל החלקי רואה ליקוי חלקי.'
+        rubric:
+          - text: 'ליקוי ירח: הירח בצל של כדור הארץ, ולכן כולם רואים אותו כהה'
+            weight: 2
+          - text: 'ליקוי חמה: הצל המלא של הירח על כדור הארץ קטן'
+            weight: 2
+          - text: 'הצל נע ויוצר רצועה, ומחוצה לו רואים ליקוי חלקי'
+            weight: 2

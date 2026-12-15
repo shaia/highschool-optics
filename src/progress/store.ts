@@ -41,7 +41,7 @@ export interface ProgressState {
   tasks: Record<string, number>;
 }
 
-const KEY = 'highschool-optics:v2';
+const KEY = 'highschool-optics:v3';
 
 export function emptyProgress(): ProgressState {
   return { version: 1, createdAt: Date.now(), predictions: {}, attempts: [], lessons: {}, tasks: {} };

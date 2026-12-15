@@ -1,5 +1,5 @@
 /**
- * Two mirrors of lesson 2.5, in two modes. Units are centimetres.
+ * Two mirrors of lesson 3.5, in two modes. Units are centimetres.
  *
  * `wedge`: two mirrors hinged at the origin at angle θ (mirror 1 along +x, mirror 2 at θ). A point object
  * stands between them; every image (physics/mirror imagesInTwoMirrors) is drawn as a dashed ring named by

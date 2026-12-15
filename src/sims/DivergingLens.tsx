@@ -1,5 +1,5 @@
 /**
- * The diverging-lens figure of lesson 4.4, in two modes.
+ * The diverging-lens figure of lesson 5.4, in two modes.
  *
  * `build`: an object arrow in front of a diverging lens (textbook symbol). The student drags the
  * object (or uses the arrow keys) anywhere from touching the lens to far off the figure. The three

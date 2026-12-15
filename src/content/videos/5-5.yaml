@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 5.5. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) and its length read from the watch page on the `verified` date.
+
+- id: cc-optical-instruments
+  youtubeId: SddBPTcmqOk
+  title: 'Optical Instruments: Crash Course Physics #41'
+  channel: CrashCourse
+  lang: en
+  captions: []
+  minutes: 11
+  why: פרק של Crash Course Physics על מכשירים אופטיים ועל האופן שבו עדשות מאפשרות הגדלה (לפי תיאור הסרטון).
+  verified: '2026-12-14'

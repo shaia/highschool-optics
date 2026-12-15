@@ -1,10 +1,10 @@
 /**
- * The measurement side of Snell's law, for lesson 3.2: readings of incidence and refraction angles,
+ * The measurement side of Snell's law, for lesson 4.2: readings of incidence and refraction angles,
  * the sin θ₂ – sin θ₁ graph, its best-fit line through the origin, and the index read from its slope.
  * Also the historical table of Ptolemy, the reversed path and the chain of parallel layers.
  *
  * Pure and unit-tested (tests/physics/snell-data.test.ts). Angles are in radians and measured from the
- * normal, as everywhere in chapter 3.
+ * normal, as everywhere in chapter 4.
  */
 
 import { deg, rad, snell } from './refraction';

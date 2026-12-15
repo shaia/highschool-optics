@@ -1,5 +1,5 @@
 /**
- * The rainbow of lesson 3.6, in two views.
+ * The rainbow of lesson 4.6, in two views.
  *
  * `drop`: sunlight meets one round water drop. The ray that makes the rainbow is traced with dropPath
  *   (physics/dispersion): refraction in, one reflection off the back, refraction out. The student moves

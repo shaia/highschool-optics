@@ -1,5 +1,5 @@
 /**
- * The screen-and-card bench of lesson 4.2: an object arrow, a round converging lens, a screen behind it,
+ * The screen-and-card bench of lesson 5.2: an object arrow, a round converging lens, a screen behind it,
  * and a card that can cover part of the lens.
  *
  * Two fans of rays leave the object: from its tip A and from its middle B. Each fan spreads over the whole
