@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 2.1. Checked against YouTube oEmbed (exists, embeddable; title and
+# channel as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page.
+
+- id: bozeman-specular-reflection
+  youtubeId: 2cFvJkc4pQk
+  title: 'Specular Reflection'
+  channel: Bozeman Science
+  lang: en
+  captions: []
+  minutes: 4.5
+  why: פול אנדרסן מסביר שזווית הפגיעה שווה לזווית ההחזרה, ושמשטח לא סדיר מחזיר בהחזרה מפוזרת ולא סדירה (לפי תיאור הסרטון).
+  verified: '2026-12-15'

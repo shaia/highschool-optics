@@ -1,0 +1,329 @@
+# Lesson 2.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/mirror.ts (imagesInTwoMirrors, imageCount,
+# parallelImageDistances, rotateMirror, reflectDir, rotationDeg, twoMirrorDeviationDeg) and
+# src/physics/mirror-pair.ts (lightChains, leverShift, secondIncidenceDeg, raysAngleDeg).
+
+chapter: 2
+questions:
+  # ------------------------------------------------- OBJ-2.5-1: images in two mirrors
+  - id: Q-2.5-perp-count
+    type: mc
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    prompt: >-
+      שתי מראות מישוריות עומדות בזווית ישרה זו לזו, ומטבע מונח ביניהן. כמה דמויות של המטבע יש במערכת?
+    choices:
+      - text: שתיים, אחת בכל מראה.
+        feedback: גם לדמות שבמראה אחת יש דמות במראה השנייה. כך נוצרת דמות שלישית, מעבר לפינה.
+        misconception: MC-two-mirrors-two-images
+      - text: שלוש.
+        correct: true
+        feedback: 'נכון. "1", "2", ועוד דמות אחת מעבר לפינה: "12" ו־"21" נופלות על אותה נקודה. $360^\circ/90^\circ - 1 = 3$.'
+      - text: ארבע.
+        feedback: '$360^\circ/90^\circ = 4$ סופר גם את המטבע עצמו. בנוסף, "12" ו־"21" הן אותה דמות.'
+        misconception: MC-image-count-includes-object
+      - text: אינסוף.
+        feedback: אינסוף דמויות יש רק במראות מקבילות. כאן הדמות "12" נמצאת מאחורי שתי המראות, והבנייה נעצרת.
+    hints:
+      - 'בנו את הדמות של המטבע בכל מראה. האם לאחת מהדמויות האלה יש דמות במראה השנייה?'
+
+  - id: Q-2.5-corner-distance
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      שתי מראות מאונכות נפגשות בפינה. נורה קטנה נמצאת $30\,\text{cm}$ ממראה אחת ו־$20\,\text{cm}$ מהשנייה.
+      מה המרחק בין הנורה לבין הדמות שנוצרת משתי החזרות?
+    answer: 72.1
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות נמצאת מול הנורה מעבר לפינה: $\sqrt{60^2 + 40^2} = 72.1\,\text{cm}$.'
+    wrongFeedback: 'הדמות "12" נמצאת $30\,\text{cm}$ מאחורי מראה אחת ו־$20\,\text{cm}$ מאחורי השנייה. היא רחוקה מהנורה $60\,\text{cm}$ בכיוון אחד ו־$40\,\text{cm}$ בכיוון הניצב לו.'
+    commonWrong:
+      - value: 36.06
+        feedback: 'זה המרחק של הנורה מהפינה, $\sqrt{30^2 + 20^2}$. הדמות נמצאת באותו מרחק **מעבר** לפינה, ולכן רחוקה ממנה פי שניים.'
+      - value: 100
+        feedback: 'חיברתם $60 + 40$. אלה שני ניצבים של משולש ישר זווית: המרחק הוא היתר.'
+    hints:
+      - 'שרטטו את הפינה כראשית צירים. מה הקואורדינטות של הנורה, ומה של הדמות שמולה?'
+
+  - id: Q-2.5-sixty-count
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      בקליידוסקופ שתי מראות נפגשות בזווית של $60^\circ$. כמה דמויות יש לחרוז שנמצא ביניהן?
+    answer: 5
+    unit: ''
+    tolerance: 0.01
+    correctFeedback: 'נכון: $N = 360^\circ/60^\circ - 1 = 5$. יחד עם החרוז עצמו יש שישה עותקים על המעגל.'
+    wrongFeedback: 'השתמשו ב־$N = 360^\circ/\theta - 1$: המעגל מתחלק ל־$360^\circ/\theta$ חלקים, ובאחד מהם נמצא החרוז עצמו.'
+    commonWrong:
+      - value: 6
+        feedback: 'ספרתם גם את החרוז עצמו. $360^\circ/60^\circ = 6$ הם כל העותקים על המעגל, והחרוז אחד מהם.'
+        misconception: MC-image-count-includes-object
+      - value: 2
+        feedback: 'ספרתם רק את הדמות שבכל מראה. גם לדמויות יש דמויות במראה השנייה.'
+        misconception: MC-two-mirrors-two-images
+
+  - id: Q-2.5-parallel-gap
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      שתי מראות מקבילות עומדות זו מול זו במרחק $30\,\text{cm}$. נורה קטנה נמצאת $10\,\text{cm}$ לפני מראה 1.
+      מה המרחק בין הנורה לבין הדמות **השנייה** הכי קרובה למראה 1 מאחוריה (הדמות "21")?
+    answer: 60
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות "2" נמצאת $20\,\text{cm}$ מאחורי מראה 2, כלומר $50\,\text{cm}$ ממראה 1. הדמות שלה במראה 1 נמצאת $50\,\text{cm}$ מאחורי מראה 1, ו־$60\,\text{cm}$ מהנורה.'
+    wrongFeedback: 'בנו קודם את הדמות "2" של הנורה במראה 2, ואחר כך את הדמות שלה במראה 1. המקום שלה הוא $x = -(2L - a)$.'
+    commonWrong:
+      - value: 40
+        feedback: 'הנחתם שהדמויות נמצאות במרווחים של $L$. המרווחים מתחלפים: $2a = 20\,\text{cm}$ ואחר כך $2(L - a) = 40\,\text{cm}$.'
+        misconception: MC-parallel-images-every-L
+      - value: 20
+        feedback: 'זו הדמות "1", הקרובה ביותר. השאלה שואלת על הדמות שאחריה.'
+    hints:
+      - 'מקמו את מראה 1 ב־$x = 0$ ואת מראה 2 ב־$x = 30$. איפה הדמות "2"?'
+
+  - id: Q-2.5-rank-parallel
+    type: rank
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      שתי מראות מקבילות, המרחק ביניהן $L = 30\,\text{cm}$, ונורה במרחק $10\,\text{cm}$ ממראה 1. סדרו את הדמויות לפי המרחק שלהן מהנורה, מהגדול לקטן.
+    items:
+      - { id: i1, label: 'הדמות "1"' }
+      - { id: i2, label: 'הדמות "2"' }
+      - { id: i12, label: 'הדמות "12"' }
+      - { id: i21, label: 'הדמות "21"' }
+    order: [i12, i21, i2, i1]
+    correctFeedback: 'נכון. המקומות: "1" ב־$-10$, "2" ב־$50$, "21" ב־$-50$, "12" ב־$70\,\text{cm}$. מהנורה: $80$, $60$, $40$, $20\,\text{cm}$.'
+    wrongFeedback: 'השתמשו ב־$x = 2kL \pm a$: "1" ב־$-a$, "2" ב־$2L - a$, "21" ב־$-(2L - a)$, "12" ב־$2L + a$. חשבו את המרחק של כל אחת מ־$x = 10\,\text{cm}$.'
+
+  - id: Q-2.5-true-mirror
+    type: twotier
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      דנה עומדת מול פינה של שתי מראות מאונכות ומרימה את יד ימין. היא מסתכלת בדמות שנוצרת משתי החזרות, מעבר לפינה.
+      באיזו יד הדמות מרימה, מבחינת הדמות עצמה?
+    choices:
+      - text: ביד ימין, כמו שדנה נראית לאדם שעומד מולה.
+        correct: true
+        feedback: 'נכון. זו "מראה אמיתית": היא מראה לדנה את עצמה כמו שאחרים רואים אותה.'
+      - text: ביד שמאל, כמו בכל מראה.
+        feedback: דמות של החזרה אחת אכן הפוכה. אבל כאן יש שתי החזרות.
+        misconception: MC-double-image-reversed
+      - text: אי אפשר לדעת, כי הדמות מעבר לפינה.
+        feedback: 'אפשר לדעת: סופרים כמה פעמים הדמות התהפכה.'
+    reasons:
+      - text: כל החזרה הופכת ימין ושמאל פעם אחת, ושני היפוכים מבטלים זה את זה.
+        correct: true
+        feedback: בדיוק. דמות של מספר זוגי של החזרות לא הפוכה.
+      - text: כל דמות במראה הפוכה ימין־שמאל, בלי קשר למספר ההחזרות.
+        feedback: היפוך אחד לכל החזרה. דמות של שתי החזרות הפוכה פעמיים.
+        misconception: MC-double-image-reversed
+      - text: הדמות שמעבר לפינה היא דמות ממשית, ודמות ממשית לא הפוכה.
+        feedback: 'גם הדמות הזאת מדומה: רק ההמשכים של הקרניים נפגשים בה.'
+
+  # ------------------------------------------------- OBJ-2.5-2: a turning mirror
+  - id: Q-2.5-rotate-10
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      קרן לייזר קבועה פוגעת במראה. מסובבים את המראה ב־$10^\circ$. בכמה מעלות מסתובבת הקרן המוחזרת?
+    answer: 20
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. האנך מסתובב ב־$10^\circ$, ולכן גם זווית הפגיעה וגם זווית ההחזרה משתנות ב־$10^\circ$: הקרן המוחזרת מסתובבת ב־$2\alpha = 20^\circ$.'
+    wrongFeedback: 'מה קורה לאנך כשהמראה מסתובבת? ומה קורה לשתי הזוויות שנמדדות ממנו?'
+    commonWrong:
+      - value: 10
+        feedback: 'גם זווית הפגיעה וגם זווית ההחזרה גדלו ב־$10^\circ$. הזווית בין הקרניים גדלה ב־$20^\circ$, והקרן הפוגעת לא זזה.'
+        misconception: MC-mirror-turn-ray-same
+      - value: 5
+        feedback: 'הקרן מסתובבת יותר מהמראה, לא פחות: $2\alpha$.'
+
+  - id: Q-2.5-lever-spot
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      במנוף אופטי הקרן המוחזרת פוגעת בסרגל שנמצא $2.0\,\text{m}$ מהמראה, ניצב לקרן. המראה מסתובבת ב־$1.5^\circ$.
+      כמה סנטימטרים זז הכתם על הסרגל?
+    answer: 10.48
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון: $x = D\tan 2\alpha = 2.0 \cdot \tan 3^\circ = 0.1048\,\text{m} = 10.5\,\text{cm}$.'
+    wrongFeedback: 'הקרן מסתובבת ב־$2\alpha$, והכתם זז $x = D \tan 2\alpha$.'
+    commonWrong:
+      - value: 5.24
+        feedback: 'השתמשתם ב־$\tan 1.5^\circ$. הקרן המוחזרת מסתובבת פי שניים מהמראה, $3^\circ$.'
+        misconception: MC-mirror-turn-ray-same
+    hints:
+      - 'קודם מצאו בכמה הסתובבה הקרן, ואחר כך כמה זז הכתם במרחק $2.0\,\text{m}$.'
+
+  - id: Q-2.5-turn-laser
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    prompt: >-
+      מראה קבועה במקומה. מסובבים את הלייזר שמאיר עליה ב־$8^\circ$, כך שזווית הפגיעה גדלה. מה קורה לקרן המוחזרת?
+    choices:
+      - text: היא מסתובבת ב־$8^\circ$, בכיוון ההפוך לסיבוב של הלייזר.
+        correct: true
+        feedback: נכון. האנך לא זז, וזווית ההחזרה גדלה ב־$8^\circ$ בצד השני של האנך.
+      - text: היא מסתובבת ב־$16^\circ$.
+        feedback: ההכפלה שייכת לסיבוב של המראה, שמזיז את האנך. כאן האנך לא זז.
+        misconception: MC-laser-turn-doubles
+      - text: היא מסתובבת ב־$8^\circ$, באותו כיוון כמו הלייזר.
+        feedback: 'זווית ההחזרה גדלה בצד השני של האנך: אם הקרן הפוגעת מתרחקת מהאנך לצד אחד, המוחזרת מתרחקת ממנו לצד השני.'
+      - text: היא לא זזה, כי המראה לא זזה.
+        feedback: הקרן המוחזרת יוצאת בזווית השווה לזווית הפגיעה. כשזווית הפגיעה משתנה, גם היא משתנה.
+
+  - id: Q-2.5-why-double
+    type: twotier
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קרן פוגעת במראה בזווית $20^\circ$. מסובבים את המראה ב־$5^\circ$, כך שזווית הפגיעה גדלה. מה הזווית בין הקרן הפוגעת לקרן המוחזרת אחרי הסיבוב?
+    choices:
+      - text: $50^\circ$.
+        correct: true
+        feedback: 'נכון: זווית הפגיעה עכשיו $25^\circ$, והזווית בין הקרניים $2 \cdot 25^\circ = 50^\circ$, $10^\circ$ יותר מקודם.'
+      - text: $45^\circ$.
+        feedback: 'הוספתם $5^\circ$ לזווית שבין הקרניים ($40^\circ$). אבל $5^\circ$ נוספים גם לזווית הפגיעה וגם לזווית ההחזרה.'
+        misconception: MC-mirror-turn-ray-same
+      - text: $25^\circ$.
+        feedback: זו זווית הפגיעה החדשה. הזווית בין הקרניים היא סכום של זווית הפגיעה וזווית ההחזרה.
+    reasons:
+      - text: האנך מסתובב עם המראה, ולכן זווית הפגיעה וזווית ההחזרה גדלות שתיהן ב־$5^\circ$.
+        correct: true
+        feedback: בדיוק. לכן הקרן המוחזרת מסתובבת ב־$2\alpha$.
+      - text: הקרן המוחזרת צמודה למראה, ולכן היא מסתובבת בדיוק כמוה.
+        feedback: הקרן המוחזרת נקבעת לפי האנך ולפי הקרן הפוגעת, ולא "צמודה" למראה.
+        misconception: MC-mirror-turn-ray-same
+      - text: כשמסובבים מראה, זווית ההחזרה משתנה פי שניים מזווית הפגיעה.
+        feedback: זווית ההחזרה תמיד שווה לזווית הפגיעה. שתיהן משתנות באותה מידה.
+
+  - id: Q-2.5-rotation-true
+    type: multi
+    objectives: [OBJ-2.5-2]
+    level: bagrut
+    prompt: >-
+      סמנו את **כל** המשפטים הנכונים. בכל המקרים קרן אור פוגעת במראה מישורית ומוחזרת.
+    choices:
+      - text: 'סיבוב של המראה ב־$3^\circ$, כשהקרן הפוגעת קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
+        correct: true
+        feedback: 'נכון: $2\alpha$.'
+      - text: 'סיבוב של הקרן הפוגעת ב־$3^\circ$, כשהמראה קבועה, מסובב את הקרן המוחזרת ב־$6^\circ$.'
+        feedback: 'כשהמראה קבועה, האנך לא זז, והקרן המוחזרת מסתובבת רק ב־$3^\circ$.'
+        misconception: MC-laser-turn-doubles
+      - text: 'במנוף אופטי, אם מרחיקים את הסרגל פי שניים, הכתם זז פי שניים באותו סיבוב של המראה.'
+        correct: true
+        feedback: 'נכון: $x = D \tan 2\alpha$ יחסי ל־$D$.'
+      - text: 'מראה שמסתובבת ב־$45^\circ$ מסובבת את הקרן המוחזרת ב־$45^\circ$.'
+        feedback: 'הקרן מסתובבת ב־$90^\circ$. הכלל $2\alpha$ נכון בכל זווית, גם גדולה.'
+        misconception: MC-mirror-turn-ray-same
+
+  # ------------------------------------------------- OBJ-2.5-3: two reflections
+  - id: Q-2.5-dev-60
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      קרן מוחזרת משתי מראות שביניהן זווית $60^\circ$, קודם מאחת ואחר כך מהשנייה. מה הזווית (בין $0^\circ$ ל־$180^\circ$) בין כיוון הקרן היוצאת לבין כיוון הקרן הפוגעת?
+    answer: 120
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\delta = 360^\circ - 2 \cdot 60^\circ = 240^\circ$, וסיבוב של $240^\circ$ לצד אחד הוא סיבוב של $120^\circ$ לצד השני.'
+    wrongFeedback: 'הקרן מסתובבת ב־$\delta = 360^\circ - 2\theta$. אם יצא יותר מ־$180^\circ$, הזווית בין הכיוונים היא $360^\circ - \delta$.'
+    commonWrong:
+      - value: 60
+        feedback: 'זו הזווית בין המראות, לא בין הקרניים. חשבו $\delta = 360^\circ - 2\theta$.'
+      - value: 240
+        feedback: '$240^\circ$ הוא הסיבוב, נכון. אבל הזווית בין שני כיוונים היא לכל היותר $180^\circ$: $360^\circ - 240^\circ$.'
+
+  - id: Q-2.5-gamma
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: mid
+    prompt: >-
+      שתי מראות נפגשות בזווית $70^\circ$. קרן פוגעת במראה הראשונה בזווית פגיעה של $25^\circ$ ומוחזרת אל השנייה. מהי זווית הפגיעה במראה השנייה?
+    answer: 45
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון: $\gamma = \theta - \theta_1 = 70^\circ - 25^\circ = 45^\circ$, מהמשולש שבין הציר לשתי נקודות הפגיעה.'
+    wrongFeedback: 'במשולש שבין הציר לשתי נקודות הפגיעה הזוויות הן $\theta$, $90^\circ - \theta_1$ ו־$90^\circ - \gamma$. סכומן $180^\circ$.'
+    commonWrong:
+      - value: 65
+        feedback: 'חישבתם $90^\circ - 25^\circ$, כאילו המראות מאונכות. כאן $\theta = 70^\circ$.'
+      - value: 25
+        feedback: 'זווית הפגיעה במראה השנייה לא שווה לזו שבראשונה, אלא אם $\theta = 2\theta_1$.'
+
+  - id: Q-2.5-corner-any
+    type: twotier
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    prompt: >-
+      פנס אחורי של אופניים בנוי מהרבה פינות של מראות מאונכות. אור של מכונית פוגע בו פעם בזווית $20^\circ$ ופעם בזווית $50^\circ$. לאן הולך האור המוחזר בשני המקרים?
+    choices:
+      - text: בשני המקרים בחזרה אל המכונית, במקביל לאור שהגיע.
+        correct: true
+        feedback: נכון. במראות מאונכות $\delta = 180^\circ$ בכל זווית פגיעה.
+      - text: רק בזווית $20^\circ$ הוא חוזר אל המכונית. בזווית $50^\circ$ הוא הולך הצידה.
+        feedback: 'זווית ההסחה בשתי מראות היא $360^\circ - 2\theta$, ואין בה זווית פגיעה.'
+        misconception: MC-deviation-depends-incidence
+      - text: הוא חוזר אל המכונית רק אם האור פוגע בניצב לפנס.
+        feedback: גם בפגיעה אלכסונית האור חוזר במקביל לעצמו. זה כל היתרון של מחזיר פינתי.
+        misconception: MC-reflection-returns-to-source
+    reasons:
+      - text: 'כל החזרה מסיטה את הקרן ב־$180^\circ - 2\times$(זווית הפגיעה), וסכום שתי זוויות הפגיעה הוא תמיד $90^\circ$.'
+        correct: true
+        feedback: 'בדיוק: $360^\circ - 2 \cdot 90^\circ = 180^\circ$.'
+      - text: כל מראה מחזירה את האור אל המקור שלו.
+        feedback: 'מראה אחת מחזירה אל המקור רק בפגיעה ניצבת. הפינה עושה זאת בזכות שתי ההחזרות יחד.'
+        misconception: MC-reflection-returns-to-source
+      - text: ככל שזווית הפגיעה גדלה, ההסחה בכל מראה קטנה, ולכן הקרן נוטה הצידה.
+        feedback: 'ההסחה במראה הראשונה קטנה, אבל במראה השנייה היא גדלה באותה מידה. הסכום קבוע.'
+        misconception: MC-deviation-depends-incidence
+
+  - id: Q-2.5-perpendicular-out
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: bagrut
+    prompt: >-
+      רוצים לבנות זוג מראות שמסובב כל קרן שפוגעת בשתיהן כך שהקרן היוצאת **ניצבת** לקרן הפוגעת. מה צריכה להיות הזווית בין המראות, אם היא קטנה מ־$90^\circ$?
+    answer: 45
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. סיבוב של $270^\circ$ לצד אחד הוא סיבוב של $90^\circ$ לצד השני: $360^\circ - 2\theta = 270^\circ$, ולכן $\theta = 45^\circ$.'
+    wrongFeedback: 'הקרן ניצבת לפוגעת אם היא הסתובבה ב־$90^\circ$ או ב־$270^\circ$. פתרו $360^\circ - 2\theta$ לכל אחד מהם.'
+    commonWrong:
+      - value: 90
+        feedback: 'במראות מאונכות הקרן חוזרת **במקביל** לעצמה, $\delta = 180^\circ$, ולא ניצבת.'
+      - value: 135
+        feedback: '$135^\circ$ גם נותן קרן ניצבת, אבל השאלה מבקשת זווית קטנה מ־$90^\circ$.'
+
+  - id: Q-2.5-periscope
+    type: mc
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בפריסקופ שתי מראות מקבילות שפונות זו אל זו, כל אחת בזווית $45^\circ$ לצינור. קרן אופקית פוגעת במראה העליונה. איך היא יוצאת למטה?
+    choices:
+      - text: אופקית, ובאותו כיוון שבו נכנסה.
+        correct: true
+        feedback: נכון. כל מראה מסובבת את הקרן ב־$90^\circ$, אבל לצדדים הפוכים, והסיבובים מתבטלים.
+      - text: אופקית, בכיוון ההפוך, כמו במחזיר פינתי.
+        feedback: במחזיר פינתי המראות מאונכות זו לזו. כאן הן מקבילות.
+      - text: אנכית, כלפי מטה.
+        feedback: אחרי המראה העליונה הקרן אכן יורדת, אבל המראה התחתונה מסובבת אותה שוב.
+      - text: תלוי בזווית שבה הקרן פוגעת.
+        feedback: 'זה נכון לגבי **מקום** היציאה. הכיוון נקבע רק לפי הזווית בין המראות.'
+        misconception: MC-deviation-depends-incidence

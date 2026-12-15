@@ -1,0 +1,12 @@
+# Curated YouTube clips for lesson 2.5. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date, and its length read from the watch page.
+
+- id: yeany-corner-cube
+  youtubeId: S4vYq31cpyc
+  title: 'Corner cube mirrors & Retroreflectors // Homemade Science with Bruce Yeany'
+  channel: Homemade Science with Bruce Yeany
+  lang: en
+  captions: []
+  minutes: 5
+  why: מורה לפיזיקה בונה מחזירים פינתיים ממראות ומראה שהאור חוזר אל המקור, כמו בפנסי אופניים, בשלטי דרכים ובמחזיר שהוצב על הירח (לפי הכותרת ותיאור הסרטון).
+  verified: '2026-12-15'

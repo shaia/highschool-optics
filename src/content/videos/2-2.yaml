@@ -1,0 +1,13 @@
+# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date. Never add an id that was not checked:
+# `npm run check:videos` re-checks them all.
+
+- id: physicsclassroom-plane-mirror-image
+  youtubeId: Vnp52OuuCjE
+  title: 'Image Formation for Plane Mirrors'
+  channel: The Physics Classroom
+  lang: en
+  captions: []
+  minutes: 7
+  why: הנפשות ותרשימים שמסבירים מהי דמות ולמה היא נוצרת במראה מישורית (לפי תיאור הסרטון), בדיוק נושא השיעור.
+  verified: '2026-12-15'

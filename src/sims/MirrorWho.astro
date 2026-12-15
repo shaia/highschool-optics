@@ -1,0 +1,7 @@
+---
+/** Lesson-2.4 figure: <Spread figure={MirrorWho} figureProps={{…}}>. */
+import MirrorWho, { type MirrorWhoProps } from './MirrorWho';
+type Props = MirrorWhoProps;
+---
+
+<MirrorWho client:visible {...Astro.props} />

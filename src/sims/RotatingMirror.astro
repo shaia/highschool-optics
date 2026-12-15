@@ -1,0 +1,7 @@
+---
+/** Lesson-2.5 figure: <Spread figure={RotatingMirror} figureProps={{…}}>. */
+import RotatingMirror, { type RotatingMirrorProps } from './RotatingMirror';
+type Props = RotatingMirrorProps;
+---
+
+<RotatingMirror client:visible {...Astro.props} />

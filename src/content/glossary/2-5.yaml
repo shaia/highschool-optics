@@ -1,0 +1,29 @@
+# Terms owned by lesson 2.5. One spelling per concept, course-wide; `reject` lists spellings that must
+# not appear in course text (lint-content enforces it).
+
+- id: reflection-order
+  term: סדר ההחזרות
+  en: order of reflections
+  definition: >-
+    רשימת המראות שהאור פוגע בהן בדרכו מהעצם אל העין, לפי הסדר. במערכת של שתי מראות כותבים אותה במספרי המראות:
+    הדמות "12" נוצרת מאור שפגע קודם במראה 1 ואחר כך במראה 2. כל החזרה נוספת יוצרת דמות של הדמות הקודמת.
+  reject: []
+  lesson: '2.5'
+
+- id: corner-reflector
+  term: מחזיר פינתי
+  en: corner reflector
+  definition: >-
+    שתי מראות מאונכות זו לזו (או שלוש, בפינה של קובייה). קרן שפוגעת בשתיהן חוזרת במקביל לקרן הפוגעת ובכיוון
+    הפוך, בכל זווית פגיעה. משתמשים בו בפנסי אופניים, בשלטי דרכים ובמחזירים שהוצבו על הירח.
+  reject: [רטרורפלקטור, מחזיר זוויתי]
+  lesson: '2.5'
+
+- id: optical-lever
+  term: מנוף אופטי
+  en: optical lever
+  definition: >-
+    שיטה למדוד סיבוב קטן מאוד: מצמידים מראה לגוף שמסתובב, ומודדים את התזוזה של הכתם שהקרן המוחזרת יוצרת על
+    סרגל רחוק. סיבוב של המראה בזווית α מסובב את הקרן בזווית 2α, והכתם זז D·tan 2α על סרגל שנמצא במרחק D.
+  reject: []
+  lesson: '2.5'

@@ -1,0 +1,7 @@
+---
+/** Lesson-2.3 figure: <Spread figure={FullLengthMirror} figureProps={{…}}>. */
+import FullLengthMirror, { type FullLengthMirrorProps } from './FullLengthMirror';
+type Props = FullLengthMirrorProps;
+---
+
+<FullLengthMirror client:visible {...Astro.props} />

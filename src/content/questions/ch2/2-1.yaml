@@ -1,0 +1,370 @@
+# Lesson 2.1 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/reflection-law.ts (reflectionAngles, reflectedMeetsY,
+# facetOutDeg, roughSurface + scatter + spreadDeg) on top of src/physics/mirror.ts (reflectDir).
+
+chapter: 2
+questions:
+  # ------------------------------------------------- OBJ-2.1-1: the rays, the normal, the angles
+  - id: Q-2.1-normal-what
+    type: mc
+    objectives: [OBJ-2.1-1]
+    qualitative: true
+    prompt: >-
+      קרן אור פוגעת במראה מישורית שתלויה על קיר אנכי. מהו האנך שממנו מודדים את זווית הפגיעה?
+    choices:
+      - text: קו שניצב למראה בנקודת הפגיעה. כאן הוא אופקי.
+        correct: true
+        feedback: נכון. האנך ניצב למשטח המחזיר. כשהמראה אנכית, האנך אופקי.
+      - text: קו אנכי שעובר בנקודת הפגיעה, כמו חוט משקולת.
+        feedback: '"אנך" באופטיקה פירושו ניצב **למשטח**, לא לרצפה. במראה אנכית קו אנכי מונח על המראה עצמה.'
+      - text: המראה עצמה.
+        feedback: את הזוויות מודדים מקו שניצב למראה, לא מהמראה. זווית מהמראה משלימה את זווית הפגיעה ל־$90^\circ$.
+        misconception: MC-angle-from-surface
+      - text: הקרן המוחזרת.
+        feedback: הקרן המוחזרת היא אחת משתי הקרניים שמודדים את הזוויות שלהן. האנך הוא הקו שביניהן.
+    hints:
+      - 'במראה מוטה, האנך מוטה איתה. מה תמיד נשמר בין האנך למראה?'
+
+  - id: Q-2.1-angle-surface
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      קרן אור פוגעת במראה מישורית, והזווית בינה לבין **משטח המראה** היא $35^\circ$. מהי זווית ההחזרה?
+    answer: 55
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\theta_1 = 90^\circ - 35^\circ = 55^\circ$, ולפי החוק השני $\theta_1'' = \theta_1 = 55^\circ$.'
+    wrongFeedback: 'זווית ההחזרה נמדדת מהאנך. המירו קודם את הזווית למשטח לזווית מהאנך, ואחר כך השתמשו ב־$\theta_1'' = \theta_1$.'
+    commonWrong:
+      - value: 35
+        feedback: '$35^\circ$ היא הזווית מהמשטח. זווית ההחזרה נמדדת מהאנך: $90^\circ - 35^\circ$.'
+        misconception: MC-angle-from-surface
+      - value: 110
+        feedback: '$110^\circ$ היא הזווית בין הקרן הפוגעת לקרן המוחזרת, $2\cdot55^\circ$. זווית ההחזרה היא רק החצי שבין האנך לקרן המוחזרת.'
+        misconception: MC-between-rays-is-incidence
+    hints:
+      - 'שרטטו את האנך. כמה מעלות יש בינו לבין המראה?'
+
+  - id: Q-2.1-between-rays
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    level: mid
+    prompt: >-
+      במעבדה מודדים שהזווית בין קרן הלייזר הפוגעת במראה לבין הקרן המוחזרת היא $80^\circ$. מהי זווית הפגיעה?
+    answer: 40
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. האנך חוצה את הזווית שבין שתי הקרניים, כי $\theta_1'' = \theta_1$. לכן $\theta_1 = 80^\circ/2 = 40^\circ$.'
+    wrongFeedback: 'האנך נמצא בין שתי הקרניים, וחוצה את הזווית שביניהן לשני חלקים שווים.'
+    commonWrong:
+      - value: 80
+        feedback: 'זו הזווית בין שתי הקרניים. זווית הפגיעה נמדדת בין הקרן הפוגעת לבין האנך, שנמצא באמצע.'
+        misconception: MC-between-rays-is-incidence
+      - value: 50
+        feedback: '$50^\circ$ היא הזווית בין כל קרן לבין המראה. זווית הפגיעה נמדדת מהאנך: $40^\circ$.'
+        misconception: MC-angle-from-surface
+    hints:
+      - 'שרטטו את שתי הקרניים ואת האנך ביניהן. איזה חלק מ־$80^\circ$ הוא $\theta_1$?'
+
+  - id: Q-2.1-along-normal
+    type: twotier
+    objectives: [OBJ-2.1-1, OBJ-2.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מכוונים פנס לייזר כך שהקרן פוגעת במראה **לאורך האנך**. לאן יוצאת הקרן המוחזרת?
+    choices:
+      - text: בחזרה על אותו קו, אל הלייזר.
+        correct: true
+        feedback: נכון. זווית הפגיעה $0^\circ$, ולכן גם זווית ההחזרה $0^\circ$.
+      - text: לאורך המראה, בזווית $90^\circ$ מהאנך.
+        feedback: 'בפגיעה לאורך האנך $\theta_1 = 0^\circ$, ולכן גם $\theta_1'' = 0^\circ$, לא $90^\circ$.'
+        misconception: MC-angle-from-surface
+      - text: היא לא מוחזרת, כי אין לה לאיזה צד של האנך לצאת.
+        feedback: מראה מחזירה כמעט את כל האור שפוגע בה, בכל זווית. כאן הקרן פשוט חוזרת על עצמה.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'זווית ההחזרה שווה לזווית הפגיעה, וזו $0^\circ$. הקרן המוחזרת נמצאת על האנך עצמו.'
+        correct: true
+        feedback: בדיוק. זה המקרה היחיד שבו קרן חוזרת אל המקור שלה.
+      - text: קרן שפוגעת במראה חוזרת תמיד אל המקור שלה.
+        feedback: רק בפגיעה לאורך האנך. בכל זווית אחרת הקרן יוצאת בצד השני של האנך.
+        misconception: MC-reflection-returns-to-source
+      - text: מראה הופכת את כיוון התנועה של כל קרן.
+        feedback: מראה הופכת רק את הרכיב של התנועה שניצב לה. הרכיב שלאורכה נשמר, ולכן קרן אלכסונית לא חוזרת על עצמה.
+        misconception: MC-reflection-returns-to-source
+
+  # ------------------------------------------------- OBJ-2.1-2: the two laws, drawing the reflected ray
+  - id: Q-2.1-two-laws
+    type: multi
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    prompt: >-
+      סמנו את **כל** המשפטים שהם חוקי ההחזרה.
+    choices:
+      - text: זווית ההחזרה שווה לזווית הפגיעה, ושתיהן נמדדות מהאנך.
+        correct: true
+        feedback: נכון. זה החוק השני.
+      - text: הקרן המוחזרת נמצאת במישור אחד עם הקרן הפוגעת ועם האנך, בצד השני של האנך.
+        correct: true
+        feedback: נכון. זה החוק הראשון.
+      - text: הזווית בין הקרן הפוגעת לקרן המוחזרת שווה לזווית הפגיעה.
+        feedback: 'הזווית בין שתי הקרניים היא $2\theta_1$. כל אחת מהן יוצרת $\theta_1$ עם האנך שביניהן.'
+        misconception: MC-between-rays-is-incidence
+      - text: הקרן המוחזרת יכולה לצאת לכל כיוון, בתנאי שהזווית שלה מהאנך שווה לזווית הפגיעה.
+        feedback: יש אינסוף כיוונים כאלה, מסביב לאנך. האור הולך רק לזה שבמישור הפגיעה, בצד השני של האנך.
+        misconception: MC-reflected-leaves-plane
+      - text: הקרן המוחזרת חוזרת אל המקור של האור.
+        feedback: זה קורה רק בפגיעה לאורך האנך.
+        misconception: MC-reflection-returns-to-source
+    hints:
+      - 'יש שני חוקים: אחד על הזוויות, ואחד על המישור.'
+
+  - id: Q-2.1-which-way
+    type: mc
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    prompt: >-
+      מראה מונחת על שולחן. פנס לייזר שמוחזק משמאל למראה פוגע בה בזווית פגיעה של $40^\circ$. איך יוצאת הקרן המוחזרת?
+    choices:
+      - text: 'ימינה ולמעלה, בזווית $40^\circ$ מהאנך.'
+        correct: true
+        feedback: נכון. בצד השני של האנך, באותה זווית.
+      - text: 'שמאלה ולמעלה, בחזרה אל הפנס.'
+        feedback: הקרן חוזרת אל הפנס רק כשהיא פוגעת לאורך האנך. כאן היא יוצאת לצד השני של האנך.
+        misconception: MC-reflection-returns-to-source
+      - text: 'ימינה ולמעלה, בזווית $50^\circ$ מהאנך.'
+        feedback: '$50^\circ$ היא הזווית מהמשטח. זווית ההחזרה שווה לזווית הפגיעה, $40^\circ$ מהאנך.'
+        misconception: MC-angle-from-surface
+      - text: ישר למעלה, לאורך האנך.
+        feedback: הקרן יוצאת לאורך האנך רק כשהיא גם פוגעת לאורכו.
+
+  - id: Q-2.1-direction
+    type: vector
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מראה מונחת אופקית על הרצפה. קרן אור נעה אליה באלכסון, ימינה ולמטה, בזווית $45^\circ$ (בכיוון דרום־מזרח על השושנה). באיזה כיוון נעה הקרן המוחזרת?
+    answer: ne
+    correctFeedback: 'נכון: ימינה ולמעלה. הרכיב האופקי של התנועה נשמר, והרכיב האנכי מתהפך. זווית הפגיעה $45^\circ$ וזווית ההחזרה $45^\circ$.'
+    wrong:
+      - dir: nw
+        feedback: זה הכיוון בחזרה אל המקור. קרן אלכסונית לא חוזרת על עצמה; היא ממשיכה ימינה.
+        misconception: MC-reflection-returns-to-source
+      - dir: se
+        feedback: זה הכיוון שבו הקרן הגיעה. במראה היא לא עוברת הלאה, אלא מוחזרת למעלה.
+      - dir: n
+        feedback: הקרן יוצאת לאורך האנך רק כשהיא גם פוגעת לאורכו. כאן $\theta_1 = 45^\circ$.
+    wrongFeedback: 'שרטטו את האנך (אנכי) ואת הקרן הפוגעת. העבירו קו באותה זווית בצד השני של האנך.'
+
+  - id: Q-2.1-tilted-mirror
+    type: numeric
+    objectives: [OBJ-2.1-2]
+    level: mid
+    prompt: >-
+      קרן אור אופקית פוגעת במראה מישורית שמוטה ב־$30^\circ$ מהאנכי (החלק העליון של המראה נוטה הרחק מהקרן). מהי הזווית בין הקרן המוחזרת לבין הקו האופקי?
+    answer: 60
+    unit: °
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. האנך למראה מוטה גם הוא ב־$30^\circ$, מהאופקי, ולכן $\theta_1 = 30^\circ$. הקרן המוחזרת יוצאת $30^\circ$ מעבר לאנך, כלומר
+      $30^\circ + 30^\circ = 60^\circ$ מעל הקו האופקי, בחזרה לכיוון שממנו הגיעה הקרן.
+    wrongFeedback: 'מצאו קודם את כיוון האנך: הוא ניצב למראה, ולכן מוטה מהאופקי באותה זווית שבה המראה מוטה מהאנכי.'
+    commonWrong:
+      - value: 30
+        feedback: '$30^\circ$ היא זווית הפגיעה, מהאנך. אבל האנך עצמו כבר מוטה $30^\circ$ מהאופקי, והקרן המוחזרת נמצאת מעברו.'
+      - value: 120
+        feedback: '$120^\circ$ היא הזווית שבה הקרן **הסתובבה** ביחס לכיוון שבו נעה. השאלה שואלת על הזווית בין הקרן המוחזרת לבין הקו האופקי.'
+    hints:
+      - 'שרטטו מראה מוטה, את האנך בנקודת הפגיעה ואת הקרן האופקית. מהי הזווית בין הקרן לבין האנך?'
+
+  - id: Q-2.1-ceiling-spot
+    type: numeric
+    objectives: [OBJ-2.1-2]
+    level: bagrut
+    prompt: >-
+      מראה קטנה מונחת על הרצפה. לייזר בגובה $1.0\,\text{m}$ מעל הרצפה מכוון אליה, והמרחק האופקי בינו לבין נקודת הפגיעה $1.5\,\text{m}$.
+      גובה התקרה $2.5\,\text{m}$. באיזה מרחק אופקי מנקודת הפגיעה יופיע כתם האור על התקרה?
+    answer: 3.75
+    unit: m
+    correctFeedback: >-
+      נכון. לפי החוק השני הקרן המוחזרת עולה בשיפוע של הקרן הפוגעת: $1.5\,\text{m}$ הצידה לכל $1.0\,\text{m}$ של גובה.
+      עד התקרה: $2.5\cdot1.5/1.0 = 3.75\,\text{m}$, בצד הרחוק מהלייזר.
+    wrongFeedback: 'המשולש של הקרן הפוגעת והמשולש של הקרן המוחזרת דומים, כי הזוויות שלהם מהאנך שוות. כתבו את היחס בין הצלעות.'
+    commonWrong:
+      - value: 1.5
+        feedback: 'זה המרחק של הלייזר. הקרן המוחזרת ממשיכה לעלות עד התקרה, שגבוהה יותר מהלייזר.'
+      - value: 1.667
+        feedback: 'הפכתם את היחס. על כל מטר של גובה הקרן מתקדמת $1.5\,\text{m}$ הצידה, ולא $1/1.5$.'
+    hints:
+      - 'כמה מטרים הצידה מתקדמת הקרן על כל מטר שהיא יורדת או עולה?'
+
+  - id: Q-2.1-out-of-plane
+    type: twotier
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      מראה מונחת על רצפת חדר. לייזר מוחזק מעל הפינה הצפון־מערבית של המראה ומכוון אל מרכזה, באלכסון. באיזה כיוון, במבט מלמעלה, תנוע הקרן המוחזרת?
+    choices:
+      - text: לכיוון דרום־מזרח.
+        correct: true
+        feedback: נכון. במבט מלמעלה הקרן ממשיכה באותו קו, כי היא נשארת במישור האנכי שמכיל את הקרן הפוגעת.
+      - text: לכיוון צפון־מערב, בחזרה אל הלייזר.
+        feedback: הקרן חוזרת אל הלייזר רק כשהיא פוגעת לאורך האנך. כאן היא פוגעת באלכסון.
+        misconception: MC-reflection-returns-to-source
+      - text: לכל כיוון, בתנאי שהזווית שלה מהאנך שווה לזווית הפגיעה.
+        feedback: זווית שווה לבדה לא קובעת את הכיוון. הקרן חייבת להישאר במישור הפגיעה.
+        misconception: MC-reflected-leaves-plane
+      - text: לכיוון צפון־מזרח או דרום־מערב, בניצב לקרן הפוגעת.
+        feedback: בכיוונים האלה הקרן הייתה יוצאת ממישור הפגיעה, והאור לא הולך לשם.
+        misconception: MC-reflected-leaves-plane
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הקרן המוחזרת נמצאת במישור אחד עם הקרן הפוגעת ועם האנך, בצד השני של האנך.
+        correct: true
+        feedback: בדיוק. האנך כאן אנכי, ולכן מישור הפגיעה הוא מישור אנכי שעובר בכיוון צפון־מערב דרום־מזרח.
+      - text: זווית ההחזרה שווה לזווית הפגיעה, וזה קובע את הכיוון לגמרי.
+        feedback: הזווית קובעת רק כמה הקרן נוטה מהאנך, לא לאיזה צד. את הצד קובע החוק הראשון.
+        misconception: MC-reflected-leaves-plane
+      - text: האור חוזר תמיד אל המקור שלו.
+        feedback: לא בפגיעה אלכסונית.
+        misconception: MC-reflection-returns-to-source
+
+  # ------------------------------------------------- OBJ-2.1-3: specular and diffuse reflection
+  - id: Q-2.1-why-see-paper
+    type: twotier
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    prompt: >-
+      דף לבן מונח על שולחן בחדר מואר. למה רואים אותו מכל מקום בחדר?
+    choices:
+      - text: כי מכל נקודה בדף מוחזר אור לכל הכיוונים, וחלק ממנו מגיע לכל עין.
+        correct: true
+        feedback: נכון. זו החזרה מפוזרת.
+      - text: כי הדף מאיר בעצמו, כמו נורה.
+        feedback: דף לא מקור אור. בחדר חשוך לא רואים אותו בכלל.
+        misconception: MC-matte-reflects-nothing
+      - text: כי העיניים שולחות קרניים אל הדף, וכך רואים אותו מכל מקום.
+        feedback: העין רק קולטת אור. רואים את הדף כי אור **ממנו** מגיע לעין.
+        misconception: MC-sight-rays-from-eye
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הדף מחוספס. כל פיסה זעירה שלו מקיימת את חוקי ההחזרה, אבל האנכים של הפיסות נוטים לכיוונים שונים.
+        correct: true
+        feedback: בדיוק. החוקים זהים לאלה של מראה; רק הכיוונים של האנכים מפוזרים.
+      - text: הדף לא מקיים את חוקי ההחזרה, ולכן הוא מחזיר אור באקראי.
+        feedback: חוקי ההחזרה מתקיימים בכל נקודה. מה שמפוזר הוא כיווני האנכים של הפיסות.
+        misconception: MC-rough-breaks-law
+      - text: דף לבן מחזיר יותר אור ממראה.
+        feedback: מראה טובה מחזירה לפחות כמו דף לבן. ההבדל הוא בכיוונים שאליהם הולך האור.
+        misconception: MC-glare-seen-everywhere
+
+  - id: Q-2.1-mirror-paper
+    type: mc
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    prompt: >-
+      מראה ודף לבן מחזירים כל אחד כ־$90\%$ מהאור שפוגע בהם. מה ההבדל ביניהם?
+    choices:
+      - text: המראה שולחת את האור שמגיע מכל כיוון לכיוון אחד, והדף מפזר אותו לכל הכיוונים.
+        correct: true
+        feedback: נכון. לכן במראה רואים דמויות, ובדף רואים רק את הדף.
+      - text: הדף בולע את רוב האור, והמראה מחזירה אותו.
+        feedback: לפי הנתון שניהם מחזירים $90\%$. דף לבן נראה לבן דווקא כי הוא מחזיר כמעט את כל האור.
+        misconception: MC-matte-reflects-nothing
+      - text: רק המראה מקיימת את חוקי ההחזרה.
+        feedback: גם הדף מקיים אותם, בכל פיסה זעירה שלו.
+        misconception: MC-rough-breaks-law
+      - text: המראה נראית בהירה מכל מקום בחדר, והדף רק ממקום אחד.
+        feedback: להפך. את הדף רואים מכל מקום. את הבוהק במראה רואים רק מתוך האלומה המוחזרת.
+        misconception: MC-glare-seen-everywhere
+
+  - id: Q-2.1-wet-road
+    type: twotier
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בלילה גשום קשה לנהג לראות את סימוני הכביש באור הפנסים של המכונית שלו. על כביש יבש הוא רואה אותם היטב. מה ההסבר?
+    choices:
+      - text: שכבת המים יוצרת משטח חלק, והאור של הפנסים מוחזר ממנו קדימה, הרחק מהנהג.
+        correct: true
+        feedback: נכון. בפגיעה אלכסונית ההחזרה הסדירה שולחת את האור קדימה, וכמעט שום אור לא חוזר אל הנהג.
+      - text: המים בולעים את האור, ולכן הכביש כהה.
+        feedback: שכבת מים דקה בולעת מעט מאוד אור. האור לא נבלע, הוא פשוט הולך לכיוון אחר.
+      - text: המים מחזירים יותר אור, והכביש מסנוור את הנהג מכל כיוון.
+        feedback: משטח חלק לא מסנוור מכל כיוון. הוא שולח את האור לכיוון אחד בלבד, כאן קדימה.
+        misconception: MC-glare-seen-everywhere
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: כביש יבש מחזיר בהחזרה מפוזרת, וחלק מהאור חוזר אל הנהג. מפני מים חלקים האור יוצא בזווית ההחזרה, בצד השני של האנך.
+        correct: true
+        feedback: בדיוק. אותו כביש, אותה כמות אור, כיוונים אחרים.
+      - text: על כביש יבש חוקי ההחזרה לא מתקיימים, ולכן האור חוזר לנהג.
+        feedback: חוקי ההחזרה מתקיימים גם על הכביש היבש, בכל פיסה זעירה שלו. הפיסות נוטות לכיוונים שונים.
+        misconception: MC-rough-breaks-law
+      - text: הנהג רואה את הסימונים כשהעיניים שלו "מגיעות" אליהם, והמים מפריעים לכך.
+        feedback: העיניים לא שולחות דבר. רואים סימון רק אם אור ממנו מגיע לעין.
+        misconception: MC-sight-rays-from-eye
+
+  - id: Q-2.1-facet
+    type: numeric
+    objectives: [OBJ-2.1-3]
+    level: bagrut
+    prompt: >-
+      אלומה מקבילה פוגעת במשטח מחוספס בזווית $30^\circ$ מהאנך למשטח הממוצע. פיסה זעירה אחת של המשטח מוטה כך שהאנך שלה נוטה $12^\circ$ **לכיוון** האלומה.
+      בכמה מעלות מהאנך הממוצע יוצאת הקרן שמוחזרת מהפיסה הזאת?
+    answer: 6
+    unit: °
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. זווית הפגיעה בפיסה היא $30^\circ - 12^\circ = 18^\circ$. הקרן יוצאת $18^\circ$ מעבר לאנך של הפיסה, שנמצא $12^\circ$ לפני האנך הממוצע:
+      $18^\circ - 12^\circ = 6^\circ$ מעבר לאנך הממוצע.
+    wrongFeedback: 'מדדו את זווית הפגיעה מהאנך של הפיסה, לא מהאנך הממוצע. אחר כך העבירו את הקרן לצד השני של האנך של הפיסה.'
+    commonWrong:
+      - value: 18
+        feedback: 'זו זווית ההחזרה מהאנך של **הפיסה**. האנך הזה נוטה $12^\circ$ מהאנך הממוצע, וצריך להביא את זה בחשבון.'
+      - value: 30
+        feedback: 'זה היה נכון אילו הפיסה הייתה ישרה. הנטייה שלה מזיזה את הקרן המוחזרת, פי שניים מהנטייה עצמה.'
+        misconception: MC-rough-breaks-law
+    hints:
+      - 'שרטטו את הפיסה ואת האנך שלה. מהי הזווית בין הקרן הפוגעת לבין האנך של הפיסה?'
+
+  - id: Q-2.1-rank-surfaces
+    type: rank
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ארבעה משטחים מוארים באלומה מקבילה, באותה זווית. כל משטח בנוי מפיסות זעירות, והפיסות שלו נוטות לכל היותר בזווית שבסוגריים.
+      סדרו את המשטחים לפי רוחב טווח הכיוונים שאליהם יוצא האור המוחזר, מהרחב לצר.
+    items:
+      - { id: mirror, label: 'מראה ($0^\circ$)' }
+      - { id: wall, label: 'קיר מטויח (עד $55^\circ$)' }
+      - { id: magazine, label: 'דף מבריק של כתב עת (עד $5^\circ$)' }
+      - { id: table, label: 'שולחן עץ מלוטש (עד $15^\circ$)' }
+    order: [wall, table, magazine, mirror]
+    correctFeedback: 'נכון. ככל שהפיסות נוטות יותר, האנכים שלהן מפוזרים יותר, והאור יוצא לטווח רחב יותר של כיוונים. במראה כל האור יוצא לכיוון אחד.'
+    wrongFeedback: 'כל פיסה מקיימת את חוקי ההחזרה. מה שמפזר את האור הוא הכיוונים השונים של האנכים של הפיסות.'
+
+  - id: Q-2.1-dark-mirror
+    type: mc
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בחדר חשוך פנס מאיר באלכסון על מראה נקייה שעל הקיר. תלמיד עומד בצד, מחוץ לאלומה המוחזרת, ומסתכל אל המקום במראה שהפנס מאיר. מה הוא רואה שם?
+    choices:
+      - text: כמעט כלום. מהמקום המואר במראה לא מגיע אליו אור.
+        correct: true
+        feedback: נכון. המראה שולחת את אור הפנס לכיוון אחד, והתלמיד לא נמצא בו.
+      - text: כתם מואר וחזק, כמו על קיר לבן.
+        feedback: על קיר לבן רואים כתם, כי הוא מפזר את האור לכל הכיוונים. המראה לא מפזרת.
+        misconception: MC-glare-seen-everywhere
+      - text: כתם מואר, כי הוא מסתכל ישר עליו.
+        feedback: להסתכל לכיוון לא מספיק. צריך שאור מהכתם יגיע לעין.
+        misconception: MC-sight-rays-from-eye

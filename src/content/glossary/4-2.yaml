@@ -1,11 +1,5 @@
 # Terms owned by lesson 4.2. One spelling per concept, course-wide; `reject` lists spellings that must
-# not appear in course text (lint-content enforces it). דמות מדומה (virtual-image) lives in 3-3.yaml.
-
-- id: image
-  term: דמות
-  en: image
-  definition: הנקודה שבה נפגשות הקרניים שיצאו מנקודה אחת של העצם אחרי שעברו בעדשה (או במערכת אופטית אחרת), או שבה נפגשים ההמשכים שלהן לאחור. הדמות של עצם שלם מורכבת מהדמויות של כל הנקודות שלו.
-  lesson: '4.2'
+# not appear in course text (lint-content enforces it). דמות (image) and דמות מדומה (virtual-image) live in 2-2.yaml.
 
 - id: real-image
   term: דמות ממשית

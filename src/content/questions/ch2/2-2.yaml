@@ -1,0 +1,379 @@
+# Lesson 2.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/mirror.ts (imageOfPoint) and src/physics/point-image.ts
+# (pointAlong, incidenceDeg, extensionOnNormal); the scratch script is .shots/numbers-2-2.ts.
+
+chapter: 2
+questions:
+  # ------------------------------------------------- OBJ-2.2-1: locating the image with two rays
+  - id: Q-2.2-where-image
+    type: mc
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    prompt: >-
+      נקודה מאירה $P$ נמצאת לפני מראה מישורית. איפה נמצאת הדמות $P'$?
+    choices:
+      - text: בנקודה שבה נפגשים ההמשכים לאחור של הקרניים המוחזרות, מאחורי המראה.
+        correct: true
+        feedback: נכון. הקרניים המוחזרות יוצאות מהמראה כאילו הן באות מ־$P'$.
+      - text: על פני המראה, בנקודה שבה האור מוחזר.
+        feedback: כל קרן מוחזרת בנקודה אחרת על המראה. הדמות היא נקודה אחת, מאחורי המראה.
+        misconception: MC-mirror-image-on-surface
+      - text: בנקודה שבה הקרניים המוחזרות נפגשות לפני המראה.
+        feedback: הקרניים המוחזרות מתרחקות זו מזו, ולא נפגשות בשום מקום. רק ההמשכים שלהן לאחור נפגשים.
+        misconception: MC-reflected-rays-meet
+      - text: בנקודה שבה נפגשות הקרניים הפוגעות.
+        feedback: הקרניים הפוגעות יוצאות כולן מ־$P$ עצמה. זה העצם, לא הדמות.
+    hints:
+      - 'שרטטו שתי קרניים מוחזרות. האם הן נפגשות? ומה עם ההמשכים שלהן לאחור?'
+
+  - id: Q-2.2-two-rays
+    type: twotier
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כדי לשרטט את הדמות של נקודה במראה מישורית, כמה קרניים מוחזרות צריך לשרטט לפחות?
+    choices:
+      - text: שתיים.
+        correct: true
+        feedback: נכון. ההמשכים לאחור של שתי קרניים נחתכים בנקודה אחת, והיא הדמות.
+      - text: אחת.
+        feedback: ההמשך לאחור של קרן אחת הוא קו שלם. הדמות נמצאת עליו, אבל לא ידוע איפה.
+      - text: כמה שיותר, כי כל זוג קרניים נותן נקודה אחרת.
+        feedback: כל זוג קרניים נותן את **אותה** נקודה. לכן שתיים מספיקות.
+        misconception: MC-mirror-image-moves-with-eye
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ההמשכים לאחור של כל הקרניים המוחזרות עוברים דרך נקודה אחת, ושני קווים ישרים נחתכים בנקודה אחת.
+        correct: true
+        feedback: בדיוק. קרן שלישית רק תאשר את התשובה.
+      - text: שתי הקרניים המוחזרות נפגשות זו בזו לפני המראה.
+        feedback: הקרניים המוחזרות מתרחקות זו מזו. נפגשים רק ההמשכים שלהן, מאחורי המראה.
+        misconception: MC-reflected-rays-meet
+      - text: יש לנו שתי עיניים, ולכל עין מגיעה קרן אחת.
+        feedback: מספר העיניים לא קשור לבנייה. גם עין אחת רואה את הדמות באותו מקום.
+
+  - id: Q-2.2-normal-ray
+    type: mc
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    prompt: >-
+      קרן יוצאת מ־$P$ לאורך האנך למראה. מה קורה לה, ולמה היא שימושית למציאת הדמות?
+    choices:
+      - text: היא חוזרת על עצמה אל $P$, וההמשך שלה לאחור הוא האנך, ולכן הדמות נמצאת על האנך.
+        correct: true
+        feedback: נכון. זווית הפגיעה שלה אפס, ולכן גם זווית ההחזרה אפס.
+      - text: היא עוברת דרך המראה בלי להיות מוחזרת, ומגיעה ישר אל הדמות.
+        feedback: המראה מחזירה כל קרן שפוגעת בה, גם קרן ניצבת. שום אור לא עובר אל מאחורי המראה.
+        misconception: MC-screen-behind-mirror
+      - text: היא מוחזרת בזווית של $90^\circ$ לאורך המראה.
+        feedback: זווית הפגיעה נמדדת מהאנך, והיא כאן אפס. לכן גם זווית ההחזרה אפס, והקרן חוזרת לאחור.
+        misconception: MC-angle-from-surface
+      - text: היא לא שימושית, כי היא לא מגיעה לאף צופה.
+        feedback: היא מגיעה לצופה שעומד על האנך. וחשוב יותר, ההמשך שלה הוא קו שהדמות נמצאת עליו.
+
+  - id: Q-2.2-incidence-angle
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      נקודה $P$ נמצאת $18$ ס"מ לפני מראה. קרן מ־$P$ פוגעת במראה בנקודה $A$, שנמצאת $24$ ס"מ מהנקודה $N$ שבה האנך מ־$P$ פוגש את המראה. מהי זווית הפגיעה ב־$A$?
+    answer: 53.13
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\tan\theta_1 = NA/PN = 24/18$, ולכן $\theta_1 = 53.1^\circ$.'
+    wrongFeedback: 'זווית הפגיעה היא הזווית בין הקרן לבין האנך ב־$A$, שמקביל ל־$PN$. במשולש $PNA$: $\tan\theta_1 = NA/PN$.'
+    commonWrong:
+      - value: 36.87
+        feedback: 'זו הזווית בין הקרן לבין **המראה**. זווית הפגיעה נמדדת מהאנך: $90^\circ - 36.9^\circ$.'
+        misconception: MC-angle-from-surface
+    hints:
+      - 'שרטטו את המשולש $PNA$. איזו צלע מקבילה לאנך שב־$A$?'
+
+  - id: Q-2.2-two-observers
+    type: twotier
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    prompt: >-
+      שני תלמידים עומדים בשני צדדים של חדר ומביטים באותה מראה בדמות של מנורה. כל אחד מצביע אל המקום שבו הוא רואה את הדמות. האם הם מצביעים אל אותה נקודה?
+    choices:
+      - text: כן, שניהם מצביעים אל אותה נקודה מאחורי המראה.
+        correct: true
+        feedback: נכון. הם מביטים דרך נקודות שונות על פני המראה, אבל אל אותה דמות.
+      - text: לא, כל אחד רואה את הדמות במקום אחר.
+        feedback: לכל אחד מגיעה קרן אחרת, אבל ההמשכים של כל הקרניים עוברים דרך אותה $P'$.
+        misconception: MC-mirror-image-moves-with-eye
+      - text: כן, שניהם מצביעים אל אותה נקודה על פני המראה.
+        feedback: הם מביטים דרך שתי נקודות שונות על פני המראה. הנקודה המשותפת נמצאת מאחוריה.
+        misconception: MC-mirror-image-on-surface
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ההמשכים לאחור של כל הקרניים המוחזרות, גם של הקרן שמגיעה לכל אחד מהם, נפגשים באותה נקודה.
+        correct: true
+        feedback: בדיוק. מקום הדמות לא תלוי בצופה.
+      - text: האור מוחזר מנקודה אחת על המראה לכל הכיוונים.
+        feedback: מראה לא מפזרת אור מנקודה אחת לכל הכיוונים. כל קרן מוחזרת בנקודה שלה, לפי חוק ההחזרה.
+      - text: הדמות זזה עם הצופה, ולכן הם רואים אותה בנקודות שונות.
+        feedback: 'נסו באיור 2.2א: גררו את העין, ו־$P''$ נשארת במקומה.'
+        misconception: MC-mirror-image-moves-with-eye
+
+  # ------------------------------------------------- OBJ-2.2-2: equal distance, on the normal
+  - id: Q-2.2-lamp-image-distance
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      מנורה נמצאת $1.2$ מ' לפני מראה מישורית. מה המרחק בין המנורה לבין הדמות שלה?
+    answer: 2.4
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות $1.2\,\text{m}$ מאחורי המראה, ולכן $2d = 2.4\,\text{m}$ מהמנורה.'
+    wrongFeedback: 'הדמות נמצאת מאחורי המראה, במרחק שווה למרחק המנורה מהמראה. חברו את שני המרחקים.'
+    commonWrong:
+      - value: 1.2
+        feedback: '$1.2\,\text{m}$ הוא המרחק של הדמות מ**המראה**. מהמנורה היא רחוקה פי שניים.'
+        misconception: MC-object-image-distance-is-d
+      - value: 0.6
+        feedback: 'הדמות לא נמצאת באמצע הדרך. היא $1.2\,\text{m}$ מאחורי המראה.'
+        misconception: MC-object-image-distance-is-d
+
+  - id: Q-2.2-same-normal
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: mid
+    prompt: >-
+      אתם עומדים $3.0$ מ' לפני מראה. בינכם לבין המראה, על אותו אנך, יש מנורה במרחק $1.0$ מ' מהמראה. מה המרחק מכם אל הדמות של המנורה?
+    answer: 4
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות $1.0\,\text{m}$ מאחורי המראה, ואתם $3.0\,\text{m}$ לפניה: $3.0 + 1.0 = 4.0\,\text{m}$.'
+    wrongFeedback: 'מצאו קודם את מקום הדמות של המנורה: על האנך, במרחק $1.0\,\text{m}$ מאחורי המראה. ואז חשבו את המרחק מכם אליה.'
+    commonWrong:
+      - value: 3
+        feedback: 'זה המרחק מכם אל **המראה**. הדמות לא נמצאת על פני המראה, אלא $1.0\,\text{m}$ מאחוריה.'
+        misconception: MC-mirror-image-on-surface
+      - value: 2
+        feedback: 'זה המרחק מכם אל המנורה עצמה. השאלה שואלת על הדמות שלה, מאחורי המראה.'
+    hints:
+      - 'שרטטו קו אחד: אתם, המנורה, המראה, והדמות של המנורה.'
+
+  - id: Q-2.2-offset
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: bagrut
+    prompt: >-
+      אתם עומדים $1.6$ מ' לפני מראה. מנורה נמצאת $0.8$ מ' לפני המראה, ובמרחק $0.6$ מ' הצידה מהאנך שעובר דרככם (במקביל למראה). מה המרחק מכם אל הדמות של המנורה?
+    answer: 2.474
+    unit: m
+    correctFeedback: >-
+      נכון. הדמות $0.8\,\text{m}$ מאחורי המראה, על האנך של המנורה. בניצב למראה: $1.6 + 0.8 = 2.4\,\text{m}$, ובמקביל לה $0.6\,\text{m}$.
+      $L = \sqrt{2.4^2 + 0.6^2} = 2.47\,\text{m}$.
+    wrongFeedback: 'מצאו את מקום הדמות, ואז את שני ההפרשים בינה לביניכם: בניצב למראה ובמקביל לה. השתמשו במשפט פיתגורס.'
+    commonWrong:
+      - value: 1
+        feedback: 'זה המרחק אל המנורה עצמה: $\sqrt{0.8^2 + 0.6^2}$. הדמות נמצאת מאחורי המראה.'
+      - value: 2.4
+        feedback: 'זה רק ההפרש בכיוון הניצב למראה. הדמות נמצאת גם $0.6\,\text{m}$ הצידה.'
+      - value: 1.709
+        feedback: 'חישבתם כאילו הדמות על פני המראה: $\sqrt{1.6^2 + 0.6^2}$. היא $0.8\,\text{m}$ מאחוריה.'
+        misconception: MC-mirror-image-on-surface
+    hints:
+      - 'הדמות נמצאת על האנך שעובר דרך המנורה, לא על האנך שעובר דרככם.'
+
+  - id: Q-2.2-on-normal
+    type: mc
+    objectives: [OBJ-2.2-2]
+    qualitative: true
+    prompt: >-
+      נקודה $P$ נמצאת לפני מראה מישורית. העין נמצאת הרבה הצידה מ־$P$. איפה נמצאת הדמות $P'$?
+    choices:
+      - text: על האנך מ־$P$ למראה, באותו מרחק מאחורי המראה.
+        correct: true
+        feedback: נכון. זה מה שההוכחה במשולשים החופפים נותנת, בלי קשר למקום של העין.
+      - text: על הקו מהעין דרך המראה, במרחק של העין מהמראה.
+        feedback: מקום הדמות לא תלוי בעין. העין קובעת רק דרך איזו נקודה על המראה היא מביטה.
+        misconception: MC-mirror-image-moves-with-eye
+      - text: על האנך מ־$P$ למראה, במחצית המרחק של $P$ מהמראה.
+        feedback: 'המשולשים $PNA$ ו־$P''NA$ חופפים, ולכן $NP'' = NP$: המרחק שווה, לא חצי.'
+        misconception: MC-object-image-distance-is-d
+      - text: על פני המראה, בנקודה הקרובה ביותר ל־$P$.
+        feedback: על פני המראה אין דמות. הנקודה הקרובה ל־$P$ היא $N$, ו־$P'$ נמצאת מאחוריה.
+        misconception: MC-mirror-image-on-surface
+
+  - id: Q-2.2-proof-reason
+    type: mc
+    objectives: [OBJ-2.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בהוכחה ש־$d' = d$, $N$ היא הנקודה שבה האנך מ־$P$ פוגש את המראה, ו־$A$ היא נקודת הפגיעה של קרן. למה המשולשים $PNA$ ו־$P'NA$ חופפים?
+    choices:
+      - text: 'יש להם צלע משותפת $NA$, זווית ישרה ב־$N$, ואותה זווית ב־$A$, $90^\circ - \theta_1$.'
+        correct: true
+        feedback: נכון. הזווית ב־$A$ שווה בזכות חוק ההחזרה ובזכות הזוויות הקודקודיות.
+      - text: 'כי $PA = P''A$.'
+        feedback: זו מסקנה מהחפיפה, לא נימוק לה. אי אפשר להשתמש בה לפני שהוכחנו את החפיפה.
+      - text: כי הקרן המוחזרת עוברת דרך $P'$.
+        feedback: ההמשך לאחור של הקרן עובר דרך $P'$, לא הקרן עצמה. וזה עוד לא אומר שהמשולשים חופפים.
+        misconception: MC-reflected-rays-meet
+      - text: כי כל המשולשים במראה חופפים.
+        feedback: 'אין כלל כזה. החפיפה נובעת משלושה נתונים ספציפיים: צלע וזוויות.'
+
+  - id: Q-2.2-beyond-edge
+    type: twotier
+    objectives: [OBJ-2.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מראה קטנה תלויה על קיר. מנורה תלויה מעל הקצה העליון של המראה, $50$ ס"מ לפני הקיר. האם יש למנורה דמות במראה?
+    choices:
+      - text: כן, $50$ ס"מ מאחורי הקיר, על האנך שעובר דרך המנורה.
+        correct: true
+        feedback: נכון. מקום הדמות נקבע לפי הקו של המראה.
+      - text: לא, כי מאחורי המקום שבו הדמות הייתה צריכה להיות אין מראה.
+        feedback: קרניים מהמנורה עדיין פוגעות במראה ומוחזרות, וההמשכים שלהן נפגשים מאחורי הקיר.
+        misconception: MC-image-needs-mirror-behind
+      - text: כן, על הקצה העליון של המראה.
+        feedback: הדמות לא נמצאת על פני המראה, גם לא על הקצה שלה.
+        misconception: MC-mirror-image-on-surface
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הקרניים מהמנורה שפוגעות במראה מוחזרות, וההמשכים שלהן נפגשים בנקודה שעל האנך מהמנורה לקו של המראה.
+        correct: true
+        feedback: בדיוק. גודל המראה קובע רק מאיפה אפשר לראות את הדמות.
+      - text: דמות נוצרת רק לעצם שנמצא מול המראה עצמה.
+        feedback: באיור 2.2ב הזיזו את $P$ מעל הקצה העליון של המראה, וההמשכים עדיין נפגשים.
+        misconception: MC-image-needs-mirror-behind
+      - text: הדמות תמיד נמצאת בגובה של מרכז המראה.
+        feedback: הדמות נמצאת בגובה של העצם, על האנך שעובר דרכו.
+
+  - id: Q-2.2-rank-images
+    type: rank
+    objectives: [OBJ-2.2-2]
+    level: bagrut
+    prompt: >-
+      אתם עומדים $1.0$ מ' לפני מראה גדולה. נשתמש בצירים: $x$ הוא המרחק מהמראה ו־$y$ ההפרש הצידי מכם, במטרים. סדרו את ארבע המנורות לפי המרחק מכם אל **הדמות** שלהן, מהגדול לקטן.
+    items:
+      - { id: a, label: 'מנורה A ב־$(0.5,\ 0)$' }
+      - { id: b, label: 'מנורה B ב־$(2.0,\ 0)$, מאחוריכם' }
+      - { id: c, label: 'מנורה C ב־$(0.2,\ 1.2)$' }
+      - { id: d, label: 'מנורה D ב־$(1.0,\ 1.0)$' }
+    order: [b, d, c, a]
+    correctFeedback: >-
+      נכון. הדמויות ב־$(-0.5, 0)$, $(-2.0, 0)$, $(-0.2, 1.2)$ ו־$(-1.0, 1.0)$. המרחקים מכם: B $3.0\,\text{m}$, D $2.24\,\text{m}$, C $1.70\,\text{m}$, A $1.5\,\text{m}$.
+    wrongFeedback: 'לכל מנורה, הדמות נמצאת ב־$(-x,\ y)$. חשבו את המרחק מ־$(1.0,\ 0)$ אל כל דמות בעזרת משפט פיתגורס.'
+
+  # ------------------------------------------------- OBJ-2.2-3: a virtual image, and the screen
+  - id: Q-2.2-screen-behind
+    type: mc
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    prompt: >-
+      נר דולק נמצא $30$ ס"מ לפני מראה. מעמידים דף לבן $30$ ס"מ מאחורי המראה, בדיוק במקום של הדמות. מה רואים על הדף?
+    choices:
+      - text: כלום. שום אור לא מגיע אל מאחורי המראה.
+        correct: true
+        feedback: נכון. המראה אטומה מאחור. בדמות נפגשים רק ההמשכים של הקרניים לאחור.
+      - text: תמונה חדה של הלהבה, כי שם בדיוק נמצאת הדמות.
+        feedback: הקרניים לא מגיעות לשם. הדמות מדומה, ומסך לא קולט אותה.
+        misconception: MC-screen-behind-mirror
+      - text: תמונה מטושטשת של הלהבה.
+        feedback: לדף לא מגיע שום אור, לא חד ולא מטושטש.
+        misconception: MC-screen-behind-mirror
+      - text: תמונה הפוכה של הלהבה.
+        feedback: אין שם תמונה בכלל. האור לא עובר דרך המראה.
+        misconception: MC-virtual-on-screen
+
+  - id: Q-2.2-why-virtual
+    type: twotier
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    prompt: >-
+      הדמות במראה מישורית נקראת דמות מדומה. האם אפשר לצלם אותה במצלמה?
+    choices:
+      - text: כן.
+        correct: true
+        feedback: נכון. מצלמה, כמו עין, רואה דמות מדומה.
+      - text: לא. מצלמה תצלם רק את פני המראה.
+        feedback: אז לא הייתם רואים את עצמכם בתמונות שמצלמים מול מראה. המצלמה ממקדת אל הדמות, מאחורי המראה.
+        misconception: MC-virtual-is-illusion
+      - text: לא. דמות מדומה קיימת רק במוח של מי שמסתכל.
+        feedback: אין כאן אשליה. הקרניים שנכנסות למצלמה באמת נראות יוצאות מהדמות.
+        misconception: MC-virtual-is-illusion
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הקרניים שמגיעות למצלמה נראות יוצאות מהדמות, והעדשה מרכזת אותן לנקודה על החיישן. מדומה פירושו רק שהאור לא עובר בדמות עצמה.
+        correct: true
+        feedback: בדיוק. מה שאי אפשר הוא לקלוט את הדמות על מסך **בלי** עדשה.
+      - text: הקרניים המוחזרות נפגשות בדמות, והמצלמה מצלמת את נקודת המפגש.
+        feedback: הקרניים המוחזרות לא נפגשות. נפגשים רק ההמשכים שלהן לאחור.
+        misconception: MC-reflected-rays-meet
+      - text: המראה מעבירה את האור אל הדמות שמאחוריה, והמצלמה רואה אותו שם.
+        feedback: שום אור לא עובר דרך המראה. מאחוריה חושך.
+        misconception: MC-screen-behind-mirror
+
+  - id: Q-2.2-screen-front
+    type: mc
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נורה קטנה עם מגן מאירה רק לעבר מראה. מחזיקים מסך לבן לפני המראה, מעבר לנורה, ומזיזים אותו לאט הלוך ושוב. מה רואים על המסך?
+    choices:
+      - text: כתם אור רחב, שגדל ככל שמרחיקים את המסך. אין מרחק שבו מופיעה נקודה חדה.
+        correct: true
+        feedback: נכון. הקרניים המוחזרות מתרחקות זו מזו ואף פעם לא מתכנסות.
+      - text: במרחק מסוים מופיעה על המסך נקודה חדה, הדמות של הנורה.
+        feedback: נקודה חדה מופיעה רק במקום שבו קרניים מתכנסות. במראה מישורית הן רק מתרחקות.
+        misconception: MC-virtual-on-screen
+      - text: נקודה חדה כשהמסך במרחק כפול מהנורה.
+        feedback: אין מרחק כזה. הכתם רק גדל כשמרחיקים את המסך.
+        misconception: MC-reflected-rays-meet
+      - text: כלום, כי אור מוחזר לא מאיר מסכים.
+        feedback: אור מוחזר מאיר מסך כמו כל אור. אבל הוא יוצר כתם, לא תמונה.
+
+  - id: Q-2.2-camera-focus
+    type: numeric
+    objectives: [OBJ-2.2-3]
+    level: mid
+    prompt: >-
+      אתם מצלמים את עצמכם במראה מישורית, כשהטלפון $1.5$ מ' לפני המראה. לאיזה מרחק המצלמה צריכה למקד כדי שהדמות שלכם תצא חדה?
+    answer: 3
+    unit: m
+    tolerance: 0.01
+    correctFeedback: 'נכון. הדמות $1.5\,\text{m}$ מאחורי המראה, ולכן $3.0\,\text{m}$ מהמצלמה. העדשה של המצלמה רואה דמות מדומה כמו עצם רגיל.'
+    wrongFeedback: 'המצלמה ממקדת אל המקום שממנו האור נראה יוצא: הדמות, מאחורי המראה.'
+    commonWrong:
+      - value: 1.5
+        feedback: 'זה המרחק אל פני המראה. אם תמקדו לשם, תצא חדה מסגרת המראה, לא הדמות.'
+        misconception: MC-mirror-image-on-surface
+      - value: 0.75
+        feedback: 'הדמות לא נמצאת בין המצלמה למראה. היא מאחורי המראה.'
+        misconception: MC-object-image-distance-is-d
+
+  - id: Q-2.2-statements
+    type: multi
+    objectives: [OBJ-2.2-3, OBJ-2.2-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      סמנו את **כל** המשפטים הנכונים על הדמות של נקודה במראה מישורית.
+    choices:
+      - text: הדמות נמצאת על האנך שעובר דרך העצם, במרחק שווה מאחורי המראה.
+        correct: true
+        feedback: נכון, $d' = d$.
+      - text: עין שמביטה במראה רואה את הדמות.
+        correct: true
+        feedback: נכון, כשקרן מוחזרת מגיעה אליה. העדשה של העין מרכזת את הקרניים.
+      - text: הקרניים המוחזרות עוברות דרך הדמות.
+        feedback: רק ההמשכים שלהן לאחור עוברים דרכה. זה מה שהופך אותה למדומה.
+        misconception: MC-reflected-rays-meet
+      - text: מסך שמעמידים במקום של הדמות מראה אותה.
+        feedback: מאחורי המראה אין אור, ולכן המסך חשוך.
+        misconception: MC-screen-behind-mirror
+      - text: הדמות קיימת רק במוח, ולכן אי אפשר לצלם אותה.
+        feedback: מצלמה מצלמת דמות מדומה, כמו שעין רואה אותה.
+        misconception: MC-virtual-is-illusion
+    hints:
+      - 'הבדילו בין "לראות" לבין "לקלוט על מסך".'

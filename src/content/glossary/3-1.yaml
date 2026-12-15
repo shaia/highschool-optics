@@ -1,6 +1,6 @@
 # One spelling per concept, course-wide, as in the Ministry syllabus and the Bagrut papers.
 # `reject` lists spellings that must not appear in course text (lint-content enforces it).
-# Terms of reflection (normal, angle of incidence) live here until chapter 2 is written.
+# The ray vocabulary (incident ray, reflected ray, normal, angle of incidence) lives in 2-1.yaml.
 
 - id: medium
   term: תווך
@@ -9,41 +9,11 @@
   reject: [מדיום]
   lesson: '3.1'
 
-- id: incident-ray
-  term: קרן פוגעת
-  en: incident ray
-  definition: הקרן שמגיעה אל הגבול בין שני תווכים, או אל מראה.
-  reject: [קרן נכנסת]
-  lesson: '3.1'
-
-- id: reflected-ray
-  term: קרן מוחזרת
-  en: reflected ray
-  definition: הקרן שחוזרת מהגבול אל התווך שממנו הגיע האור. היא יוצרת עם האנך זווית שווה לזווית הפגיעה.
-  reject: [קרן משתקפת]
-  lesson: '3.1'
-
 - id: refracted-ray
   term: קרן שבורה
   en: refracted ray
   definition: הקרן שעוברת מהגבול אל התווך השני. בפגיעה אלכסונית היא משנה כיוון, אלא אם מקדמי השבירה של שני התווכים שווים.
   reject: [קרן נשברת]
-  lesson: '3.1'
-
-- id: normal
-  term: אנך
-  en: normal
-  definition: קו שניצב למשטח הגבול (או למראה) בנקודת הפגיעה. ממנו מודדים את זווית הפגיעה, את זווית ההחזרה ואת זווית השבירה.
-  reject: [נורמל]
-  lesson: '3.1'
-
-- id: angle-of-incidence
-  term: זווית הפגיעה
-  en: angle of incidence
-  symbol: θ₁
-  unit: °
-  definition: הזווית בין הקרן הפוגעת לבין האנך בנקודת הפגיעה. לא הזווית בין הקרן לבין המשטח.
-  reject: [זווית הכניסה]
   lesson: '3.1'
 
 - id: angle-of-refraction

@@ -1,0 +1,13 @@
+# Curated YouTube clips for lesson 2.4. The id was checked with scripts/check-videos.ts (YouTube oEmbed:
+# exists, embeddable; title and channel copied verbatim) and its length read from the watch page
+# (lengthSeconds 151) on the `verified` date.
+
+- id: physicsclassroom-who-can-see-who
+  youtubeId: E5FwMPv--ho
+  title: 'Who Can See Who? Concept Builder Video'
+  channel: The Physics Classroom
+  lang: en
+  captions: []
+  minutes: 2.5
+  why: מורה מ־The Physics Classroom מראה דרך של שני צעדים להחליט אילו תלמידים צופה רואה במראה מישורית (לפי תיאור הסרטון).
+  verified: '2026-12-15'

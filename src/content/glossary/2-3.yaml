@@ -1,0 +1,15 @@
+# Lesson 2.3 owns the vocabulary of the image of a whole object in a plane mirror.
+
+- id: extended-object
+  term: עצם קווי
+  en: extended object
+  definition: עצם שיש לו אורך, ולא רק מקום, כמו חץ, עיפרון או אדם. הוא בנוי מהרבה נקודות, והדמות שלו בנויה מהדמויות של כל הנקודות שלו.
+  reject: [עצם מורחב]
+  lesson: '2.3'
+
+- id: lateral-inversion
+  term: היפוך ימין־שמאל
+  en: lateral inversion
+  definition: ההבדל בין עצם לבין הדמות שלו במראה מישורית. כתב נראה במראה הפוך, ויד ימין נראית כמו יד שמאל. המראה עצמה הופכת רק את הכיוון שניצב לה, קדימה ואחורה, ואנחנו מפרשים את זה כהחלפה בין ימין לשמאל.
+  reject: [היפוך צידי, היפוך לטרלי]
+  lesson: '2.3'

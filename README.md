@@ -42,6 +42,11 @@ Bagrut-style questions. The whole chapter uses one sign convention, "real is pos
 1/u + 1/v = 1/f and m = −v/u, with f < 0 for a diverging lens and v < 0 for a virtual image. F is always the
 focal point on the object's side and F′ the one beyond the lens. Its physics is `src/physics/lens.ts`.
 
+**Chapter 2 (plane mirrors) is written in full** to the same standard: five lessons, a chapter summary and
+three Bagrut-style questions. Angles are measured from the normal: incidence θ₁, reflection θ₁′. Its
+physics is `src/physics/mirror.ts`. Chapter 2 owns the basic ray vocabulary (incident ray, reflected ray,
+normal, angle of incidence, image, virtual image), which chapters 3 and 4 had defined until it was written.
+
 The rest of the map is visible on the home page, marked "בקרוב".
 
 ## Running it

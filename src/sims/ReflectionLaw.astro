@@ -1,0 +1,7 @@
+---
+/** Lesson-2.1 figure: <Spread figure={ReflectionLaw} figureProps={{…}}>. */
+import ReflectionLaw, { type ReflectionLawProps } from './ReflectionLaw';
+type Props = ReflectionLawProps;
+---
+
+<ReflectionLaw client:visible {...Astro.props} />

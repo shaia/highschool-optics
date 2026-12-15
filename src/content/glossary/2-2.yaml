@@ -1,0 +1,14 @@
+# Lesson 2.2 owns `image` (from 4.2) and `virtual-image` (from 3.3): the plane mirror is where both first appear.
+
+- id: image
+  term: דמות
+  en: image
+  definition: הנקודה שבה נפגשות הקרניים שיצאו מנקודה אחת של העצם אחרי שהוחזרו ממראה או עברו בעדשה, או שבה נפגשים ההמשכים שלהן לאחור. הדמות של עצם שלם מורכבת מהדמויות של כל הנקודות שלו.
+  lesson: '2.2'
+
+- id: virtual-image
+  term: דמות מדומה
+  en: virtual image
+  definition: הנקודה שממנה האור נראה לעין יוצא. הקרניים עצמן לא עוברות בה, רק ההמשכים שלהן לאחור נפגשים בה. אי אפשר לקבל אותה על מסך.
+  reject: [דמות וירטואלית]
+  lesson: '2.2'

@@ -1,0 +1,44 @@
+# Misconceptions of lesson 2.4 (the field of view in a plane mirror). Each is detected by at least one
+# distractor in src/content/questions/ch2/2-4.yaml and has a remedy in lesson 2.4 (lint-content enforces both).
+
+- id: MC-field-apex-at-eye
+  title: שדה הראייה מתחיל בעין
+  belief: את שדה הראייה במראה משרטטים בקווים מהעין דרך קצות המראה, כאילו המראה היא חלון.
+  truth: הקווים מהעין דרך קצות המראה ממשיכים אל מאחורי הקיר, ושם יש רק דמויות. את השדה בחדר משרטטים מהדמות של העין, E′, דרך קצות המראה.
+  remedy: { lesson: '2.4', anchor: apex, label: 'איור 2.4א: הדמות של העין E′' }
+
+- id: MC-field-only-straight-ahead
+  title: רואים רק את מה שמול המראה
+  belief: במראה אפשר לראות רק עצם שעומד מולה, ורק כשהעין עומדת מולה.
+  truth: עצם נראה כשהקו מ־E′ אליו חוצה את המראה. מי שעומד לצד המראה רואה בה את מה שנמצא בצד השני של החדר.
+  remedy: { lesson: '2.4', anchor: beside, label: 'איור 2.4א: עין שעומדת לצד המראה' }
+
+- id: MC-field-width-equals-mirror
+  title: רואים קטע ברוחב המראה
+  belief: במראה ברוחב מטר רואים על הקיר שממול קטע ברוחב מטר, בלי קשר למרחקים.
+  truth: שדה הראייה נפתח מהמראה אל תוך החדר. על קיר במרחק D רואים קטע ברוחב w(d + D)/d, רחב מהמראה.
+  remedy: { lesson: '2.4', anchor: width, label: 'איור 2.4ב: הקטע שנראה על הקיר האחורי' }
+
+- id: MC-field-wider-when-far
+  title: מתרחקים מהמראה, רואים יותר
+  belief: כשמתרחקים מהמראה רואים בה חלק גדול יותר מהחדר, כמו כשמתרחקים מתמונה.
+  truth: כשמתרחקים גם E′ מתרחק, והשדה נעשה צר. רואים יותר דווקא כשמתקרבים למראה, כמו כשמתקרבים לחלון.
+  remedy: { lesson: '2.4', anchor: closer, label: 'איור 2.4ג: מתקרבים ומתרחקים' }
+
+- id: MC-field-shifts-with-eye
+  title: השדה זז עם העין
+  belief: כשזזים ימינה, גם מה שרואים במראה זז ימינה, ובאותו מרחק.
+  truth: הקטע שנראה על קיר שממול זז לצד ההפוך, ומרחק ההזזה הוא sD/d, יותר מהצעד כשהקיר רחוק מהעין.
+  remedy: { lesson: '2.4', anchor: sideways, label: 'איור 2.4ג: צעד לצד' }
+
+- id: MC-field-one-way
+  title: אפשר לראות בלי להיראות
+  belief: אדם יכול לראות מישהו אחר במראה בלי שהאחר יוכל לראות אותו, למשל אם הוא רחוק יותר או עומד בצד.
+  truth: מהלך האור הפיך. אם העיניים של A רואות במראה את העיניים של B, אור מהעיניים של B מגיע לעיניים של A באותו מסלול.
+  remedy: { lesson: '2.4', anchor: reversible, label: 'איור 2.4ד: מי רואה את מי' }
+
+- id: MC-field-see-self-anywhere
+  title: מכל מקום רואים את עצמך במראה
+  belief: אם רואים מראה, רואים בה גם את עצמך.
+  truth: העין רואה את עצמה רק כשהאנך ממנה אל קו המראה פוגע במראה, כלומר רק כשעומדים מולה. מהצד רואים במראה אחרים, לא את עצמך.
+  remedy: { lesson: '2.4', anchor: self, label: 'איור 2.4ד: מתי רואים את עצמך' }

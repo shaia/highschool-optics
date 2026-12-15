@@ -1,0 +1,7 @@
+---
+/** Lesson-2.5 figure: <Spread figure={MirrorPair} figureProps={{…}}>. */
+import MirrorPair, { type MirrorPairProps } from './MirrorPair';
+type Props = MirrorPairProps;
+---
+
+<MirrorPair client:visible {...Astro.props} />

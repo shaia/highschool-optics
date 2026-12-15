@@ -1,13 +1,5 @@
 # Terms owned by lesson 3.3. One spelling per concept, course-wide; `reject` lists spellings that must
 # not appear in course text (lint-content enforces it).
-# `virtual-image` lives here until chapter 2 (mirrors) is written; that chapter may take it over.
-
-- id: virtual-image
-  term: דמות מדומה
-  en: virtual image
-  definition: הנקודה שממנה האור נראה לעין יוצא. הקרניים עצמן לא עוברות בה, רק ההמשכים שלהן לאחור נפגשים בה. אי אפשר לקבל אותה על מסך.
-  reject: [דמות וירטואלית]
-  lesson: '3.3'
 
 - id: real-depth
   term: עומק אמיתי

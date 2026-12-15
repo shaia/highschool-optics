@@ -1,0 +1,10 @@
+# Lesson 2.4 owns the field of view of a plane mirror. `field-of-view` (4.5) is the region from which an eye
+# sees a lens image; this is the mirror's own term, kept apart so neither definition has to cover both.
+# `reject` lists spellings that must not appear in course text (lint-content enforces it).
+
+- id: mirror-field
+  term: שדה הראייה במראה
+  en: field of view in a mirror
+  definition: האזור שלפני מראה מישורית שהעין רואה בה. הוא תחום בין שני הקווים שיוצאים מהדמות של העין, מאחורי המראה, ועוברים דרך שני קצות המראה. עצם שנמצא בתוכו נראה במראה, ועצם שמחוץ לו לא נראה.
+  reject: [שדה ראות]
+  lesson: '2.4'

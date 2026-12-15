@@ -294,3 +294,89 @@ export function objectArrow(ctx: CanvasRenderingContext2D, p: Palette, base: Pt,
   else ctx.fill();
   ctx.restore();
 }
+
+// ── plane mirrors (chapter 2) ────────────────────────────────────────────────────────────────
+
+/**
+ * A plane mirror from a to b (screen px): a solid silvered line, hatched on its back. The front
+ * (reflecting) face is toward screen-normal (nx, ny): pass the world front normal with its y flipped,
+ * because screen y points down. `focused` thickens it in the accent colour (dragged or keyboard-selected).
+ */
+export function mirrorGlyph(ctx: CanvasRenderingContext2D, p: Palette, a: Pt, b: Pt, nx: number, ny: number, focused = false) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const L = Math.hypot(dx, dy);
+  if (L < 1) return;
+  const ux = dx / L;
+  const uy = dy / L;
+  ctx.save();
+  // hatches on the back: short slanted strokes behind the face, every 9 px
+  ctx.strokeStyle = p.ink3;
+  ctx.lineWidth = 1.2;
+  const back = 9;
+  ctx.beginPath();
+  for (let s = 4; s < L; s += 9) {
+    const x = a[0] + ux * s;
+    const y = a[1] + uy * s;
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - nx * back - ux * 6, y - ny * back - uy * 6);
+  }
+  ctx.stroke();
+  ctx.strokeStyle = focused ? p.accent : p.ink;
+  ctx.lineWidth = focused ? 4.5 : 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.lineTo(b[0], b[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** An eye drawn as an almond with an iris, looking along screen angle `dir` (rad, 0 = right). */
+export function eyeGlyph(ctx: CanvasRenderingContext2D, p: Palette, at: Pt, dir: number, focused = false) {
+  ctx.save();
+  ctx.translate(at[0], at[1]);
+  ctx.rotate(dir);
+  ctx.beginPath();
+  ctx.moveTo(-18, 0);
+  ctx.quadraticCurveTo(0, -14, 18, 0);
+  ctx.quadraticCurveTo(0, 14, -18, 0);
+  ctx.closePath();
+  ctx.fillStyle = p.paper;
+  ctx.fill();
+  ctx.strokeStyle = focused ? p.accent : p.ink;
+  ctx.lineWidth = focused ? 2.6 : 1.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(6, 0, 6, 0, Math.PI * 2);
+  ctx.fillStyle = p.ink2;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(7, 0, 2.6, 0, Math.PI * 2);
+  ctx.fillStyle = p.ink;
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * A point object (filled dot) or its image (hollow dashed ring), with an optional Latin label offset
+ * below-left so it stays clear of rays that leave the point toward the mirror.
+ */
+export function pointMark(ctx: CanvasRenderingContext2D, p: Palette, at: Pt, kind: 'object' | 'image', text?: string, focused = false) {
+  ctx.save();
+  if (kind === 'object') {
+    ctx.fillStyle = focused ? p.accent : p.ink;
+    ctx.beginPath();
+    ctx.arc(at[0], at[1], focused ? 7 : 5.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.strokeStyle = p.accent;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(at[0], at[1], 6, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+  if (text) label(ctx, p, text, at[0] - 12, at[1] + 18, { color: kind === 'object' ? p.ink : p.accent, size: 13, weight: 700 }, false);
+}
