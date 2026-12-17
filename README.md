@@ -40,6 +40,14 @@ From chapter 3 on, the map follows the Ministry's detailed 5-unit syllabus as pu
 
 ## Status
 
+**Chapter 0 (the toolkit) is written in full**: four lessons, a chapter summary and two Bagrut-style questions.
+It covers how the course works, angles, trigonometry, similar triangles and the small-angle approximation in
+ray diagrams, units, scientific notation and significant figures at optical scales, and graphs and
+linearisation. Every example comes from optics and waves, but the chapter only prepares the later lessons'
+physics without teaching it. Its figures follow the sister courses' chapter 0, rebuilt for optics:
+`AngleRays`, `SmallAngle`, `ScaleRuler`, `EstimateFirst` and `StraightLineLab`; lesson 0.1 reuses figures
+from chapters 2 and 3.
+
 **Chapter 3 (plane mirrors) is written in full**: five lessons, each with its live figures, six worked
 examples, a question bank, a workbook (ten practice problems and two sourced challenge problems), a chapter
 summary and three Bagrut-style questions. Angles are measured from the normal: incidence θ₁, reflection θ₁′.

@@ -1,0 +1,15 @@
+# Verified YouTube videos for lesson 0.4. Format and rules: see videos/1-5.yaml.
+# Checked 2026-12-17 with `npx tsx scripts/check-videos.ts 9hMoC0PDgAg` (title and channel below, verbatim);
+# lengthSeconds 396 from the watch page.
+
+- id: asaraf-linearization-0-4
+  youtubeId: 9hMoC0PDgAg
+  title: 'לינאריזציה בגרות במעבדה פיזיקה'
+  channel: Udi Asaraf
+  lang: he
+  captions: []
+  minutes: 7
+  why: >-
+    לפי כותרת הסרטון, ליניאריזציה בשאלות המעבדה של בגרות בפיזיקה, בעברית: מה שמים על הצירים כדי לקבל קו ישר,
+    ואיך מוצאים מהשיפוע גודל פיזיקלי.
+  verified: '2026-12-17'

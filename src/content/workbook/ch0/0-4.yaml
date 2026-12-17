@@ -1,0 +1,471 @@
+# Workbook for lesson 0.4: ten practice problems and two sourced challenge problems.
+# Every number recomputed in a scratch script with src/physics/graph-lab.ts (DATASETS, bestLine,
+# bestLineThroughOrigin, lineAt, without, outlier), src/physics/light-basics.ts (shadowSize,
+# pinholeImageSize), src/physics/wave-basics.ts (stringSpeed), src/physics/wave-speed.ts (scatter),
+# src/physics/kinematics.ts (echoTime), src/physics/echo.ts (SOUND_TISSUE) and
+# src/physics/snell-data.ts (measuredTheta2). The challenge data are the released AP data, fitted with bestLine.
+
+lesson: '0.4'
+practice:
+  - id: W-0.4-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      בכל ניסוי, קבעו מה המשתנה הבלתי תלוי ומה התלוי, ומה תשימו על כל ציר.
+
+      (א) בלשכה אפלה מזיזים את המסך, וקובעים את המרחק $b$ בין החור למסך. מודדים את גובה התמונה $h'$.
+
+      (ב) עומדים במרחקים $d$ שונים מצוק, ומודדים את זמן ההד $t$.
+
+      (ג) מחולל אותות קובע לרמקול תדירות $f$, ומודדים את אורך הגל $\lambda$.
+
+      (ד) שאלה מבקשת "גרף של $f$ מול $\lambda$" בניסוי של (ג). מה על הציר האנכי?
+    answer: >-
+      (א) $b$ בלתי תלוי (אופקי), $h'$ תלוי (אנכי). (ב) $d$ בלתי תלוי, $t$ תלוי. (ג) $f$ בלתי תלוי, $\lambda$ תלוי.
+      (ד) $f$ על הציר האנכי, כי השאלה קובעת.
+    solution:
+      - kind: reasoning
+        text: >-
+          המשתנה הבלתי תלוי הוא מה שהנסיין קובע בעצמו; התלוי הוא מה שהוא מודד, והוא נקבע לפי מה שנקבע. כשהשאלה לא קובעת, הבלתי תלוי על הציר האופקי.
+      - kind: reasoning
+        text: >-
+          (א) את $b$ קובעים בהזזת המסך, ואת $h'$ קוראים על המסך. (ב) את המרחק בוחרים, את הזמן מודדים. (ג) את התדירות קובע המחולל, ואת אורך הגל מודדים.
+      - kind: reasoning
+        text: >-
+          (ד) "גרף של $y$ מול $x$" שם את $y$ על הציר האנכי. השאלה קובעת, ולכן $f$ על האנכי ו־$\lambda$ על האופקי, גם אם זה לא הסדר הרגיל.
+      - kind: result
+        text: >-
+          (א) $h'$ מול $b$. (ב) $t$ מול $d$. (ג) $\lambda$ מול $f$. (ד) $f$ על הציר האנכי.
+
+  - id: W-0.4-02
+    level: basic
+    qualitative: false
+    objectives: [OBJ-0.4-1]
+    prompt: >-
+      בסופת ברקים רשמו לכמה ברקים את הזמן $\Delta t$ בין הברק לרעם, ואת המרחק $d$ לברק (ממכ"ם). בגרף של $d$ מול $\Delta t$ התקבל קו ישר שעובר בנקודות
+      $(3\,\text{s},\ 1.02\,\text{km})$ ו־$(9\,\text{s},\ 3.06\,\text{km})$.
+
+      (א) מצאו את השיפוע, עם יחידות, והמירו אותו ל־$\text{m/s}$.
+
+      (ב) מצאו את נקודת החיתוך עם הציר האנכי. מה זה אומר?
+
+      (ג) מה השיפוע מייצג?
+    answer: >-
+      (א) $0.34\,\text{km/s} = 340\,\text{m/s}$. (ב) $0$: הקו עובר בראשית, $d$ ביחס ישר ל־$\Delta t$. (ג) מהירות הקול באוויר.
+    solution:
+      - kind: given
+        text: >-
+          $(x_1, y_1) = (3\,\text{s},\ 1.02\,\text{km})$, $(x_2, y_2) = (9\,\text{s},\ 3.06\,\text{km})$.
+      - kind: formula
+        text: >-
+          $a = \dfrac{y_2 - y_1}{x_2 - x_1}$, $b = y_1 - a\,x_1$.
+      - kind: substitution
+        text: >-
+          $a = \dfrac{3.06\,\text{km} - 1.02\,\text{km}}{9\,\text{s} - 3\,\text{s}} = \dfrac{2.04\,\text{km}}{6\,\text{s}} = 0.34\,\text{km/s} = 340\,\text{m/s}$.
+          $b = 1.02\,\text{km} - 0.34\,\text{km/s}\cdot 3\,\text{s} = 0$.
+      - kind: reasoning
+        text: >-
+          החיתוך אפס: ברק ממש לידכם נשמע מיד. השיפוע הוא כמה קילומטרים מתווספים לכל שנייה של עיכוב: המהירות שבה הקול מגיע אליכם.
+      - kind: result
+        text: >-
+          (א) $340\,\text{m/s}$. (ב) $0$, יחס ישר. (ג) מהירות הקול באוויר.
+
+  - id: W-0.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.4-2]
+    prompt: >-
+      בלשכה אפלה שעומקה $b = 20\,\text{cm}$ מצלמים מגדל בגובה $h = 150\,\text{m}$ ממרחקים $u$ שונים. גובה התמונה הוא $h' = \dfrac{h\,b}{u}$.
+      במרחק $u = 10\,\text{m}$ התמונה בגובה $300\,\text{cm}$, ב־$20\,\text{m}$ בגובה $150\,\text{cm}$, וב־$40\,\text{m}$ בגובה $75\,\text{cm}$.
+
+      (א) מה יהיה הגרף של $h'$ מול $u$: קו ישר יורד, או משהו אחר? נמקו.
+
+      (ב) מה לשים על הציר האופקי כדי לקבל קו ישר, ומה יהיה השיפוע שלו?
+    answer: >-
+      (א) עקומה שיורדת ומשתטחת, לא קו ישר. (ב) $1/u$; השיפוע $h\,b$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) מרחק כפול נותן תמונה קטנה פי 2: $h'\cdot u$ קבוע. זה יחס הפוך. בקו ישר יורד, כל צעד שווה ב־$u$ היה מוריד את $h'$ באותה כמות; כאן הצעד מ־$10$ ל־$20\,\text{m}$ מוריד $150\,\text{cm}$, והצעד מ־$20$ ל־$40\,\text{m}$, כפול באורכו, מוריד רק $75\,\text{cm}$.
+      - kind: formula
+        text: >-
+          (ב) $h' = (h\,b)\cdot\dfrac{1}{u}$: קו ישר דרך הראשית בגרף של $h'$ מול $1/u$.
+      - kind: result
+        text: >-
+          (א) עקומה. (ב) $h'$ מול $1/u$, קו ישר דרך הראשית ששיפועו $h\,b$.
+
+  - id: W-0.4-04
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.4-1, OBJ-0.4-3]
+    prompt: >-
+      המדידות של הסיב האופטי מאיור 0.4א:
+
+      $$
+      \begin{array}{c|cccccc}
+      L\ (\text{m}) & 20 & 40 & 60 & 80 & 100 & 120 \\ \hline
+      t\ (\text{ns}) & 150 & 249 & 352 & 451 & 552 & 651
+      \end{array}
+      $$
+
+      (א) קו המגמה עובר ב־$t = 200\,\text{ns}$ כש־$L = 30\,\text{m}$, וב־$t = 602\,\text{ns}$ כש־$L = 110\,\text{m}$. חשבו את השיפוע.
+
+      (ב) מצאו את מהירות האור בסיב.
+
+      (ג) מצאו את נקודת החיתוך, והסבירו מה היא.
+
+      (ד) כמה זמן ייקח לאור לעבור במערכת עם סיב של $250\,\text{m}$?
+    answer: >-
+      (א) $5.02\,\text{ns/m}$. (ב) $2.0\cdot10^8\,\text{m/s}$. (ג) כ־$49.5\,\text{ns}$, העיכוב הקבוע של הכבלים והגלאי. (ד) כ־$1300\,\text{ns} = 1.3\,\mu\text{s}$.
+    solution:
+      - kind: formula
+        text: >-
+          השיפוע $a = \dfrac{\Delta t}{\Delta L}$ משתי נקודות על הקו, החיתוך $b = t_1 - a\,L_1$, והמהירות $v = 1/a$.
+      - kind: substitution
+        text: >-
+          (א) $a = \dfrac{602\,\text{ns} - 200\,\text{ns}}{110\,\text{m} - 30\,\text{m}} = \dfrac{402\,\text{ns}}{80\,\text{m}} = 5.02\,\text{ns/m}$.
+      - kind: substitution
+        text: >-
+          (ב) $v = \dfrac{1\,\text{m}}{5.02\cdot10^{-9}\,\text{s}} = 1.99\cdot10^{8}\,\text{m/s} \approx 2.0\cdot10^{8}\,\text{m/s}$.
+      - kind: substitution
+        text: >-
+          (ג) $b = 200\,\text{ns} - 5.02\,\text{ns/m}\cdot 30\,\text{m} = 49.4\,\text{ns}$, כ־$50\,\text{ns}$: הזמן שהאות עובר בכבלים ובגלאי גם בלי סיב.
+      - kind: substitution
+        text: >-
+          (ד) $t = 5.02\,\text{ns/m}\cdot 250\,\text{m} + 49.5\,\text{ns} \approx 1304\,\text{ns}$.
+      - kind: result
+        text: >-
+          (א) $5.02\,\text{ns/m}$. (ב) $2.0\cdot10^8\,\text{m/s}$. (ג) כ־$50\,\text{ns}$, עיכוב קבוע. (ד) כ־$1.3\,\mu\text{s}$.
+
+  - id: W-0.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.4-3]
+    prompt: >-
+      שלושה תלמידים קיבלו את מדידות ההד של איור 0.4ג. דנה חיברה את כל הנקודות בקו שבור. יוסי העביר קו ישר דרך הנקודה הראשונה והאחרונה. מאיה הוציאה את המדידה ב־$80\,\text{m}$ והעבירה קו ישר אחד בין חמש האחרות.
+
+      (א) הסבירו מה הבעיה בקו של דנה ובקו של יוסי.
+
+      (ב) מאיה הוציאה מדידה אחת. מתי זה מותר, ומה עליה לכתוב בדוח?
+
+      (ג) איך מחשבים מהקו של מאיה את השיפוע?
+    answer: >-
+      (א) הקו השבור עוקב אחרי אי־הוודאות; הקו של יוסי נקבע משתי מדידות בלבד. (ב) כשהמדידה רחוקה מהקו הרבה יותר מאי־הוודאות; לסמן אותה ולכתוב שהוצאה ולמה. (ג) משתי נקודות רחוקות על הקו.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) לכל מדידה יש אי־ודאות של כמה מילישניות. הקו השבור של דנה עובר בכל סטייה מקרית, ולכן הוא מתאר את הסטיות ולא את החוק. הקו של יוסי נקבע רק משתי מדידות: ארבע האחרות לא משפיעות, ואם אחת השתיים סטתה, כל השיפוע סוטה.
+      - kind: reasoning
+        text: >-
+          (ב) המדידה ב־$80\,\text{m}$ רחוקה מהקו של האחרות בכ־$59\,\text{ms}$, פי 20 ויותר מאי־הוודאות. מוציאים מדידה רק במצב כזה, ועדיף קודם לחזור עליה. בדוח משאירים אותה בגרף, מסמנים אותה, וכותבים שהוצאה מהקו ולמה.
+      - kind: reasoning
+        text: >-
+          (ג) בוחרים שתי נקודות על הקו, רחוקות זו מזו, ולא נקודות מדידה, ומחשבים $\Delta t/\Delta d$. מסמנים אותן על הגרף כדי שהבודק יוכל לחזור על החישוב.
+      - kind: result
+        text: >-
+          רק הקו של מאיה הוא קו מגמה. השיפוע שלו, $5.90\,\text{ms/m}$, מחושב משתי נקודות רחוקות על הקו.
+
+  - id: W-0.4-06
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      המדידות של מד האור מאיור 0.4ב:
+
+      $$
+      \begin{array}{c|cccccc}
+      d\ (\text{m}) & 0.50 & 0.75 & 1.00 & 1.25 & 1.50 & 2.00 \\ \hline
+      b\ (\text{lx}) & 359 & 158 & 89 & 58 & 40 & 22
+      \end{array}
+      $$
+
+      (א) השלימו שורה של $1/d^2$, ושרטטו את $b$ מול $1/d^2$.
+
+      (ב) קו המגמה עובר ב־$b = 44.6\,\text{lx}$ כש־$1/d^2 = 0.50\,\text{m}^{-2}$, וב־$b = 358.5\,\text{lx}$ כש־$1/d^2 = 4.00\,\text{m}^{-2}$. מצאו את השיפוע.
+
+      (ג) מה יקרא מד האור במרחק $0.60\,\text{m}$?
+    answer: >-
+      (א) $4.00,\ 1.78,\ 1.00,\ 0.640,\ 0.444,\ 0.250\ \text{m}^{-2}$. (ב) $89.7\,\text{lx}\cdot\text{m}^2$. (ג) כ־$249\,\text{lx}$.
+    solution:
+      - kind: substitution
+        text: >-
+          (א) $1/0.50^2 = 4.00$, $1/0.75^2 = 1.78$, $1/1.00^2 = 1.00$, $1/1.25^2 = 0.640$, $1/1.50^2 = 0.444$, $1/2.00^2 = 0.250$, ב־$\text{m}^{-2}$.
+      - kind: formula
+        text: >-
+          $b = k\cdot\dfrac{1}{d^2}$, והשיפוע $k = \dfrac{\Delta b}{\Delta(1/d^2)}$.
+      - kind: substitution
+        text: >-
+          (ב) $k = \dfrac{358.5\,\text{lx} - 44.6\,\text{lx}}{4.00\,\text{m}^{-2} - 0.50\,\text{m}^{-2}} = \dfrac{313.9\,\text{lx}}{3.50\,\text{m}^{-2}} = 89.7\,\text{lx}\cdot\text{m}^2$.
+      - kind: substitution
+        text: >-
+          (ג) $b = \dfrac{89.7\,\text{lx}\cdot\text{m}^2}{(0.60\,\text{m})^2} = \dfrac{89.7}{0.36}\,\text{lx} \approx 249\,\text{lx}$.
+      - kind: result
+        text: >-
+          (ב) $89.7\,\text{lx}\cdot\text{m}^2$, הקריאה במרחק מטר. (ג) כ־$249\,\text{lx}$.
+
+  - id: W-0.4-07
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      נורה קטנה, דסקית, ומסך במרחק $L = 100\,\text{cm}$ מהנורה. קוטר הצל $S$ כשהדסקית במרחק $a$ מהנורה:
+
+      $$
+      \begin{array}{c|ccccc}
+      a\ (\text{cm}) & 10 & 20 & 30 & 40 & 60 \\ \hline
+      S\ (\text{cm}) & 30 & 15 & 10 & 7.5 & 5.0
+      \end{array}
+      $$
+
+      (א) הראו בטבלה שהקשר הוא יחס הפוך.
+
+      (ב) תלמידה שרטטה $1/S$ מול $a$. מה יהיה השיפוע שלה, עם יחידות?
+
+      (ג) מצאו מהשיפוע את קוטר הדסקית, אם $S = \dfrac{h\,L}{a}$.
+    answer: >-
+      (א) $S\cdot a = 300\,\text{cm}^2$ בכל שורה. (ב) $0.00333\,\text{cm}^{-2}$. (ג) $h = 3\,\text{cm}$.
+    solution:
+      - kind: substitution
+        text: >-
+          (א) $10\cdot30 = 20\cdot15 = 30\cdot10 = 40\cdot7.5 = 60\cdot5.0 = 300\,\text{cm}^2$: המכפלה קבועה.
+      - kind: formula
+        text: >-
+          (ב) $\dfrac{1}{S} = \left(\dfrac{1}{h\,L}\right)\cdot a$: קו ישר דרך הראשית, ששיפועו $\dfrac{1}{h\,L}$.
+      - kind: substitution
+        text: >-
+          בין $a = 10\,\text{cm}$ ($1/S = 0.0333\,\text{cm}^{-1}$) ל־$a = 60\,\text{cm}$ ($1/S = 0.200\,\text{cm}^{-1}$): שיפוע $\dfrac{0.200 - 0.0333}{60 - 10} = \dfrac{0.1667\,\text{cm}^{-1}}{50\,\text{cm}} = 0.00333\,\text{cm}^{-2}$.
+      - kind: substitution
+        text: >-
+          (ג) $h\,L = \dfrac{1}{0.00333\,\text{cm}^{-2}} = 300\,\text{cm}^2$, ולכן $h = \dfrac{300\,\text{cm}^2}{100\,\text{cm}} = 3\,\text{cm}$.
+      - kind: result
+        text: >-
+          (ב) $0.00333\,\text{cm}^{-2}$. (ג) קוטר הדסקית $3\,\text{cm}$.
+
+  - id: W-0.4-08
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      (מבט אל פרק 4.) לייזר פוגע מהאוויר בגוש זכוכית. מודדים את זווית הפגיעה $\theta_1$ ואת זווית השבירה $\theta_2$. ידוע שהן מקיימות $\sin\theta_2 = \dfrac{1}{n}\sin\theta_1$, כש־$n$ קבוע של הזכוכית.
+
+      $$
+      \begin{array}{c|ccccccc}
+      \theta_1 & 10^\circ & 20^\circ & 30^\circ & 40^\circ & 50^\circ & 60^\circ & 70^\circ \\ \hline
+      \theta_2 & 7.0^\circ & 13.0^\circ & 19.5^\circ & 25.0^\circ & 31.0^\circ & 35.0^\circ & 39.0^\circ
+      \end{array}
+      $$
+
+      (א) תלמיד שרטט $\theta_2$ מול $\theta_1$ וקיבל קו מגמה ששיפועו $0.54$. למה אי אפשר למצוא ממנו את $n$?
+
+      (ב) איזה גרף יהיה קו ישר? השלימו את הטבלה הדרושה.
+
+      (ג) קו המגמה דרך הראשית בגרף הנכון עובר בנקודה $(0.900,\ 0.600)$. מצאו את $n$.
+    answer: >-
+      (א) הקשר בין הזוויות עצמן אינו קו ישר, והחוק מדבר על סינוסים. (ב) $\sin\theta_2$ מול $\sin\theta_1$. (ג) $n = 1.50$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) $\theta_2 = 0.54\,\theta_1$ לא נובע מהחוק. בזוויות הגדולות הנקודות מתכופפות מתחת לקו, והקו גם לא עובר בראשית (חיתוך של כ־$2.6^\circ$), אף שבפגיעה ניצבת אין שבירה. השיפוע שלו תלוי בתחום הזוויות שנמדדו.
+      - kind: formula
+        text: >-
+          (ב) $\sin\theta_2 = \left(\dfrac{1}{n}\right)\cdot\sin\theta_1$: קו ישר דרך הראשית בגרף של $\sin\theta_2$ מול $\sin\theta_1$, ששיפועו $1/n$.
+      - kind: substitution
+        text: >-
+          $\sin\theta_1$: $0.174,\ 0.342,\ 0.500,\ 0.643,\ 0.766,\ 0.866,\ 0.940$. $\sin\theta_2$: $0.122,\ 0.225,\ 0.334,\ 0.423,\ 0.515,\ 0.574,\ 0.629$.
+      - kind: substitution
+        text: >-
+          (ג) השיפוע $\dfrac{0.600 - 0}{0.900 - 0} = 0.667$, ולכן $n = \dfrac{1}{0.667} = 1.50$.
+      - kind: result
+        text: >-
+          (ב) $\sin\theta_2$ מול $\sin\theta_1$. (ג) השיפוע $0.667$, ו־$n = 1.50$. השיפוע הוא $1/n$, לא $n$.
+
+  - id: W-0.4-09
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      מותחים חבל בכוחות $F$ שונים, ומודדים את מהירות הפולס $v$ לאורכו. לפי התאוריה $v = \sqrt{\dfrac{F}{\mu}}$, כאשר $\mu$ היא המסה של מטר חבל.
+
+      $$
+      \begin{array}{c|ccccc}
+      F\ (\text{N}) & 2 & 4 & 6 & 8 & 10 \\ \hline
+      v\ (\text{m/s}) & 2.80 & 4.05 & 4.91 & 5.71 & 6.30
+      \end{array}
+      $$
+
+      (א) כתבו את החוק בצורה של קו ישר דרך הראשית שבו $F$ על הציר האופקי. מה על הציר האנכי, ומה השיפוע?
+
+      (ב) קו המגמה עובר ב־$v^2 = 8.15\,\text{m}^2/\text{s}^2$ כש־$F = 2\,\text{N}$, וב־$v^2 = 40.11\,\text{m}^2/\text{s}^2$ כש־$F = 10\,\text{N}$. מצאו את השיפוע ואת $\mu$.
+
+      (ג) הראו שיחידות השיפוע הן $\text{m/kg}$.
+    answer: >-
+      (א) $v^2$ מול $F$; השיפוע $1/\mu$. (ב) שיפוע $4.0\,\text{m/kg}$, $\mu \approx 0.25\,\text{kg/m}$. (ג) $\text{m}^2\text{s}^{-2}/\text{N} = \text{m/kg}$.
+    solution:
+      - kind: formula
+        text: >-
+          (א) מעלים בריבוע: $v^2 = \left(\dfrac{1}{\mu}\right)\cdot F$. בגרף של $v^2$ מול $F$ זה קו ישר דרך הראשית ששיפועו $1/\mu$.
+      - kind: substitution
+        text: >-
+          $v^2$ (ב־$\text{m}^2/\text{s}^2$): $7.84,\ 16.40,\ 24.11,\ 32.60,\ 39.69$.
+      - kind: substitution
+        text: >-
+          (ב) $\dfrac{\Delta(v^2)}{\Delta F} = \dfrac{40.11 - 8.15}{10 - 2}\,\dfrac{\text{m}^2/\text{s}^2}{\text{N}} = \dfrac{31.96}{8} \approx 4.0\,\text{m/kg}$, ולכן $\mu = \dfrac{1}{4.0\,\text{m/kg}} = 0.25\,\text{kg/m}$.
+      - kind: reasoning
+        text: >-
+          (ג) $1\,\text{N} = 1\,\text{kg}\cdot\text{m/s}^2$, ולכן $\dfrac{\text{m}^2/\text{s}^2}{\text{kg}\cdot\text{m/s}^2} = \dfrac{\text{m}}{\text{kg}}$: ההפכי של יחידות $\mu$, כמו שצריך.
+      - kind: result
+        text: >-
+          (א) $v^2$ מול $F$. (ב) שיפוע $4.0\,\text{m/kg}$, ו־$\mu \approx 0.25\,\text{kg/m}$.
+
+  - id: W-0.4-10
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.4-1, OBJ-0.4-3]
+    prompt: >-
+      מכשיר אולטרסאונד שולח פולס קצר לתוך גושים של חומר שמחקה רקמה, בעוביים $d$ שונים, ומודד את הזמן $t$ עד שההד מהדופן האחורית חוזר. למכשיר יש עיכוב קבוע משלו.
+
+      $$
+      \begin{array}{c|cccccc}
+      d\ (\text{cm}) & 2 & 4 & 6 & 8 & 10 & 12 \\ \hline
+      t\ (\mu\text{s}) & 30.5 & 56.8 & 82.9 & 108.1 & 117.1 & 160.5
+      \end{array}
+      $$
+
+      אי־הוודאות בקריאת הזמן כ־$1\,\mu\text{s}$.
+
+      (א) שרטטו $t$ מול $d$. איזו מדידה חריגה? נמקו.
+
+      (ב) קו המגמה של שאר המדידות עובר ב־$t = 30.7\,\mu\text{s}$ כש־$d = 2\,\text{cm}$, וב־$t = 160.4\,\mu\text{s}$ כש־$d = 12\,\text{cm}$. מצאו את השיפוע, ומצאו ממנו את מהירות הקול בחומר. (ההד עובר את העובי פעמיים: $t = \dfrac{2d}{v} + t_0$.)
+
+      (ג) מה העיכוב הקבוע $t_0$ של המכשיר?
+
+      (ד) איזו מהירות היה מקבל מי שמשאיר את המדידה החריגה בקו? (שיפוע קו המגמה של כל שש המדידות: $12.23\,\mu\text{s/cm}$.)
+    answer: >-
+      (א) המדידה ב־$10\,\text{cm}$. (ב) $12.97\,\mu\text{s/cm}$, $v \approx 1540\,\text{m/s}$. (ג) כ־$4.7\,\mu\text{s}$. (ד) כ־$1640\,\text{m/s}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) ההפרשים בין שורות סמוכות: $26.3$, $26.1$, $25.2$, $9.0$, $43.4\,\mu\text{s}$. הם קופצים סביב $d = 10\,\text{cm}$. הקו של שאר המדידות צופה שם כ־$134.5\,\mu\text{s}$, ונמדד $117.1$: סטייה של כ־$17\,\mu\text{s}$, פי 17 מאי־הוודאות. זו לא המדידה הגדולה או הקטנה ביותר.
+      - kind: formula
+        text: >-
+          $t = \left(\dfrac{2}{v}\right)\cdot d + t_0$: השיפוע $\dfrac{2}{v}$, והחיתוך $t_0$. לכן $v = \dfrac{2}{\text{slope}}$.
+      - kind: substitution
+        text: >-
+          (ב) $\text{slope} = \dfrac{160.4\,\mu\text{s} - 30.7\,\mu\text{s}}{12\,\text{cm} - 2\,\text{cm}} = 12.97\,\mu\text{s/cm} = \dfrac{12.97\cdot10^{-6}\,\text{s}}{10^{-2}\,\text{m}} = 1.297\cdot10^{-3}\,\text{s/m}$,
+          ולכן $v = \dfrac{2}{1.297\cdot10^{-3}\,\text{s/m}} \approx 1540\,\text{m/s}$.
+      - kind: substitution
+        text: >-
+          (ג) $t_0 = 30.7\,\mu\text{s} - 12.97\,\mu\text{s/cm}\cdot 2\,\text{cm} \approx 4.7\,\mu\text{s}$.
+      - kind: substitution
+        text: >-
+          (ד) $v = \dfrac{2}{12.23\cdot10^{-4}\,\text{s/m}} \approx 1640\,\text{m/s}$, יותר מ־6% גבוה מדי.
+      - kind: result
+        text: >-
+          (א) $d = 10\,\text{cm}$. (ב) $v \approx 1540\,\text{m/s}$. (ג) $t_0 \approx 4.7\,\mu\text{s}$. (ד) כ־$1640\,\text{m/s}$.
+
+challenge:
+  - id: W-0.4-c1
+    stars: 1
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      עגלה משוחררת ממנוחה בראש מסילה משופעת ב־$t = 0$. ציר $x$ לאורך המסילה, והראשית בנקודת השחרור. תלמידים מדדו:
+
+      $$
+      \begin{array}{c|ccccc}
+      x\ (\text{m}) & 0.06 & 0.14 & 0.24 & 0.37 & 0.55 \\ \hline
+      t\ (\text{s}) & 0.39 & 0.59 & 0.77 & 0.96 & 1.20
+      \end{array}
+      $$
+
+      בתנועה ממנוחה בתאוצה קבועה $a$ (בכמה גדלה המהירות בכל שנייה) מתקיים $x = \tfrac12 a\,t^2$.
+
+      (א) אילו גדלים כדאי לשים על הצירים, כדי שהשיפוע ייתן את $a$? השלימו את העמודה הדרושה.
+
+      (ב) שרטטו, העבירו קו מגמה, ומצאו את $a$.
+
+      (ג) המסילה עולה $10\,\text{cm}$ על כל $120\,\text{cm}$ לאורכה, ובלי חיכוך מתקיים $a = g\sin\theta$. מצאו מכאן את $g$. הערך יצא נמוך מ־$9.8\,\text{m/s}^2$. הציעו סיבה פיזיקלית שאינה חיכוך או התנגדות אוויר.
+    answer: >-
+      (א) $x$ מול $t^2$. (ב) שיפוע כ־$0.38\,\text{m/s}^2$, ולכן $a \approx 0.76\,\text{m/s}^2$. (ג) $g \approx 9.2\,\text{m/s}^2$; למשל, חלק מהאנרגיה הולך לסיבוב הגלגלים, או שהשיפוע נמדד לא מדויק.
+    solution:
+      - kind: formula
+        text: >-
+          $x = \left(\tfrac12 a\right)\cdot t^2$: קו ישר דרך הראשית בגרף של $x$ מול $t^2$, ששיפועו $\tfrac12 a$. לכן $a = 2\cdot\text{slope}$.
+      - kind: substitution
+        text: >-
+          (א) $t^2$ (ב־$\text{s}^2$): $0.152,\ 0.348,\ 0.593,\ 0.922,\ 1.440$.
+      - kind: substitution
+        text: >-
+          (ב) על קו המגמה קוראים $x = 0.085\,\text{m}$ ב־$t^2 = 0.20\,\text{s}^2$, ו־$x = 0.542\,\text{m}$ ב־$t^2 = 1.40\,\text{s}^2$:
+          $\text{slope} = \dfrac{0.542 - 0.085}{1.40 - 0.20}\,\dfrac{\text{m}}{\text{s}^2} = \dfrac{0.457}{1.20} \approx 0.381\,\text{m/s}^2$, ו־$a = 2\cdot0.381 \approx 0.76\,\text{m/s}^2$.
+          החיתוך כ־$0.009\,\text{m}$, קרוב לאפס, כמו שהחוק צופה.
+      - kind: substitution
+        text: >-
+          (ג) $\sin\theta = \dfrac{10}{120} = \dfrac{1}{12}$, ולכן $g = \dfrac{a}{\sin\theta} = 12\cdot0.763\,\text{m/s}^2 \approx 9.2\,\text{m/s}^2$.
+      - kind: reasoning
+        text: >-
+          סיבות אפשריות לערך נמוך: הגלגלים מסתובבים, וחלק מהאנרגיה הולך לסיבוב ולא לתנועה קדימה, ולכן התאוצה קטנה מ־$g\sin\theta$; או שהגובה והאורך של המסילה נמדדו כך שזווית השיפוע יצאה גדולה מהאמיתית.
+      - kind: result
+        text: >-
+          (א) $x$ מול $t^2$. (ב) $a \approx 0.76\,\text{m/s}^2$. (ג) $g \approx 9.2\,\text{m/s}^2$, נמוך בגלל, למשל, סיבוב הגלגלים.
+    source:
+      name: AP Physics 1 Free-Response Questions
+      year: 2023
+      problem: 'Question 2 (a), (b), (c)'
+      url: https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-1.pdf
+      verified: '2026-12-17'
+      adapted: true
+
+  - id: W-0.4-c2
+    stars: 2
+    objectives: [OBJ-0.4-2, OBJ-0.4-3]
+    prompt: >-
+      סוללה אמיתית מחוברת לנגד משתנה $R$. הסוללה מתנהגת כמו "מקור מתח" $\varepsilon$ (במוולט, $\text{V}$) עם התנגדות פנימית $r$ (באוהם, $\Omega$), והזרם $I$ (באמפר, $\text{A}$) מקיים
+      $\varepsilon = I\,(R + r)$. לא צריך לדעת חשמל כדי לפתור: זו נוסחה עם שני קבועים לא ידועים, $\varepsilon$ ו־$r$.
+
+      $$
+      \begin{array}{c|ccccc}
+      I\ (\text{A}) & 0.087 & 0.060 & 0.042 & 0.027 & 0.016 \\ \hline
+      R\ (\Omega) & 200 & 300 & 450 & 700 & 1200
+      \end{array}
+      $$
+
+      (א) כתבו את החוק כך ש־$R$ לבדו באגף אחד. איזה גרף של $R$ יהיה קו ישר? מה השיפוע ומה החיתוך שלו?
+
+      (ב) שרטטו את הגרף, ומצאו מקו המגמה את $\varepsilon$.
+
+      (ג) מצאו מהחיתוך את $r$. היצרן כתב $r = 30\,\Omega$: הסבירו למה דווקא החיתוך רגיש לפיזור של המדידות.
+
+      (ד) תלמידה אחרת שרטטה $I\cdot R$ מול $I$. מה יהיו אצלה השיפוע והחיתוך, ואיזה מהם הוא $\varepsilon$?
+    answer: >-
+      (א) $R = \varepsilon\cdot\dfrac{1}{I} - r$: $R$ מול $1/I$, שיפוע $\varepsilon$, חיתוך $-r$. (ב) $\varepsilon \approx 19.6\,\text{V}$. (ג) $r \approx 23\,\Omega$; החיתוך רחוק מהנקודות, והקו מוארך אליו. (ד) שיפוע $-r$, חיתוך $\varepsilon \approx 19.7\,\text{V}$.
+    solution:
+      - kind: manipulation
+        text: >-
+          (א) $\varepsilon = I R + I r$, ולכן $R = \varepsilon\cdot\dfrac{1}{I} - r$. זו הצורה $y = a\,x + b$ עם $y = R$, $x = 1/I$: שיפוע $a = \varepsilon$ וחיתוך $b = -r$.
+      - kind: substitution
+        text: >-
+          $1/I$ (ב־$\text{A}^{-1}$): $11.5,\ 16.7,\ 23.8,\ 37.0,\ 62.5$.
+      - kind: substitution
+        text: >-
+          (ב) על קו המגמה קוראים $R = 172.5\,\Omega$ ב־$1/I = 10\,\text{A}^{-1}$, ו־$R = 1151.5\,\Omega$ ב־$1/I = 60\,\text{A}^{-1}$:
+          $\varepsilon = \dfrac{1151.5 - 172.5}{60 - 10}\,\dfrac{\Omega}{\text{A}^{-1}} = \dfrac{979}{50}\,\Omega\cdot\text{A} \approx 19.6\,\text{V}$ (אוהם כפול אמפר הוא וולט).
+      - kind: substitution
+        text: >-
+          (ג) $b = 172.5\,\Omega - 19.58\,\text{V}\cdot10\,\text{A}^{-1} \approx -23\,\Omega$, ולכן $r \approx 23\,\Omega$.
+      - kind: reasoning
+        text: >-
+          החיתוך נמצא ב־$1/I = 0$, רחוק משמאל לכל הנקודות ($11.5$ עד $62.5\,\text{A}^{-1}$). כדי להגיע אליו מאריכים את הקו, וטעות קטנה בשיפוע מוכפלת במרחק הגדול הזה. לכן $r$ יוצא $23\,\Omega$ ולא $30\,\Omega$, אף ש־$\varepsilon$ נמדד היטב.
+      - kind: manipulation
+        text: >-
+          (ד) $I R = -r\cdot I + \varepsilon$: בגרף של $IR$ מול $I$ השיפוע $-r$ והחיתוך $\varepsilon$. $IR$ (ב־$\text{V}$): $17.4,\ 18.0,\ 18.9,\ 18.9,\ 19.2$. קו המגמה נותן חיתוך $19.7\,\text{V}$ ושיפוע $-26\,\Omega$.
+      - kind: result
+        text: >-
+          (א) $R$ מול $1/I$. (ב) $\varepsilon \approx 19.6\,\text{V}$. (ג) $r \approx 23\,\Omega$, פחות מדויק. (ד) שיפוע $-r$, חיתוך $\varepsilon \approx 19.7\,\text{V}$.
+    source:
+      name: AP Physics 2 Free-Response Questions
+      year: 2023
+      problem: 'Question 2 (b)'
+      url: https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-2.pdf
+      verified: '2026-12-17'
+      adapted: true

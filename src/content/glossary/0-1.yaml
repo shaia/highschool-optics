@@ -1,0 +1,27 @@
+# Glossary terms introduced in lesson 0.1 (how to learn in this course). Format and rules: see glossary/1-5.yaml.
+# The ray vocabulary the lesson's figure uses (incident ray, reflected ray, normal) is owned by 3-1.yaml, `echo` by 2-4.yaml.
+
+- id: live-figure
+  term: איור חי
+  en: live figure
+  definition: >-
+    איור בספר שאפשר להפעיל: לגרור בו דברים, לשנות מספרים בפסי גרירה וללחוץ על כפתורים. האיור מחשב את מה שהוא מראה
+    לפי חוק שהוכנס לתוכו, ובודק בעצמו משימות שמבצעים בו. הוא מראה מה החוק צופה, אבל לא מוכיח אותו.
+  lesson: '0.1'
+
+- id: prediction
+  term: חיזוי
+  en: prediction
+  definition: >-
+    תשובה שמתחייבים אליה לפני שרואים את הניסוי או את ההסבר. בקורס החיזוי נשמר, אין עליו ציון, ובסוף השיעור משווים
+    אותו למה שגיליתם. חיזוי שגוי מראה איזה רעיון צריך לתקן.
+  lesson: '0.1'
+
+- id: misconception
+  term: תפיסה שגויה
+  en: misconception
+  definition: >-
+    רעיון שנשמע הגיוני ושרבים מאמינים בו, אבל הוא סותר את מה שקורה בניסוי. בקורס מזהים אותה לפי טעות שעונים עליה
+    בביטחון, ומתקנים אותה בניסוי שמפריך אותה ובשאלה חדשה אחרי כמה ימים.
+  reject: [תפיסה מוטעית]
+  lesson: '0.1'

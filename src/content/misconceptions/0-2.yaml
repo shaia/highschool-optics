@@ -1,0 +1,45 @@
+# Misconceptions lesson 0.2 detects and remedies. MC-angle-from-surface (the angle with the surface taken for the
+# angle of incidence) is defined in 4-1.yaml and only reused here as a tag.
+# MC-small-angle-in-degrees is also tagged by the chapter-0 Bagrut question.
+
+- id: MC-small-angle-in-degrees
+  title: מציבים מעלות בקירוב לזוויות קטנות
+  belief: בזווית קטנה tan θ ≈ θ ו־sin θ ≈ θ, ולכן tan 5° ≈ 5, או x ≈ D·θ עם θ במעלות.
+  truth: הקירוב נכון רק כש־θ ברדיאנים. 5° הם 0.0873 רדיאנים, ו־tan 5° = 0.0875. הצבה של מעלות נותנת תשובה גדולה פי 57.
+  remedy: { lesson: '0.2', anchor: degrees, label: 'שיעור 0.2, איור 0.2ד: מעלות או רדיאנים' }
+
+- id: MC-small-angle-always
+  title: הקירוב לזוויות קטנות טוב תמיד
+  belief: אפשר תמיד להחליף את sin θ ואת tan θ ב־θ, גם ב־30° או ב־45°.
+  truth: הטעות גדלה כמו ריבוע הזווית. עד כ־10° היא קטנה מ־1%, אבל ב־30° tan θ גדול מ־θ ב־9%, וב־45° ב־21%.
+  remedy: { lesson: '0.2', anchor: fails, label: 'שיעור 0.2, איור 0.2ד: מתי הקירוב נכשל' }
+
+- id: MC-complement-supplement
+  title: משלימים ל־180 במקום ל־90
+  belief: כדי לעבור מהזווית עם המשטח לזווית עם האנך מחסרים מ־180°.
+  truth: בין המשטח לבין האנך יש 90°, ולכן θ = 90° − α. החיסור מ־180° נותן את הזווית עם המשטח בצד השני של הקרן.
+  remedy: { lesson: '0.2', anchor: straight-line, label: 'שיעור 0.2, איור 0.2א: זוויות משלימות וזוויות צמודות' }
+
+- id: MC-sin-of-sum
+  title: הסינוס והטנגנס ביחס ישר לזווית
+  belief: אם הזווית גדלה פי 2, גם הסינוס (או הטנגנס) שלה גדל פי 2. למשל sin 60° = 2·sin 30° = 1.
+  truth: היחסים תלויים בזווית, אבל לא ביחס ישר. sin 60° ≈ 0.87, ו־tan 60° גדול פי 3 מ־tan 30°. הסינוס לעולם אינו עולה על 1.
+  remedy: { lesson: '0.2', anchor: not-proportional, label: 'שיעור 0.2, איור 0.2ב: מכפילים את הזווית' }
+
+- id: MC-trig-wrong-side
+  title: בוחרים יחס לפי הרגל ולא לפי הצלעות
+  belief: את הצלע שמול הזווית מוצאים תמיד בעזרת סינוס, למשל x = h·sin θ, גם כשהצלע הידועה היא ניצב.
+  truth: סינוס הוא מול חלקי יתר. כשהצלע הידועה היא הניצב שליד הזווית, משתמשים בטנגנס, x = h·tan θ. קודם מסמנים מול, ליד ויתר, ורק אז בוחרים יחס.
+  remedy: { lesson: '0.2', anchor: ratios, label: 'שיעור 0.2, איור 0.2ב: מול, ליד ויתר' }
+
+- id: MC-calculator-rad-mode
+  title: המחשבון "יודע" שמדובר במעלות
+  belief: המחשבון תמיד מחשב סינוס של זווית במעלות, ותוצאה כמו sin 30 = −0.988 היא תקלה.
+  truth: המחשבון מחשב ביחידה שנבחרה במסך. במצב RAD ‏sin 30 הוא סינוס של 30 רדיאנים. בודקים לפני כל חישוב ש־sin 30 יוצא 0.5.
+  remedy: { lesson: '0.2', anchor: calculator, label: 'שיעור 0.2: מהזווית ליחס, ומהיחס לזווית' }
+
+- id: MC-similar-wrong-pair
+  title: יחס בין צלעות שאינן מתאימות
+  belief: במשולשים דומים אפשר לחלק כל צלע של משולש אחד בכל צלע של השני, למשל בצל ממנורה h'/h = v/u, כש־v הוא המרחק מהעצם למסך.
+  truth: מחלקים רק צלעות שעומדות מול אותה זווית. בצל ממנורה נקודתית המרחק שמתאים ל־u הוא כל הדרך מהמנורה למסך, u + v.
+  remedy: { lesson: '0.2', anchor: nested, label: 'שיעור 0.2, איור 0.2ג: צל ממנורה' }

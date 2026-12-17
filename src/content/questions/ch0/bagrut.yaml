@@ -1,0 +1,307 @@
+# Chapter 0 exam-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each. They are the
+# toolkit parts of real Bagrut questions: similar triangles in a ray diagram, choosing axes that make a straight
+# line, fitting it and spotting an outlier, unit conversion, scientific notation, significant figures and the
+# small-angle approximation. No physics beyond chapters 1–2 is needed.
+# Parts are auto-graded (mc, numeric) or `open`: the student writes a solution, reveals the model one and ticks
+# the rubric.
+#
+# Every number was computed with src/physics/lens.ts (fitLine), src/physics/pinhole-shadow.ts
+# (pinholeObjectDistance) and src/physics/light-basics.ts (C), not by hand: .shots/bag0.ts.
+# YAML note: never use "…" for TeX.
+
+chapter: 0
+questions:
+  # ------------------------------------------------------------ 1: a pinhole camera and a lit sign
+  - id: Q-0-bagrut-1
+    type: bagrut
+    title: מצלמת חור ושלט מואר
+    prompt: >-
+      תלמידה בנתה מצלמת חור: קופסה אטומה, ובדופן אחת שלה חור קטן. על הדופן שממול, במרחק $b = 20.0\,\text{cm}$
+      מהחור, מסך נייר דק. מחוץ לקופסה עומד שלט מואר אנכי בגובה $H$ שאינו ידוע. התלמידה מציבה את הקופסה במרחקים
+      שונים $u$ מהשלט, ומודדת בכל פעם את הגובה $h$ של התמונה על המסך:
+      $$\begin{array}{c|ccccc} u\ (\text{m}) & 2.0 & 3.0 & 4.0 & 5.0 & 6.0 \\ \hline h\ (\text{cm}) & 12.1 & 7.9 & 6.0 & 5.6 & 4.0 \end{array}$$
+    diagramAlt: >-
+      משמאל שלט אנכי בגובה H. משמאל לימין יוצאות ממנו שתי קרניים, מהקצה העליון ומהקצה התחתון, שנחתכות בחור שבדופן
+      הקופסה וממשיכות למסך שבדופן הנגדית. על המסך התמונה הפוכה, בגובה h. המרחק מהשלט לחור מסומן u, והמרחק מהחור
+      למסך מסומן b.
+    diagram: |
+      <svg viewBox="0 0 440 190" width="440" height="190" font-size="13" aria-hidden="true">
+        <line x1="40" y1="30" x2="40" y2="150" stroke="currentColor" stroke-width="5"/>
+        <text x="16" y="94" fill="currentColor">H</text>
+        <rect x="290" y="60" width="120" height="60" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="290" y1="86" x2="290" y2="94" stroke="var(--paper, white)" stroke-width="4"/>
+        <line x1="40" y1="30" x2="410" y2="109.2" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 3"/>
+        <line x1="40" y1="150" x2="410" y2="70.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 3"/>
+        <line x1="410" y1="70.8" x2="410" y2="109.2" stroke="currentColor" stroke-width="5"/>
+        <text x="418" y="94" fill="currentColor">h</text>
+        <line x1="40" y1="172" x2="290" y2="172" stroke="currentColor" stroke-width="1"/>
+        <text x="160" y="186" fill="currentColor">u</text>
+        <line x1="290" y1="140" x2="410" y2="140" stroke="currentColor" stroke-width="1"/>
+        <text x="345" y="156" fill="currentColor">b</text>
+        <text x="270" y="52" fill="currentColor">חור</text>
+        <text x="390" y="52" fill="currentColor">מסך</text>
+      </svg>
+    parts:
+      - label: א
+        type: open
+        points: 5
+        level: mid
+        objectives: [OBJ-0.2-3, OBJ-0.1-3]
+        prompt: >-
+          הראו בעזרת דמיון משולשים ש־$h = \dfrac{H\,b}{u}$. ציינו אילו שני משולשים דומים, ולמה.
+        solution:
+          - kind: reasoning
+            text: 'הקרן מהקצה העליון של השלט והקרן מהקצה התחתון נחתכות בחור. הן יוצרות שני משולשים: אחד שבסיסו השלט והקודקוד שלו בחור, ואחד שבסיסו התמונה והקודקוד שלו בחור.'
+          - kind: reasoning
+            text: 'הזוויות בחור הן זוויות קודקודיות ולכן שוות. השלט והמסך שניהם אנכיים, ולכן מקבילים, והזוויות שליד הבסיסים הן זוויות מתחלפות. שני המשולשים דומים.'
+          - kind: reasoning
+            text: 'בדמיון משולשים היחס בין הבסיסים שווה ליחס בין הגבהים: $\dfrac{h}{H} = \dfrac{b}{u}$.'
+          - kind: result
+            text: '$h = \dfrac{H\,b}{u}$'
+        rubric:
+          - text: 'זיהוי שני המשולשים שהקודקוד המשותף שלהם בחור'
+            weight: 2
+          - text: 'נימוק לדמיון: זוויות קודקודיות, ובסיסים מקבילים'
+            weight: 2
+          - text: 'כתיבת היחס $\dfrac{h}{H} = \dfrac{b}{u}$ וקבלת הביטוי'
+            weight: 2
+
+      - label: ב
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-0.4-2]
+        prompt: התלמידה רוצה גרף שהנקודות שלו יהיו על קו ישר שעובר דרך הראשית. מה כדאי לשים על הצירים?
+        choices:
+          - text: $h$ על הציר האנכי, $\dfrac{1}{u}$ על הציר האופקי.
+            correct: true
+            feedback: 'נכון. $h = (H\,b)\cdot\dfrac{1}{u}$ הוא בצורה $y = m\,x$, כש־$x = \dfrac{1}{u}$. השיפוע הוא $H\,b$.'
+          - text: $h$ על הציר האנכי, $u$ על הציר האופקי.
+            feedback: 'כש־$u$ גדל פי 2, $h$ קטן פי 2. זה יחס הפוך, והגרף שלו עקום, לא ישר. בדקו בטבלה: בין $u = 2$ ל־$u = 3$ הגובה יורד ב־$4.2\,\text{cm}$, ובין $5$ ל־$6$ רק ב־$1.6\,\text{cm}$.'
+            misconception: MC-inverse-is-straight-line
+          - text: $h$ על הציר האנכי, $u^2$ על הציר האופקי.
+            feedback: 'הריבוע מופיע ביחסים אחרים. כאן $u$ נמצא במכנה בחזקה ראשונה, ולכן המשתנה הנכון לציר הוא $\dfrac{1}{u}$.'
+          - text: $\dfrac{1}{h}$ על הציר האנכי, $\dfrac{1}{u}$ על הציר האופקי.
+            feedback: 'אם הופכים את שני הצדדים, $\dfrac{1}{h} = \dfrac{u}{H\,b}$, וזה ישר מול $u$, לא מול $\dfrac{1}{u}$. נסו להציב שתי שורות מהטבלה.'
+
+      - label: ג
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-0.4-3]
+        prompt: >-
+          התלמידה שרטטה את הגרף שבחרה בסעיף ב. אחת המדידות רחוקה מהקו שעובר ליד כל האחרות. באיזו מדידה כנראה
+          נפלה טעות?
+        choices:
+          - text: $u = 5.0\,\text{m}$
+            correct: true
+            feedback: 'נכון. ב־$\dfrac{1}{u} = 0.20\,\text{m}^{-1}$ הקו של שאר הנקודות נותן כ־$4.8\,\text{cm}$, והמדידה היא $5.6\,\text{cm}$. ארבע הנקודות האחרות כמעט על קו אחד.'
+          - text: $u = 2.0\,\text{m}$
+            feedback: 'זו הנקודה עם $h$ הגדול ביותר, אבל גדול אינו חריג. $\dfrac{12.1}{0.50} = 24.2$, כמעט כמו $\dfrac{6.0}{0.25} = 24$: היא על אותו קו.'
+            misconception: MC-outlier-is-extreme-value
+          - text: $u = 6.0\,\text{m}$
+            feedback: 'זו הנקודה עם $h$ הקטן ביותר. $\dfrac{4.0}{0.167} \approx 24$, כמו הנקודות האחרות: היא על הקו.'
+            misconception: MC-outlier-is-extreme-value
+          - text: אין נקודה חריגה, כל הנקודות על קו ישר.
+            feedback: 'חשבו $h \cdot u$ לכל שורה. בארבע שורות יוצא בערך $24\,\text{cm}\cdot\text{m}$, ובאחת $28$.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-0.4-1, OBJ-0.4-3]
+        prompt: >-
+          העבירו קו ישר דרך ארבע הנקודות הטובות, ומצאו את השיפוע שלו. תנו את התשובה ביחידות
+          $\text{cm}\cdot\text{m}$.
+        answer: 24.3
+        unit: cm·m
+        tolerance: 0.03
+        correctFeedback: 'נכון. התאמה של קו לארבע הנקודות נותנת שיפוע של כ־$24.3\,\text{cm}\cdot\text{m}$. בחישוב מ־שתי נקודות רחוקות על הקו: $\dfrac{12.1 - 4.0}{0.500 - 0.167} \approx 24.3\,\text{cm}\cdot\text{m}$.'
+        wrongFeedback: 'השיפוע הוא $\dfrac{\Delta h}{\Delta(1/u)}$. קחו שתי נקודות רחוקות זו מזו שעל הקו, למשל $u = 2.0\,\text{m}$ ו־$u = 6.0\,\text{m}$, וחשבו את ההפרשים בשני הצירים.'
+        commonWrong:
+          - value: 23.2
+            feedback: 'זה השיפוע כשמשאירים בהתאמה גם את המדידה החריגה. היא מושכת את הקו אליה. השמיטו אותה והתאימו מחדש.'
+            misconception: MC-fit-through-points
+          - value: -1.85
+            feedback: 'זה השיפוע של $h$ מול $u$, גרף עקום. השיפוע שמבקשים הוא בגרף של $h$ מול $\dfrac{1}{u}$.'
+            misconception: MC-inverse-is-straight-line
+
+      - label: ה
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-0.4-1, OBJ-0.3-1]
+        prompt: מצאו מהשיפוע את גובה השלט $H$. תנו את התשובה במטרים.
+        answer: 1.21
+        unit: m
+        tolerance: 0.04
+        correctFeedback: 'נכון. השיפוע הוא $H\,b$, ולכן $H = \dfrac{24.3\,\text{cm}\cdot\text{m}}{20.0\,\text{cm}} = 1.21\,\text{m}$. הסנטימטרים מצטמצמים ונשארים מטרים.'
+        wrongFeedback: 'מהביטוי $h = (H\,b)\cdot\dfrac{1}{u}$: השיפוע שווה ל־$H\,b$. חלקו את השיפוע ב־$b$, ושימו לב שהיחידות מצטמצמות.'
+        commonWrong:
+          - value: 0.0486
+            feedback: 'הכפלתם את השיפוע ב־$b$ במקום לחלק בו. השיפוע הוא $H\,b$, ולכן $H$ הוא השיפוע חלקי $b$.'
+          - value: 121
+            feedback: 'זה $H$ בסנטימטרים. שאלו את התשובה במטרים.'
+            misconception: MC-unit-not-converted
+          - value: 0.0121
+            feedback: 'חילקתם ב־$b = 20\,\text{m}$ במקום $20\,\text{cm}$? כשהשיפוע ביחידות $\text{cm}\cdot\text{m}$, חלקו ב־$b$ בסנטימטרים, והתשובה יוצאת במטרים.'
+            misconception: MC-unit-not-converted
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-0.3-3]
+        prompt: >-
+          במחשבון יצא לתלמידה $H = 1.2137142857\,\text{m}$. כמה ספרות כדאי לכתוב בתשובה, ולמה? ואיך אפשר לבדוק
+          בשנייה אחת שהתוצאה סבירה?
+        solution:
+          - kind: reasoning
+            text: 'המרחקים $u$ נמדדו בשתי ספרות משמעותיות (למשל $2.0\,\text{m}$), והגבהים בשתיים או שלוש. התוצאה לא יכולה להיות מדויקת יותר מהנתון הכי פחות מדויק.'
+          - kind: reasoning
+            text: 'לכן כותבים שתי ספרות משמעותיות: $H \approx 1.2\,\text{m}$. עשר הספרות של המחשבון הן רעש, לא מידע.'
+          - kind: reasoning
+            text: 'בדיקת יחידות: $\dfrac{\text{cm}\cdot\text{m}}{\text{cm}} = \text{m}$, כלומר אורך, כמו שצריך. בדיקת סבירות: שלט בגובה של מטר וקצת הוא גודל רגיל. גם בדיקה מהירה בשורה אחת: $\dfrac{h\,u}{b} = \dfrac{6.0\,\text{cm} \cdot 4.0\,\text{m}}{20\,\text{cm}} = 1.2\,\text{m}$.'
+          - kind: result
+            text: '$H \approx 1.2\,\text{m}$, בשתי ספרות משמעותיות; היחידות נכונות והגודל סביר.'
+        rubric:
+          - text: 'שתי ספרות משמעותיות, עם נימוק מדיוק הנתונים'
+            weight: 3
+          - text: 'בדיקת יחידות או בדיקת סבירות של הגודל'
+            weight: 2
+          - text: 'בדיקה מספרית מהירה, למשל משורה אחת בטבלה'
+            weight: 1
+
+  # ------------------------------------------------------------ 2: a laser to the Moon and back
+  - id: Q-0-bagrut-2
+    type: bagrut
+    title: לייזר לירח ובחזרה
+    prompt: >-
+      במצפה כוכבים שולחים פולס קצר של אור לייזר אל מחזיר שהשאירו אסטרונאוטים על הירח. האור חוזר למצפה כעבור
+      $t = 2.5634\,\text{s}$ מהרגע שנשלח. מהירות האור היא $c = 3.00 \times 10^{8}\,\text{m/s}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-0.3-1, OBJ-0.3-2]
+        prompt: מה המרחק מהמצפה לירח? תנו את התשובה בקילומטרים.
+        answer: 384510
+        unit: km
+        tolerance: 0.01
+        correctFeedback: 'נכון. האור עובר את המרחק פעמיים, הלוך וחזור: $d = \dfrac{c\,t}{2} = \dfrac{3.00 \times 10^{8} \cdot 2.5634}{2} = 3.85 \times 10^{8}\,\text{m} = 3.85 \times 10^{5}\,\text{km}$.'
+        wrongFeedback: 'הזמן הנתון הוא של הלוך וחזור. המרחק לירח הוא מחצית הדרך שהאור עובר. אחר כך המירו ממטרים לקילומטרים: $1\,\text{km} = 10^{3}\,\text{m}$.'
+        commonWrong:
+          - value: 769020
+            feedback: 'זו הדרך הלוך וחזור. המרחק לירח הוא חצי ממנה.'
+          - value: 384510000
+            feedback: 'זה המרחק במטרים. כדי לקבל קילומטרים, חלקו ב־$10^{3}$.'
+            misconception: MC-unit-not-converted
+
+      - label: ב
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-0.3-3]
+        prompt: באיזה דיוק נכון לכתוב את המרחק שחישבתם?
+        choices:
+          - text: $3.85 \times 10^{5}\,\text{km}$, שלוש ספרות משמעותיות.
+            correct: true
+            feedback: 'נכון. $c$ נתון בשלוש ספרות ($3.00$), והזמן בחמש. התוצאה נקבעת לפי הנתון הכי פחות מדויק: שלוש ספרות.'
+          - text: $3.8451 \times 10^{5}\,\text{km}$, חמש ספרות משמעותיות, כמו הזמן.
+            feedback: 'הזמן מדויק מאוד, אבל $c$ נתון רק כ־$3.00 \times 10^{8}$. כפל במספר בשלוש ספרות לא יכול לתת תוצאה בחמש.'
+            misconception: MC-sigfigs-from-best-datum
+          - text: $4 \times 10^{5}\,\text{km}$, ספרה אחת, כי זו הערכה.
+            feedback: 'זו הערכה טובה לבדיקה מהירה, אבל הנתונים מאפשרים יותר. אם כותבים ספרה אחת זורקים מידע שנמדד.'
+          - text: $384510\,\text{km}$, כל הספרות שיצאו במחשבון.
+            feedback: 'המחשבון לא יודע כמה מדויקים הנתונים. הספרות האחרונות כאן הן רעש, לא מידע.'
+            misconception: MC-sigfigs-from-best-datum
+
+      - label: ג
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-0.3-2]
+        prompt: >-
+          תלמיד אחר קיבל $d = 3.85 \times 10^{5}\,\text{m}$. איזו הערכה מהירה, לפני כל חישוב מדויק, מראה שהוא טעה?
+        choices:
+          - text: 'אור עובר $3 \times 10^{8}\,\text{m}$ בשנייה, והוא נע לכיוון אחד יותר משנייה. המרחק חייב להיות יותר מ־$10^{8}\,\text{m}$.'
+            correct: true
+            feedback: 'נכון. סדר גודל: $10^{8}\,\text{m/s} \cdot 1\,\text{s} \sim 10^{8}\,\text{m}$. התשובה שלו קטנה פי אלף, וזה בדיוק גורם ההמרה בין m ל־km.'
+          - text: 'אי אפשר לדעת בלי לחשב בדיוק.'
+            feedback: 'הערכת סדר גודל לוקחת שנייה, ותופסת בדיוק טעויות כאלה. כמה מטרים עובר האור בשנייה אחת?'
+          - text: 'התשובה צריכה להיות בשלוש ספרות, ולכן היא נכונה.'
+            feedback: 'מספר הספרות אומר כמה מדויקת התוצאה, לא אם היא בסדר הגודל הנכון.'
+          - text: 'מרחק לירח צריך להיות כמה אלפי קילומטרים, ולכן התשובה קטנה מדי פי 10.'
+            feedback: 'זה מרחק של מסע בין יבשות על פני כדור הארץ. בדקו: כמה מטרים עובר האור בשנייה?'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-0.2-4]
+        prompt: >-
+          אלומת הלייזר מתרחבת בזווית $\theta = 1.0 \times 10^{-5}\,\text{rad}$ (הזווית בין שני הקצוות שלה). השתמשו
+          בקירוב זוויות קטנות ומצאו את הקוטר של כתם האור על הירח. תנו את התשובה בקילומטרים.
+        answer: 3.85
+        unit: km
+        tolerance: 0.03
+        correctFeedback: 'נכון. בזווית קטנה ברדיאנים, רוחב הכתם הוא בערך המרחק כפול הזווית: $D \approx d\,\theta = 3.85 \times 10^{8} \cdot 1.0 \times 10^{-5} = 3.85 \times 10^{3}\,\text{m} \approx 3.8\,\text{km}$.'
+        wrongFeedback: 'בזווית קטנה, $\tan\theta \approx \theta$ כשהזווית ברדיאנים, ולכן רוחב הכתם הוא $d\,\theta$. שימו לב שהמרחק במטרים והתשובה בקילומטרים.'
+        commonWrong:
+          - value: 220
+            feedback: 'הכפלתם בזווית במעלות ($5.7 \times 10^{-4}$°). הקירוב $\tan\theta \approx \theta$ נכון רק ברדיאנים.'
+            misconception: MC-small-angle-in-degrees
+          - value: 3850
+            feedback: 'זה הקוטר במטרים. שאלו בקילומטרים.'
+            misconception: MC-unit-not-converted
+
+      - label: ה
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-0.3-2, OBJ-0.2-4]
+        prompt: כמה מעלות היא הזווית $\theta = 1.0 \times 10^{-5}\,\text{rad}$? תנו את התשובה במעלות.
+        answer: 0.000573
+        unit: °
+        tolerance: 0.02
+        correctFeedback: 'נכון. $\pi\,\text{rad} = 180°$, ולכן $\theta = 1.0 \times 10^{-5} \cdot \dfrac{180}{\pi} = 5.7 \times 10^{-4}$°: זווית זעירה, פחות מאלפית מעלה.'
+        wrongFeedback: 'המירו בעזרת $\pi\,\text{rad} = 180°$: הכפילו את הזווית ברדיאנים ב־$\dfrac{180}{\pi} \approx 57.3$.'
+        commonWrong:
+          - value: 1.75e-7
+            feedback: 'הכפלתם ב־$\dfrac{\pi}{180}$, ההמרה ממעלות לרדיאנים. כאן צריך את ההפך.'
+
+      - label: ו
+        type: open
+        points: 7
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-0.3-1, OBJ-0.3-3, OBJ-0.1-3]
+        prompt: >-
+          הפולס שנשלח נמשך $1.0 \times 10^{-10}\,\text{s}$. מה האורך של הפולס במרחב, בסנטימטרים? כתבו את הפתרון
+          בפורמט של בגרות, ובדקו את התשובה לפי יחידות.
+        solution:
+          - kind: formula
+            text: '$\Delta t = 1.0 \times 10^{-10}\,\text{s}$, $c = 3.00 \times 10^{8}\,\text{m/s}$'
+          - kind: formula
+            text: 'בזמן $\Delta t$ החזית של הפולס מתקדמת $\ell = c\,\Delta t$, והזנב עוד לא יצא. זה אורך הפולס.'
+          - kind: substitution
+            text: '$\ell = 3.00 \times 10^{8}\,\dfrac{\text{m}}{\text{s}} \cdot 1.0 \times 10^{-10}\,\text{s} = 3.0 \times 10^{-2}\,\text{m}$'
+          - kind: reasoning
+            text: 'בדיקת יחידות: $\dfrac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}$, אורך. המרה: $3.0 \times 10^{-2}\,\text{m} = 3.0\,\text{cm}$. שתי ספרות משמעותיות, כמו $\Delta t$.'
+          - kind: result
+            text: '$\ell = 3.0\,\text{cm}$'
+        rubric:
+          - text: 'נתונים ונוסחה $\ell = c\,\Delta t$ כתובים לפני ההצבה'
+            weight: 2
+          - text: 'הצבה עם יחידות וחישוב נכון בכתיב מדעי'
+            weight: 2
+          - text: 'המרה לסנטימטרים ובדיקת יחידות'
+            weight: 2
+          - text: 'מספר ספרות שמתאים לנתונים'
+            weight: 1

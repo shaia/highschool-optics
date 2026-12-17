@@ -17,6 +17,9 @@ describe('bidi: Latin and math runs inside Hebrew labels', () => {
     expect(show('קרן −30° מהאנך')).toBe('קרן ⟨−30°⟩ מהאנך');
     expect(show('רואה 40% מהמנורה')).toBe('רואה ⟨40%⟩ מהמנורה');
     expect(show('יום ב־07:20 ושוקע')).toBe('יום ב־⟨07:20⟩ ושוקע');
+    // ¹ is U+00B9, outside the ⁰–⁹ block: without it "ניחוש: 10¹" showed as "ניחוש: ¹10"
+    expect(show('ניחוש: 10¹ s')).toBe('ניחוש: ⟨10¹ s⟩');
+    expect(show('בערך 10⁻¹ m')).toBe('בערך ⟨10⁻¹ m⟩');
   });
 
   it('merges an existing ltr() run with the formula around it', () => {

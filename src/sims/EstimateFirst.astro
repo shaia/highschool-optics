@@ -1,0 +1,7 @@
+---
+/** Lesson-0.3 figure: <Spread figure={EstimateFirst} figureProps={{ problem: 'sun', … }}>. */
+import EstimateFirst, { type EstimateFirstProps } from './EstimateFirst';
+type Props = EstimateFirstProps;
+---
+
+<EstimateFirst client:visible {...Astro.props} />

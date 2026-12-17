@@ -1,0 +1,16 @@
+# Verified YouTube video for lesson 0.2. The id was checked with scripts/check-videos.ts (oEmbed: exists, title and
+# channel as below) and its length read from the watch page (531 s) on the `verified` date. Nobody has watched it:
+# `why` claims only what the title says.
+
+- id: pi-plus-trig-intro
+  youtubeId: zN2JR_NSZKw
+  title: 'מבוא לטריגונומטריה - הגדרות של סינוס, קוסינוס וטנגנס במשולש ישר זווית.'
+  channel: Pi Plus Education
+  lang: he
+  captions: []
+  start: 0
+  minutes: 9
+  why: >-
+    שיעור בעברית על ההגדרות של סינוס, קוסינוס וטנגנס במשולש ישר־זווית (לפי כותרת הסרטון).
+    השוו את ההגדרות לשורות sin θ = x/L, cos θ = h/L ו־tan θ = x/h שמתחת לאיור 0.2ב.
+  verified: '2026-12-17'

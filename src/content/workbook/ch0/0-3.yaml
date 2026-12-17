@@ -1,0 +1,392 @@
+# Workbook for lesson 0.3: ten practice problems and two sourced challenge problems.
+# Every number recomputed with src/physics/units-notation.ts (toBase, convert, wavesIn, roundSig, oneFigure),
+# src/physics/light-basics.ts (C, DIST, lightTime) and src/physics/kinematics.ts (distance);
+# scratch script .shots/0-3-numbers.ts. The second challenge's σT⁴ and areas are computed in the same script.
+
+lesson: '0.3'
+practice:
+  - id: W-0.3-01
+    level: basic
+    qualitative: false
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      המירו:
+
+      (א) אורך הגל של האור הצהוב של מנורת נתרן, $589\,\text{nm}$, למטרים, בכתיב מדעי.
+
+      (ב) רוחב של סדק, $0.35\,\text{mm}$, למיקרומטרים.
+
+      (ג) עובי של סיב, $25\,\mu\text{m}$, למילימטרים.
+
+      (ד) $3.0\,\text{ns}$ לשניות, ו־$120\,\mu\text{s}$ למילי־שניות.
+    answer: >-
+      (א) $5.89\cdot10^{-7}\,\text{m}$. (ב) $350\,\mu\text{m}$. (ג) $0.025\,\text{mm}$. (ד) $3.0\cdot10^{-9}\,\text{s}$ ו־$0.12\,\text{ms}$.
+    solution:
+      - kind: given
+        text: >-
+          $\text{n} = 10^{-9}$, $\mu = 10^{-6}$, $\text{m} = 10^{-3}$. בין שתי קידומות שכנות מהרשימה יש פי 1000.
+      - kind: substitution
+        text: >-
+          (א) $589\,\text{nm} = 589\cdot10^{-9}\,\text{m} = 5.89\cdot10^{2}\cdot10^{-9}\,\text{m} = 5.89\cdot10^{-7}\,\text{m}$.
+      - kind: reasoning
+        text: >-
+          (ב) מיקרומטר קטן ממילימטר פי 1000, ולכן במיקרומטרים המספר גדול פי 1000: $0.35\cdot1000 = 350\,\mu\text{m}$.
+      - kind: reasoning
+        text: >-
+          (ג) בכיוון ההפוך, ליחידה גדולה יותר, המספר קטן פי 1000: $25/1000 = 0.025\,\text{mm}$.
+      - kind: substitution
+        text: >-
+          (ד) $3.0\,\text{ns} = 3.0\cdot10^{-9}\,\text{s}$. $120\,\mu\text{s} = 120/1000\,\text{ms} = 0.12\,\text{ms}$.
+      - kind: result
+        text: >-
+          (א) $5.89\cdot10^{-7}\,\text{m}$. (ב) $350\,\mu\text{m}$. (ג) $0.025\,\text{mm}$. (ד) $3.0\cdot10^{-9}\,\text{s}$ ו־$0.12\,\text{ms}$.
+
+  - id: W-0.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      סדרו את הזמנים מהארוך לקצר, ונמקו בקצרה כל השוואה:
+      $30\,\text{ms}$, $1.28\,\text{s}$, $0.4\,\text{ns}$, $500\,\mu\text{s}$, $2\cdot10^{-8}\,\text{s}$.
+    answer: >-
+      $1.28\,\text{s} > 30\,\text{ms} > 500\,\mu\text{s} > 2\cdot10^{-8}\,\text{s} > 0.4\,\text{ns}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          מביאים את כולם לשניות, בכתיב מדעי, ומשווים קודם את החזקות של 10:
+          $1.28\,\text{s}$, $30\,\text{ms} = 3\cdot10^{-2}\,\text{s}$, $500\,\mu\text{s} = 5\cdot10^{-4}\,\text{s}$, $2\cdot10^{-8}\,\text{s}$, $0.4\,\text{ns} = 4\cdot10^{-10}\,\text{s}$.
+      - kind: reasoning
+        text: >-
+          החזקות הן $10^{0}$, $10^{-2}$, $10^{-4}$, $10^{-8}$ ו־$10^{-10}$. חזקה שלילית יותר פירושה זמן קצר יותר. שימו לב: $500\,\mu\text{s}$ כתוב במספר הגדול ביותר, ובכל זאת הוא רק השלישי.
+      - kind: result
+        text: >-
+          $1.28\,\text{s} > 30\,\text{ms} > 500\,\mu\text{s} > 2\cdot10^{-8}\,\text{s} > 0.4\,\text{ns}$.
+
+  - id: W-0.3-03
+    level: basic
+    qualitative: false
+    objectives: [OBJ-0.3-2]
+    prompt: >-
+      (א) כתבו בכתיב מדעי: $0.00000055\,\text{m}$ ו־$384{,}000{,}000\,\text{m}$.
+
+      (ב) חשבו בלי מחשבון: $3.0\cdot10^{8}\cdot2.0\cdot10^{-9}$.
+
+      (ג) חשבו בלי מחשבון: $\dfrac{1.5\cdot10^{11}}{3.0\cdot10^{8}}$.
+    answer: >-
+      (א) $5.5\cdot10^{-7}\,\text{m}$ ו־$3.84\cdot10^{8}\,\text{m}$. (ב) $0.60$. (ג) $5.0\cdot10^{2}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) ב־0.00000055 מזיזים את הנקודה שבעה מקומות ימינה עד 5.5, ולכן החזקה היא $-7$. ב־384,000,000 מזיזים שמונה מקומות שמאלה עד 3.84, ולכן $+8$.
+      - kind: substitution
+        text: >-
+          (ב) המספרים לחוד והחזקות לחוד: $3.0\cdot2.0 = 6.0$, ו־$10^{8}\cdot10^{-9} = 10^{8-9} = 10^{-1}$. ביחד $6.0\cdot10^{-1} = 0.60$.
+      - kind: substitution
+        text: >-
+          (ג) $\dfrac{1.5}{3.0} = 0.50$, ו־$\dfrac{10^{11}}{10^{8}} = 10^{3}$. ביחד $0.50\cdot10^{3} = 5.0\cdot10^{2}$.
+      - kind: result
+        text: >-
+          (א) $5.5\cdot10^{-7}\,\text{m}$, $3.84\cdot10^{8}\,\text{m}$. (ב) $0.60$ (זה המרחק במטרים שהאור עובר ב־$2.0\,\text{ns}$). (ג) $5.0\cdot10^{2}$ (הזמן בשניות שהאור בדרך מהשמש).
+
+  - id: W-0.3-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.3-2, OBJ-0.3-3]
+    prompt: >-
+      כשמאדים הכי קרוב אלינו, המרחק אליו הוא כ־$7.8\cdot10^{10}\,\text{m}$. מהירות האור $3.0\cdot10^{8}\,\text{m/s}$.
+
+      (א) העריכו בלי מחשבון את סדר הגודל של הזמן שהאור בדרך ממאדים.
+
+      (ב) חשבו את הזמן בשניות ובדקות.
+
+      (ג) תלמיד קיבל $2.6\cdot10^{18}\,\text{s}$. בלי לחשב מחדש, הסבירו למה התשובה לא סבירה ומה כנראה עשה.
+    answer: >-
+      (א) כמה מאות שניות. (ב) $2.6\cdot10^{2}\,\text{s}$, כ־$4.3$ דקות. (ג) רחוק מההערכה פי $10^{16}$; הוא חיבר את החזקות במקום לחסר.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) בעיגול לספרה אחת: $\dfrac{8\cdot10^{10}}{3\cdot10^{8}} \approx 2.7\cdot10^{2}\,\text{s}$, כמה מאות שניות, כלומר כמה דקות.
+      - kind: formula
+        text: >-
+          $t = \dfrac{d}{c}$.
+      - kind: substitution
+        text: >-
+          (ב) $t = \dfrac{7.8\cdot10^{10}\,\text{m}}{3.0\cdot10^{8}\,\text{m/s}} = 2.6\cdot10^{2}\,\text{s}$, ובדקות $260/60 = 4.3$.
+      - kind: reasoning
+        text: >-
+          (ג) $2.6\cdot10^{18}$ רחוק מההערכה פי $10^{16}$, יותר מגיל היקום. החזקה $18 = 10 + 8$: הוא חיבר את החזקות, כמו בכפל, במקום לחסר אותן בחילוק.
+      - kind: result
+        text: >-
+          (א) כמה מאות שניות. (ב) $2.6\cdot10^{2}\,\text{s} \approx 4.3$ דקות. (ג) לא סביר; חיבור של חזקות במקום חיסור.
+
+  - id: W-0.3-05
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.3-1, OBJ-0.3-2, OBJ-0.3-3]
+    prompt: >-
+      כמה אורכי גל של אור צהוב, $589\,\text{nm}$, נכנסים זה אחרי זה ברוחב של סדק של $0.50\,\text{mm}$? העריכו קודם, ואחר כך חשבו ועגלו לפי הנתונים.
+    answer: >-
+      כ־$8.5\cdot10^{2}$ אורכי גל (הערכה: כ־$8\cdot10^{2}$).
+    solution:
+      - kind: given
+        text: >-
+          $a = 0.50\,\text{mm} = 5.0\cdot10^{-4}\,\text{m}$ (שתי ספרות), $\lambda = 589\,\text{nm} = 5.89\cdot10^{-7}\,\text{m}$ (שלוש ספרות).
+      - kind: reasoning
+        text: >-
+          הערכה: $\dfrac{5\cdot10^{-4}}{6\cdot10^{-7}} \approx 0.8\cdot10^{3} = 8\cdot10^{2}$.
+      - kind: formula
+        text: >-
+          $N = \dfrac{a}{\lambda}$.
+      - kind: substitution
+        text: >-
+          $N = \dfrac{5.0\cdot10^{-4}\,\text{m}}{5.89\cdot10^{-7}\,\text{m}} = 0.849\cdot10^{3} = 849$. המטרים מצטמצמים: $N$ הוא מספר בלי יחידות.
+      - kind: reasoning
+        text: >-
+          הנתון הכי פחות מדויק הוא רוחב הסדק, בשתי ספרות, ולכן גם התוצאה בשתי ספרות. התוצאה קרובה להערכה.
+      - kind: result
+        text: >-
+          $N \approx 8.5\cdot10^{2}$ אורכי גל.
+
+  - id: W-0.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.3-3]
+    prompt: >-
+      אור עובר דרך לוח זכוכית שעוביו $d$, במהירות $v$. שלושה תלמידים כתבו נוסחה לזמן שהאור בתוך הלוח:
+      $t = \dfrac{v}{d}$, $t = d\cdot v$, $t = \dfrac{d}{v}$.
+
+      (א) קבעו בבדיקת יחידות איזו נוסחה יכולה להיות נכונה.
+
+      (ב) תלמידה רביעית כתבה $t = \dfrac{2d}{v}$. האם בדיקת יחידות פוסלת אותה? מה אפשר ללמוד מזה על בדיקת יחידות?
+    answer: >-
+      (א) רק $t = d/v$ נותנת שניות. (ב) לא פוסלת: גם היא בשניות, אבל היא שגויה פי 2. בדיקת יחידות פוסלת, ולא מוכיחה.
+    solution:
+      - kind: reasoning
+        text: >-
+          מציבים רק יחידות: $d$ במטרים, $v$ במטרים לשנייה.
+          $\dfrac{v}{d} \to \dfrac{\text{m/s}}{\text{m}} = \dfrac{1}{\text{s}}$. $d\cdot v \to \text{m}\cdot\text{m/s} = \text{m}^2/\text{s}$. $\dfrac{d}{v} \to \dfrac{\text{m}}{\text{m/s}} = \text{s}$.
+      - kind: reasoning
+        text: >-
+          (ב) למספר 2 אין יחידות, ולכן $\dfrac{2d}{v}$ גם היא בשניות. בדיקת יחידות לא רואה מקדמים. האור עובר את הלוח פעם אחת, ולכן הנוסחה הנכונה היא $d/v$.
+      - kind: result
+        text: >-
+          (א) $t = d/v$. (ב) בדיקת יחידות לא פוסלת את $2d/v$, אף שהיא שגויה: היא יכולה לפסול נוסחה, לא להוכיח אותה.
+
+  - id: W-0.3-07
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.3-3]
+    prompt: >-
+      מצפה כוכבים שולח פולס לייזר אל מחזיר שהשאירו אסטרונאוטים על הירח, ומודד את זמן ההלוך־ושוב: $2.56\,\text{s}$.
+
+      (א) חשבו את המרחק לירח, ורשמו אותו במספר ספרות שמתאים למדידה.
+
+      (ב) מה הייתם כותבים אילו הזמן היה נמדד רק כ־$2.6\,\text{s}$?
+    answer: >-
+      (א) $3.84\cdot10^{8}\,\text{m}$. (ב) $3.9\cdot10^{8}\,\text{m}$.
+    solution:
+      - kind: given
+        text: >-
+          $t = 2.56\,\text{s}$ (שלוש ספרות), $c = 3.00\cdot10^{8}\,\text{m/s}$ (קבוע ידוע, לא מגביל).
+      - kind: formula
+        text: >-
+          האור עובר את המרחק פעמיים: $2d = c\,t$, ולכן $d = \dfrac{c\,t}{2}$. המספר 2 מדויק.
+      - kind: substitution
+        text: >-
+          (א) $d = \dfrac{3.00\cdot10^{8}\,\text{m/s}\cdot2.56\,\text{s}}{2} = 3.84\cdot10^{8}\,\text{m}$.
+      - kind: substitution
+        text: >-
+          (ב) $d = \dfrac{3.00\cdot10^{8}\cdot2.6}{2} = 3.9\cdot10^{8}\,\text{m}$, בשתי ספרות, כמו הזמן.
+      - kind: result
+        text: >-
+          (א) $d = 3.84\cdot10^{8}\,\text{m}$. (ב) $d \approx 3.9\cdot10^{8}\,\text{m}$.
+
+  - id: W-0.3-08
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.3-1, OBJ-0.3-3]
+    prompt: >-
+      במעבדה מודדים כמה זמן לוקח לפולס אור לעבור בסיב אופטי שאורכו $25.0\,\text{m}$. הזמן שנמדד הוא $125\,\text{ns}$.
+
+      (א) המירו את הזמן לשניות, בכתיב מדעי.
+
+      (ב) חשבו את מהירות האור בסיב, ורשמו אותה במספר ספרות מתאים.
+
+      (ג) פי כמה מהירות האור באוויר, $3.00\cdot10^{8}\,\text{m/s}$, גדולה מהמהירות בסיב? (את המשמעות של המספר הזה תפגשו בפרק 4.)
+
+      (ד) בדקו את התשובה של (ב) ביחידות ובסבירות.
+    answer: >-
+      (א) $1.25\cdot10^{-7}\,\text{s}$. (ב) $2.00\cdot10^{8}\,\text{m/s}$. (ג) פי $1.50$. (ד) m/s; קצת פחות מ־$c$, סביר.
+    solution:
+      - kind: given
+        text: >-
+          $L = 25.0\,\text{m}$, $t = 125\,\text{ns} = 125\cdot10^{-9}\,\text{s} = 1.25\cdot10^{-7}\,\text{s}$. שני הנתונים בשלוש ספרות.
+      - kind: formula
+        text: >-
+          $v = \dfrac{L}{t}$.
+      - kind: substitution
+        text: >-
+          (ב) $v = \dfrac{25.0\,\text{m}}{1.25\cdot10^{-7}\,\text{s}} = 20.0\cdot10^{7}\,\text{m/s} = 2.00\cdot10^{8}\,\text{m/s}$.
+      - kind: substitution
+        text: >-
+          (ג) $\dfrac{3.00\cdot10^{8}}{2.00\cdot10^{8}} = 1.50$. למספר אין יחידות.
+      - kind: reasoning
+        text: >-
+          (ד) $\text{m}/\text{s}$ היא יחידה של מהירות, כמו שצריך. המהירות קטנה מעט מ־$c$: סביר, כי שום דבר לא נע מהר מהאור, ובזכוכית הוא איטי יותר. תשובה כמו $2\cdot10^{17}\,\text{m/s}$ (ננו־שניות שלא הומרו) הייתה נפסלת מיד.
+      - kind: result
+        text: >-
+          (א) $1.25\cdot10^{-7}\,\text{s}$. (ב) $2.00\cdot10^{8}\,\text{m/s}$. (ג) פי $1.50$. (ד) היחידות נכונות, והערך סביר.
+
+  - id: W-0.3-09
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.3-2, OBJ-0.3-3]
+    prompt: >-
+      היקף כדור הארץ הוא $4.0\cdot10^{7}\,\text{m}$. מהירות האור $3.0\cdot10^{8}\,\text{m/s}$. נניח שאפשר היה לשלוח אור מסביב לכדור הארץ.
+
+      (א) העריכו, ואחר כך חשבו, כמה פעמים האור היה מקיף את כדור הארץ בשנייה אחת.
+
+      (ב) כמה זמן נמשכת הקפה אחת? תנו את התשובה במילי־שניות, במספר ספרות מתאים.
+
+      (ג) תלמידה קיבלה בסעיף (א) $7.5\cdot10^{14}$. היא בדקה יחידות ולא מצאה בעיה. מה עוד הייתה צריכה לבדוק, ומה כנראה קרה?
+    answer: >-
+      (א) כ־$7.5$ פעמים. (ב) $1.3\cdot10^{2}\,\text{ms}$. (ג) סבירות: הערכה נותנת כמה פעמים; כנראה הקלידה בלי סוגריים.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) הערכה: $\dfrac{3\cdot10^{8}}{4\cdot10^{7}} = 0.75\cdot10^{1} \approx 7$ פעמים.
+      - kind: substitution
+        text: >-
+          $N = \dfrac{c\cdot1\,\text{s}}{L} = \dfrac{3.0\cdot10^{8}\,\text{m}}{4.0\cdot10^{7}\,\text{m}} = 7.5$.
+      - kind: substitution
+        text: >-
+          (ב) $t = \dfrac{L}{c} = \dfrac{4.0\cdot10^{7}\,\text{m}}{3.0\cdot10^{8}\,\text{m/s}} = 0.133\,\text{s} = 133\,\text{ms}$. בשתי ספרות: $1.3\cdot10^{2}\,\text{ms}$.
+      - kind: reasoning
+        text: >-
+          (ג) גם $7.5\cdot10^{14}$ הוא מספר בלי יחידות (מטרים חלקי מטרים), ולכן בדיקת יחידות לא תופסת אותו. בדיקת סבירות כן: ההערכה אמרה כמה פעמים, והתשובה רחוקה ממנה פי $10^{14}$.
+          אותן ספרות, 7.5, והחזקה $14 = 7 + 7$ מעידות על הקלדה בלי סוגריים: $3.0 \times 10 \wedge 8 \div 4.0 \times 10 \wedge 7$ מחלק ב־4.0 בלבד, ואחר כך **כופל** ב־$10^{7}$: $0.75\cdot10^{8}\cdot10^{7} = 7.5\cdot10^{14}$.
+      - kind: result
+        text: >-
+          (א) $7.5$ הקפות בשנייה. (ב) $1.3\cdot10^{2}\,\text{ms}$. (ג) בדיקת סבירות מול ההערכה; זו טעות הקלדה במחשבון.
+
+  - id: W-0.3-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.3-1, OBJ-0.3-3]
+    prompt: >-
+      אור עובר דרך זכוכית שעוביה $2.0\,\text{mm}$, במהירות $2.0\cdot10^{8}\,\text{m/s}$. ארבעה תלמידים חישבו את הזמן וקיבלו:
+      $1.0\cdot10^{-11}\,\text{s}$, $1.0\cdot10^{-8}\,\text{s}$, $4.0\cdot10^{5}$, $1.0\cdot10^{5}\,\text{s}$.
+
+      (א) קבעו לפי יחידות ולפי סבירות איזו תשובה נכונה, ומה עשה כל אחד מהאחרים.
+
+      (ב) כתבו את התשובה הנכונה בפיקו־שניות ($1\,\text{ps} = 10^{-12}\,\text{s}$).
+    answer: >-
+      (א) $1.0\cdot10^{-11}\,\text{s}$ נכונה. $10^{-8}$: מילימטרים שלא הומרו; $4.0\cdot10^{5}$: כפל במקום חילוק ($\text{m}^2/\text{s}$); $10^{5}\,\text{s}$: מחשבון בלי סוגריים. (ב) $10\,\text{ps}$.
+    solution:
+      - kind: given
+        text: >-
+          $d = 2.0\,\text{mm} = 2.0\cdot10^{-3}\,\text{m}$, $v = 2.0\cdot10^{8}\,\text{m/s}$. הערכה: $10^{-3}/10^{8} = 10^{-11}\,\text{s}$.
+      - kind: substitution
+        text: >-
+          $t = \dfrac{d}{v} = \dfrac{2.0\cdot10^{-3}\,\text{m}}{2.0\cdot10^{8}\,\text{m/s}} = 1.0\cdot10^{-11}\,\text{s}$, כמו בהערכה.
+      - kind: reasoning
+        text: >-
+          $1.0\cdot10^{-8}$ הוא $2.0/2.0\cdot10^{8}$: הציבו 2.0 מילימטרים כאילו היו מטרים, ולכן התשובה גדולה פי 1000.
+          $4.0\cdot10^{5}$ הוא $d\cdot v$, ויחידותיו $\text{m}^2/\text{s}$, לא זמן.
+          $1.0\cdot10^{5}\,\text{s}$ הוא $2.0\cdot10^{-3} \div 2.0 \times 10^{8}$, מוקלד משמאל לימין. היחידות שלו נכונות, אבל יותר מיממה לעבור דרך חלון אינו סביר.
+      - kind: substitution
+        text: >-
+          (ב) $1.0\cdot10^{-11}\,\text{s} = 10\cdot10^{-12}\,\text{s} = 10\,\text{ps}$.
+      - kind: result
+        text: >-
+          (א) רק $1.0\cdot10^{-11}\,\text{s}$ עוברת את שתי הבדיקות. (ב) $10\,\text{ps}$.
+
+challenge:
+  - id: W-0.3-c1
+    stars: 1
+    objectives: [OBJ-0.3-3]
+    prompt: >-
+      התדירות היסודית של עור של תוף (כמה פעמים בשנייה הוא רוטט, ביחידה $\text{s}^{-1}$) נתונה בנוסחה
+
+      $$f = \frac{0.47\,h\,v}{a^{2}\sqrt{1-\rho^{2}}}$$
+
+      כאן $h$ הוא עובי העור (במטרים), $v$ היא מהירות הקול בעור (במטרים לשנייה), ו־$\rho$ הוא קבוע שמתאר את הגמישות של העור. כל הגדלים ביחידות SI.
+
+      (א) מהן היחידות של $\rho$?
+
+      (ב) מהן היחידות של $a$? מה $a$ יכול לתאר בתוף?
+    answer: >-
+      (א) ל־$\rho$ אין יחידות. (ב) $a$ במטרים: אורך, למשל הרדיוס של עור התוף.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) בביטוי $1 - \rho^{2}$ מחסרים $\rho^{2}$ מהמספר 1. אפשר לחבר ולחסר רק גדלים באותן יחידות, ולמספר 1 אין יחידות. לכן גם ל־$\rho^{2}$, ולכן ל־$\rho$, אין יחידות, וגם לשורש כולו אין.
+      - kind: reasoning
+        text: >-
+          (ב) מבודדים: $a^{2} = \dfrac{0.47\,h\,v}{f\sqrt{1-\rho^{2}}}$. ל־0.47 ולשורש אין יחידות.
+      - kind: substitution
+        text: >-
+          $[a^{2}] = \dfrac{\text{m}\cdot\text{m/s}}{\text{s}^{-1}} = \dfrac{\text{m}^{2}}{\text{s}}\cdot\text{s} = \text{m}^{2}$, ולכן $[a] = \text{m}$.
+      - kind: result
+        text: >-
+          (א) $\rho$ בלי יחידות. (ב) $a$ נמדד במטרים: זה אורך, כנראה הרדיוס של עור התוף.
+    source:
+      name: British Physics Olympiad (BPhO), Round 1, Section 1
+      year: 2021
+      problem: Question 1(b)
+      url: https://www.bpho.org.uk/Papers/R1/2021Nov_R1_S1.pdf
+      verified: '2026-12-17'
+      adapted: true
+
+  - id: W-0.3-c2
+    stars: 2
+    objectives: [OBJ-0.3-2, OBJ-0.3-3]
+    prompt: >-
+      השמש קורנת כמו גוף שחור שהטמפרטורה שלו $T = 5800\,\text{K}$. גוף כזה פולט מכל מטר רבוע של פני השטח שלו הספק $\sigma T^{4}$, כאשר $\sigma = 5.7\cdot10^{-8}\,\text{W}/(\text{m}^2\cdot\text{K}^4)$ ($\text{W}$, ואט, היא יחידה של הספק). ההספק הכולל הוא $P = A\,\sigma T^{4}$, כאשר $A = 4\pi r^{2}$ הוא שטח הפנים של כדור ברדיוס $r$.
+      קוטר השמש הוא $1.40\cdot10^{9}\,\text{m}$, והיא נמצאת במרחק $R = 1.5\cdot10^{11}\,\text{m}$ מכדור הארץ.
+
+      (א) חשבו את $\sigma T^{4}$ ואת ההספק הכולל $P$ של השמש. היזהרו בהעלאה בחזקת 4.
+
+      (ב) ההספק הזה מתפזר על פני כדור דמיוני ברדיוס $R$ סביב השמש. מה ההספק שמגיע לכל מטר רבוע במרחק של כדור הארץ (הקבוע הסולארי)? העריכו גם בסדר גודל, ובדקו את התשובה ביחידות.
+
+      (ג) כמה דקות לוקח לקרינה להגיע מהשמש לכדור הארץ?
+
+      (ד) בפתרון הרשמי של התחרות כתוב $1404.75\,\text{W/m}^2$. כמה ספרות משמעותיות מתאימות לנתונים?
+    answer: >-
+      (א) $\sigma T^{4} \approx 6.5\cdot10^{7}\,\text{W/m}^2$, $P \approx 4.0\cdot10^{26}\,\text{W}$. (ב) כ־$1.4\cdot10^{3}\,\text{W/m}^2$. (ג) כ־$8.3$ דקות. (ד) שתיים: $1.4\cdot10^{3}\,\text{W/m}^2$.
+    solution:
+      - kind: given
+        text: >-
+          $T = 5.8\cdot10^{3}\,\text{K}$, $r = 0.70\cdot10^{9}\,\text{m} = 7.0\cdot10^{8}\,\text{m}$, $R = 1.5\cdot10^{11}\,\text{m}$, $\sigma = 5.7\cdot10^{-8}\,\text{W}/(\text{m}^2\cdot\text{K}^4)$.
+      - kind: substitution
+        text: >-
+          (א) $T^{4} = (5.8\cdot10^{3})^{4} = 5.8^{4}\cdot10^{12} = 1132\cdot10^{12} = 1.13\cdot10^{15}\,\text{K}^4$: מעלים בחזקה גם את 5.8 וגם את החזקה של 10.
+          $\sigma T^{4} = 5.7\cdot10^{-8}\cdot1.13\cdot10^{15} = 6.45\cdot10^{7}\,\text{W/m}^2$.
+      - kind: substitution
+        text: >-
+          $A = 4\pi r^{2} = 4\pi\,(7.0\cdot10^{8}\,\text{m})^{2} = 6.16\cdot10^{18}\,\text{m}^2$, ולכן $P = 6.16\cdot10^{18}\cdot6.45\cdot10^{7} = 3.97\cdot10^{26}\,\text{W}$.
+      - kind: manipulation
+        text: >-
+          (ב) על כדור ברדיוס $R$: $S = \dfrac{P}{4\pi R^{2}} = \dfrac{4\pi r^{2}\sigma T^{4}}{4\pi R^{2}} = \sigma T^{4}\left(\dfrac{r}{R}\right)^{2}$.
+      - kind: reasoning
+        text: >-
+          הערכה: $\dfrac{r}{R} = \dfrac{7\cdot10^{8}}{1.5\cdot10^{11}} \approx 5\cdot10^{-3}$, בריבוע $2.5\cdot10^{-5}$. כפול $6\cdot10^{7}$: כ־$1.5\cdot10^{3}$. יחידות: $\text{W/m}^2$ כפול מספר בלי יחידות ($\text{m}/\text{m}$ בריבוע) נשאר $\text{W/m}^2$.
+      - kind: substitution
+        text: >-
+          $S = 6.45\cdot10^{7}\cdot\left(\dfrac{7.0\cdot10^{8}}{1.5\cdot10^{11}}\right)^{2} = 6.45\cdot10^{7}\cdot2.18\cdot10^{-5} = 1.40\cdot10^{3}\,\text{W/m}^2$.
+      - kind: substitution
+        text: >-
+          (ג) $t = \dfrac{R}{c} = \dfrac{1.5\cdot10^{11}\,\text{m}}{3.0\cdot10^{8}\,\text{m/s}} = 5.0\cdot10^{2}\,\text{s}$, ובדקות $500/60 \approx 8.3$.
+      - kind: reasoning
+        text: >-
+          (ד) $\sigma$, $T$ ו־$R$ נתונים בשתי ספרות, ולכן גם התוצאה: $1.4\cdot10^{3}\,\text{W/m}^2$. שש הספרות של $1404.75$ אינן ידועות; הקבוע הסולארי הנמדד הוא כ־$1.36\cdot10^{3}\,\text{W/m}^2$, כך שכבר הספרה השנייה מושפעת מהקירובים.
+      - kind: result
+        text: >-
+          (א) $\sigma T^{4} \approx 6.5\cdot10^{7}\,\text{W/m}^2$, $P \approx 4.0\cdot10^{26}\,\text{W}$. (ב) $S \approx 1.4\cdot10^{3}\,\text{W/m}^2$. (ג) כ־$8.3$ דקות. (ד) שתי ספרות.
+    source:
+      name: International Junior Science Olympiad (IJSO), Theory, Problem 1 (Solar radiation)
+      year: 2010
+      problem: Problem 1, questions 1.2 and 1.3
+      url: https://oss.linstitute.net/wechatimg/2018/06/IJSO_2010_Theory_Questions.pdf
+      verified: '2026-12-17'
+      adapted: true

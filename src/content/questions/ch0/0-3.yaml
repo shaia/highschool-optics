@@ -1,0 +1,409 @@
+# Lesson 0.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/units-notation.ts (toBase, convert, wavesIn, roundSig, countSigFigs,
+# typedLeftToRight), src/physics/light-basics.ts (C, DIST, lightTime) and src/physics/kinematics.ts (distance);
+# scratch script .shots/0-3-numbers.ts.
+
+chapter: 0
+questions:
+  # ------------------------------------------------- OBJ-0.3-1: converting units of length and time
+  - id: Q-0.3-nm-to-m
+    type: numeric
+    objectives: [OBJ-0.3-1]
+    prompt: >-
+      אורך הגל של אור אדום הוא $650\,\text{nm}$. מהו אורך הגל במטרים? (אפשר להקליד למשל 2.5e-3 או 2.5*10^-3.)
+    answer: 6.5e-7
+    unit: m
+    correctFeedback: 'נכון. $650\,\text{nm} = 650\cdot10^{-9}\,\text{m} = 6.5\cdot10^{2}\cdot10^{-9}\,\text{m} = 6.5\cdot10^{-7}\,\text{m}$.'
+    wrongFeedback: 'החליפו את הקידומת בחזקה שלה, $\text{n} = 10^{-9}$, ואחר כך הביאו את 650 לתחום שבין 1 ל־10: המספר קטן פי 100, ולכן החזקה גדלה ב־2.'
+    commonWrong:
+      - value: 6.5e-11
+        feedback: 'כשהמספר שלפני החזקה **קטן** פי 100 (מ־650 ל־6.5), החזקה צריכה **לגדול** ב־2, מ־$-9$ ל־$-7$. הזזתם אותה לכיוון ההפוך.'
+        misconception: MC-prefix-wrong-direction
+      - value: 6.5e-4
+        feedback: 'זה $650\,\mu\text{m}$, לא ננומטר. ננו היא $10^{-9}$, קטנה פי 1000 ממיקרו.'
+        misconception: MC-prefix-letter-mixup
+    hints:
+      - 'כתבו $650\cdot10^{-9}$, ואז $650 = 6.5\cdot10^{2}$.'
+
+  - id: Q-0.3-hair-um
+    type: mc
+    objectives: [OBJ-0.3-1]
+    qualitative: true
+    prompt: >-
+      עובי של שערה הוא $0.08\,\text{mm}$. כמה זה במיקרומטרים?
+    choices:
+      - text: $80\,\mu\text{m}$
+        correct: true
+        feedback: 'נכון. במילימטר יש 1000 מיקרומטרים, ולכן $0.08\cdot1000 = 80$. יחידה קטנה יותר, מספר גדול יותר.'
+      - text: $0.00008\,\mu\text{m}$
+        feedback: 'חילקתם ב־1000 במקום לכפול. מיקרומטר **קטן** ממילימטר, ולכן במיקרומטרים המספר **גדול** יותר.'
+        misconception: MC-prefix-wrong-direction
+      - text: $8\,\mu\text{m}$
+        feedback: 'זה פי 10 פחות מדי. בין מילי למיקרו יש פי 1000, לא פי 100: $0.08\cdot1000 = 80$.'
+      - text: $80{,}000\,\mu\text{m}$
+        feedback: 'זה $80{,}000\,\text{nm}$, כלומר המרתם לננומטר. ממילי למיקרו יש פי 1000 אחד בלבד.'
+        misconception: MC-prefix-letter-mixup
+    hints:
+      - 'איור 0.3א: בין הקידומת mm לקידומת μm יש שלושה קווים על הסרגל.'
+
+  - id: Q-0.3-rank-lengths
+    type: rank
+    objectives: [OBJ-0.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סדרו את האורכים מהגדול לקטן.
+    items:
+      - { id: mm, label: '$0.5\,\text{mm}$' }
+      - { id: um, label: '$400\,\mu\text{m}$' }
+      - { id: cm, label: '$0.02\,\text{cm}$' }
+      - { id: m, label: '$3\cdot10^{-5}\,\text{m}$' }
+      - { id: nm, label: '$650\,\text{nm}$' }
+    order: [mm, um, cm, m, nm]
+    correctFeedback: 'נכון. במטרים: $5\cdot10^{-4}$, $4\cdot10^{-4}$, $2\cdot10^{-4}$, $3\cdot10^{-5}$ ו־$6.5\cdot10^{-7}$.'
+    wrongFeedback: 'אל תסתכלו על המספר לבד: המירו כל אורך למטרים, בכתיב מדעי, והשוו קודם את החזקות של 10. למשל $400\,\mu\text{m} = 4\cdot10^{-4}\,\text{m}$, ו־$0.02\,\text{cm} = 2\cdot10^{-4}\,\text{m}$.'
+    hints:
+      - 'הקידומות: $\text{c} = 10^{-2}$, $\text{m} = 10^{-3}$, $\mu = 10^{-6}$, $\text{n} = 10^{-9}$.'
+
+  - id: Q-0.3-room-ns
+    type: numeric
+    objectives: [OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      אור חוצה חדר של $6.0\,\text{m}$ בזמן $2.0\cdot10^{-8}\,\text{s}$. כמה ננו־שניות זה?
+    answer: 20
+    unit: ns
+    correctFeedback: 'נכון. $1\,\text{ns} = 10^{-9}\,\text{s}$, ולכן $2.0\cdot10^{-8}\,\text{s} = 20\cdot10^{-9}\,\text{s} = 20\,\text{ns}$.'
+    wrongFeedback: 'כמה ננו־שניות יש בשנייה? $10^{9}$. כפלו את הזמן בשניות ב־$10^{9}$.'
+    commonWrong:
+      - value: 2.0e-17
+        feedback: 'כפלתם ב־$10^{-9}$ במקום לחלק. ננו־שנייה היא יחידה קטנה מאוד, ולכן בננו־שניות המספר **גדול** מבשניות.'
+        misconception: MC-prefix-wrong-direction
+      - value: 0.02
+        feedback: 'זה המספר במיקרו־שניות. ננו־שנייה קטנה פי 1000 ממיקרו־שנייה.'
+        misconception: MC-prefix-letter-mixup
+    hints:
+      - 'כתבו את $10^{-8}$ כ־$10\cdot10^{-9}$.'
+
+  - id: Q-0.3-light-in-ns
+    type: twotier
+    objectives: [OBJ-0.3-1, OBJ-0.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מהירות האור היא $3\cdot10^{8}\,\text{m/s}$. איזה מרחק עובר האור בננו־שנייה אחת?
+    choices:
+      - text: כ־30 ס"מ, אורך של סרגל.
+        correct: true
+        feedback: נכון. זה מספר שכדאי לזכור, "רגל של אור לכל ננו־שנייה".
+      - text: כ־300 מטרים.
+        feedback: 'זה המרחק במיקרו־שנייה, $10^{-6}\,\text{s}$. ננו־שנייה קצרה ממנה פי 1000.'
+        misconception: MC-prefix-letter-mixup
+      - text: כ־3 מטרים.
+        feedback: 'בדקו את החזקות: $10^{8}\cdot10^{-9} = 10^{-1}$, כלומר עשירית, לא אחד.'
+      - text: אפס. בזמן קצר כל כך האור לא מספיק לזוז.
+        feedback: לאור יש מהירות סופית, ובכל זמן, קצר ככל שיהיה, הוא עובר מרחק. הוא רק קטן.
+    reasonPrompt: ומה החשבון?
+    reasons:
+      - text: '$d = c\,t = 3\cdot10^{8}\cdot10^{-9} = 3\cdot10^{-1}\,\text{m}$: מחברים את החזקות, $8 + (-9) = -1$.'
+        correct: true
+        feedback: נכון. בכפל של חזקות של 10 מחברים את המעריכים.
+      - text: '$d = c\,t = 3\cdot10^{8}\cdot10^{-9} = 3\cdot10^{-72}\,\text{m}$: כופלים את החזקות.'
+        feedback: 'בכפל **מחברים** את החזקות: $10^{8}\cdot10^{-9} = 10^{8-9} = 10^{-1}$.'
+        misconception: MC-sci-multiply-exponents
+      - text: '$d = c/t = 3\cdot10^{8}/10^{-9} = 3\cdot10^{17}\,\text{m}$.'
+        feedback: 'מרחק הוא מהירות **כפול** זמן. בדיקת יחידות: $(\text{m/s})/\text{s} = \text{m/s}^2$, לא מטרים.'
+
+  # ------------------------------------------------- OBJ-0.3-2: scientific notation and estimating first
+  - id: Q-0.3-sun-estimate
+    type: mc
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    prompt: >-
+      בלי מחשבון: המרחק לשמש הוא $1.5\cdot10^{11}\,\text{m}$, ומהירות האור $3\cdot10^{8}\,\text{m/s}$. מהו סדר הגודל של הזמן שהאור בדרך מהשמש?
+    choices:
+      - text: $10^{3}\,\text{s}$, כמה דקות.
+        correct: true
+        feedback: 'נכון. $\frac{2\cdot10^{11}}{3\cdot10^{8}} \approx 0.7\cdot10^{3}$. החישוב המדויק נותן $500\,\text{s}$, כ־8 דקות.'
+      - text: $10^{19}\,\text{s}$
+        feedback: 'חיברתם את החזקות, אבל זה חילוק: מחסרים, $11 - 8 = 3$.'
+      - text: $10^{88}\,\text{s}$
+        feedback: 'את החזקות של 10 לא כופלים. בחילוק מחסרים אותן: $10^{11}/10^{8} = 10^{3}$.'
+        misconception: MC-sci-multiply-exponents
+      - text: $10^{-3}\,\text{s}$, אלפית שנייה.
+        feedback: 'זה $10^{8-11}$: חיסרתם בסדר ההפוך. המונה פחות המכנה: $11 - 8 = 3$.'
+    hints:
+      - 'חלקו את המספרים לחוד ($1.5/3$) ואת החזקות לחוד.'
+
+  - id: Q-0.3-power-sign
+    type: mc
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    prompt: >-
+      מה נכון לגבי המספר $5\cdot10^{-7}$?
+    choices:
+      - text: הוא מספר חיובי, קטן מ־1.
+        correct: true
+        feedback: 'נכון. $5\cdot10^{-7} = 0.0000005$: חזקה שלילית פירושה שמזיזים את הנקודה שמאלה.'
+      - text: הוא מספר שלילי.
+        feedback: 'הסימן של **החזקה** לא קובע את הסימן של המספר. $10^{-7}$ הוא חלק אחד מעשרה מיליון, מספר חיובי.'
+        misconception: MC-negative-power-negative
+      - text: 'הוא שווה ל־$-5{,}000{,}000$.'
+        feedback: 'חזקה שלילית לא הופכת את המספר לשלילי ולא לגדול. מזיזים את הנקודה שבעה מקומות **שמאלה**: 0.0000005.'
+        misconception: MC-negative-power-negative
+      - text: הוא גדול מ־5.
+        feedback: 'כפל ב־$10^{-7}$ מקטין: $5\cdot10^{-7}$ קטן מ־5 פי עשרה מיליון.'
+    hints:
+      - 'איור 0.3א: איפה $10^{-7}$ על הסרגל, ביחס ל־1?'
+
+  - id: Q-0.3-calculator-brackets
+    type: mc
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      כדי לחשב כמה זמן האור בדרך מהירח, תלמיד הקליד במחשבון $3.84 \times 10 \wedge 8 \div 3 \times 10 \wedge 8$, וקיבל $1.28\cdot10^{16}$. מה קרה?
+    choices:
+      - text: המחשבון חילק ב־3 בלבד, ואחר כך כפל ב־$10^{8}$.
+        correct: true
+        feedback: 'נכון. המחשבון עובד משמאל לימין. במקש EXP, או עם סוגריים סביב $3\cdot10^{8}$, יוצא $1.28\,\text{s}$.'
+      - text: שום דבר. המחשבון מבין שמחלקים ב־$3\cdot10^{8}$, וזו התשובה.
+        feedback: 'בדקו סבירות: $1.28\cdot10^{16}\,\text{s}$ הם מאות מיליוני שנים, ואור מהירח מגיע תוך כשנייה. המחשבון לא "מבין" כתיב מדעי שהוקלד בכפל רגיל.'
+        misconception: MC-calculator-no-brackets
+      - text: המרחק היה צריך להיות בקילומטרים.
+        feedback: 'המרחק במטרים מתאים ל־$c$ במטרים לשנייה. הבעיה היא סדר הפעולות במחשבון.'
+      - text: היה צריך לכפול במקום לחלק.
+        feedback: 'זמן הוא מרחק **חלקי** מהירות. החילוק נכון, ההקלדה לא.'
+    hints:
+      - 'נסו בעצמכם: מה המחשבון עושה עם $a \div 3 \times 10^{8}$, צעד אחר צעד?'
+
+  - id: Q-0.3-waves-in-mm
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: mid
+    prompt: >-
+      כמה אורכי גל של אור סגול, $400\,\text{nm}$, נכנסים זה אחרי זה באורך של $1.0\,\text{mm}$?
+    answer: 2500
+    unit: ''
+    correctFeedback: 'נכון. $N = \dfrac{1.0\cdot10^{-3}\,\text{m}}{4.0\cdot10^{-7}\,\text{m}} = 0.25\cdot10^{4} = 2.5\cdot10^{3}$.'
+    wrongFeedback: 'הביאו את שני האורכים למטרים, $1.0\,\text{mm} = 10^{-3}\,\text{m}$ ו־$400\,\text{nm} = 4\cdot10^{-7}\,\text{m}$, ורק אז חלקו.'
+    commonWrong:
+      - value: 0.0025
+        feedback: 'חילקתם 1.0 ב־400 בלי להמיר. מילימטר וננומטר הן יחידות שונות, ואת שתיהן צריך להביא לאותה יחידה לפני החילוק.'
+        misconception: MC-unit-not-converted
+      - value: 2.5
+        feedback: 'זה מה שיוצא אם $400\,\text{nm}$ הופכים ל־$4\cdot10^{-4}\,\text{m}$, כלומר מתייחסים אליהם כמו למיקרומטרים. ננו היא $10^{-9}$.'
+        misconception: MC-prefix-letter-mixup
+    hints:
+      - 'העריכו קודם: $10^{-3}/10^{-7}$ הוא $10^{4}$, ו־$1/4$ הוא רבע.'
+
+  - id: Q-0.3-sci-product
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: mid
+    prompt: >-
+      בשנה יש כ־$3.2\cdot10^{7}$ שניות. איזה מרחק, במטרים, עובר האור בשנה, במהירות $3.0\cdot10^{8}\,\text{m/s}$?
+    answer: 9.6e15
+    unit: m
+    correctFeedback: 'נכון. $3.0\cdot3.2 = 9.6$ ו־$10^{8}\cdot10^{7} = 10^{15}$, ולכן $9.6\cdot10^{15}\,\text{m}$. זו בערך שנת אור.'
+    wrongFeedback: 'כפלו את המספרים לחוד ואת החזקות לחוד. בכפל של חזקות של 10 מחברים את המעריכים.'
+    commonWrong:
+      - value: 9.6e56
+        feedback: 'כפלתם את החזקות: $8\cdot7 = 56$. בכפל **מחברים** אותן: $10^{8+7} = 10^{15}$.'
+        misconception: MC-sci-multiply-exponents
+      - value: 9.6e1
+        feedback: 'חיסרתם את החזקות, כמו בחילוק. בכפל מחברים אותן.'
+    hints:
+      - '$d = c\,t$.'
+
+  # ------------------------------------------------- OBJ-0.3-3: checking by units and plausibility, significant figures
+  - id: Q-0.3-count-sigfigs
+    type: mc
+    objectives: [OBJ-0.3-3]
+    prompt: >-
+      רוחב של סדק נמדד: $0.00650\,\text{m}$. כמה ספרות משמעותיות יש במדידה?
+    choices:
+      - text: '3'
+        correct: true
+        feedback: 'נכון. האפסים שבהתחלה רק מראים איפה הנקודה. 6, 5 והאפס שבסוף, אחרי הנקודה, משמעותיים: $6.50\cdot10^{-3}\,\text{m}$.'
+      - text: '6'
+        feedback: 'אפסים **בהתחלה** אינם משמעותיים. סופרים מהספרה הראשונה שאינה אפס.'
+      - text: '2'
+        feedback: 'אפס **בסוף**, אחרי הנקודה העשרונית, כן משמעותי. מי שכתב אותו אומר שהמדידה מדויקת עד הספרה הזו.'
+      - text: '5'
+        feedback: 'סופרים רק מהספרה הראשונה שאינה אפס: 6. מכאן יש שלוש ספרות.'
+    hints:
+      - 'כתבו את המספר בכתיב מדעי. כמה ספרות יש לפני החזקה?'
+
+  - id: Q-0.3-round-result
+    type: mc
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      רוחב של סדק הוא $0.20\,\text{mm}$, ואורך הגל של אור לייזר הוא $633\,\text{nm}$. המחשבון מראה שברוחב הסדק נכנסים 315.955766 אורכי גל. איך נכון לכתוב את התשובה?
+    choices:
+      - text: $3.2\cdot10^{2}$
+        correct: true
+        feedback: 'נכון. רוחב הסדק ידוע בשתי ספרות, ולכן גם התוצאה: כ־320 אורכי גל.'
+      - text: '315.955766'
+        feedback: 'התוצאה לא יכולה להיות מדויקת יותר מהנתונים. תשע ספרות כאן הן רעש של המחשבון.'
+        misconception: MC-sigfigs-from-best-datum
+      - text: $316$
+        feedback: 'שלוש ספרות הן הדיוק של אורך הגל. אבל רוחב הסדק ידוע רק בשתיים, ומספר הספרות נקבע בנתון **הכי פחות** מדויק.'
+        misconception: MC-sigfigs-from-best-datum
+      - text: $3\cdot10^{2}$
+        feedback: 'ספרה אחת זורקת מידע שכן ידוע: שני הנתונים ידועים לפחות בשתי ספרות.'
+    hints:
+      - 'כמה ספרות משמעותיות יש ב־$0.20$? וב־$633$?'
+
+  - id: Q-0.3-units-not-enough
+    type: twotier
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תלמידה חישבה כמה זמן האור בדרך מהירח, וקיבלה $1.28\cdot10^{16}\,\text{s}$. היא אומרת: "התשובה יצאה בשניות, אז היא נכונה". האם היא צודקת?
+    choices:
+      - text: לא. התשובה לא סבירה.
+        correct: true
+        feedback: 'נכון. $1.28\cdot10^{16}\,\text{s}$ הם כ־$4\cdot10^{8}$ שנים. האור מגיע מהירח תוך כשנייה.'
+      - text: כן. אם היחידות נכונות, החישוב נכון.
+        feedback: 'בדיקת יחידות פוסלת תשובות, אבל לא מוכיחה. אפשר לקבל שניות ולטעות פי $10^{16}$.'
+        misconception: MC-unit-check-proves
+      - text: לא, כי זמן צריך להיות בדקות.
+        feedback: 'שניות הן יחידה טובה לזמן. הבעיה היא המספר, לא היחידה.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הערכה נותנת $4\cdot10^{8}/3\cdot10^{8}$, כלומר כשנייה. תשובה רחוקה מההערכה פי מיליארדים מעידה על טעות, כנראה במחשבון.
+        correct: true
+        feedback: בדיוק. בדיקת סבירות משווה את התשובה להערכה ולמה שידוע על העולם.
+      - text: יחידות נכונות הן הוכחה שהנוסחה נכונה ושההצבה נכונה.
+        feedback: 'גם הקלדה שגויה במחשבון נותנת שניות. היחידות בודקות את הנוסחה, לא את החשבון.'
+        misconception: MC-unit-check-proves
+      - text: בחלל אין שניות, ולכן אי אפשר למדוד את הזמן הזה.
+        feedback: 'זמן מודדים בשניות בכל מקום. הבעיה היא שהתשובה רחוקה פי מיליארדים מההערכה.'
+
+  - id: Q-0.3-units-formula
+    type: multi
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $d$ ו־$\lambda$ הם אורכים (במטרים), ו־$c$ היא מהירות (במטרים לשנייה). אילו מהביטויים נותנים **זמן**? סמנו את כל הנכונים.
+    choices:
+      - text: $d/c$
+        correct: true
+        feedback: '$\text{m}/(\text{m/s}) = \text{m}\cdot\text{s}/\text{m} = \text{s}$. זמן.'
+      - text: $\lambda/c$
+        correct: true
+        feedback: 'גם כאן $\text{m}/(\text{m/s}) = \text{s}$: הזמן שבו האור עובר אורך גל אחד.'
+      - text: $d\cdot c$
+        feedback: '$\text{m}\cdot\text{m/s} = \text{m}^2/\text{s}$. זה לא זמן.'
+      - text: $c/\lambda$
+        feedback: '$(\text{m/s})/\text{m} = 1/\text{s}$: אחד חלקי זמן, לא זמן.'
+      - text: $d/\lambda$
+        feedback: 'מטרים חלקי מטרים מצטמצמים: זה מספר בלי יחידות, כמה אורכי גל נכנסים במרחק.'
+    hints:
+      - 'הציבו בכל ביטוי רק את היחידות, וצמצמו כמו אותיות באלגברה.'
+
+  - id: Q-0.3-flash-km
+    type: numeric
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      הבזק של מצלמה נמשך $2.0\,\text{ms}$. איזה מרחק עובר האור במשך ההבזק? תנו את התשובה **בקילומטרים**.
+    answer: 600
+    unit: km
+    correctFeedback: 'נכון. $d = c\,t = 3\cdot10^{8}\cdot2.0\cdot10^{-3} = 6.0\cdot10^{5}\,\text{m} = 6.0\cdot10^{2}\,\text{km}$.'
+    wrongFeedback: 'המירו את הזמן לשניות, חשבו $d = c\,t$ במטרים, ובסוף חלקו ב־1000.'
+    commonWrong:
+      - value: 6.0e5
+        feedback: 'זה המרחק **במטרים**. השאלה ביקשה קילומטרים: מחלקים ב־1000.'
+        misconception: MC-unit-not-converted
+      - value: 6.0e8
+        feedback: 'הצבתם $2.0$ כפי שהוא, כאילו הזמן בשניות. $2.0\,\text{ms} = 2.0\cdot10^{-3}\,\text{s}$.'
+        misconception: MC-unit-not-converted
+    hints:
+      - '$1\,\text{ms} = 10^{-3}\,\text{s}$, $1\,\text{km} = 10^{3}\,\text{m}$.'
+
+  - id: Q-0.3-c-limits
+    type: mc
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      המרחק לירח נתון בשאלה: $3.84\cdot10^{8}\,\text{m}$. את מהירות האור לוקחים מדף הנוסחאות, $c = 3\cdot10^{8}\,\text{m/s}$. בכמה ספרות משמעותיות נכון לכתוב את הזמן שהאור בדרך?
+    choices:
+      - text: שלוש, כמו המרחק.
+        correct: true
+        feedback: 'נכון. $c$ ידועה הרבה יותר טוב ($2.998\cdot10^{8}\,\text{m/s}$) ולכן לא מגבילה: $t = 1.28\,\text{s}$.'
+      - text: אחת, כי ב־$3\cdot10^{8}$ יש ספרה אחת.
+        feedback: 'קבוע מדף הנוסחאות ידוע בדיוק רב, גם כשכותבים אותו בקיצור. הוא לא קובע את מספר הספרות; הנתונים שנמדדו קובעים.'
+      - text: כמה שהמחשבון מראה.
+        feedback: 'המחשבון לא יודע כמה המדידה מדויקת. התוצאה לא יכולה להיות מדויקת יותר מהנתון הכי פחות מדויק שנמדד.'
+        misconception: MC-sigfigs-from-best-datum
+    hints:
+      - 'איזה מהנתונים נמדד, ואיזה הוא קבוע ידוע?'
+
+  - id: Q-0.3-plausible-wavelength
+    type: mc
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    prompt: >-
+      תלמיד חישב את אורך הגל של אור ירוק וקיבל $5.3\cdot10^{-4}\,\text{m}$. מה אפשר לומר על התשובה?
+    choices:
+      - text: היא לא סבירה. זה חצי מילימטר, ואורך גל של אור נראה הוא כמה מאות ננומטרים.
+        correct: true
+        feedback: 'נכון. $530\,\text{nm} = 5.3\cdot10^{-7}\,\text{m}$. התשובה גדולה פי 1000: כנראה ננו הוחלף במיקרו.'
+      - text: היא סבירה, כי היא מספר קטן מאוד.
+        feedback: '"קטן" זה לא מספיק. $5.3\cdot10^{-4}\,\text{m}$ הוא $530\,\mu\text{m}$, עבה משערה. אורך גל של אור קטן פי 1000.'
+        misconception: MC-prefix-letter-mixup
+      - text: היא לא סבירה, כי אורך גל צריך להיות מספר שלילי.
+        feedback: 'אורך הוא תמיד חיובי. החזקה השלילית רק אומרת שהמספר קטן מ־1.'
+        misconception: MC-negative-power-negative
+    hints:
+      - 'איור 0.3א: איפה על הסרגל נמצא הפס הצבעוני של האור הנראה?'
+
+  - id: Q-0.3-fibre-time
+    type: numeric
+    objectives: [OBJ-0.3-1, OBJ-0.3-3]
+    level: bagrut
+    prompt: >-
+      אות אור עובר בסיב אופטי באורך $12\,\text{km}$ במהירות $2.0\cdot10^{8}\,\text{m/s}$. כמה **מיקרו־שניות** הוא בדרך?
+    answer: 60
+    unit: μs
+    correctFeedback: 'נכון. $t = \dfrac{1.2\cdot10^{4}\,\text{m}}{2.0\cdot10^{8}\,\text{m/s}} = 6.0\cdot10^{-5}\,\text{s} = 60\cdot10^{-6}\,\text{s} = 60\,\mu\text{s}$.'
+    wrongFeedback: 'המירו קילומטרים למטרים, חשבו $t = d/v$ בשניות, ואז המירו למיקרו־שניות: $1\,\mu\text{s} = 10^{-6}\,\text{s}$.'
+    commonWrong:
+      - value: 6.0e-5
+        feedback: 'זה הזמן **בשניות**. השאלה ביקשה מיקרו־שניות: כופלים ב־$10^{6}$.'
+        misconception: MC-unit-not-converted
+      - value: 0.06
+        feedback: 'הצבתם $12$ קילומטרים כאילו היו מטרים, ואחר כך המרתם. $12\,\text{km} = 1.2\cdot10^{4}\,\text{m}$.'
+        misconception: MC-unit-not-converted
+    hints:
+      - 'העריכו: $10^{4}/10^{8} = 10^{-4}$ שניות, כלומר עשרות מיקרו־שניות.'
+
+  - id: Q-0.3-four-answers
+    type: mc
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      המרחק לירח הוא $3.84\cdot10^{5}\,\text{km}$. ארבעה תלמידים חישבו כמה זמן האור בדרך מהירח. איזו תשובה עוברת גם בדיקת יחידות וגם בדיקת סבירות?
+    choices:
+      - text: $1.28\,\text{s}$
+        correct: true
+        feedback: 'נכון. שניות, וכשנייה אחת, כמו בהערכה $4\cdot10^{8}/3\cdot10^{8}$.'
+      - text: $1.28\cdot10^{-3}\,\text{s}$
+        feedback: 'זה מה שיוצא כשמציבים קילומטרים בלי להמיר אותם למטרים. באלפית שנייה האור עובר רק $300\,\text{km}$.'
+        misconception: MC-unit-not-converted
+      - text: $1.15\cdot10^{17}\,\text{m}^2/\text{s}$
+        feedback: 'זו מכפלה $d\cdot c$. היחידות, $\text{m}^2/\text{s}$, אינן זמן, וזה מספיק כדי לפסול אותה.'
+      - text: $1.28\cdot10^{16}\,\text{s}$
+        feedback: 'היחידות נכונות, אבל זה כ־$4\cdot10^{8}$ שנים. זה מחשבון שהוקלד בלי סוגריים. יחידות נכונות אינן הוכחה.'
+        misconception: MC-unit-check-proves
+    hints:
+      - 'קודם הערכה: בערך כמה שניות? אחר כך בדקו את היחידות של כל תשובה.'

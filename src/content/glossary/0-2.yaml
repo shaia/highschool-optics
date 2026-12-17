@@ -1,0 +1,85 @@
+# Glossary terms introduced in lesson 0.2 (angles, triangles and trigonometry in ray diagrams).
+# `normal` (the line perpendicular to a surface) lives in 3-1.yaml; this lesson only uses it.
+
+- id: complementary-angles
+  term: זוויות משלימות
+  en: complementary angles
+  definition: שתי זוויות שסכומן 90°. הזווית של קרן עם משטח והזווית שלה עם האנך למשטח הן זוויות משלימות, ולכן θ = 90° − α.
+  lesson: '0.2'
+
+- id: supplementary-angles
+  term: זוויות צמודות
+  en: supplementary angles (on a straight line)
+  definition: שתי זוויות שנמצאות זו ליד זו על קו ישר, ולכן סכומן 180°. קרן שפוגעת במשטח יוצרת איתו α בצד אחד ו־180° − α בצד השני.
+  lesson: '0.2'
+
+- id: vertical-angles
+  term: זוויות קודקודיות
+  en: vertically opposite angles
+  definition: שתי זוויות שנוצרות משני צידי נקודת החיתוך של שני קווים ישרים, זו מול זו. זוויות קודקודיות שוות זו לזו.
+  lesson: '0.2'
+
+- id: alternate-angles
+  term: זוויות מתחלפות
+  en: alternate angles
+  definition: הזוויות שקו ישר יוצר עם שני קווים מקבילים שהוא חוצה, משני צידיו (בצורת Z). זוויות מתחלפות בין קווים מקבילים שוות. לכן קרן ישרה בין שני משטחים מקבילים יוצרת אותה זווית עם שניהם, ואותה זווית עם שני האנכים.
+  lesson: '0.2'
+
+- id: hypotenuse
+  term: יתר
+  en: hypotenuse
+  definition: במשולש ישר־זווית, הצלע הארוכה, שמול הזווית הישרה.
+  lesson: '0.2'
+
+- id: leg
+  term: ניצב
+  en: leg (of a right triangle)
+  definition: במשולש ישר־זווית, כל אחת משתי הצלעות שיוצרות את הזווית הישרה. ביחס לזווית חדה, ניצב אחד הוא הניצב שמול הזווית והשני הניצב שליד הזווית.
+  lesson: '0.2'
+
+- id: pythagoras
+  term: משפט פיתגורס
+  en: Pythagorean theorem
+  definition: במשולש ישר־זווית, סכום הריבועים של שני הניצבים שווה לריבוע היתר, a² + b² = c².
+  reject: [פיטגורס]
+  lesson: '0.2'
+
+- id: sine
+  term: סינוס
+  en: sine
+  definition: במשולש ישר־זווית, הניצב שמול הזווית חלקי היתר. תלוי רק בזווית, לא בגודל המשולש; אינו ביחס ישר לזווית, ולעולם אינו גדול מ־1.
+  symbol: '\sin\theta'
+  lesson: '0.2'
+
+- id: cosine
+  term: קוסינוס
+  en: cosine
+  definition: במשולש ישר־זווית, הניצב שליד הזווית חלקי היתר. תלוי רק בזווית.
+  symbol: '\cos\theta'
+  lesson: '0.2'
+
+- id: tangent-trig
+  term: טנגנס
+  en: tangent (of an angle)
+  definition: במשולש ישר־זווית, הניצב שמול הזווית חלקי הניצב שליד הזווית. תלוי רק בזווית.
+  symbol: '\tan\theta'
+  lesson: '0.2'
+
+- id: similar-triangles
+  term: משולשים דומים
+  en: similar triangles
+  definition: משולשים שכל הזוויות שלהם שוות. אחד מהם הוא הגדלה או הקטנה של השני, ולכן היחס בין כל שתי צלעות מתאימות (צלעות שמול אותה זווית) זהה.
+  lesson: '0.2'
+
+- id: radian
+  term: רדיאן
+  en: radian
+  definition: יחידה למדידת זווית, אורך הקשת שהזווית חותכת במעגל חלקי הרדיוס שלו. 180° הם π רדיאנים, ורדיאן אחד הוא כ־57.3°.
+  symbol: '\text{rad}'
+  lesson: '0.2'
+
+- id: small-angle-approximation
+  term: הקירוב לזוויות קטנות
+  en: small-angle approximation
+  definition: בזווית קטנה sin θ ≈ tan θ ≈ θ, כאשר θ ברדיאנים. עד כ־10° הטעות קטנה מ־1%, והיא גדלה כמו ריבוע הזווית.
+  lesson: '0.2'

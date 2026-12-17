@@ -1,0 +1,73 @@
+# Terms of lesson 0.4 (graphs and linearisation). The course writes "אי־ודאות" with a maqaf, and
+# "ליניאריזציה" with a yod after the lamed.
+
+- id: independent-variable
+  term: משתנה בלתי תלוי
+  en: independent variable
+  definition: הגודל שהנסיין קובע בעצמו ומשנה מניסוי לניסוי, למשל אורך הסיב או המרחק מהקיר. כשהשאלה לא קובעת אחרת, שמים אותו על הציר האופקי.
+  lesson: '0.4'
+
+- id: dependent-variable
+  term: משתנה תלוי
+  en: dependent variable
+  definition: הגודל שמודדים, והערך שלו נקבע לפי מה שקבעו, למשל זמן ההגעה של האור או זמן ההד. כשהשאלה לא קובעת אחרת, שמים אותו על הציר האנכי.
+  lesson: '0.4'
+
+- id: slope
+  term: שיפוע
+  en: slope (gradient)
+  symbol: a = \Delta y/\Delta x
+  definition: כמה קו ישר עולה על כל צעד אופקי, Δy/Δx, בין שתי נקודות רחוקות על הקו. יש לו יחידות, יחידות הציר האנכי חלקי יחידות האופקי, והן רמז לגודל שהוא מייצג.
+  lesson: '0.4'
+
+- id: intercept
+  term: נקודת החיתוך
+  en: intercept
+  symbol: b
+  definition: הערך של y שבו קו ישר חותך את הציר האנכי, כלומר כאשר x = 0. יש לה היחידות של הציר האנכי. למשל העיכוב הקבוע של מערכת מדידה.
+  lesson: '0.4'
+
+- id: direct-proportion
+  term: יחס ישר
+  en: direct proportion
+  definition: קשר y = a·x, שבו המנה y/x קבועה. כשמכפילים את x, גם y מוכפל. הגרף שלו הוא קו ישר שעובר בראשית.
+  lesson: '0.4'
+
+- id: linear-relation
+  term: קשר קווי
+  en: linear relation
+  definition: קשר y = a·x + b, שהגרף שלו קו ישר. a הוא השיפוע ו־b נקודת החיתוך. כש־b אינו אפס, הקו לא עובר בראשית, וזה אינו יחס ישר.
+  lesson: '0.4'
+
+- id: inverse-proportion
+  term: יחס הפוך
+  en: inverse proportion
+  definition: קשר y = k/x, שבו המכפלה y·x קבועה. כשמכפילים את x, y קטן פי 2. הגרף של y מול x הוא עקומה שמתקרבת לצירים, לא קו ישר; הגרף של y מול 1/x הוא קו ישר דרך הראשית.
+  lesson: '0.4'
+
+- id: best-fit-line
+  term: קו מגמה
+  en: best-fit line
+  definition: קו ישר אחד שעובר קרוב ככל האפשר לכל נקודות המדידה, חלקן מעליו וחלקן מתחתיו, ולא חייב לעבור דרך אף אחת. ביד מעבירים אותו בסרגל; מחשב מוצא את הקו שבו סכום הריבועים של המרחקים האנכיים מהנקודות הכי קטן (שיטת הריבועים הפחותים).
+  reject: [קו התאמה]
+  lesson: '0.4'
+
+- id: linearization
+  term: ליניאריזציה
+  en: linearisation
+  definition: בחירה של מה לשים על הצירים, למשל 1/f במקום f, כך שקשר שאינו קו ישר ייראה בגרף כקו ישר. מהשיפוע או מהחיתוך של הקו הישר מוצאים גודל פיזיקלי.
+  reject: [לינאריזציה]
+  lesson: '0.4'
+
+- id: measurement-uncertainty
+  term: אי־ודאות במדידה
+  en: measurement uncertainty
+  definition: כמה רחוק יכול הערך האמיתי להיות מהערך שקראנו במכשיר. בגללה נקודות המדידה מתפזרות מעט סביב קו המגמה, ולא יושבות עליו בדיוק.
+  reject: [אי-ודאות]
+  lesson: '0.4'
+
+- id: outlier
+  term: נקודה חריגה
+  en: outlier
+  definition: מדידה שרחוקה מקו המגמה של שאר המדידות הרבה יותר מאי־הוודאות, בדרך כלל בגלל טעות בקריאה או ברישום. היא לא בהכרח הערך הגדול או הקטן ביותר. חוזרים עליה, או מסמנים אותה ולא מעבירים את הקו דרכה.
+  lesson: '0.4'

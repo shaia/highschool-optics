@@ -1,0 +1,7 @@
+---
+/** Lesson-0.4 graphing lab: <Spread figure={StraightLineLab} figureProps={{ dataset: 'fibre', … }}>. */
+import StraightLineLab, { type StraightLineLabProps } from './StraightLineLab';
+type Props = StraightLineLabProps;
+---
+
+<StraightLineLab client:visible {...Astro.props} />

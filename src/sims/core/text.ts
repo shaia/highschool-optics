@@ -71,7 +71,7 @@ export const ltr = (s: string) => `⁦${s}⁩`;
  * mirroring.
  */
 const LATIN_RUN =
-  /(?:[−+-]\s?)?[A-Za-z0-9\u0370-\u03ff](?:[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹⁻²³′'°% =·×/+−.,:-]*[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹²³′'°%])?/g;
+  /(?:[−+-]\s?)?[A-Za-z0-9\u0370-\u03ff](?:[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹⁻¹²³′'°% =·×/+−.,:-]*[A-Za-z0-9\u0370-\u03ff₀-₉⁰-⁹¹²³′'°%])?/g;
 
 /**
  * Isolate every Latin/math run of a Hebrew string, so the bidi algorithm keeps it in reading order: without it

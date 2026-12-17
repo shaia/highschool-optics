@@ -255,6 +255,21 @@ const MINUTES_CAP: Record<number, number> = {};
 const TEMPLATE = ['Hook', 'Predict', 'Explore', 'Explain', 'Example', 'Check', 'Watch', 'Summary'];
 /** A prose line of MDX: Markdown joins it with its neighbours into one paragraph. */
 const prose = (s: string) => s.trim() !== '' && !/^\s*(<|\$\$|\||-|\*|#)/.test(s) && !s.includes('="') && !s.includes('$$');
+/** The components the lesson page hands to every MDX lesson; anything else a lesson uses it must import itself. */
+const PROVIDED = new Set(
+  (readFileSync(join(CONTENT, '..', 'pages', 'lessons', '[slug].astro'), 'utf8').match(/const components = \{([^}]*)\}/)?.[1] ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
+for (const l of lessons) {
+  // A component that is neither provided nor imported passes astro check and the build, and fails only when the
+  // page renders ("Expected component X to be defined"). Lesson 0.3 shipped that way to the dev server.
+  const imported = new Set([...l.body.matchAll(/^import\s+(\w+)\s+from/gm)].map((m) => m[1]));
+  for (const name of new Set([...l.body.matchAll(/<([A-Z]\w*)[\s/>]/g)].map((m) => m[1]))) {
+    if (!PROVIDED.has(name) && !imported.has(name)) fail(l.file, `<${name}> is used but neither imported nor provided by the lesson page`);
+  }
+}
 for (const l of lessons) {
   // Markdown joins consecutive lines, so a part "(ב)" right after a text line, or after a sentence on the same line,
   // renders inside the previous paragraph. Twenty lessons shipped that way before this check.

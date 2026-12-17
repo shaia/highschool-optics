@@ -1,0 +1,7 @@
+---
+/** Lesson-0.3 figure: <Spread figure={ScaleRuler} figureProps={{ unit: 'm', … }}>. */
+import ScaleRuler, { type ScaleRulerProps } from './ScaleRuler';
+type Props = ScaleRulerProps;
+---
+
+<ScaleRuler client:visible {...Astro.props} />

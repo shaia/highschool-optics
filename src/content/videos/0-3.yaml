@@ -1,0 +1,25 @@
+# Curated YouTube clips for lesson 0.3. Checked against YouTube oEmbed (exists, embeddable; title and channel as
+# below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (541 s, 464 s).
+
+- id: eames-powers-of-ten
+  youtubeId: 0fKBhvDjuy0
+  title: 'Powers of Ten™ (1977)'
+  channel: Eames Office
+  lang: en
+  captions: []
+  minutes: 9
+  why: >-
+    הסרט הקלסי של צ׳רלס וריי אימס: המצלמה מתרחקת מאדם שיושב בפארק פי 10 בכל צעד, עד מיליוני שנות אור, וחוזרת פנימה עד
+    חלקי אטום. זה הסרגל של איור 0.3א, בתנועה.
+  verified: '2026-12-17'
+
+- id: biu-units-conversion
+  youtubeId: sl6R_NBwxII
+  title: 'יחידות מידה והמרת יחידות'
+  channel: מבוא לפיזיקה BIU
+  lang: he
+  captions: []
+  minutes: 7.7
+  why: >-
+    יחידות מידה והמרה ביניהן, מתוך קורס המבוא לפיזיקה של אוניברסיטת בר־אילן (לפי כותרת הסרטון והערוץ).
+  verified: '2026-12-17'

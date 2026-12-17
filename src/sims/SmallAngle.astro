@@ -1,0 +1,7 @@
+---
+/** Lesson-0.2 figure: <Spread figure={SmallAngle} figureProps={{…}}>. */
+import SmallAngle, { type SmallAngleProps } from './SmallAngle';
+type Props = SmallAngleProps;
+---
+
+<SmallAngle client:visible {...Astro.props} />

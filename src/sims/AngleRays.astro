@@ -1,0 +1,7 @@
+---
+/** Lesson-0.2 figure: <Spread figure={AngleRays} figureProps={{…}}>. */
+import AngleRays, { type AngleRaysProps } from './AngleRays';
+type Props = AngleRaysProps;
+---
+
+<AngleRays client:visible {...Astro.props} />

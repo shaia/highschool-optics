@@ -1,0 +1,391 @@
+# Workbook for lesson 0.2: ten practice problems and two sourced challenge problems.
+# Every number computed with src/physics/trig-toolbox.ts (complement, supplement, cornerRay, rayAcrossLayer,
+# elevationFromShadow, similarSide, throughPointImage, toRad, sinDeg, tanDeg, atanDeg, arc, smallAngle,
+# subtendedSmall); scratch script .shots/n02.ts.
+
+lesson: '0.2'
+practice:
+  - id: W-0.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      בכל אחד מהמקרים הבאים מתוארת קרן שפוגעת במשטח ישר. מצאו את הזווית בין הקרן לבין האנך למשטח.
+
+      (א) הקרן יוצרת $15^\circ$ עם משטח של מראה.
+
+      (ב) הקרן יוצרת $72^\circ$ עם פני המים.
+
+      (ג) בצד השני של הקרן, הזווית בינה לבין המשטח היא $120^\circ$.
+
+      (ד) הקרן יוצרת עם האנך זווית שווה לזווית שהיא יוצרת עם המשטח.
+    answer: >-
+      (א) $75^\circ$. (ב) $18^\circ$. (ג) $30^\circ$. (ד) $45^\circ$.
+    solution:
+      - kind: reasoning
+        text: >-
+          בין המשטח לבין האנך יש $90^\circ$, ולכן הזווית עם האנך והזווית עם המשטח משלימות: $\theta = 90^\circ - \alpha$.
+      - kind: substitution
+        text: >-
+          (א) $\theta = 90^\circ - 15^\circ = 75^\circ$. (ב) $\theta = 90^\circ - 72^\circ = 18^\circ$.
+      - kind: reasoning
+        text: >-
+          (ג) על קו ישר יש $180^\circ$: הזווית עם המשטח בצד הנכון של הקרן היא $180^\circ - 120^\circ = 60^\circ$, ולכן $\theta = 90^\circ - 60^\circ = 30^\circ$.
+      - kind: reasoning
+        text: >-
+          (ד) שתי זוויות שוות שסכומן $90^\circ$: כל אחת מהן $45^\circ$.
+      - kind: result
+        text: >-
+          (א) $75^\circ$. (ב) $18^\circ$. (ג) $30^\circ$. (ד) $45^\circ$.
+
+  - id: W-0.2-02
+    level: basic
+    qualitative: false
+    objectives: [OBJ-0.2-2]
+    prompt: >-
+      בתחתית אקווריום שעומק המים בו $40\,\text{cm}$ מונח פנס קטן. קרן מהפנס עולה אל פני המים בזווית של $25^\circ$ עם האנך.
+
+      (א) באיזה מרחק אופקי מהפנס היא מגיעה לפני המים?
+
+      (ב) מה אורך הדרך שלה במים?
+    answer: >-
+      (א) $18.7\,\text{cm}$. (ב) $44.1\,\text{cm}$.
+    solution:
+      - kind: given
+        text: >-
+          $h = 40\,\text{cm}$, $\theta = 25^\circ$ (בין הקרן לבין האנך, שהוא הקו האנכי דרך הפנס).
+      - kind: formula
+        text: >-
+          העומק הוא הניצב שליד $\theta$, המרחק האופקי $x$ הניצב שמולה, והדרך $L$ היתר: $x = h\tan\theta$, $L = h/\cos\theta$.
+      - kind: substitution
+        text: >-
+          $x = 40\cdot\tan 25^\circ = 40\cdot 0.466 = 18.7\,\text{cm}$, $L = 40/\cos 25^\circ = 40/0.906 = 44.1\,\text{cm}$.
+      - kind: result
+        text: >-
+          (א) $18.7\,\text{cm}$. (ב) $44.1\,\text{cm}$. בדיקה: $18.7^2 + 40^2 = 1950 \approx 44.1^2$.
+
+  - id: W-0.2-03
+    level: basic
+    qualitative: false
+    objectives: [OBJ-0.2-4]
+    prompt: >-
+      (א) המירו לרדיאנים: $1^\circ$, $6^\circ$, $0.5^\circ$.
+
+      (ב) חשבו במחשבון את $\sin 6^\circ$ ואת $\tan 6^\circ$, והשוו לזווית ברדיאנים.
+
+      (ג) מה אורך הקשת שזווית של $6^\circ$ חותכת במעגל שהרדיוס שלו $2.0\,\text{m}$?
+    answer: >-
+      (א) $0.01745$, $0.1047$, $0.00873\,\text{rad}$. (ב) $\sin 6^\circ = 0.1045$, $\tan 6^\circ = 0.1051$, ו־$\theta = 0.1047$. (ג) $0.209\,\text{m}$.
+    solution:
+      - kind: formula
+        text: >-
+          $\theta_{\text{rad}} = \theta^\circ\cdot\pi/180$, ואורך קשת $s = r\,\theta_{\text{rad}}$.
+      - kind: substitution
+        text: >-
+          (א) $1\cdot\pi/180 = 0.01745$, $6\cdot\pi/180 = 0.1047$, $0.5\cdot\pi/180 = 0.00873$ רדיאנים.
+      - kind: reasoning
+        text: >-
+          (ב) $\sin 6^\circ = 0.1045 < 0.1047 < 0.1051 = \tan 6^\circ$: שלושת המספרים שווים עד הספרה השלישית. ב־$6^\circ$ הקירוב לזוויות קטנות טוב מאוד.
+      - kind: substitution
+        text: >-
+          (ג) $s = 2.0\,\text{m}\cdot 0.1047 = 0.209\,\text{m}$.
+      - kind: result
+        text: >-
+          (א) $0.01745$, $0.1047$ ו־$0.00873\,\text{rad}$. (ב) $\sin 6^\circ \approx \theta \approx \tan 6^\circ \approx 0.105$. (ג) $0.209\,\text{m}$.
+
+  - id: W-0.2-04
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      שתי מראות ישרות נפגשות בפינה בזווית של $60^\circ$. קרן יוצאת מנקודה על המראה הראשונה ופוגעת במראה השנייה.
+
+      (א) הקרן יוצאת ב־$40^\circ$ עם משטח המראה הראשונה. מה הזווית שלה עם משטח המראה השנייה, ומה הזווית שלה עם האנך למראה השנייה?
+
+      (ב) באיזו זווית עם המראה הראשונה צריכה הקרן לצאת כדי לפגוע במראה השנייה **בניצב**?
+    answer: >-
+      (א) $80^\circ$ עם המשטח, $10^\circ$ עם האנך. (ב) $30^\circ$.
+    solution:
+      - kind: formula
+        text: >-
+          הפינה ושתי הנקודות על המראות הן קודקודי משולש: $\alpha + \beta + \varphi = 180^\circ$. הזווית עם האנך: $90^\circ - \beta$.
+      - kind: substitution
+        text: >-
+          (א) $\beta = 180^\circ - 60^\circ - 40^\circ = 80^\circ$, ועם האנך $90^\circ - 80^\circ = 10^\circ$.
+      - kind: manipulation
+        text: >-
+          (ב) פגיעה בניצב פירושה $\beta = 90^\circ$. לכן $\alpha = 180^\circ - 60^\circ - 90^\circ = 30^\circ$.
+      - kind: result
+        text: >-
+          (א) $80^\circ$ עם משטח המראה השנייה, $10^\circ$ עם האנך שלה. (ב) $30^\circ$ עם המראה הראשונה.
+
+  - id: W-0.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.2-3]
+    prompt: >-
+      נר בגובה $12\,\text{cm}$ עומד $48\,\text{cm}$ לפני לשכה אפלה שעומקה $16\,\text{cm}$.
+
+      (א) מה גובה הדמות, והאם היא ישרה או הפוכה?
+
+      (ב) שני תלמידים רוצים דמות כפולה. נועה מציעה לקרב את הנר לחצי מהמרחק. עמית מציע לשים מסך עמוק פי 2. מי צודק? נמקו בעזרת דמיון משולשים.
+    answer: >-
+      (א) $4\,\text{cm}$, הפוכה. (ב) שניהם צודקים: בשתי ההצעות $v/u$ גדל פי 2, והדמות גדלה ל־$8\,\text{cm}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          הקרניים מראש הנר ומבסיסו נחתכות בחור, ולכן הדמות הפוכה. המשולש של הנר והמשולש של הדמות דומים: זוויות קודקודיות בחור, וזווית ישרה בבסיס.
+      - kind: formula
+        text: >-
+          $h' = h\,v/u$.
+      - kind: substitution
+        text: >-
+          (א) $h' = 12\cdot 16/48 = 4\,\text{cm}$.
+      - kind: reasoning
+        text: >-
+          (ב) הדמות תלויה רק ביחס $v/u$. אצל נועה $u = 24\,\text{cm}$: $12\cdot 16/24 = 8\,\text{cm}$. אצל עמית $v = 32\,\text{cm}$: $12\cdot 32/48 = 8\,\text{cm}$.
+      - kind: result
+        text: >-
+          (א) $4\,\text{cm}$, הפוכה. (ב) שניהם צודקים: בשתי הדרכים היחס $v/u$ גדל פי 2, והדמות $8\,\text{cm}$.
+
+  - id: W-0.2-06
+    level: mid
+    qualitative: false
+    objectives: [OBJ-0.2-2, OBJ-0.2-3]
+    prompt: >-
+      בשעה מסוימת מקל אנכי בגובה $1.2\,\text{m}$ מטיל צל שאורכו $1.8\,\text{m}$.
+
+      (א) מה גובה השמש מעל האופק?
+
+      (ב) באותו רגע תורן דגל מטיל צל שאורכו $9.0\,\text{m}$. מה גובה התורן?
+    answer: >-
+      (א) $33.7^\circ$. (ב) $6.0\,\text{m}$.
+    solution:
+      - kind: formula
+        text: >-
+          המקל, הצל וקרן השמש שעוברת בראש המקל יוצרים משולש ישר־זווית: $\tan\alpha = h/s$.
+      - kind: substitution
+        text: >-
+          (א) $\tan\alpha = 1.2/1.8 = 0.667$, ולכן $\alpha = \tan^{-1}(0.667) = 33.7^\circ$.
+      - kind: reasoning
+        text: >-
+          (ב) באותו רגע קרני השמש מקבילות, ולכן המשולש של התורן דומה למשולש של המקל: אותה זווית $\alpha$, וזווית ישרה. היחס בין הגובה לצל זהה.
+      - kind: substitution
+        text: >-
+          $H = 9.0\,\text{m}\cdot\dfrac{1.2}{1.8} = 6.0\,\text{m}$. (אותה תוצאה מ־$H = 9.0\cdot\tan 33.7^\circ$.)
+      - kind: result
+        text: >-
+          (א) $33.7^\circ$. (ב) $6.0\,\text{m}$.
+
+  - id: W-0.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.2-4]
+    prompt: >-
+      בשאלה נתונה זווית, וצריך את $\tan\theta$ בדיוק של 1%. האם מותר להחליף את $\tan\theta$ ב־$\theta$ (ברדיאנים) בכל אחד מהמקרים? נמקו בעזרת הטעות של הקירוב.
+
+      (א) $\theta = 3^\circ$.
+
+      (ב) $\theta = 12^\circ$.
+
+      (ג) $\theta = 35^\circ$.
+    answer: >-
+      (א) מותר: טעות של כ־0.09%. (ב) לא מותר: טעות של כ־1.5%. (ג) אסור בהחלט: טעות של כ־13%.
+    solution:
+      - kind: formula
+        text: >-
+          הטעות היחסית של $\tan\theta \approx \theta$ היא $(\tan\theta - \theta)/\tan\theta$. היא גדלה כמו ריבוע הזווית, ועוברת את 1% בערך ב־$10^\circ$.
+      - kind: substitution
+        text: >-
+          (א) $\theta = 0.05236$, $\tan 3^\circ = 0.05241$: טעות $0.09\%$.
+          (ב) $\theta = 0.2094$, $\tan 12^\circ = 0.2126$: טעות $1.5\%$.
+          (ג) $\theta = 0.6109$, $\tan 35^\circ = 0.7002$: טעות $12.8\%$.
+      - kind: result
+        text: >-
+          (א) מותר. (ב) לא מותר, הטעות כבר מעט יותר מ־1%. (ג) אסור: מחשבים $\tan 35^\circ$ במחשבון.
+
+  - id: W-0.2-08
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    prompt: >-
+      קרן אור נעה בתוך לוח זכוכית שעוביו $3.0\,\text{cm}$ ושתי פאותיו מקבילות. בפאה העליונה הקרן יוצרת $30^\circ$ עם האנך.
+
+      (א) מה הזווית בין הקרן לבין האנך בפאה התחתונה? נמקו.
+
+      (ב) מה הזווית בין הקרן לבין הפאה התחתונה?
+
+      (ג) כמה סנטימטרים הקרן מתקדמת לאורך הלוח בין שתי הפאות?
+
+      (ד) מה אורך הדרך של הקרן בזכוכית?
+    answer: >-
+      (א) $30^\circ$. (ב) $60^\circ$. (ג) $1.73\,\text{cm}$. (ד) $3.46\,\text{cm}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) הפאות מקבילות, ולכן גם האנכים להן מקבילים. הקרן היא קו ישר שחוצה את שני האנכים, והזוויות שלה איתם הן זוויות מתחלפות, שוות: $30^\circ$.
+      - kind: reasoning
+        text: >-
+          (ב) הזווית עם הפאה משלימה ל־$90^\circ$: $90^\circ - 30^\circ = 60^\circ$.
+      - kind: formula
+        text: >-
+          (ג, ד) העובי $t$ הוא הניצב שליד הזווית עם האנך, ההתקדמות $x$ הניצב שמולה, והדרך $L$ היתר: $x = t\tan\theta$, $L = t/\cos\theta$.
+      - kind: substitution
+        text: >-
+          $x = 3.0\cdot\tan 30^\circ = 3.0\cdot 0.577 = 1.73\,\text{cm}$, $L = 3.0/\cos 30^\circ = 3.0/0.866 = 3.46\,\text{cm}$.
+      - kind: result
+        text: >-
+          (א) $30^\circ$. (ב) $60^\circ$. (ג) $1.73\,\text{cm}$. (ד) $3.46\,\text{cm}$.
+
+  - id: W-0.2-09
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.2-3, OBJ-0.2-2]
+    prompt: >-
+      חץ בגובה $4.0\,\text{cm}$ עומד על הציר האופטי של עדשה דקה, $30\,\text{cm}$ לפניה. הדמות החדה מתקבלת על מסך $60\,\text{cm}$ אחרי העדשה. הקרן מראש החץ שעוברת במרכז העדשה ממשיכה בקו ישר עד ראש הדמות.
+
+      (א) הסבירו למה המשולש של החץ (ראש, בסיס, מרכז העדשה) דומה למשולש של הדמות.
+
+      (ב) מה גובה הדמות, והאם היא ישרה או הפוכה?
+
+      (ג) מה הזווית בין הקרן שעוברת במרכז העדשה לבין הציר האופטי?
+    answer: >-
+      (ב) $8.0\,\text{cm}$, הפוכה. (ג) $7.6^\circ$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) במרכז העדשה הקרן והציר נחתכים, ולכן שני המשולשים יוצרים שם זוויות קודקודיות, שוות. בבסיס החץ ובבסיס הדמות הזוויות ישרות. משולשים עם שתי זוויות שוות דומים.
+      - kind: formula
+        text: >-
+          $h'/h = v/u$.
+      - kind: substitution
+        text: >-
+          (ב) $h' = 4.0\cdot 60/30 = 8.0\,\text{cm}$. הקרן חוצה את הציר במרכז העדשה, ולכן ראש הדמות מתחת לציר: הדמות הפוכה.
+      - kind: substitution
+        text: >-
+          (ג) במשולש של החץ: $\tan\theta = 4.0/30 = 0.133$, ולכן $\theta = 7.6^\circ$. בדיקה במשולש של הדמות: $8.0/60 = 0.133$, אותה זווית.
+      - kind: result
+        text: >-
+          (ב) $8.0\,\text{cm}$, הפוכה. (ג) $7.6^\circ$ (קטנה מספיק כדי ש־$\theta \approx 0.133\,\text{rad}$ יהיה קירוב טוב מ־1%).
+
+  - id: W-0.2-10
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-0.2-4, OBJ-0.2-3]
+    prompt: >-
+      קוטר הירח $3.47\cdot10^{6}\,\text{m}$, והמרחק שלו מכדור הארץ $3.84\cdot10^{8}\,\text{m}$.
+
+      (א) מה הזווית שהירח תופס בשמיים, ברדיאנים ובמעלות?
+
+      (ב) מטבע שקוטרו $2.3\,\text{cm}$ מוחזק מול עין אחת, כך שהוא מסתיר בדיוק את הירח. באיזה מרחק מהעין הוא נמצא?
+
+      (ג) הסבירו למה בסעיף (ב) מותר להשתמש בקירוב לזוויות קטנות, ובאיזו תכונה של משולשים דומים השתמשתם.
+    answer: >-
+      (א) $9.04\cdot10^{-3}\,\text{rad} = 0.518^\circ$. (ב) $2.5\,\text{m}$.
+    solution:
+      - kind: formula
+        text: >-
+          בזווית קטנה הקוטר כמעט שווה לקשת על מעגל שהרדיוס שלו הוא המרחק: $\theta \approx d/D$, ברדיאנים.
+      - kind: substitution
+        text: >-
+          (א) $\theta \approx \dfrac{3.47\cdot10^{6}}{3.84\cdot10^{8}} = 9.04\cdot10^{-3}\,\text{rad}$, וכפול $180/\pi$: $0.518^\circ$.
+      - kind: manipulation
+        text: >-
+          (ב) המטבע מסתיר בדיוק את הירח כשהוא תופס אותה זווית: $d_{\text{coin}}/D_{\text{coin}} = \theta$, ולכן $D_{\text{coin}} = d_{\text{coin}}/\theta$.
+      - kind: substitution
+        text: >-
+          $D_{\text{coin}} = \dfrac{0.023\ \text{m}}{9.04\cdot10^{-3}} = 2.5\,\text{m}$.
+      - kind: reasoning
+        text: >-
+          (ג) הזווית קטנה מאוד, חצי מעלה, והטעות של הקירוב שם זניחה. הקרניים מקצות הירח ומקצות המטבע אל העין יוצרות שני משולשים עם זווית משותפת בעין: משולשים דומים, ולכן $d/D$ שווה בשניהם.
+      - kind: result
+        text: >-
+          (א) $9.04\cdot10^{-3}\,\text{rad} = 0.518^\circ$. (ב) כ־$2.5\,\text{m}$: יד מושטת קצרה מדי, ומטבע ביד מסתיר הרבה יותר מהירח.
+
+challenge:
+  - id: W-0.2-c1
+    stars: 1
+    objectives: [OBJ-0.2-1, OBJ-0.2-2, OBJ-0.2-4]
+    prompt: >-
+      שלוש עדשות עגולות, כל אחת ברדיוס $r = 2.0\,\text{cm}$, מונחות על לוח אטום כך שכל אחת נוגעת בשתי האחרות. אור עובר דרך העדשות, וגם דרך הפתח הצר שנשאר ביניהן, צורה של משולש עם צלעות קעורות.
+      המרכזים של שלוש העדשות הם קודקודים של משולש שווה־צלעות שאורך צלעו $2r$.
+
+      (א) מה הזוויות של המשולש שבין המרכזים, ומה הגובה שלו?
+
+      (ב) איזה חלק מכל עדשה נמצא בתוך המשולש? בטאו את הזווית שלו גם ברדיאנים.
+
+      (ג) מה השטח של הפתח שבין שלוש העדשות? בטאו אותו בעזרת $r$, ואחר כך במספרים.
+    answer: >-
+      (א) $60^\circ$ כל אחת; גובה $\sqrt{3}\,r$. (ב) גזרה של $60^\circ = \pi/3\,\text{rad}$, שישית מהעדשה. (ג) $\left(\sqrt{3} - \dfrac{\pi}{2}\right)r^2 \approx 0.161\,r^2 = 0.645\,\text{cm}^2$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) במשולש שווה־צלעות כל הזוויות שוות, וסכומן $180^\circ$: כל זווית $60^\circ$. הגובה יורד מקודקוד אל אמצע הצלע שמולו, ויוצר משולש ישר־זווית שהיתר שלו $2r$ והזווית בבסיסו $60^\circ$.
+      - kind: substitution
+        text: >-
+          הגובה: $2r\cdot\sin 60^\circ = 2r\cdot\dfrac{\sqrt{3}}{2} = \sqrt{3}\,r$. השטח של המשולש: $\tfrac12\cdot 2r\cdot\sqrt{3}\,r = \sqrt{3}\,r^2$.
+      - kind: reasoning
+        text: >-
+          (ב) העדשות נוגעות זו בזו באמצע כל צלע, כי כל צלע היא $r + r$. בכל קודקוד הצלעות יוצאות מהמרכז של העדשה בזווית של $60^\circ$, ולכן בתוך המשולש נמצאת גזרה של $60^\circ$ מכל עדשה: $60^\circ/360^\circ = 1/6$ מהעיגול, או $\pi/3$ רדיאנים.
+      - kind: substitution
+        text: >-
+          שלוש הגזרות יחד הן חצי עיגול: $3\cdot\dfrac{\pi r^2}{6} = \dfrac{\pi r^2}{2}$.
+      - kind: manipulation
+        text: >-
+          (ג) הפתח הוא המשולש פחות שלוש הגזרות: $A = \sqrt{3}\,r^2 - \dfrac{\pi}{2}r^2 = \left(\sqrt{3} - \dfrac{\pi}{2}\right)r^2 \approx (1.732 - 1.571)\,r^2 = 0.161\,r^2$.
+      - kind: substitution
+        text: >-
+          עם $r = 2.0\,\text{cm}$: $A = 0.161\cdot 4.0\,\text{cm}^2 = 0.645\,\text{cm}^2$.
+      - kind: result
+        text: >-
+          (א) $60^\circ$, גובה $\sqrt{3}\,r = 3.46\,\text{cm}$. (ב) שישית מכל עדשה, גזרה של $\pi/3\,\text{rad}$. (ג) $\left(\sqrt{3} - \pi/2\right)r^2 \approx 0.645\,\text{cm}^2$: רק כ־9% מהמשולש.
+    source:
+      name: Oxford Physics Aptitude Test (PAT)
+      year: 2014
+      problem: Question 5
+      url: https://pmt.physicsandmathstutor.com/download/Admissions/PAT/Papers/PAT%202014.pdf
+      verified: '2026-12-17'
+      adapted: true
+
+  - id: W-0.2-c2
+    stars: 2
+    objectives: [OBJ-0.2-2, OBJ-0.2-4]
+    prompt: >-
+      מטוס טס בקו ישר אופקי, בגובה קבוע של $3000\,\text{m}$, ועובר מעל צופה שעומד על הקרקע. אחרי זמן מה הצופה רואה את המטוס בזווית של $60^\circ$ מעל האופק, והזווית הזאת **קטנה** בקצב של $0.09$ רדיאנים בשנייה: קו הראייה, הקרן מהמטוס אל העין, מסתובב.
+
+      (א) מה המרחק מהצופה אל המטוס?
+
+      (ב) מה מהירות המטוס? רמז: בזמן קצר $\Delta t$ קו הראייה מסתובב בזווית קטנה $\Delta\theta = 0.09\,\Delta t$ רדיאנים. כמה זז המטוס **בניצב** לקו הראייה, ואיזה חלק זה מהתזוזה שלו?
+
+      (ג) באיזו מהירות המטוס מתרחק מהצופה לאורך קו הראייה?
+    answer: >-
+      (א) $3.46\cdot10^{3}\,\text{m}$. (ב) $360\,\text{m/s}$. (ג) $180\,\text{m/s}$.
+    solution:
+      - kind: formula
+        text: >-
+          (א) הגובה $h$, המרחק האופקי והמרחק לאורך קו הראייה $r$ יוצרים משולש ישר־זווית, שבו $h$ הוא הניצב שמול הזווית $\theta$ מעל האופק: $\sin\theta = h/r$.
+      - kind: substitution
+        text: >-
+          $r = \dfrac{3000\ \text{m}}{\sin 60^\circ} = \dfrac{3000\ \text{m}}{0.866} = 3464\,\text{m}$.
+      - kind: reasoning
+        text: >-
+          (ב) בזמן קצר $\Delta t$ קו הראייה מסתובב בזווית קטנה $\Delta\theta$. התזוזה של המטוס בניצב לקו הראייה היא כמעט קשת על מעגל ברדיוס $r$, ולכן היא $r\,\Delta\theta$, עם $\Delta\theta$ ברדיאנים. מכאן מהירות בניצב לקו הראייה: $v_{\perp} = r\cdot 0.09 = 3464\cdot 0.09 = 312\,\text{m/s}$.
+      - kind: reasoning
+        text: >-
+          המטוס נע אופקית. קו הראייה נוטה ב־$60^\circ$ מעל האופק, ולכן הכיוון הניצב לו נוטה ב־$30^\circ$ מהאופק (זוויות משלימות). במשולש ישר־הזווית של המהירות היתר הוא $v$, והרכיב בכיוון הניצב הוא הניצב שליד הזווית $30^\circ$: $v\cos 30^\circ = v\sin 60^\circ$.
+      - kind: substitution
+        text: >-
+          $v = \dfrac{v_{\perp}}{\sin 60^\circ} = \dfrac{312}{0.866} = 360\,\text{m/s}$.
+      - kind: substitution
+        text: >-
+          (ג) הרכיב של המהירות לאורך קו הראייה הוא הניצב השני במשולש של המהירות: $v\cos 60^\circ = 360\cdot 0.5 = 180\,\text{m/s}$. בדיקה בפיתגורס: $312^2 + 180^2 = 1.30\cdot10^{5} = 360^2$.
+      - kind: result
+        text: >-
+          (א) $r = 3.46\cdot10^{3}\,\text{m}$. (ב) $v = 360\,\text{m/s}$. (ג) $180\,\text{m/s}$, המטוס מתרחק.
+    source:
+      name: British Physics Olympiad (BPhO), Round 1, Section 1
+      year: 2021
+      problem: Question 1(i)
+      url: https://www.bpho.org.uk/Papers/R1/2021Nov_R1_S1.pdf
+      verified: '2026-12-17'
+      adapted: false

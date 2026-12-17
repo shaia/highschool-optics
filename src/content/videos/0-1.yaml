@@ -1,0 +1,15 @@
+# Verified YouTube videos for lesson 0.1. Format and rules: see videos/1-5.yaml.
+# Checked 2026-12-17 with `npx tsx scripts/check-videos.ts eVtCO84MDj8` (title and channel below, verbatim);
+# lengthSeconds 484 from the watch page.
+
+- id: veritasium-science-videos
+  youtubeId: eVtCO84MDj8
+  title: 'Khan Academy and the Effectiveness of Science Videos'
+  channel: Veritasium
+  lang: en
+  captions: []
+  minutes: 8
+  why: >-
+    לפי כותרת הסרטון ותיאורו, דרק מולר מראה שתלמידים מרגישים שלמדו מסרטון שמסביר בבהירות, אבל במבחן מתברר שלא,
+    בגלל רעיונות שגויים שהביאו איתם. זו הסיבה שהקורס מבקש לחזות לפני ההסבר.
+  verified: '2026-12-17'

@@ -1,0 +1,404 @@
+# Lesson 0.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/trig-toolbox.ts (complement, supplement, cornerRay, rayAcrossLayer,
+# elevationFromShadow, throughPointImage, toRad, tanDeg, smallAngle, smallAngleError, subtendedSmall, sinInRadMode);
+# scratch script .shots/n02.ts.
+
+chapter: 0
+questions:
+  # ------------------------------------------------- OBJ-0.2-1: complementary, alternate, angle sum
+  - id: Q-0.2-surface-to-normal
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    prompt: >-
+      קרן אור פוגעת בפני מים שקטים, והזווית בינה לבין **פני המים** היא $25^\circ$. מה הזווית בין הקרן לבין האנך לפני המים?
+    answer: 65
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. בין פני המים לבין האנך יש $90^\circ$, ולכן $\theta = 90^\circ - 25^\circ = 65^\circ$.'
+    wrongFeedback: 'הזווית עם המשטח והזווית עם האנך משלימות זו את זו ל־$90^\circ$.'
+    commonWrong:
+      - value: 25
+        feedback: '$25^\circ$ היא הזווית עם המשטח. הזווית עם האנך היא $90^\circ - 25^\circ$.'
+        misconception: MC-angle-from-surface
+      - value: 155
+        feedback: 'חיסרתם מ־$180^\circ$. זו הזווית עם המשטח בצד השני של הקרן. בין המשטח לאנך יש $90^\circ$ בלבד.'
+        misconception: MC-complement-supplement
+    hints:
+      - 'שרטטו את האנך בנקודת הפגיעה. כמה מעלות יש בינו לבין פני המים?'
+
+  - id: Q-0.2-grazing
+    type: mc
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    prompt: >-
+      קרן אור כמעט "מלטפת" משטח של זכוכית: היא מגיעה כמעט במקביל אליו. מה אפשר לומר על הזווית בינה לבין האנך למשטח?
+    choices:
+      - text: היא קרובה ל־90 מעלות.
+        correct: true
+        feedback: נכון. הקרן כמעט מקבילה למשטח, ולכן כמעט ניצבת לאנך. הזווית עם המשטח קרובה ל־0, והזווית עם האנך קרובה ל־90.
+      - text: היא קרובה ל־0, כי הקרן כמעט לא נוטה.
+        feedback: קרובה ל־0 היא הזווית עם **המשטח**. האנך ניצב למשטח, ולכן הקרן כמעט ניצבת גם לו.
+        misconception: MC-angle-from-surface
+      - text: היא קרובה ל־180 מעלות.
+        feedback: זווית בין קרן לבין קו אחר שנחתכים בנקודה אחת היא לכל היותר 90 מעלות, אם מודדים את הזווית החדה.
+        misconception: MC-complement-supplement
+      - text: אי אפשר לדעת בלי לדעת את מקדם השבירה של הזכוכית.
+        feedback: זו גאומטריה של קווים, לא פיזיקה של החומר. הזווית בין הקרן לאנך נקבעת רק מהכיוון של הקרן.
+    hints:
+      - 'שרטטו משטח, אנך, וקרן כמעט מקבילה למשטח.'
+
+  - id: Q-0.2-corner-mirrors
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: mid
+    prompt: >-
+      שתי מראות ישרות נפגשות בפינה, והזווית ביניהן $70^\circ$. קרן יוצאת מנקודה על המראה הראשונה בזווית של $50^\circ$ עם המשטח שלה, ופוגעת במראה השנייה.
+      מה הזווית בין הקרן לבין **משטח** המראה השנייה בנקודת הפגיעה?
+    answer: 60
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. הפינה ושתי הנקודות על המראות הן קודקודי משולש: $180^\circ - 70^\circ - 50^\circ = 60^\circ$.'
+    wrongFeedback: 'השתמשו בסכום הזוויות במשולש שקודקודיו הם הפינה ושתי הנקודות שבהן הקרן נוגעת במראות.'
+    commonWrong:
+      - value: 30
+        feedback: 'זו הזווית עם **האנך** למראה השנייה, $90^\circ - 60^\circ$. השאלה שאלה על הזווית עם המשטח.'
+        misconception: MC-angle-from-surface
+      - value: 20
+        feedback: 'חיסרתם $70^\circ - 50^\circ$. סכום הזוויות במשולש הוא $180^\circ$: $180^\circ - 70^\circ - 50^\circ$.'
+    hints:
+      - 'אילו שלוש זוויות יש במשולש? שתיים מהן ידועות.'
+
+  - id: Q-0.2-parallel-normals
+    type: twotier
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      קרן ישרה עוברת בתוך לוח זכוכית שפאותיו מקבילות. בפאה העליונה היא יוצרת $30^\circ$ עם האנך. מה הזווית בינה לבין האנך בפאה התחתונה?
+    choices:
+      - text: 30 מעלות.
+        correct: true
+        feedback: נכון. שני האנכים מקבילים, והקרן היא קו ישר שחוצה את שניהם.
+      - text: 60 מעלות.
+        feedback: 60 מעלות היא הזווית עם הפאה, לא עם האנך. עם האנך הזווית נשארת 30 מעלות.
+        misconception: MC-angle-from-surface
+      - text: 150 מעלות.
+        feedback: זו הזווית בצד השני של הקרן. בין הקרן לבין האנך התחתון, בצד שמתאים, יש אותה זווית חדה כמו למעלה.
+        misconception: MC-complement-supplement
+      - text: תלוי בעובי הלוח.
+        feedback: העובי קובע כמה רחוק הקרן מתקדמת הצידה, לא את הזוויות. הזוויות נקבעות מכיוון הקרן ומכיוון הפאות.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הפאות מקבילות, ולכן גם האנכים מקבילים, והקרן יוצרת איתם זוויות מתחלפות, שוות.
+        correct: true
+        feedback: בדיוק. זוויות מתחלפות בין קווים מקבילים שוות, בצורת Z.
+      - text: הקרן "נשברת בחזרה" בפאה התחתונה, ולכן חוזרת לאותה זווית.
+        feedback: 'בתוך הלוח הקרן לא נשברת: היא קו ישר. הזוויות שוות מסיבה גאומטרית בלבד.'
+      - text: בכל משולש סכום הזוויות 180 מעלות.
+        feedback: אין כאן משולש. העובדה שמשתמשים בה היא זוויות מתחלפות בין קווים מקבילים.
+    hints:
+      - 'שרטטו את שני האנכים. מה היחס ביניהם?'
+
+  - id: Q-0.2-prism-normals
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: bagrut
+    prompt: >-
+      קרן אור נעה בתוך מנסרה שזווית הראש שלה $A = 50^\circ$. בפאה הראשונה הקרן יוצרת $70^\circ$ עם **הפאה**. היא ממשיכה בקו ישר עד הפאה השנייה.
+      מה הזווית בין הקרן לבין **האנך** לפאה השנייה?
+    answer: 30
+    unit: °
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. במשולש שבין ראש המנסרה לשתי נקודות הפגיעה: $\beta = 180^\circ - 50^\circ - 70^\circ = 60^\circ$ עם הפאה השנייה, ולכן $90^\circ - 60^\circ = 30^\circ$ עם האנך.
+      בדיקה: $\theta_1 + \theta_2 = 20^\circ + 30^\circ = 50^\circ = A$.
+    wrongFeedback: 'מצאו קודם את הזווית עם הפאה השנייה מסכום הזוויות במשולש, ואחר כך המירו אותה לזווית עם האנך.'
+    commonWrong:
+      - value: 60
+        feedback: '$60^\circ$ היא הזווית עם הפאה השנייה. עם האנך: $90^\circ - 60^\circ$.'
+        misconception: MC-angle-from-surface
+      - value: 20
+        feedback: '$20^\circ$ היא הזווית עם האנך לפאה **הראשונה**, $90^\circ - 70^\circ$.'
+    hints:
+      - 'ראש המנסרה ושתי נקודות הפגיעה יוצרים משולש. שתיים מזוויותיו ידועות.'
+
+  # ------------------------------------------------- OBJ-0.2-2: sin, cos, tan in a right triangle
+  - id: Q-0.2-pool-sideways
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    prompt: >-
+      קרן אור בתוך בריכה שעומקה $1.2\,\text{m}$ יורדת מפני המים אל הקרקעית, בזווית של $40^\circ$ עם האנך.
+      באיזה מרחק מהנקודה שמתחת לנקודת הכניסה היא פוגעת בקרקעית?
+    answer: 1.007
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. העומק הוא הניצב שליד הזווית, והמרחק הניצב שמולה: $x = h\tan\theta = 1.2\cdot 0.839 = 1.01\,\text{m}$.'
+    wrongFeedback: 'סמנו מול, ליד ויתר ביחס לזווית שליד פני המים. איזה יחס מקשר בין שני הניצבים?'
+    commonWrong:
+      - value: 0.771
+        feedback: 'זה $h\sin\theta$. סינוס הוא מול חלקי **יתר**, אבל $h$ הוא ניצב, לא היתר.'
+        misconception: MC-trig-wrong-side
+      - value: 1.43
+        feedback: 'זה $h/\tan\theta$: הפכתם את היחס. $\tan\theta = x/h$, ולכן $x = h\tan\theta$.'
+      - value: 0.919
+        feedback: 'זה $h\cos\theta$. הקוסינוס מקשר ניצב ליתר, ואת היתר לא נתנו.'
+        misconception: MC-trig-wrong-side
+    hints:
+      - 'הזווית של $40^\circ$ נמצאת בנקודת הכניסה, בין הקרן לבין האנך שיורד ממנה.'
+
+  - id: Q-0.2-sin-double
+    type: mc
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    prompt: >-
+      $\sin 30^\circ = 0.5$. תלמיד מסיק: "לכן $\sin 60^\circ = 1$". מה נכון?
+    choices:
+      - text: הוא טועה. $\sin 60^\circ \approx 0.87$, כי הסינוס אינו ביחס ישר לזווית.
+        correct: true
+        feedback: נכון. הסינוס הוא יחס בין צלעות. כשהזווית גדלה פי 2 הוא גדל, אבל פחות מפי 2.
+      - text: הוא צודק, כי הזווית גדלה פי 2.
+        feedback: אילו כך, $\sin 60^\circ = 1$ פירושו ניצב שאורכו כמו היתר, וזה אפשרי רק בזווית של 90 מעלות.
+        misconception: MC-sin-of-sum
+      - text: הוא צודק רק אם המשולש גדול מספיק.
+        feedback: הסינוס תלוי רק בזווית, לא בגודל המשולש. בכל משולש עם 60 מעלות היחס הוא 0.87.
+        misconception: MC-sin-of-sum
+      - text: הוא טועה, כי $\sin 60^\circ = 0.25$.
+        feedback: הסינוס גדל עם הזווית בין 0 ל־90 מעלות. $\sin 60^\circ$ גדול מ־$\sin 30^\circ$, אבל לא כפול.
+    hints:
+      - 'מה הסינוס של 90 מעלות? ומה היה יוצא ל־$\sin 120^\circ$ לפי ההיגיון של התלמיד?'
+
+  - id: Q-0.2-shadow-angle
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    level: mid
+    prompt: >-
+      מקל אנכי בגובה $1.5\,\text{m}$ מטיל על קרקע אופקית צל שאורכו $2.0\,\text{m}$. באיזו זווית מעל האופק מגיעות קרני השמש?
+    answer: 36.87
+    unit: °
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\tan\alpha = h/s = 1.5/2.0 = 0.75$, ולכן $\alpha = \tan^{-1}(0.75) = 36.9^\circ$.'
+    wrongFeedback: 'המקל הוא הניצב שמול הזווית שבקצה הצל, והצל הוא הניצב שלידה. השתמשו ב־$\tan^{-1}$.'
+    commonWrong:
+      - value: 53.13
+        feedback: 'זו הזווית בראש המקל, בין הקרן לבין המקל. הזווית מעל האופק נמצאת בקצה הצל, על הקרקע.'
+      - value: 0.75
+        feedback: '$0.75$ הוא $\tan\alpha$, לא הזווית. כדי לקבל את הזווית משתמשים ב־$\tan^{-1}$.'
+    hints:
+      - 'איזו זווית במשולש היא "גובה השמש מעל האופק"?'
+
+  - id: Q-0.2-rad-mode
+    type: mc
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תלמידה מקלידה במחשבון $\sin 30$ ומקבלת $-0.988$. מה הסיבה?
+    choices:
+      - text: המחשבון במצב רדיאנים (RAD), והוא חישב סינוס של 30 רדיאנים.
+        correct: true
+        feedback: נכון. 30 רדיאנים הם כ־1719 מעלות. מעבירים את המחשבון למצב DEG, ומקבלים 0.5.
+      - text: המחשבון מקולקל.
+        feedback: המחשבון חישב נכון, ביחידה שנבחרה במסך. צריך לבדוק אם מופיע D או R.
+        misconception: MC-calculator-rad-mode
+      - text: היא הייתה צריכה להקליד $\sin^{-1} 30$.
+        feedback: $\sin^{-1}$ נותן זווית מתוך יחס, ו־30 אינו יחס אפשרי. הבעיה היא במצב המחשבון.
+      - text: סינוס של זווית חדה יכול להיות שלילי.
+        feedback: במשולש ישר־זווית הסינוס הוא יחס בין שני אורכים חיוביים, ולכן הוא חיובי.
+        misconception: MC-calculator-rad-mode
+    hints:
+      - 'מה כתוב בשורה העליונה של מסך המחשבון: D או R?'
+
+  - id: Q-0.2-path-length
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    level: bagrut
+    prompt: >-
+      קרן לייזר יורדת דרך שכבת מים שעוביה $2.5\,\text{cm}$, בזווית של $30^\circ$ עם האנך לפני המים. מה אורך הדרך של הקרן בתוך המים?
+    answer: 2.887
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. העובי הוא הניצב שליד הזווית, והדרך היא היתר: $L = h/\cos\theta = 2.5/0.866 = 2.89\,\text{cm}$.'
+    wrongFeedback: 'הדרך של הקרן היא היתר של המשולש. איזה יחס מקשר בין הניצב שליד הזווית לבין היתר?'
+    commonWrong:
+      - value: 2.165
+        feedback: 'זה $h\cos\theta$, קצר מהעובי עצמו. היתר תמיד ארוך מהניצב: $L = h/\cos\theta$.'
+        misconception: MC-trig-wrong-side
+      - value: 1.443
+        feedback: 'זה $h\tan\theta$: כמה הקרן מתקדמת הצידה, לא אורך הדרך שלה.'
+    hints:
+      - 'האם הדרך האלכסונית ארוכה או קצרה מהעובי?'
+
+  # ------------------------------------------------- OBJ-0.2-3: similar triangles
+  - id: Q-0.2-pinhole-tree
+    type: numeric
+    objectives: [OBJ-0.2-3]
+    prompt: >-
+      עץ בגובה $6\,\text{m}$ עומד $30\,\text{m}$ לפני לשכה אפלה שעומקה $15\,\text{cm}$. מה גובה הדמות של העץ על המסך שבתוך הלשכה, בסנטימטרים?
+    answer: 3
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. $h'' = h\,v/u = 6\,\text{m}\cdot 0.15\,\text{m}/30\,\text{m} = 0.03\,\text{m} = 3\,\text{cm}$.'
+    wrongFeedback: 'במשולשים הדומים $h''/h = v/u$. שימו את שני המרחקים באותה יחידה.'
+    commonWrong:
+      - value: 300
+        feedback: 'שמתם $v = 15$ ו־$u = 30$ ביחידות שונות, או שהפכתם את היחס. $v/u = 0.15/30 = 0.005$.'
+        misconception: MC-similar-wrong-pair
+      - value: 0.03
+        feedback: '$0.03$ זה במטרים. השאלה ביקשה סנטימטרים.'
+    hints:
+      - 'איזה מרחק מתאים לגובה העץ, ואיזה לגובה הדמות?'
+
+  - id: Q-0.2-similar-pairs
+    type: mc
+    objectives: [OBJ-0.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מנורה נקודתית מאירה כרטיס אטום בגובה $h$, שנמצא במרחק $u$ ממנה. מסך נמצא במרחק $v$ **מאחורי הכרטיס**. איזה ביטוי נותן את גובה הצל $h'$ על המסך?
+    choices:
+      - text: $h\,(u+v)/u$
+        correct: true
+        feedback: נכון. במשולש הגדול, המרחק שמתאים ל־$u$ הוא כל הדרך מהמנורה למסך, $u + v$.
+      - text: $h\,v/u$
+        feedback: זה היחס של לשכה אפלה, שבה המשולשים נפגשים בחור. כאן המשולש הקטן בתוך הגדול, ושניהם מתחילים במנורה.
+        misconception: MC-similar-wrong-pair
+      - text: $h\,u/(u+v)$
+        feedback: הפכתם את היחס. הצל גדול מהכרטיס, ולכן צריך לכפול ב־$h$ מספר גדול מ־1.
+        misconception: MC-similar-wrong-pair
+      - text: $h$, כי הקרניים יוצאות מנקודה אחת.
+        feedback: דווקא כי הקרניים מתבדרות מנקודה אחת, הצל גדול מהכרטיס. רק אור מקביל נותן צל בגודל הגוף.
+    hints:
+      - 'סמנו את הזווית המשותפת לשני המשולשים. איפה היא?'
+
+  - id: Q-0.2-lamp-shadow
+    type: numeric
+    objectives: [OBJ-0.2-3]
+    level: mid
+    prompt: >-
+      מנורה נקודתית נמצאת $20\,\text{cm}$ מכרטיס אטום שגובהו $5\,\text{cm}$. מסך נמצא $40\,\text{cm}$ מאחורי הכרטיס. מה גובה הצל על המסך?
+    answer: 15
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. המסך נמצא $60\,\text{cm}$ מהמנורה, פי 3 מהכרטיס, ולכן הצל גבוה פי 3: $15\,\text{cm}$.'
+    wrongFeedback: 'השוו את המרחק מהמנורה לכרטיס עם המרחק **מהמנורה** למסך.'
+    commonWrong:
+      - value: 10
+        feedback: 'השתמשתם ב־$40\,\text{cm}$, המרחק מהכרטיס למסך. במשולש הגדול צריך את כל הדרך מהמנורה: $60\,\text{cm}$.'
+        misconception: MC-similar-wrong-pair
+    hints:
+      - 'מה המרחק מהמנורה למסך?'
+
+  - id: Q-0.2-pinhole-both
+    type: twotier
+    objectives: [OBJ-0.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מצלמים בלשכה אפלה בית רחוק. אחר כך מתרחקים מהבית פי 2, ובאותו זמן מחליפים את הלשכה בלשכה עמוקה פי 2. מה קורה לגודל הדמות?
+    choices:
+      - text: הוא לא משתנה.
+        correct: true
+        feedback: נכון. $h' = h\,v/u$, והיחס $v/u$ לא השתנה.
+      - text: הוא גדל פי 4.
+        feedback: התרחקות מהבית מקטינה את הדמות, ולא מגדילה אותה.
+      - text: הוא קטן פי 4.
+        feedback: עומק כפול מגדיל את הדמות פי 2, והתרחקות כפולה מקטינה אותה פי 2.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: במשולשים דומים גודל הדמות תלוי רק ביחס בין עומק הלשכה למרחק מהבית.
+        correct: true
+        feedback: בדיוק. כשמכפילים את שני המרחקים, היחס ביניהם נשאר.
+      - text: הדמות בלשכה אפלה תמיד בגודל העצם.
+        feedback: הדמות בגודל העצם רק כש־$v = u$.
+        misconception: MC-similar-wrong-pair
+      - text: הבית לא זז, ולכן גם הדמות שלו לא משתנה.
+        feedback: אילו רק התרחקנו, הדמות הייתה קטנה. היא נשארת בגודלה כי גם העומק השתנה.
+    hints:
+      - 'כתבו את $h''$ בעזרת $h$, $u$ ו־$v$.'
+
+  # ------------------------------------------------- OBJ-0.2-4: small angles
+  - id: Q-0.2-rad-convert
+    type: numeric
+    objectives: [OBJ-0.2-4]
+    prompt: >-
+      המירו זווית של $3^\circ$ לרדיאנים.
+    answer: 0.05236
+    unit: rad
+    tolerance: 0.01
+    correctFeedback: 'נכון. $3\cdot\pi/180 = 0.0524\,\text{rad}$. וגם $\sin 3^\circ = 0.0523$: בזווית קטנה כמעט אותו מספר.'
+    wrongFeedback: '$180^\circ$ הם $\pi$ רדיאנים, ולכן כופלים ב־$\pi/180$.'
+    commonWrong:
+      - value: 3
+        feedback: 'זה המספר במעלות. ברדיאנים הזווית קטנה פי 57.3.'
+        misconception: MC-small-angle-in-degrees
+      - value: 171.9
+        feedback: 'כפלתם ב־$180/\pi$, זו המרה מרדיאנים למעלות. ממעלות לרדיאנים כופלים ב־$\pi/180$.'
+    hints:
+      - 'כמה רדיאנים יש ב־$180^\circ$?'
+
+  - id: Q-0.2-tan-in-degrees
+    type: mc
+    objectives: [OBJ-0.2-4]
+    qualitative: true
+    prompt: >-
+      תלמיד כותב: "$4^\circ$ היא זווית קטנה, ולכן $\tan 4^\circ \approx 4$". מה הבעיה?
+    choices:
+      - text: בקירוב הזווית חייבת להיות ברדיאנים. $\tan 4^\circ \approx 0.0698$.
+        correct: true
+        feedback: נכון. $4^\circ = 0.0698\,\text{rad}$, ו־$\tan 4^\circ = 0.0699$.
+      - text: אין בעיה. 4 מעלות היא זווית קטנה.
+        feedback: הזווית אכן קטנה, אבל $\tan$ של זווית קטנה הוא מספר קטן. $\tan\theta \approx \theta$ רק ברדיאנים.
+        misconception: MC-small-angle-in-degrees
+      - text: 4 מעלות היא זווית גדולה מדי לקירוב.
+        feedback: ב־$4^\circ$ הקירוב טוב מאוד, טעות של כ־0.16%. הבעיה היא היחידה.
+        misconception: MC-small-angle-always
+      - text: הקירוב הנכון הוא $\tan\theta \approx 1/\theta$.
+        feedback: בזווית קטנה הטנגנס קטן, ו־$1/\theta$ גדול. הקירוב הוא $\tan\theta \approx \theta$ ברדיאנים.
+    hints:
+      - 'כמה זה $\tan 4^\circ$ במחשבון?'
+
+  - id: Q-0.2-when-allowed
+    type: multi
+    objectives: [OBJ-0.2-4]
+    qualitative: true
+    level: mid
+    prompt: >-
+      רוצים לכתוב $\tan\theta \approx \theta$ (ברדיאנים) בטעות של פחות מ־1%. באילו זוויות זה מותר? סמנו את כל התשובות הנכונות.
+    choices:
+      - text: $2^\circ$
+        correct: true
+        feedback: נכון. הטעות כ־0.04%.
+      - text: $8^\circ$
+        correct: true
+        feedback: נכון. הטעות כ־0.65%, עדיין פחות מ־1%.
+      - text: $0.1\,\text{rad}$
+        correct: true
+        feedback: נכון. $0.1\,\text{rad}$ הם כ־$5.7^\circ$, והטעות כ־0.33%.
+      - text: $15^\circ$
+        feedback: 'הטעות כ־2.3%: יותר מ־1%. הקירוב טוב מ־1% רק עד כ־$10^\circ$.'
+        misconception: MC-small-angle-always
+      - text: $30^\circ$
+        feedback: הטעות כ־9.3%. כאן מחשבים $\tan$ במחשבון.
+        misconception: MC-small-angle-always
+    hints:
+      - 'כלל האצבע של השיעור: עד כמה מעלות הקירוב טוב מ־1%?'
+
+  - id: Q-0.2-moon-size
+    type: numeric
+    objectives: [OBJ-0.2-4]
+    level: bagrut
+    prompt: >-
+      הקוטר של הירח הוא $3.47\cdot10^{6}\,\text{m}$, והמרחק שלו מכדור הארץ $3.84\cdot10^{8}\,\text{m}$. בעזרת הקירוב לזוויות קטנות, מה הזווית שהירח תופס בשמיים, **במעלות**?
+    answer: 0.518
+    unit: °
+    tolerance: 0.02
+    correctFeedback: 'נכון. $\theta \approx d/D = 9.04\cdot10^{-3}\,\text{rad}$, וכפול $180/\pi$: $0.518^\circ$, כחצי מעלה.'
+    wrongFeedback: 'הקירוב נותן את הזווית ברדיאנים: $\theta \approx d/D$. המירו אותה למעלות בכפל ב־$180/\pi$.'
+    commonWrong:
+      - value: 0.00904
+        feedback: 'זו הזווית ברדיאנים. במעלות כופלים ב־$180/\pi$.'
+        misconception: MC-small-angle-in-degrees
+    hints:
+      - 'הקוטר הוא כמעט קשת על מעגל שהרדיוס שלו הוא המרחק לירח.'
