@@ -1,0 +1,7 @@
+---
+/** Lesson-6.3 figure: <Spread figure={PulseSnapshots} figureProps={{…}}>. */
+import PulseSnapshots, { type PulseSnapshotsProps } from './PulseSnapshots';
+type Props = PulseSnapshotsProps;
+---
+
+<PulseSnapshots client:visible {...Astro.props} />

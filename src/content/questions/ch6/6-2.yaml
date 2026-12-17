@@ -1,0 +1,343 @@
+# Lesson 6.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/pulse.ts (pulse, displacement, historyAt, passesPoint, length,
+# amplitude) and src/physics/pulse-graphs.ts (SHAPES, vertexTimes, passDuration, snapshotFromHistory), in a
+# scratch script (.shots/n62.ts).
+
+chapter: 6
+questions:
+  # ------------------------------------------------- OBJ-6.2-1: position, displacement, amplitude on a snapshot
+  - id: Q-6.2-displacement-def
+    type: mc
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    prompt: >-
+      פולס עובר לאורך חבל מתוח. מהו ה**העתק** של חלקיק אחד של החבל ברגע מסוים?
+    choices:
+      - text: המרחק שלו ממצב שיווי המשקל, עם סימן (חיובי מעל הקו, שלילי מתחתיו).
+        correct: true
+        feedback: נכון. ההעתק אומר כמה החלקיק מוסט עכשיו מהמקום שבו היה במנוחה, ולאיזה צד.
+      - text: המקום שלו לאורך החבל, המרחק מהקצה השמאלי.
+        feedback: 'זה ה**מקום** $x$, והוא אומר **איזה** חלקיק. הוא לא משתנה כשהפולס עובר. ההעתק $y$ נמדד בניצב לחבל.'
+        misconception: MC-displacement-is-position
+      - text: המרחק שהחלקיק עבר מאז שהפולס הגיע אליו, למעלה ולמטה יחד.
+        feedback: זה סכום של כל התנועה שלו, ולא המצב שלו עכשיו. ההעתק הוא רק כמה הוא מוסט ברגע הזה.
+      - text: המשרעת של הפולס.
+        feedback: המשרעת היא ההעתק **הגדול ביותר** בפולס. רוב החלקיקים בפולס מוסטים פחות ממנה, וחלקיקים מחוץ לפולס לא מוסטים בכלל.
+
+  - id: Q-6.2-read-y
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$ משורטט חבל ברגע מסוים. פולס בצורת משולש תופס אותו מ־$x = 6\,\text{cm}$ עד $x = 10\,\text{cm}$:
+      הוא עולה בהדרגה מ־$x = 6$ עד קודקוד בגובה $3\,\text{cm}$ ב־$x = 9$, ויורד בחדות ל־$0$ ב־$x = 10$.
+      מה ההעתק של החלקיק שנמצא ב־$x = 8\,\text{cm}$?
+    answer: 2
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. בצד המתון החבל עולה $1\,\text{cm}$ לכל סנטימטר: ב־$x = 8$, שני סנטימטרים מתחילת הפולס, $y = 2\,\text{cm}$.'
+    wrongFeedback: 'ספרו משבצות: מ־$x = 6$ עד $x = 9$ החבל עולה $3\,\text{cm}$ לאורך $3\,\text{cm}$. כמה הוא עלה עד $x = 8$?'
+    commonWrong:
+      - value: 8
+        feedback: 'זה המקום של החלקיק, $x = 8\,\text{cm}$. ההעתק הוא הגובה שלו מעל הקו המקווקו.'
+        misconception: MC-displacement-is-position
+      - value: 3
+        feedback: '$3\,\text{cm}$ הוא ההעתק בקודקוד, המשרעת. החלקיק ב־$x = 8$ עוד לא בקודקוד.'
+
+  - id: Q-6.2-amplitude-inverted
+    type: mc
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    prompt: >-
+      פולס הפוך (שקע) נע לאורך חבל. החלקיק הנמוך ביותר בשקע נמצא $3\,\text{cm}$ מתחת לקו המקווקו של מצב שיווי המשקל. מה המשרעת של הפולס, ומה ההעתק של החלקיק הזה?
+    choices:
+      - text: המשרעת $3\,\text{cm}$, וההעתק $-3\,\text{cm}$.
+        correct: true
+        feedback: נכון. ההעתק שומר את הסימן (מתחת לקו), והמשרעת היא הגודל שלו בלבד.
+      - text: המשרעת $-3\,\text{cm}$, וההעתק $-3\,\text{cm}$.
+        feedback: 'המשרעת היא גודל ההעתק הגדול ביותר, ולכן היא תמיד חיובית. את הכיוון אומר הסימן של ההעתק.'
+        misconception: MC-inverted-amplitude-negative
+      - text: המשרעת $3\,\text{cm}$, וההעתק $+3\,\text{cm}$.
+        feedback: החלקיק מתחת לקו, ולכן ההעתק שלו שלילי. בלי הסימן אי אפשר לדעת אם הוא למעלה או למטה.
+      - text: המשרעת $6\,\text{cm}$, מהשקע ועד הצד השני של הקו.
+        feedback: 'בפולס בודד יש רק צד אחד. המשרעת נמדדת מהקו המקווקו ועד הנקודה הרחוקה ממנו: $3\,\text{cm}$.'
+
+  - id: Q-6.2-pulse-length
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$: פולס בצורת "מדרגה" מתחיל ב־$x = 15\,\text{cm}$, עולה ל־$1\,\text{cm}$ ב־$x = 16$, שטוח עד $x = 18$, עולה לשיא של $3\,\text{cm}$ ב־$x = 19$, ויורד ל־$0$ ב־$x = 20\,\text{cm}$.
+      מה אורך הפולס?
+    answer: 5
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. $\ell = 20 - 15 = 5\,\text{cm}$, חמש משבצות לאורך החבל.'
+    wrongFeedback: 'אורך הפולס נמדד **לאורך החבל**, מהמקום שבו הוא מתחיל ועד המקום שבו הוא נגמר.'
+    commonWrong:
+      - value: 3
+        feedback: '$3\,\text{cm}$ היא המשרעת, הגובה של השיא. האורך נמדד לאורך החבל, בניצב לה.'
+      - value: 20
+        feedback: '$x = 20\,\text{cm}$ הוא המקום של הקצה הימני. האורך הוא ההפרש בין שני הקצוות.'
+
+  - id: Q-6.2-snapshot-statements
+    type: multi
+    objectives: [OBJ-6.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לפניכם צילום רגעי של חבל שפולס עובר בו. אילו מהמשפטים נכונים? (אפשר לבחור יותר מאחד.)
+    choices:
+      - text: ההעתק של כל חלקיק שנמצא מחוץ לפולס הוא אפס.
+        correct: true
+        feedback: נכון. מחוץ לפולס החבל על הקו המקווקו.
+      - text: שני חלקיקים במקומות שונים יכולים להיות באותו העתק.
+        correct: true
+        feedback: 'נכון. למשל בשני הצדדים של משולש יש נקודות באותו גובה, וכל החלקיקים שמחוץ לפולס בהעתק $0$.'
+      - text: ההעתק יכול להיות שלילי, והמשרעת לא.
+        correct: true
+        feedback: נכון. ההעתק שומר את הכיוון, והמשרעת היא רק גודל.
+      - text: כשהפולס עובר בחלקיק, המקום $x$ שלו גדל, כי הפולס סוחב אותו קדימה.
+        feedback: 'החלקיק רק עולה ויורד. ה־$x$ שלו לא משתנה: הפולס מתקדם, והחבל נשאר במקומו.'
+        misconception: MC-wave-carries-medium
+      - text: המשרעת היא אורך הפולס לאורך החבל.
+        feedback: 'המשרעת נמדדת בניצב לחבל, ואורך הפולס $\ell$ לאורכו. אלה שני גדלים שונים.'
+
+  # ------------------------------------------------- OBJ-6.2-2: snapshot to time graph, and back
+  - id: Q-6.2-arrival-time
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    prompt: >-
+      ברגע $t = 0$ פולס תופס חבל מ־$x = 0$ עד $x = 4\,\text{cm}$, ונע ימינה במהירות $2\,\text{cm/s}$. נקודה P נמצאת ב־$x = 16\,\text{cm}$.
+      באיזה רגע P מתחילה לזוז?
+    answer: 6
+    unit: s
+    tolerance: 0.03
+    correctFeedback: 'נכון. הקצה הקדמי, ב־$x = 4$, רחוק $12\,\text{cm}$ מ־P, ולכן $t = \tfrac{12}{2} = 6\,\text{s}$. הקצה האחורי עוזב אותה ב־$8\,\text{s}$.'
+    wrongFeedback: 'מי מגיע ראשון ל־P? הקצה הקדמי של הפולס. מצאו את המרחק שלו מ־P וחלקו במהירות.'
+    commonWrong:
+      - value: 8
+        feedback: 'זה הרגע שבו הקצה **האחורי** עוזב את P. הפולס נע ימינה, ולכן הקצה הימני מגיע ראשון.'
+      - value: 12
+        feedback: 'זה המרחק בסנטימטרים, ולא הזמן. בכל שנייה הפולס עובר $2\,\text{cm}$.'
+        misconception: MC-seconds-as-centimetres
+
+  - id: Q-6.2-duration
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    prompt: >-
+      פולס באורך $6\,\text{cm}$ נע לאורך חבל במהירות $1.5\,\text{cm/s}$. כמה זמן מוסטת כל נקודה של החבל כשהפולס עובר בה?
+    answer: 4
+    unit: s
+    tolerance: 0.03
+    correctFeedback: 'נכון. $\Delta t = \dfrac{\ell}{v} = \dfrac{6}{1.5} = 4\,\text{s}$.'
+    wrongFeedback: 'הנקודה מוסטת מהרגע שהקצה הקדמי מגיע אליה ועד שהקצה האחורי עוזב. בזמן הזה כל הפולס עובר דרכה.'
+    commonWrong:
+      - value: 6
+        feedback: 'זה האורך בסנטימטרים. כדי לקבל זמן מחלקים במהירות.'
+        misconception: MC-seconds-as-centimetres
+      - value: 9
+        feedback: 'כפלתם במהירות במקום לחלק. פולס מהיר יותר עובר מהר יותר, ולכן הזמן **קטן** כשהמהירות גדלה.'
+    hints:
+      - 'כמה סנטימטרים של פולס עוברים את הנקודה בכל שנייה?'
+
+  - id: Q-6.2-which-graph
+    type: mc
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס בצורת טרפז נע ימינה במהירות $2\,\text{cm/s}$, לעבר נקודה P שמימינו. משמאל לימין הוא עולה בהדרגה לאורך $2\,\text{cm}$ לגובה $2\,\text{cm}$, שטוח לאורך $2\,\text{cm}$, ויורד בחדות לאורך $1\,\text{cm}$.
+      איזה תיאור מתאים לגרף העתק־זמן של P, מהרגע שהפולס מגיע אליה?
+    choices:
+      - text: עלייה במשך $0.5\,\text{s}$, קו שטוח במשך $1\,\text{s}$, וירידה במשך $1\,\text{s}$.
+        correct: true
+        feedback: 'נכון. הצלע הקצרה והתלולה בחזית מגיעה ראשונה, וכל סנטימטר עובר את P ב־$0.5\,\text{s}$.'
+      - text: עלייה במשך $1\,\text{s}$, קו שטוח במשך $1\,\text{s}$, וירידה במשך $0.5\,\text{s}$.
+        feedback: 'זו צורת הפולס כמו שהיא, משמאל לימין. אבל הצד הימני של הפולס הוא החזית, והוא מגיע ל־P ראשון.'
+        misconception: MC-time-graph-copies-shape
+      - text: עלייה במשך $1\,\text{s}$, קו שטוח במשך $2\,\text{s}$, וירידה במשך $2\,\text{s}$.
+        feedback: 'סדר הצלעות כאן כמו בחבל, והזמנים הם האורכים בסנטימטרים. כל סנטימטר עובר בחצי שנייה, והחזית מגיעה ראשונה.'
+        misconception: MC-seconds-as-centimetres
+      - text: עלייה וירידה שוות, כי P רק עולה ויורדת.
+        feedback: P עולה בזמן שהצד הקדמי עובר בה, ויורדת בזמן שהצד האחורי עובר. הצדדים באורך שונה, ולכן גם הזמנים.
+
+  - id: Q-6.2-peak-time
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      ברגע $t = 0$ פולס בצורת "מדרגה" תופס חבל מ־$x = 11\,\text{cm}$ עד $x = 16\,\text{cm}$, והשיא שלו, בגובה $3\,\text{cm}$, נמצא ב־$x = 15\,\text{cm}$. הפולס נע ימינה במהירות $2\,\text{cm/s}$.
+      באיזה רגע מגיעה לשיא הנקודה P שב־$x = 25\,\text{cm}$?
+    answer: 5
+    unit: s
+    tolerance: 0.03
+    correctFeedback: 'נכון. השיא רחוק $25 - 15 = 10\,\text{cm}$ מ־P, ולכן הוא מגיע אחרי $\tfrac{10}{2} = 5\,\text{s}$.'
+    wrongFeedback: 'עקבו אחרי השיא עצמו: כמה סנטימטרים הוא צריך לעבור עד P, ובאיזו מהירות?'
+    commonWrong:
+      - value: 4.5
+        feedback: 'זה הרגע שבו מגיע הקצה הקדמי, ב־$x = 16$. השיא נמצא סנטימטר אחד מאחוריו.'
+      - value: 7
+        feedback: 'זה הרגע שבו הקצה האחורי עוזב את P. השיא, בחזית, מגיע הרבה קודם.'
+
+  - id: Q-6.2-from-history
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      נקודה P נמצאת ב־$x = 14\,\text{cm}$ על חבל, ופולס נע ימינה במהירות $2\,\text{cm/s}$. לפי גרף העתק־זמן של P, היא הגיעה להעתק הגדול ביותר, $3\,\text{cm}$, ברגע $t = 4.5\,\text{s}$.
+      איפה נמצא השיא של הפולס ברגע $t = 7\,\text{s}$?
+    answer: 19
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. מאז $4.5\,\text{s}$ השיא התקדם $2 \cdot 2.5 = 5\,\text{cm}$ ימינה: $x = 14 + 5 = 19\,\text{cm}$.'
+    wrongFeedback: 'השיא היה ב־P ברגע $4.5\,\text{s}$. כמה זמן עבר מאז, ולאן ובאיזו מהירות הוא נע?'
+    commonWrong:
+      - value: 9
+        feedback: 'השיא כבר עבר את P, והפולס נע ימינה. לכן הוא מימין ל־P, ולא משמאלה.'
+      - value: 16.5
+        feedback: 'הוספתם את הזמן, $2.5\,\text{s}$, כאילו הוא מרחק. צריך להכפיל במהירות: $2 \cdot 2.5 = 5\,\text{cm}$.'
+        misconception: MC-seconds-as-centimetres
+
+  - id: Q-6.2-length-from-history
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: bagrut
+    prompt: >-
+      בגרף העתק־זמן של נקודה על חבל, הנקודה במנוחה עד $t = 1.5\,\text{s}$, מוסטת מ־$1.5\,\text{s}$ עד $4\,\text{s}$, ושוב במנוחה אחר כך. מהירות הפולס $3\,\text{cm/s}$.
+      מה אורך הפולס לאורך החבל?
+    answer: 7.5
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. $\Delta t = 4 - 1.5 = 2.5\,\text{s}$, ו־$\ell = v\,\Delta t = 3 \cdot 2.5 = 7.5\,\text{cm}$.'
+    wrongFeedback: 'בזמן שהנקודה מוסטת, כל הפולס עובר דרכה. כמה סנטימטרים עוברים בזמן הזה?'
+    commonWrong:
+      - value: 2.5
+        feedback: 'זה משך הזמן בשניות. כדי לקבל אורך כופלים במהירות.'
+        misconception: MC-seconds-as-centimetres
+      - value: 12
+        feedback: 'כפלתם את הרגע שבו התנועה נגמרת, $4\,\text{s}$. האורך תלוי רק במשך הזמן שבו הנקודה מוסטת.'
+
+  - id: Q-6.2-rank-arrivals
+    type: rank
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס בצורת משולש נע ימינה לעבר נקודה P. על החבל, משמאל לימין: K, הקצה השמאלי של הפולס; L, הקודקוד; ו־M, הקצה הימני. סדרו את שלושת החלקים לפי הרגע שבו כל אחד מגיע ל־P, **מהמאוחר למוקדם**.
+    items:
+      - { id: K, label: 'K, הקצה השמאלי' }
+      - { id: L, label: 'L, הקודקוד' }
+      - { id: M, label: 'M, הקצה הימני' }
+    order: [K, L, M]
+    correctFeedback: 'נכון. M בחזית ומגיע ראשון, ו־K, הקצה האחורי, אחרון. לכן בגרף של P הסדר משמאל לימין הוא M, L, K: הפוך לחבל.'
+    wrongFeedback: 'הפולס נע ימינה, ו־P מימינו. איזה חלק הכי קרוב ל־P? הוא מגיע ראשון, כלומר הכי מוקדם.'
+
+  - id: Q-6.2-taller-pulse
+    type: mc
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    prompt: >-
+      באותו חבל נשלחים בזה אחר זה שני פולסים בצורת משולש, באותו אורך. הפולס השני גבוה פי שניים מהראשון. בגרף העתק־זמן של נקודה P, מה ההבדל בין שני המעברים?
+    choices:
+      - text: הגרף של השני גבוה פי שניים, ונמשך אותו זמן.
+        correct: true
+        feedback: 'נכון. משך הזמן הוא $\Delta t = \ell/v$, ושני הפולסים באותו אורך ובאותה מהירות. רק הגובה שונה.'
+      - text: הגרף של השני גבוה פי שניים, ונמשך זמן קצר יותר, כי פולס גדול רץ מהר יותר.
+        feedback: באותו חבל כל הפולסים רצים באותה מהירות, גדולים וקטנים.
+        misconception: MC-bigger-wave-faster
+      - text: הגרף של השני גבוה פי שניים, ונמשך זמן ארוך יותר, כי P צריכה לעלות יותר.
+        feedback: 'P עולה יותר, אבל גם מהר יותר. הזמן נקבע רק ב־$\ell/v$: כמה זמן לוקח לפולס לעבור דרכה.'
+      - text: אין הבדל, כי P רק עולה ויורדת.
+        feedback: P עולה ויורדת, אבל עד ההעתק של הפולס. בפולס גבוה יותר ההעתק המרבי גדול יותר.
+
+  # ------------------------------------------------- OBJ-6.2-3: why the time graph is the mirror image
+  - id: Q-6.2-why-mirror
+    type: twotier
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס לא סימטרי נע **ימינה** לעבר נקודה P. איך נראה גרף העתק־זמן של P לעומת הצילום הרגעי של הפולס?
+    choices:
+      - text: הוא תמונת ראי של הפולס.
+        correct: true
+        feedback: נכון. הצלע שבחבל מימין נמצאת בגרף משמאל.
+      - text: הוא באותה צורה כמו הפולס.
+        feedback: 'הצד הימני של הפולס הוא החזית, ולכן הוא מגיע ראשון ומשורטט **משמאל** בגרף. הסדר מתהפך.'
+        misconception: MC-time-graph-copies-shape
+      - text: הוא תמיד סימטרי, כי P עולה ויורדת אותו מרחק.
+        feedback: P עולה ויורדת אותו מרחק, אבל לא באותו זמן. הצד הארוך של הפולס עובר בה לאט יותר.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: החזית, שבחבל נמצאת מימין, מגיעה ל־P ראשונה, ובגרף הזמנים המוקדמים משורטטים משמאל.
+        correct: true
+        feedback: בדיוק. מה שבחזית מגיע ראשון, והחזית של פולס שנע ימינה היא הצד הימני שלו.
+      - text: הגרף מראה את המסלול של P, ו־P נעה בכיוון ההפוך לפולס.
+        feedback: P לא נעה ימינה או שמאלה בכלל, רק למעלה ולמטה. הגרף הוא לא מסלול, אלא הגובה של P בכל רגע.
+        misconception: MC-history-is-path
+      - text: כשהפולס עובר בנקודה, הוא מתהפך.
+        feedback: הפולס שומר על הצורה שלו לאורך כל החבל. מה שמתהפך הוא רק סדר הקריאה, מהחזית לאחור.
+      - text: ציר הזמן בגרף הוא אותו דבר כמו ציר המקום בחבל.
+        feedback: 'אילו זה היה כך, הגרף היה **זהה** לפולס. ציר הזמן מסדר את החלקים לפי מתי הם מגיעים, ולא לפי איפה הם.'
+        misconception: MC-time-graph-copies-shape
+
+  - id: Q-6.2-left-moving
+    type: mc
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס נע **שמאלה** לעבר נקודה P שמשמאלו. בצילום, משמאל לימין, הפולס עולה בחדות לאורך $1\,\text{cm}$ לגובה $3\,\text{cm}$, ויורד בהדרגה לאורך $3\,\text{cm}$. מהירותו $2\,\text{cm/s}$. איזה תיאור מתאים לגרף העתק־זמן של P?
+    choices:
+      - text: 'עלייה חדה במשך $0.5\,\text{s}$, וירידה מתונה במשך $1.5\,\text{s}$: כמו הפולס עצמו.'
+        correct: true
+        feedback: 'נכון. הפולס נע שמאלה, ולכן החזית שלו היא הצד השמאלי, התלול. הוא מגיע ראשון, והגרף שומר על הצורה.'
+      - text: 'עלייה מתונה במשך $1.5\,\text{s}$, וירידה חדה במשך $0.5\,\text{s}$: תמונת ראי של הפולס.'
+        feedback: 'תמונת ראי מתקבלת כשהפולס נע **ימינה**. כאן החזית היא הצד השמאלי, וכשקוראים מהחזית לאחור קוראים משמאל לימין.'
+        misconception: MC-time-graph-always-mirrored
+      - text: עלייה חדה במשך $1\,\text{s}$, וירידה מתונה במשך $3\,\text{s}$.
+        feedback: 'הסדר נכון, אבל הזמנים הם האורכים בסנטימטרים. כל סנטימטר עובר את P ב־$\tfrac{1}{2}\,\text{s}$.'
+        misconception: MC-seconds-as-centimetres
+      - text: ירידה חדה ואחריה עלייה מתונה, כי P משמאל לפולס.
+        feedback: הפולס כולו מעל הקו, ולכן P רק עולה ממצב שיווי המשקל וחוזרת אליו. ההעתק שלה לא שלילי.
+
+  - id: Q-6.2-xt-vs-yt
+    type: mc
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    prompt: >-
+      תלמיד שרטט גרף שבו על הציר האופקי הזמן $t$, על הציר האנכי $x$, ובגרף קו ישר שעולה. מה הגרף הזה מתאר?
+    choices:
+      - text: את המקום של הפולס (למשל של הקצה הקדמי שלו) בכל רגע, כמו בשיעור 2.2.
+        correct: true
+        feedback: נכון. זה גרף מקום־זמן. השיפוע שלו הוא מהירות הפולס, והוא לא אומר כלום על הצורה של הפולס.
+      - text: את הצורה של החבל, שעולה באלכסון.
+        feedback: 'הגרף אינו תמונה של החבל. בציר האופקי שלו יש זמן, ולא מקום לאורך החבל.'
+        misconception: MC-xt-graph-is-picture
+      - text: את ההעתק של נקודה אחת של החבל, שגדל עם הזמן.
+        feedback: 'בציר האנכי כתוב $x$, המקום לאורך החבל, ולא ההעתק $y$. גרף העתק־זמן של נקודה חוזר ל־$0$ אחרי שהפולס עובר.'
+        misconception: MC-displacement-is-position
+      - text: את המסלול של חלקיק של החבל, שנע באלכסון.
+        feedback: חלקיק של החבל זז רק למעלה ולמטה. אף גרף כאן הוא לא מסלול.
+        misconception: MC-history-is-path
+
+  - id: Q-6.2-direction-from-graphs
+    type: mc
+    objectives: [OBJ-6.2-3, OBJ-6.2-2]
+    level: bagrut
+    prompt: >-
+      ברגע $t = 0$ פולס בצורת "מדרגה" תופס חבל מ־$x = 3\,\text{cm}$ עד $x = 8\,\text{cm}$: מדף נמוך בגובה $1\,\text{cm}$ בצד השמאלי, ושיא של $3\,\text{cm}$ ב־$x = 7$, בצד הימני.
+      לפי גרף העתק־זמן של נקודה P, היא מתחילה לעלות ב־$t = 1.5\,\text{s}$, מגיעה ל־$1\,\text{cm}$ ב־$2\,\text{s}$, נשארת שם עד $3\,\text{s}$, מגיעה לשיא ב־$3.5\,\text{s}$ וחוזרת לאפס ב־$4\,\text{s}$. מה נכון?
+    choices:
+      - text: הפולס נע שמאלה במהירות $2\,\text{cm/s}$, ו־P נמצאת ב־$x = 0$.
+        correct: true
+        feedback: 'נכון. המדף הגיע ראשון, ולכן הוא החזית: הפולס נע שמאלה. P מוסטת $2.5\,\text{s}$, ולכן $v = \tfrac{5}{2.5} = 2\,\text{cm/s}$. הקצה הקדמי, ב־$x = 3$, מגיע אליה ב־$1.5\,\text{s}$, ולכן $x_P = 3 - 3 = 0$.'
+      - text: הפולס נע ימינה במהירות $2\,\text{cm/s}$, ו־P מימינו.
+        feedback: 'אילו הפולס נע ימינה, החזית שלו הייתה השיא, והוא היה מגיע ל־P ראשון. בגרף המדף מגיע ראשון.'
+        misconception: MC-time-graph-always-mirrored
+      - text: הפולס נע שמאלה במהירות $1\,\text{cm/s}$, ו־P נמצאת ב־$x = 1.5\,\text{cm}$.
+        feedback: 'הנקודה מוסטת $2.5\,\text{s}$ והפולס באורך $5\,\text{cm}$: $v = \ell/\Delta t$, ולא הזמן כמרחק.'
+        misconception: MC-seconds-as-centimetres
+      - text: אי אפשר לדעת את הכיוון בלי צילום שני.
+        feedback: 'אפשר: הסדר בגרף אומר איזה צד של הפולס הגיע ראשון, והצד הזה הוא החזית.'

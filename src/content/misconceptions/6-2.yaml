@@ -1,0 +1,39 @@
+# Misconceptions of lesson 6.2 (the snapshot and the displacement–time graph of a point). Each is detected by at
+# least one distractor in src/content/questions/ch6/6-2.yaml and has a remedy in the lesson that refutes it in a
+# figure. Reused from chapter 2: MC-xt-graph-is-picture, MC-wave-carries-medium, MC-bigger-wave-faster.
+
+- id: MC-displacement-is-position
+  title: ההעתק הוא המקום לאורך החבל
+  belief: ההעתק של חלקיק הוא המרחק שלו מהקצה של החבל, או המרחק שהפולס עבר עד אליו.
+  truth: 'המקום x אומר איזה חלקיק זה, והוא לא משתנה כשהפולס עובר. ההעתק y הוא כמה החלקיק מוסט ממצב שיווי המשקל, בניצב לחבל, עם סימן.'
+  remedy: { lesson: '6.2', anchor: displacement, label: 'איור 6.2א: הנקודה P ב־x = 8 ס"מ, וההעתק שלה 2 ס"מ' }
+
+- id: MC-inverted-amplitude-negative
+  title: לשקע יש משרעת שלילית
+  belief: בפולס הפוך המשרעת שלילית, למשל A = −3 ס"מ.
+  truth: המשרעת היא גודל ההעתק הגדול ביותר, ולכן היא תמיד חיובית. הסימן שייך להעתק של כל חלקיק, ושם רואים אם הפולס למעלה או למטה.
+  remedy: { lesson: '6.2', anchor: amplitude, label: 'איור 6.2א: פולס הפוך, ההעתק −3 ס"מ והמשרעת 3 ס"מ' }
+
+- id: MC-time-graph-copies-shape
+  title: הגרף של נקודה הוא העתק של צורת הפולס
+  belief: גרף העתק־זמן של נקודה נראה בדיוק כמו הפולס בצילום, משמאל לימין.
+  truth: החלק שבחזית הפולס מגיע לנקודה ראשון ומשורטט משמאל בגרף. כשהפולס נע ימינה החזית היא הצד הימני שלו, ולכן הגרף הוא תמונת ראי של הצורה.
+  remedy: { lesson: '6.2', anchor: letters, label: 'איור 6.2ג: האותיות C, B, A על החבל הופכות ל־A, B, C בגרף' }
+
+- id: MC-time-graph-always-mirrored
+  title: הגרף של נקודה הוא תמיד תמונת ראי
+  belief: בכל מקרה, גרף העתק־זמן של נקודה הוא תמונת הראי של הפולס, לאיזה כיוון שהוא נע.
+  truth: הכלל הוא שמה שבחזית מגיע ראשון. פולס שנע שמאלה מגיע עם הצד השמאלי שלו קודם, ולכן הגרף שלו שומר על הצורה, ולא הפוך.
+  remedy: { lesson: '6.2', anchor: left-moving, label: 'איור 6.2ג: אותו פולס נע שמאלה, והאותיות באותו סדר בחבל ובגרף' }
+
+- id: MC-history-is-path
+  title: הגרף של נקודה הוא המסלול שלה
+  belief: אם גרף העתק־זמן של נקודה נראה כמו משולש, הנקודה נעה לאורך משולש.
+  truth: הנקודה זזה רק למעלה ולמטה, על קו אנכי אחד. את הצורה בגרף יוצר ציר הזמן, שמפריד בין הרגעים.
+  remedy: { lesson: '6.2', anchor: mirror, label: 'איור 6.2ג: שאלה של תמר' }
+
+- id: MC-seconds-as-centimetres
+  title: משבצת של זמן היא משבצת של אורך
+  belief: אפשר לעבור בין צילום החבל לגרף של נקודה בלי המהירות, ולהעתיק כל סנטימטר כשנייה, או כל שנייה כסנטימטר.
+  truth: 'כל סנטימטר של הפולס עובר את הנקודה ב־1/v שניות, ובזמן Δt הפולס עובר v·Δt. בלי המהירות אי אפשר לדעת כמה ארוך הפולס מתוך הגרף של נקודה.'
+  remedy: { lesson: '6.2', anchor: build-rule, label: 'איור 6.2ד: בונים את החבל מהגרף בעזרת x = x_P + v(t − tᵢ)' }

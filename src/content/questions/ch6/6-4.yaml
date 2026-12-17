@@ -1,0 +1,382 @@
+# Lesson 6.4 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/pulse.ts (pulse, triangle, snapshot, superpose, superposeVelocity,
+# displacement, overlapTimes) and src/physics/superposition.ts (pair, meeting, extremes, isNode, sumHistory,
+# energyParts, beamAt), in the scratch scripts .shots/s64.ts and .shots/s64b.ts.
+
+chapter: 6
+questions:
+  # ------------------------------------------------- OBJ-6.4-1: the principle, drawing the overlap
+  - id: Q-6.4-principle
+    type: mc
+    objectives: [OBJ-6.4-1]
+    qualitative: true
+    prompt: >-
+      שני פולסים חופפים בחלק מחבל. איזה משפט מנסח נכון את עקרון הסופרפוזיציה?
+    choices:
+      - text: ההעתק של כל נקודה בחבל שווה לסכום ההעתקים שכל פולס היה גורם לה לבד.
+        correct: true
+        feedback: נכון. מחברים נקודה אחר נקודה, עם הסימנים. גם המהירויות של החלקיקים מתחברות כך.
+      - text: הגובה של החבל באזור החפיפה שווה לסכום הגבהים המרביים של שני הפולסים.
+        feedback: >-
+          זה נכון רק ברגע שבו השיאים באותה נקודה. העיקרון עוסק בכל נקודה לחוד: בחצי חפיפה של שני משולשים שווים
+          החבל גבוה רק כמו פולס אחד.
+        misconception: MC-overlap-always-doubles
+      - text: הפולס הגדול קובע את צורת החבל, והקטן נבלע בו.
+        feedback: אף פולס לא "בולע" את השני. שניהם תורמים לכל נקודה, ואחרי המפגש שניהם ממשיכים בשלמותם.
+        misconception: MC-pulses-bounce
+      - text: באזור החפיפה ההעתק הוא הממוצע של שני ההעתקים.
+        feedback: לא ממוצע אלא סכום. שני פולסים שווים לאותו צד, בדיוק אחד על השני, נותנים גובה כפול.
+    hints:
+      - 'חשבו על נקודה אחת בחבל: מה כל פולס לבד היה עושה לה?'
+
+  - id: Q-6.4-half-overlap
+    type: mc
+    objectives: [OBJ-6.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני פולסים משולשים סימטריים זהים, בגובה $2\,\text{cm}$ ובבסיס $4\,\text{cm}$, נעים זה לקראת זה. ברגע מסוים הם חופפים בחצי
+      מהאורך שלהם: אחד תופס את החבל מ־$x = 7$ עד $x = 11\,\text{cm}$ והשני מ־$x = 9$ עד $x = 13\,\text{cm}$. מה ההעתק הגדול ביותר של החבל ברגע הזה?
+    choices:
+      - text: '$2\,\text{cm}$: החבל ישר בגובה הזה בין $x = 9$ ל־$x = 11\,\text{cm}$.'
+        correct: true
+        feedback: >-
+          נכון. ב־$x = 9$: $2 + 0$. ב־$x = 10$: $1 + 1$. ב־$x = 11$: $0 + 2$. בכל נקודה בין השיאים מה שאחד מוסיף השני מפסיד.
+      - text: '$4\,\text{cm}$, כי הפולסים כבר חופפים.'
+        feedback: הגובה הכפול מתקבל רק כשהשיאים באותה נקודה, ברגע של חפיפה מלאה. כאן השיאים במרחק שתי משבצות זה מזה.
+        misconception: MC-overlap-always-doubles
+      - text: '$3\,\text{cm}$, באמצע, ב־$x = 10\,\text{cm}$.'
+        feedback: 'ב־$x = 10$ כל פולס נותן $1\,\text{cm}$, ולכן הסכום שם $2\,\text{cm}$.'
+        misconception: MC-sum-by-peaks
+      - text: '$1\,\text{cm}$, כי הפולסים מפריעים זה לזה.'
+        feedback: שני הפולסים כלפי מעלה, וההעתקים שלהם מתחברים, לא מתבטלים. בשיאים עצמם החבל ב־$2\,\text{cm}$.
+    hints:
+      - 'קראו את ההעתק מכל פולס ב־$x = 9$, ב־$x = 10$ וב־$x = 11$, וחברו.'
+
+  - id: Q-6.4-full-height
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    prompt: >-
+      שני פולסים משולשים סימטריים, באותו בסיס, נעים זה לקראת זה באותו חבל. גובה האחד $3\,\text{cm}$ וגובה השני $1\,\text{cm}$, שניהם כלפי
+      מעלה. מה ההעתק הגדול ביותר של החבל ברגע שהם חופפים בדיוק?
+    answer: 4
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. השיאים באותה נקודה, ושם $y = 3 + 1 = 4\,\text{cm}$.'
+    wrongFeedback: 'בחפיפה מלאה השיאים נמצאים באותה נקודה. חברו שם את שני ההעתקים.'
+    commonWrong:
+      - value: 3
+        feedback: 'הפולס הגדול לא "בולע" את הקטן. שניהם תורמים: $3 + 1$.'
+        misconception: MC-pulses-bounce
+      - value: 2
+        feedback: 'חיסרתם. שני הפולסים כלפי מעלה, ולכן מחברים: $3 + 1$.'
+      - value: 6
+        feedback: '$6\,\text{cm}$ היה מתקבל משני פולסים בגובה $3\,\text{cm}$. כאן השני רק $1\,\text{cm}$.'
+
+  - id: Q-6.4-point-sum
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$, ברגע $t = 0$ פולס A, משולש סימטרי בגובה $2\,\text{cm}$, תופס את החבל מ־$x = 2$ עד $x = 6\,\text{cm}$
+      ונע ימינה. פולס B, טרפז הפוך בעומק $1\,\text{cm}$ (יורד לאורך משבצת, ישר שתי משבצות, עולה לאורך משבצת), תופס מ־$x = 14$ עד
+      $x = 18\,\text{cm}$ ונע שמאלה. המהירות $1\,\text{cm/s}$. מה ההעתק של הנקודה $x = 9.5\,\text{cm}$ ברגע $t = 5\,\text{s}$?
+    answer: 1
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. ב־$t = 5\,\text{s}$ A תופס $7$ עד $11$ עם שיא ב־$9$, ולכן ב־$9.5$ הוא נותן $1.5\,\text{cm}$. B תופס $9$ עד $13$, וב־$9.5$
+      הוא באמצע הירידה: $-0.5\,\text{cm}$. הסכום $1\,\text{cm}$.
+    wrongFeedback: 'מצאו קודם איפה כל פולס נמצא ב־$t = 5\,\text{s}$, קראו את ההעתק של כל אחד ב־$x = 9.5$, וחברו עם הסימנים.'
+    commonWrong:
+      - value: 2
+        feedback: 'ההעתק של B שלילי: $1.5 + (-0.5) = 1$, לא $1.5 + 0.5$.'
+      - value: 1.5
+        feedback: '$1.5\,\text{cm}$ הוא רק מ־A. ב־$t = 5\,\text{s}$ גם B כבר הגיע ל־$x = 9.5$.'
+    hints:
+      - 'כל פולס זז $5\,\text{cm}$. A: $7$ עד $11$. B: $9$ עד $13$.'
+
+  - id: Q-6.4-snapshot-choice
+    type: mc
+    objectives: [OBJ-6.4-1]
+    level: bagrut
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$, ברגע $t = 0$ פולס A, משולש סימטרי בגובה $2\,\text{cm}$ ובבסיס $4\,\text{cm}$, תופס את החבל מ־$x = 2$ עד
+      $x = 6\,\text{cm}$ ונע ימינה. פולס B, משולש סימטרי בגובה $1\,\text{cm}$ ובאותו בסיס, תופס מ־$x = 14$ עד $x = 18\,\text{cm}$ ונע
+      שמאלה. המהירות $1\,\text{cm/s}$. דרך אילו נקודות $(x,\,y)$, בסנטימטרים, עובר החבל ברגע $t = 5\,\text{s}$ (מלבד החלקים הישרים על הציר)?
+    choices:
+      - text: '$(7,\,0)$, $(9,\,2)$, $(11,\,1)$, $(13,\,0)$'
+        correct: true
+        feedback: 'נכון. בין השיאים כל נקודה מקבלת מ־A ומ־B: ב־$10$ למשל $1 + 0.5 = 1.5$, על הקו מ־$(9,\,2)$ ל־$(11,\,1)$.'
+      - text: '$(8,\,0)$, $(10,\,3)$, $(12,\,0)$'
+        feedback: 'זה החבל ב־$t = 6\,\text{s}$, כשהשיאים באותה נקודה. ב־$t = 5\,\text{s}$ השיאים עוד במרחק שתי משבצות.'
+        misconception: MC-overlap-always-doubles
+      - text: '$(7,\,0)$, $(10,\,3)$, $(13,\,0)$'
+        feedback: 'חיברתם רק את השיאים ושמתם את הסכום באמצע. מחברים בכל נקודה לחוד: ב־$x = 10$ הסכום רק $1.5\,\text{cm}$.'
+        misconception: MC-sum-by-peaks
+      - text: '$(7,\,0)$, $(9,\,2)$, $(11,\,-1)$, $(13,\,0)$'
+        feedback: 'B כלפי מעלה, ולכן ההעתק שלו חיובי. ב־$x = 11$ הסכום $0 + 1 = +1\,\text{cm}$.'
+    hints:
+      - 'ב־$t = 5\,\text{s}$ A תופס $7$ עד $11$ (שיא ב־$9$) ו־B תופס $9$ עד $13$ (שיא ב־$11$).'
+
+  # ------------------------------------------------- OBJ-6.4-2: constructive, destructive, node
+  - id: Q-6.4-destructive-which
+    type: multi
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    prompt: >-
+      בכל מקרה נתונים ההעתקים שני פולסים היו גורמים לנקודה P, כל אחד לבד, באותו רגע. באילו מקרים ב־P יש התאבכות הורסת?
+    choices:
+      - text: '$+2\,\text{cm}$ ו־$-2\,\text{cm}$'
+        correct: true
+        feedback: 'נכון. ההעתקים לצדדים מנוגדים: הסכום אפס, ביטול מלא.'
+      - text: '$+3\,\text{cm}$ ו־$-1\,\text{cm}$'
+        correct: true
+        feedback: נכון. הסכום $2\,\text{cm}$, קטן מ־$3\,\text{cm}$. התאבכות הורסת לא חייבת לבטל עד אפס.
+      - text: '$-1\,\text{cm}$ ו־$-2\,\text{cm}$'
+        feedback: 'שני ההעתקים כלפי מטה, לאותו צד. הסכום $-3\,\text{cm}$, גדול בגודלו מכל אחד: התאבכות בונה.'
+      - text: '$+1\,\text{cm}$ ו־$+1\,\text{cm}$'
+        feedback: 'שני ההעתקים לאותו צד, והסכום $2\,\text{cm}$: התאבכות בונה.'
+    hints:
+      - '"בונה" או "הורסת" נקבע לפי הצד של כל העתק, לא לפי האם הסכום חיובי.'
+
+  - id: Q-6.4-flat-rope
+    type: twotier
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני פולסים משולשים שווים, אחד כלפי מעלה ואחד כלפי מטה, חופפים בדיוק, והחבל ישר לגמרי לרגע. מה נכון לגבי החלקיקים של החבל באזור
+      החפיפה ברגע הזה?
+    choices:
+      - text: רובם נעים, חלק למעלה וחלק למטה.
+        correct: true
+        feedback: נכון. ההעתקים מתבטלים, אבל המהירויות של החלקיקים לא.
+      - text: כולם עומדים, כי החבל ישר.
+        feedback: חבל ישר שכל חלקיקיו עומדים היה נשאר ישר לתמיד, והפולסים לא היו מופיעים שוב. אבל הם מופיעים.
+        misconception: MC-flat-rope-at-rest
+      - text: כולם נעים למעלה, כדי להחזיר את הפולס העליון.
+        feedback: בחצי אחד של האזור הם נעים למטה ובחצי השני למעלה. כך נוצרים רגע אחר כך שקע ובליטה.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: גם המהירויות מתחברות. בחצי אחד שני הפולסים מורידים את החלקיק, ובחצי השני שניהם מעלים אותו.
+        correct: true
+        feedback: בדיוק. במשולשים בשיפוע $1$ ובמהירות $1\,\text{cm/s}$, כל פולס נותן $1\,\text{cm/s}$, והסכום $2\,\text{cm/s}$.
+      - text: האנרגיה של הפולסים נעלמה, ולכן אין תנועה.
+        feedback: האנרגיה לא נעלמת. ברגע הזה אין מתיחה בחבל, וכל האנרגיה היא אנרגיית תנועה.
+        misconception: MC-energy-destroyed
+      - text: חלקיק זז רק כשההעתק שלו שונה מאפס.
+        feedback: גם חלקיק שעובר דרך מצב שיווי המשקל זז, ושם דווקא מהר. העתק אפס לא אומר מהירות אפס.
+        misconception: MC-flat-rope-at-rest
+
+  - id: Q-6.4-energy-where
+    type: mc
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ברגע שבו שני פולסים שווים והפוכים חופפים בדיוק, החבל ישר. איפה האנרגיה שהפולסים נשאו?
+    choices:
+      - text: כולה בתנועה של החלקיקים באזור החפיפה.
+        correct: true
+        feedback: נכון. אין חלקים משופעים, ולכן אין אנרגיית מתיחה. כל האנרגיה היא אנרגיית תנועה, וסכומה לא השתנה.
+      - text: היא נעלמה, ותחזור כשהפולסים יופיעו שוב.
+        feedback: אנרגיה לא נעלמת ולא נוצרת מאין. היא עברה כולה לתנועה של החלקיקים.
+        misconception: MC-energy-destroyed
+      - text: היא הפכה לחום בחבל, ולכן הפולסים שיצאו חלשים יותר.
+        feedback: הפולסים יוצאים מהמפגש באותו גובה בדיוק. שום אנרגיה לא הלכה לאיבוד.
+        misconception: MC-energy-destroyed
+      - text: היא במתיחה של החבל.
+        feedback: חבל ישר לא מתוח יותר מהרגיל. אנרגיית מתיחה יש רק בחלקים משופעים.
+
+  - id: Q-6.4-node-where
+    type: mc
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס A עולה בתלילות לאורך משבצת אחת ויורד לאט לאורך שלוש, ונע ימינה. פולס B יוצא באותו מרחק מהאמצע ונע שמאלה. באיזה מקרה
+      הנקודה שבאמצע ביניהם תהיה נקודת צומת?
+    choices:
+      - text: B כלפי מטה, יורד לאט ועולה בתלילות (תמונת ראי הפוכה של A).
+        correct: true
+        feedback: נכון. בכל רגע הנקודה באמצע רואה ב־B את מה שהיא רואה ב־A, עם סימן הפוך. הסכום אפס כל הזמן.
+      - text: B כלפי מטה, יורד בתלילות ועולה לאט (A הפוך, בלי שיקוף).
+        feedback: כאן החבל ישר לרגע אחד, כשהפולסים חופפים בדיוק, אבל לפני הרגע הזה ואחריו הנקודה שבאמצע זזה למטה ולמעלה.
+        misconception: MC-node-any-middle
+      - text: B כלפי מעלה, יורד לאט ועולה בתלילות (תמונת ראי של A, לא הפוך).
+        feedback: בפולסים לאותו צד האמצע דווקא זז הכי הרבה, עד $4\,\text{cm}$ בפולסים בגובה $2\,\text{cm}$.
+        misconception: MC-node-any-middle
+      - text: 'בכל מקרה: באמצע בין שני פולסים תמיד יש נקודת צומת.'
+        feedback: נקודת צומת דורשת ביטול בכל רגע. זה קורה באמצע רק כשהפולסים הפוכים וגם תמונת ראי זה של זה.
+        misconception: MC-node-any-middle
+
+  - id: Q-6.4-node-graph
+    type: mc
+    objectives: [OBJ-6.4-2]
+    level: mid
+    prompt: >-
+      שני משולשים סימטריים שווים, אחד כלפי מעלה ואחד כלפי מטה, נפגשים באמצע חבל. איך נראה גרף ההעתק־זמן של הנקודה שבאמצע, מלפני
+      המפגש ועד אחריו?
+    choices:
+      - text: קו ישר על ציר הזמן לכל אורכו.
+        correct: true
+        feedback: 'נכון. זו נקודת צומת: בכל רגע שני ההעתקים בה שווים והפוכים, ולכן היא לא זזה אף פעם.'
+      - text: בליטה כלפי מעלה ואחריה שקע כלפי מטה.
+        feedback: כך נראה הגרף של נקודה קצת משמאל לאמצע. באמצע עצמו שתי התרומות מבטלות זו את זו בכל רגע.
+        misconception: MC-node-any-middle
+      - text: קו על הציר, חוץ מקפיצה קצרה ברגע החפיפה.
+        feedback: ברגע החפיפה החבל כולו ישר, כך שגם אז הנקודה באפס. ולפני ואחרי היא לא זזה בגלל הסימטריה.
+      - text: בליטה בגובה כפול, כי שני פולסים עוברים בה.
+        feedback: בליטה כפולה מתקבלת משני פולסים לאותו צד. כאן אחד הפוך.
+        misconception: MC-overlap-always-doubles
+
+  - id: Q-6.4-destructive-partial
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    prompt: >-
+      פולס משולש בגובה $3\,\text{cm}$ ופולס משולש הפוך בעומק $1\,\text{cm}$, באותו בסיס, חופפים בדיוק. מה ההעתק הגדול ביותר של החבל ברגע הזה?
+    answer: 2
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. התאבכות הורסת: $3 + (-1) = 2\,\text{cm}$. קטן מ־$3$, אבל לא אפס.'
+    wrongFeedback: 'בחפיפה מלאה השיא של אחד מעל השקע של השני. חברו עם הסימנים.'
+    commonWrong:
+      - value: 4
+        feedback: 'השני הפוך, ולכן ההעתק שלו $-1\,\text{cm}$: $3 + (-1)$.'
+      - value: 0
+        feedback: 'ביטול מלא קורה רק כשההעתקים שווים בגודלם. כאן $3$ ו־$1$.'
+        misconception: MC-energy-destroyed
+
+  - id: Q-6.4-flat-velocity
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    level: bagrut
+    prompt: >-
+      בחבל שבו מהירות הפולסים $2\,\text{cm/s}$ נעים זה לקראת זה שני משולשים סימטריים בבסיס $4\,\text{cm}$, אחד בגובה $2\,\text{cm}$
+      ואחד בעומק $2\,\text{cm}$. ברגע שהם חופפים בדיוק החבל ישר. מה גודל המהירות של החלקיק שנמצא $1\,\text{cm}$ משמאל לאמצע?
+    answer: 4
+    unit: cm/s
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. שיפוע הצלעות $1$, ולכן כל פולס לבד נותן לחלקיק $v \cdot 1 = 2\,\text{cm/s}$. שניהם מורידים אותו, והסכום $4\,\text{cm/s}$.
+    wrongFeedback: 'גודל המהירות שפולס נותן לחלקיק הוא $v$ כפול השיפוע במקומו. חשבו לכל פולס, וחברו את המהירויות.'
+    commonWrong:
+      - value: 0
+        feedback: 'החבל ישר, אבל החלקיקים נעים. ההעתקים מתבטלים, המהירויות מתחברות.'
+        misconception: MC-flat-rope-at-rest
+      - value: 2
+        feedback: 'זו המהירות מפולס אחד. בנקודה הזאת שני הפולסים מורידים את החלקיק.'
+    hints:
+      - 'שיפוע הצלע: $2\,\text{cm}$ לאורך $2\,\text{cm}$.'
+
+  - id: Q-6.4-rank-heights
+    type: rank
+    objectives: [OBJ-6.4-2]
+    level: mid
+    prompt: >-
+      בכל זוג שני משולשים סימטריים באותו בסיס חופפים בדיוק (גובה חיובי: כלפי מעלה, שלילי: כלפי מטה). דרגו את הזוגות לפי ההעתק הגדול
+      ביותר בגודלו של החבל ברגע הזה, מהגדול לקטן.
+    items:
+      - { id: p31, label: '$+3\,\text{cm}$ ו־$+1\,\text{cm}$' }
+      - { id: p21, label: '$+2\,\text{cm}$ ו־$+1\,\text{cm}$' }
+      - { id: p3m1, label: '$+3\,\text{cm}$ ו־$-1\,\text{cm}$' }
+      - { id: p2m2, label: '$+2\,\text{cm}$ ו־$-2\,\text{cm}$' }
+    order: [p31, p21, p3m1, p2m2]
+    correctFeedback: 'נכון: $4$, $3$, $2$ ו־$0\,\text{cm}$. מחברים עם הסימנים.'
+    wrongFeedback: 'חשבו לכל זוג $y_A + y_B$ בשיא: $3 + 1$, $2 + 1$, $3 + (-1)$, $2 + (-2)$.'
+
+  # ------------------------------------------------- OBJ-6.4-3: passing through, light beams
+  - id: Q-6.4-after
+    type: mc
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    prompt: >-
+      פולס גבוה כלפי מעלה ופולס נמוך כלפי מטה נעים זה לקראת זה בחבל אחיד. מה נכון אחרי שהם נפגשו והתרחקו זה מזה?
+    choices:
+      - text: כל פולס ממשיך בכיוון שלו, באותה צורה, באותו גובה ובאותה מהירות כמו לפני המפגש.
+        correct: true
+        feedback: נכון. פולסים עוברים זה דרך זה. בזמן החפיפה ההעתקים מתחברים, ואחריה אין שום סימן למפגש.
+      - text: שני הפולסים חזרו אחורה, כמו שני כדורים שהתנגשו.
+        feedback: פולס הוא הפרעה, לא גוף. שני פולסים לא דוחפים זה את זה, והם ממשיכים קדימה.
+        misconception: MC-pulses-bounce
+      - text: הפולס הגדול המשיך, והקטן נבלע בו.
+        feedback: גם הקטן ממשיך בשלמותו. בזמן החפיפה הוא רק נוסף לגדול.
+        misconception: MC-pulses-bounce
+      - text: הפולס הגדול ממשיך מהר יותר מהקטן.
+        feedback: את המהירות קובע החבל, לא הגודל של הפולס. שניהם נעים באותה מהירות לפני המפגש ואחריו.
+        misconception: MC-bigger-wave-faster
+
+  - id: Q-6.4-after-time
+    type: numeric
+    objectives: [OBJ-6.4-3]
+    level: mid
+    prompt: >-
+      ברגע $t = 0$ פולס A תופס את החבל מ־$x = 0$ עד $x = 4\,\text{cm}$ ונע ימינה, ופולס B תופס מ־$x = 16$ עד $x = 20\,\text{cm}$ ונע
+      שמאלה. מהירות הפולסים $2\,\text{cm/s}$. הם נפגשים בין $t = 3$ ל־$t = 5\,\text{s}$. באיזה רגע החזית של A תגיע ל־$x = 24\,\text{cm}$?
+    answer: 10
+    unit: s
+    tolerance: 0.01
+    correctFeedback: 'נכון. המפגש לא משנה את A: החזית שלו עוברת $24 - 4 = 20\,\text{cm}$ ב־$2\,\text{cm/s}$, כלומר $10\,\text{s}$.'
+    wrongFeedback: 'אחרי המפגש A ממשיך באותה מהירות, כאילו B לא היה. חשבו כמה החזית שלו צריכה לעבור.'
+    commonWrong:
+      - value: 12
+        feedback: 'הוספתם את זמן המפגש. הפולסים לא מתעכבים זה בגלל זה: $20/2 = 10\,\text{s}$.'
+      - value: 8
+        feedback: '$8\,\text{s}$ הוא הזמן לעבור $16\,\text{cm}$. החזית מתחילה ב־$x = 4$ וצריכה להגיע ל־$24$.'
+
+  - id: Q-6.4-pass-multi
+    type: multi
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס A בגובה $3\,\text{cm}$ עם צד תלול משמאל, ופולס B, טרפז הפוך בעומק $1\,\text{cm}$, עוברים זה דרך זה. אילו משפטים נכונים
+      אחרי המפגש?
+    choices:
+      - text: הצד התלול של A עדיין משמאל.
+        correct: true
+        feedback: נכון. הצורה של A לא משתנה, גם לא הכיוון שלה.
+      - text: B עדיין טרפז כלפי מטה בעומק $1\,\text{cm}$.
+        correct: true
+        feedback: נכון. B יוצא בדיוק כמו שנכנס.
+      - text: שני הפולסים נעים באותה מהירות כמו לפני המפגש.
+        correct: true
+        feedback: נכון. המהירות נקבעת על ידי החבל.
+      - text: A נמוך יותר, כי B "גזל" ממנו חלק מהגובה.
+        feedback: בזמן החפיפה הגובה קטן, אבל אחריה A שוב בגובה $3\,\text{cm}$.
+        misconception: MC-energy-destroyed
+      - text: B נע עכשיו ימינה, כי A הגדול דחף אותו.
+        feedback: פולסים לא דוחפים זה את זה. B ממשיך שמאלה.
+        misconception: MC-pulses-bounce
+
+  - id: Q-6.4-beams-cross
+    type: twotier
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בחדר חשוך עם עשן שני לייזרים מאירים על מסך, והאלומות שלהם נחתכות באמצע הדרך. מכבים את לייזר 2. מה קורה לכתם של לייזר 1 על המסך?
+    choices:
+      - text: הוא נשאר בדיוק באותו מקום ובאותה בהירות.
+        correct: true
+        feedback: נכון. אלומה 1 לא הושפעה מאלומה 2 גם כשהיא הייתה דולקת.
+      - text: הוא זז, כי קודם אלומה 2 הסיטה אותו.
+        feedback: אלומות אור לא מסיטות זו את זו. כל אחת ממשיכה בקו ישר אחרי החיתוך.
+        misconception: MC-beams-scatter-each-other
+      - text: הוא נעשה בהיר יותר, כי אלומה 2 כבר לא חוסמת חלק ממנו.
+        feedback: אלומה 2 לא חוסמת את אלומה 1. אור עובר דרך אור.
+        misconception: MC-beams-scatter-each-other
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: אלומות אור עוברות זו דרך זו בלי להשפיע זו על זו, כמו פולסים בחבל שעוברים זה דרך זה.
+        correct: true
+        feedback: בדיוק. גם אור הוא גל, וגם בו ההפרעות מתחברות ואחר כך ממשיכות כל אחת בדרכה.
+      - text: האור של לייזר 2 נבלע באור של לייזר 1 בנקודת החיתוך.
+        feedback: אף אלומה לא בולעת את השנייה. אחרי החיתוך שתיהן ממשיכות שלמות.
+        misconception: MC-beams-scatter-each-other
+      - text: אלומות אור מתנגשות ומתפזרות, אבל במעט שאי אפשר לראות.
+        feedback: אלומות לא מתנגשות כלל. אור הוא לא זרם של כדורים שנתקלים זה בזה.
+        misconception: MC-beams-scatter-each-other

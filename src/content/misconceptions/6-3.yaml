@@ -1,0 +1,46 @@
+# Misconceptions of lesson 6.3 (the speed of a pulse and the motion of the particles of the medium). Each is
+# detected by at least one distractor in src/content/questions/ch6/6-3.yaml and has a remedy in the lesson.
+# Reused, not redefined: MC-bigger-wave-faster, MC-hand-speed-sets-wave-speed, MC-pulse-slows-down,
+# MC-speed-from-one-point (2.2), MC-whole-pulse-rises, MC-displaced-means-moving (6.1).
+
+- id: MC-speed-edge-to-edge
+  title: מודדים מקצה לקצה
+  belief: את התזוזה של פולס בין שני צילומים מודדים מהקצה האחורי בצילום הראשון עד הקצה הקדמי בצילום השני (או מכל נקודה בראשון לכל נקודה בשני).
+  truth: משווים את אותה פינה של הצורה בשני הצילומים, קצה לקצה ושיא לשיא. מדידה מקצה אחורי לקצה קדמי מוסיפה את אורך הפולס, שאיש לא עבר.
+  remedy: { lesson: '6.3', anchor: same-feature, label: 'איור 6.3א: החצים מכל פינה למקומה החדש' }
+
+- id: MC-pulse-top-faster
+  title: השיא רץ מהר יותר מהקצוות
+  belief: החלק הגבוה של הפולס מתקדם מהר יותר מהקצוות, ולכן הפולס נוטה קדימה ומשנה צורה גם בחבל אחיד.
+  truth: בתווך אחיד כל פינה של הפולס זזה אותו מרחק באותו זמן. לכן הצורה נשמרת, והמהירות לא תלויה בגובה.
+  remedy: { lesson: '6.3', anchor: shape-kept, label: 'איור 6.3ב: כל הפינות זזות 6 ס"מ' }
+
+- id: MC-particle-moves-with-pulse
+  title: החלקיק נע עם הפולס
+  belief: ברגע נתון חלקיק של החבל זז בכיוון שבו הפולס מתקדם, ימינה או שמאלה, או באלכסון לאורך המדרון של הפולס.
+  truth: בפולס רוחב כל חלקיק זז רק למעלה ולמטה. הצורה זזה לאורך החבל, והחלקיקים לא.
+  remedy: { lesson: '6.3', anchor: ghost-method, label: 'איור 6.3ג: P על הקו האנכי שלו' }
+
+- id: MC-point-slides-down-slope
+  title: החלקיק מחליק במורד הפולס
+  belief: נקודה על צד של הפולס זזה כמו כדור על מדרון. בפולס שנע ימינה, נקודה על הצד הימני, שיורד ימינה, יורדת.
+  truth: הכיוון נקבע לפי מה שהפולס עושה לנקודה, לא לפי השיפוע לבדו. החזית מתקרבת לנקודה ומרימה אותה, גם כשהמדרון יורד לכיוון התנועה.
+  remedy: { lesson: '6.3', anchor: front-back, label: 'איור 6.3ג: הרוח מעל החזית ומתחת לגב' }
+
+- id: MC-snapshot-shows-direction
+  title: מצילום אחד יודעים לאן זזה כל נקודה
+  belief: צילום רגעי לבדו קובע איך זזה כל נקודה, למשל "הצד השמאלי של פולס תמיד עולה", בלי קשר לכיוון ההתקדמות.
+  truth: אותו צילום, עם פולס שנע לכיוון ההפוך, הופך את כל כיווני התנועה. צריך לדעת לאן הפולס נע, ואז להזיז אותו מעט בכיוון הזה.
+  remedy: { lesson: '6.3', anchor: reverse, label: 'איור 6.3ג: אותו צילום, הפולס נע שמאלה' }
+
+- id: MC-front-always-rises
+  title: בחזית החלקיקים תמיד עולים
+  belief: בחזית של כל פולס החלקיקים עולים, גם בפולס הפוך (שקע).
+  truth: בחזית החלקיקים מתרחקים מקו שיווי המשקל, לכיוון הקצה של הפולס. בשקע זה למטה. הרוח עונה נכון בכל מקרה.
+  remedy: { lesson: '6.3', anchor: dip, label: 'איור 6.3ג: פולס הפוך' }
+
+- id: MC-particle-speed-is-wave-speed
+  title: החלקיקים נעים במהירות הפולס
+  belief: כל חלקיק בפולס נע במהירות של הפולס, v. חלקיק לא יכול לנוע מהר יותר מהפולס.
+  truth: 'על צלע ישרה |v_y| = v·|m|. בצלע תלולה (m > 1) החלקיק מהיר מהפולס, בצלע מתונה הוא איטי ממנו, ובחלק שטוח הוא במנוחה. והכיוונים שונים: v לאורך החבל, v_y ניצבת לו.'
+  remedy: { lesson: '6.3', anchor: vy-rule, label: 'איור 6.3ד: חצי המהירות בקנה מידה' }

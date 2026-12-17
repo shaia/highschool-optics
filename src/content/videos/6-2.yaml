@@ -1,0 +1,12 @@
+# Curated YouTube clip for lesson 6.2. Checked against YouTube oEmbed (exists, embeddable; title and channel as
+# below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (268 s).
+
+- id: charbonneau-history-snapshot
+  youtubeId: XYNdAI3mlXM
+  title: History and Snapshot Graphs
+  channel: James Charbonneau
+  lang: en
+  captions: [en]
+  minutes: 4.5
+  why: 'ג׳יימס שרבונו מסביר בעזרת אנימציה של דן ראסל (Penn State) את ההבדל בין צילום רגעי (snapshot graph) לגרף של נקודה (history graph), ועובר צעד אחר צעד על אנימציה של פולס שבונה גרף של נקודה (לפי תיאור הסרטון). מתאים לאיורים 6.2ב ו־6.2ג.'
+  verified: '2026-12-17'

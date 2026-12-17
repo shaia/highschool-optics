@@ -1,0 +1,339 @@
+# Lesson 6.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/pulse.ts (pulse, triangle) and src/physics/pulse-boundary.ts
+# (endDisplacement, endSnapshot, peakArrives, transmittedLength, duration, jointParts, edgesAt), with speeds from
+# src/physics/wave-speed.ts (ropeSpeed) and src/physics/refraction.ts (speedIn).
+
+chapter: 6
+questions:
+  # ------------------------------------------------- OBJ-6.5-1: fixed and free ends
+  - id: Q-6.5-fixed-inverted
+    type: mc
+    objectives: [OBJ-6.5-1]
+    qualitative: true
+    prompt: >-
+      חבל קשור בקצה אחד לקיר. שולחים בו פולס **כלפי מעלה**, שהחזית שלו תלולה והגב שלו מתון. איך נראה הפולס שחוזר מהקיר?
+    choices:
+      - text: כלפי מטה, והצד התלול שלו בחזית.
+        correct: true
+        feedback: נכון. מקצה קשור הפולס חוזר הפוך, והוא תמונת ראי של הפוגע ביחס לקיר, ולכן מה שהיה בחזית נשאר בחזית.
+      - text: כלפי מעלה, והצד התלול שלו בחזית.
+        feedback: הצורה נכונה, אבל הסימן לא. הקיר לא זז, ולכן הוא מושך את החבל כלפי מטה, והפולס חוזר הפוך.
+        misconception: MC-fixed-end-upright
+      - text: כלפי מטה, והצד התלול שלו מאחור.
+        feedback: ההיפוך נכון, אבל הפולס המוחזר הוא תמונת ראי. הצד שהגיע לקיר ראשון חוזר ממנו ראשון, ולכן הצד התלול בחזית.
+        misconception: MC-reflection-keeps-front
+      - text: לא חוזר שום פולס, כי הקיר בולע אותו.
+        feedback: קיר קשיח לא זז, ולכן הוא לא יכול לקבל אנרגיה מהחבל. כל הפולס חוזר.
+    hints:
+      - 'חשבו על הפולס הדמיוני מאחורי הקיר: מה הוא צריך להיות כדי שהקצה לא יזוז אף פעם?'
+
+  - id: Q-6.5-free-upright
+    type: mc
+    objectives: [OBJ-6.5-1]
+    qualitative: true
+    prompt: >-
+      קצה של חבל קשור לטבעת קלה שמחליקה בלי חיכוך על מוט אנכי. שולחים פולס כלפי מעלה. איך נראה הפולס המוחזר?
+    choices:
+      - text: כלפי מעלה, באותו גובה, ותמונת ראי של הפוגע.
+        correct: true
+        feedback: נכון. הטבעת עולה בלי שום דבר שיעצור אותה, ומושכת את החבל כלפי מעלה. הפולס חוזר ישר.
+      - text: כלפי מטה, כמו מכל קצה.
+        feedback: רק קצה קשור הופך את הפולס. קצה חופשי מחזיר אותו ישר.
+        misconception: MC-free-end-inverts
+      - text: כלפי מעלה, בגובה כפול.
+        feedback: הטבעת עצמה מגיעה לרגע לגובה כפול, אבל הפולס המוחזר, אחרי שעזב את הקצה, באותו גובה כמו הפוגע.
+        misconception: MC-free-end-same-height
+      - text: כלפי מעלה, באותה צורה בדיוק, עם הצד שהיה מאחור עדיין מאחור.
+        feedback: גם מקצה חופשי הפולס חוזר כתמונת ראי. מה שהיה בחזית נשאר בחזית.
+        misconception: MC-reflection-keeps-front
+
+  - id: Q-6.5-free-end-height
+    type: numeric
+    objectives: [OBJ-6.5-1]
+    level: mid
+    prompt: >-
+      פולס משולש בגובה $1.5\,\text{cm}$ נע לאורך חבל אל קצה חופשי: טבעת קלה על מוט חלק. מה הגובה הגדול ביותר שהטבעת מגיעה אליו?
+    answer: 3
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. כשהשיא מגיע לקצה, הפולס הפוגע והפולס הדמיוני הישר מוסיפים אותו העתק: $2A = 2\cdot1.5 = 3\,\text{cm}$.'
+    wrongFeedback: 'בקצה חופשי הפולס הדמיוני ישר, ובקצה עצמו שני הפולסים תמיד מוסיפים אותו העתק.'
+    commonWrong:
+      - value: 1.5
+        feedback: 'זה גובה הפולס. בקצה עצמו מחברים את הפוגע ואת המוחזר, ולכן הטבעת מגיעה לגובה כפול.'
+        misconception: MC-free-end-same-height
+      - value: 0
+        feedback: 'אפס הוא ההעתק של קצה **קשור**. טבעת על מוט חלק זזה בחופשיות.'
+        misconception: MC-free-end-inverts
+    hints:
+      - 'מה גובה הפולס הדמיוני בקצה, ברגע שהשיא של הפולס האמיתי שם?'
+
+  - id: Q-6.5-asym-front
+    type: mc
+    objectives: [OBJ-6.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      על דף משבצות (כל משבצת $1\,\text{cm}$) פולס נע ימינה אל קיר. קודקודיו $(8,\,0)$, $(10,\,2)$, $(11,\,0)$, כלומר הגב מתון והחזית תלולה. אחרי ההחזרה, הפולס נע שמאלה. מהם הקודקודים שלו כשהוא חוזר לתפוס את המשבצות מ־$x = 8$ עד $x = 11$?
+    choices:
+      - text: $(8,\,0)$, $(9,\,-2)$, $(11,\,0)$
+        correct: true
+        feedback: נכון. הפוך, ותמונת ראי ביחס לקיר. הצד התלול עכשיו משמאל, והוא החזית של פולס שנע שמאלה.
+      - text: $(8,\,0)$, $(10,\,-2)$, $(11,\,0)$
+        feedback: זה הפולס הפוגע הפוך, אבל לא כתמונת ראי. הצד התלול היה קרוב לקיר, ולכן הוא חוזר ראשון.
+        misconception: MC-reflection-keeps-front
+      - text: $(8,\,0)$, $(9,\,2)$, $(11,\,0)$
+        feedback: הצורה נכונה לקצה חופשי. מקיר הפולס חוזר הפוך.
+        misconception: MC-fixed-end-upright
+      - text: $(8,\,0)$, $(10,\,2)$, $(11,\,0)$
+        feedback: 'זה בדיוק הפולס הפוגע. פולס לא חוזר מהקיר כמו כדור: הוא מתהפך והופך לתמונת ראי.'
+        misconception: MC-fixed-end-upright
+    hints:
+      - 'איזה צד של הפולס מגיע לקיר ראשון? הוא גם יוצא ממנו ראשון.'
+
+  - id: Q-6.5-fixed-flat
+    type: twotier
+    objectives: [OBJ-6.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס משולש סימטרי מגיע לקצה קשור. יש רגע אחד, באמצע ההחזרה, שבו כל החבל ישר לגמרי, בקו המנוחה. מה קורה לחבל רגע אחר כך?
+    choices:
+      - text: מופיע ליד הקיר פולס הפוך, שנע הרחק מהקיר.
+        correct: true
+        feedback: נכון. החבל היה ישר רק לרגע. הפולס הפוגע והפולס הדמיוני ההפוך ביטלו זה את זה בהעתק, אבל לא בתנועה.
+      - text: החבל נשאר ישר, כי הפולס נבלע בקיר.
+        feedback: חבל ישר לרגע הוא לא חבל במנוחה. החלקיקים שלו נעים, והפולס ממשיך.
+        misconception: MC-flat-rope-no-energy
+      - text: מופיע שוב הפולס הישר, שנע אל הקיר.
+        feedback: הפולס הפוגע כבר "נכנס" לקיר. מה שיוצא ממנו הוא הפולס המוחזר, וזה הפוך.
+        misconception: MC-fixed-end-upright
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: ברגע שהחבל ישר, חלקיקי החבל ליד הקיר נעים במהירות הגדולה ביותר, ולכן החבל ממשיך לזוז ויוצר את הפולס ההפוך.
+        correct: true
+        feedback: בדיוק. במשולש סימטרי שם הם נעים כלפי מטה, במהירות כפולה ממהירות החלקיקים בפולס לבד. האנרגיה כולה בתנועה, ולא בצורה.
+      - text: כשהחבל ישר אין בו אנרגיה, ולכן שום דבר כבר לא יכול לקרות.
+        feedback: האנרגיה לא נעלמה. היא נמצאת בתנועה של החלקיקים, שעוברים באותו רגע בקו המנוחה.
+        misconception: MC-flat-rope-no-energy
+      - text: הקיר אוגר את הפולס לרגע, ומשחרר אותו אחר כך.
+        feedback: הקיר לא זז, ולכן לא אוגר כלום. מה ש"אוגר" את הפולס הוא החבל עצמו, בתנועה של החלקיקים שלו.
+
+  - id: Q-6.5-grid-fixed
+    type: numeric
+    objectives: [OBJ-6.5-1]
+    level: bagrut
+    prompt: >-
+      בחבל של איור 6.5א (כל משבצת $1\,\text{cm}$, $v = 1\,\text{cm/s}$, קיר ב־$x = 16\,\text{cm}$) הפולס ב־$t = 0$ הוא $(8,\,0)$, $(10,\,2)$, $(11,\,0)$.
+      מה ההעתק של הנקודה $x = 15\,\text{cm}$ ברגע $t = 7\,\text{s}$? (העתק כלפי מטה רשמו עם מינוס.)
+    answer: -2
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. הפוגע זז ל־$(15,\,0)$, $(17,\,2)$, $(18,\,0)$, ולכן ב־$x = 15$ הוא תורם אפס. הדמיוני, תמונת ראי הפוכה, נמצא ב־$(14,\,0)$, $(15,\,-2)$, $(17,\,0)$ ותורם $-2\,\text{cm}$.
+    wrongFeedback: 'שרטטו את הפוגע ואת הפולס הדמיוני ההפוך ב־$t = 7\,\text{s}$, וחברו את ההעתקים שלהם ב־$x = 15$.'
+    commonWrong:
+      - value: 2
+        feedback: 'זה העתק נכון לקצה חופשי. בקיר הפולס הדמיוני הפוך.'
+        misconception: MC-fixed-end-upright
+      - value: 0
+        feedback: 'הפוגע אכן תורם אפס ב־$x = 15$, אבל צריך להוסיף גם את הפולס הדמיוני שיוצא מהקיר.'
+      - value: -1
+        feedback: 'זה היה נכון אילו הפולס המוחזר לא היה תמונת ראי. השקע שלו, הצד התלול, קרוב לקיר.'
+        misconception: MC-reflection-keeps-front
+    hints:
+      - 'הפולס הדמיוני הוא תמונת ראי של הפוגע ביחס לקיר, הפוכה, שנעה שמאלה באותה מהירות.'
+
+  # ------------------------------------------------- OBJ-6.5-2: light and heavy ropes
+  - id: Q-6.5-light-to-heavy
+    type: multi
+    objectives: [OBJ-6.5-2]
+    qualitative: true
+    prompt: >-
+      פולס ישר עובר מחבל קל לחבל כבד ממנו, ושניהם מתוחים באותו כוח. סמנו את **כל** המשפטים הנכונים.
+    choices:
+      - text: הפולס המוחזר הפוך.
+        correct: true
+        feedback: 'נכון: החבל הכבד דומה לקיר, והפולס חוזר הפוך.'
+      - text: הפולס העובר ישר.
+        correct: true
+        feedback: 'נכון: הפולס העובר אף פעם לא מתהפך.'
+      - text: הפולס העובר קצר יותר מהפוגע.
+        correct: true
+        feedback: 'נכון: בחבל הכבד הפולס איטי יותר, ובאותו משך הוא תופס פחות חבל.'
+      - text: הפולס העובר נע מהר יותר מהפוגע.
+        feedback: בחבל כבד יותר הפולס איטי יותר, לא מהיר יותר.
+        misconception: MC-heavy-rope-faster
+      - text: הפולס המוחזר קצר יותר מהפוגע.
+        feedback: המוחזר חוזר לאותו חבל, באותה מהירות, ולכן הוא באותו אורך.
+        misconception: MC-transmitted-same-length
+    hints:
+      - 'שאלו לגבי כל פולס: באיזה חבל הוא נע, ובאיזו מהירות?'
+
+  - id: Q-6.5-heavy-to-light
+    type: mc
+    objectives: [OBJ-6.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס ישר עובר מחבל כבד לחבל קל, באותה מתיחות. מה נכון לגבי הפולס המוחזר?
+    choices:
+      - text: יש פולס מוחזר, והוא ישר.
+        correct: true
+        feedback: נכון. החבל הקל כמעט לא מחזיק את הקשר, והוא מתנהג כמו קצה חופשי. הפולס המוחזר ישר.
+      - text: אין פולס מוחזר, כי החבל הקל לא עוצר את הפולס.
+        feedback: בכל מקום שבו התווך משתנה חלק מהפולס חוזר. גם מכבד לקל.
+        misconception: MC-lighter-no-reflection
+      - text: יש פולס מוחזר, והוא הפוך.
+        feedback: פולס חוזר הפוך כשהוא עובר לחבל **האיטי**. כאן הוא עובר לחבל המהיר.
+        misconception: MC-free-end-inverts
+
+  - id: Q-6.5-transmitted-length
+    type: numeric
+    objectives: [OBJ-6.5-2]
+    level: mid
+    prompt: >-
+      שני חבלים מתוחים בכוח $16\,\text{N}$ קשורים זה לזה. בחבל הקל $v_1 = 8\,\text{m/s}$, ובחבל הכבד $v_2 = 4\,\text{m/s}$. פולס באורך $0.6\,\text{m}$ עובר מהחבל הקל לחבל הכבד. מה אורך הפולס העובר?
+    answer: 0.3
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. המשך בנקודה לא משתנה, $\Delta t = 0.6/8 = 0.075\,\text{s}$, ובזמן הזה בחבל הכבד הפולס תופס $4\cdot0.075 = 0.3\,\text{m}$.'
+    wrongFeedback: 'השתמשו ב־$\ell_2 = \ell_1 \cdot \dfrac{v_2}{v_1}$: הפולס העובר נמשך אותו זמן כמו הפוגע.'
+    commonWrong:
+      - value: 0.6
+        feedback: 'האורך משתנה במעבר. מה שנשמר הוא **המשך** של הפולס, לא האורך.'
+        misconception: MC-transmitted-same-length
+      - value: 1.2
+        feedback: 'הפכתם את היחס. בחבל האיטי הפולס קצר יותר: $0.6\cdot\dfrac{4}{8}$.'
+    hints:
+      - 'כמה זמן הקשר בתנועה? כמה חבל כבד הפולס העובר "פורש" בזמן הזה?'
+
+  - id: Q-6.5-rank-amplitudes
+    type: rank
+    objectives: [OBJ-6.5-2]
+    level: mid
+    prompt: >-
+      פולס בגובה $3\,\text{cm}$ עובר מחבל קל לחבל כבד ממנו פי 4 (איור 6.5ג, הכבד מימין). סדרו את שלושת הפולסים לפי הגובה שלהם, בערך מוחלט, מהגבוה לנמוך.
+    items:
+      - id: inc
+        label: הפולס הפוגע
+      - id: trans
+        label: הפולס העובר
+      - id: refl
+        label: הפולס המוחזר
+    order: [inc, trans, refl]
+    correctFeedback: 'נכון. קראו מתחת לאיור: הפוגע $3\,\text{cm}$, העובר $2\,\text{cm}$, המוחזר $1\,\text{cm}$ (הפוך). המספרים עצמם מעבר לבגרות; הסדר הוא מה שחשוב.'
+    wrongFeedback: 'הריצו את איור 6.5ג עד $t = 7\,\text{s}$ וקראו את הגבהים מתחת לאיור. החבל הכבד דומה לקיר רק בחלקו: רוב הפולס עובר.'
+
+  - id: Q-6.5-joint-times
+    type: numeric
+    objectives: [OBJ-6.5-2]
+    level: bagrut
+    prompt: >-
+      חבל קל ($v = 4\,\text{m/s}$) קשור לחבל כבד ($v = 2\,\text{m/s}$) במרחק $3\,\text{m}$ מהיד. ברגע $t = 0$ החזית של פולס יוצאת מהיד. באיזה רגע החזית של הפולס **המוחזר** חוזרת אל היד?
+    answer: 1.5
+    unit: s
+    tolerance: 0.02
+    correctFeedback: 'נכון. החזית עוברת $3\,\text{m}$ אל הקשר ב־$0.75\,\text{s}$, ועוד $3\,\text{m}$ בחזרה, באותו חבל ובאותה מהירות: $\dfrac{6}{4} = 1.5\,\text{s}$.'
+    wrongFeedback: 'הפולס המוחזר נע בחבל הקל, הלוך וחזור. איזו מהירות יש לו בדרך חזרה?'
+    commonWrong:
+      - value: 0.75
+        feedback: 'זה הזמן עד הקשר בלבד. הפולס צריך גם לחזור.'
+      - value: 2.25
+        feedback: 'השתמשתם במהירות של החבל הכבד בדרך חזרה. המוחזר חוזר בחבל הקל, ב־$4\,\text{m/s}$.'
+        misconception: MC-heavy-rope-faster
+    hints:
+      - 'באיזה חבל נע הפולס המוחזר?'
+
+  # ------------------------------------------------- OBJ-6.5-3: comparison with light
+  - id: Q-6.5-light-analog
+    type: mc
+    objectives: [OBJ-6.5-3]
+    qualitative: true
+    prompt: >-
+      אור עובר מאוויר לזכוכית. בהשוואה לפולס שעובר בין שני חבלים, איזה תווך הוא "החבל הכבד"?
+    choices:
+      - text: הזכוכית, כי בה האור איטי יותר.
+        correct: true
+        feedback: נכון. החבל הכבד הוא התווך שבו הגל איטי. לאור זה התווך שמקדם השבירה שלו גדול, הצפוף יותר מבחינה אופטית.
+      - text: האוויר, כי בו האור מהיר יותר, כמו שבחבל הכבד הפולס מהיר יותר.
+        feedback: בחבל כבד הפולס **איטי** יותר. ולכן התווך שמתאים לו הוא זה שבו האור איטי.
+        misconception: MC-heavy-rope-faster
+      - text: 'אף אחד מהם: אור לא מוחזר בגבול בין שני תווכים שקופים.'
+        feedback: גם זכוכית שקופה מחזירה חלק מהאור. בשיעור 4.1 ראינו כ־4% בפגיעה ניצבת.
+        misconception: MC-transparent-no-reflection
+      - text: הזכוכית, כי מקדם השבירה שלה גדול, ולכן האור מהיר בה יותר.
+        feedback: התווך נכון, הנימוק לא. מקדם שבירה גדול פירושו מהירות **קטנה**, $v = c/n$.
+        misconception: MC-higher-index-faster
+
+  - id: Q-6.5-frequency-same
+    type: twotier
+    objectives: [OBJ-6.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל קצר של שלוש תנודות עובר מחבל קל לחבל כבד, וגל אור עובר מאוויר למים. מה קורה למספר התנודות בגל העובר, בשני המקרים?
+    choices:
+      - text: הוא לא משתנה.
+        correct: true
+        feedback: נכון. שלוש תנודות נכנסות, ושלוש עוברות, באותו זמן. ולכן גם התדירות לא משתנה.
+      - text: הוא קטן, כי הגל איטי יותר.
+        feedback: הגל איטי יותר, אבל כל תנודה נמשכת אותו זמן. מה שקטן הוא המרחק בין התנודות.
+        misconception: MC-frequency-changes-in-water
+      - text: הוא גדל, כי התנודות צפופות יותר.
+        feedback: התנודות צפופות יותר במרחב, כלומר אורך הגל קצר יותר. מספרן לא משתנה.
+        misconception: MC-frequency-changes-in-water
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הגבול עולה ויורד בקצב שהגל הפוגע מכתיב לו, והוא זה שמניע את הגל העובר.
+        correct: true
+        feedback: בדיוק. לכן המשך של פולס, והתדירות של גל, נשמרים במעבר. האורך הוא שמשתנה.
+      - text: התווך השני "מתקן" את הגל כך שיתאים למהירות שלו.
+        feedback: התווך קובע את המהירות, לא את הקצב. הקצב מגיע מהגבול, שזז עם הגל הפוגע.
+      - text: האור לא משתנה בכלל במעבר, ולכן גם החבל לא.
+        feedback: 'גם האור משתנה במעבר: המהירות שלו ואורך הגל קטנים בתווך הצפוף יותר. רק התדירות נשמרת.'
+
+  - id: Q-6.5-what-differs
+    type: multi
+    objectives: [OBJ-6.5-3]
+    level: mid
+    prompt: >-
+      סמנו את **כל** התופעות שקיימות באור שעובר מאוויר לזכוכית, אבל **אין** להן מקבילה בפולס שעובר מחבל קל לחבל כבד.
+    choices:
+      - text: שינוי כיוון בפגיעה אלכסונית.
+        correct: true
+        feedback: 'נכון: חבל הוא חד־ממדי. לשבירה אין בו מקבילה.'
+      - text: מעבר בריק, בלי שום תווך.
+        correct: true
+        feedback: 'נכון: לפולס בחבל חייב להיות חבל. האור עובר גם בריק.'
+      - text: חלק מהגל מוחזר וחלק עובר.
+        feedback: זה בדיוק מה שקורה גם בקשר בין שני חבלים.
+        misconception: MC-transparent-no-reflection
+      - text: בתווך השני הגל איטי יותר, והפולס קצר יותר.
+        feedback: גם בחבל הכבד הפולס איטי וקצר יותר. זה הדבר הדומה ביותר.
+      - text: התדירות לא משתנה במעבר.
+        feedback: 'גם בחבל: הגבול זז בקצב של הגל הפוגע, והגל העובר ממשיך באותו קצב.'
+        misconception: MC-frequency-changes-in-water
+
+  - id: Q-6.5-light-pulse-length
+    type: numeric
+    objectives: [OBJ-6.5-3]
+    level: bagrut
+    prompt: >-
+      פולס אור באורך $4.5\,\text{m}$ נע באוויר ונכנס בניצב לגוש זכוכית שמקדם השבירה שלה $1.5$. מה אורך הפולס בתוך הזכוכית?
+    answer: 3
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. המשך שלו $\Delta t = \dfrac{4.5}{3\cdot10^{8}} = 1.5\cdot10^{-8}\,\text{s}$ לא משתנה. בזכוכית $v = 2\cdot10^{8}\,\text{m/s}$, ולכן $\ell = 2\cdot10^{8}\cdot1.5\cdot10^{-8} = 3\,\text{m}$, כמו פולס שעובר לחבל איטי.'
+    wrongFeedback: 'כמו בחבלים: $\ell_2 = \ell_1 \cdot \dfrac{v_2}{v_1}$, ובזכוכית $v_2 = c/n$.'
+    commonWrong:
+      - value: 4.5
+        feedback: 'האורך משתנה במעבר. המשך הוא שנשמר.'
+        misconception: MC-transmitted-same-length
+      - value: 6.75
+        feedback: 'הפכתם את היחס: בזכוכית האור **איטי** יותר, ולכן הפולס קצר יותר.'
+        misconception: MC-higher-index-faster
+    hints:
+      - 'מה המהירות של האור בזכוכית? ומה לא משתנה במעבר?'

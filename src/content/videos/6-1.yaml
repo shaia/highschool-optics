@@ -1,0 +1,14 @@
+# Curated YouTube clip for lesson 6.1. Checked against YouTube oEmbed (exists, embeddable; title and channel
+# as below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (146 s).
+# The clip is UMD's lecture-demonstration G3-28 (lecdem.physics.umd.edu): a suspended Slinky carrying transverse
+# and longitudinal pulses (and standing waves), as described on the demonstration's page.
+
+- id: umd-suspended-slinky
+  youtubeId: itNPwgZu2pM
+  title: 'G3-28 Suspended Slinky'
+  channel: UMD Physics Videos!
+  lang: en
+  captions: []
+  minutes: 2.5
+  why: לפי תיאור ההדגמה של אוניברסיטת מרילנד, הקפיץ התלוי נושא פולס רוחב (ניעור הצידה) ופולס אורך (דחיפה לאורכו). אפשר לעקוב אחרי סליל אחד ולראות שהוא חוזר למקומו.
+  verified: '2026-12-17'

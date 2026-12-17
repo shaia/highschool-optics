@@ -1,0 +1,13 @@
+# Curated YouTube clips. Every id was checked against YouTube oEmbed (exists, embeddable;
+# title and channel as below) on the `verified` date. Never add an id that was not checked:
+# `npm run check:videos` re-checks them all.
+
+- id: bell-labs-wave-behavior
+  youtubeId: DovunOxlY1k
+  title: 'AT&T Archives: Similiarities of Wave Behavior (Bonus Edition)'
+  channel: AT&T Tech Channel
+  lang: en
+  captions: []
+  minutes: 28
+  why: סרט של מעבדות בל (1959) שבו ג'ון שייב מדגים על מכונת הגלים שלו החזרה מקצה חופשי ומקצה מהודק, והחזרה חלקית בחיבור בין שני חלקים שונים (לפי תיאור הסרטון).
+  verified: '2026-12-17'

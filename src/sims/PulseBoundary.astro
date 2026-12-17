@@ -1,0 +1,7 @@
+---
+/** Lesson-6.5 figure: <Spread figure={PulseBoundary} figureProps={{…}}>. */
+import PulseBoundary, { type PulseBoundaryProps } from './PulseBoundary';
+type Props = PulseBoundaryProps;
+---
+
+<PulseBoundary client:visible {...Astro.props} />

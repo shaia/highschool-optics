@@ -1,0 +1,16 @@
+# Lesson 6.1 owns the words for the medium at rest and its small parts. `pulse`, `wave`, `medium`,
+# `transverse-wave`, `longitudinal-wave`, `compression` and `rarefaction` belong to chapters 1–2; 6.1 uses them.
+
+- id: equilibrium-position
+  term: מצב שיווי משקל
+  en: equilibrium position
+  definition: המקום שבו נמצא חלקיק של התווך כשאין בו שום הפרעה. בחבל מתוח כל החלקיקים במצב שיווי משקל נמצאים על קו ישר אחד, קו שיווי המשקל. ההעתק של חלקיק נמדד ממצב שיווי המשקל שלו, ואחרי שפולס עובר החלקיק חוזר אליו.
+  reject: [מצב שווי משקל, נקודת שווי משקל]
+  lesson: '6.1'
+
+- id: medium-particle
+  term: חלקיק התווך
+  en: particle of the medium
+  definition: קטע קטן של התווך, שזז כיחידה אחת, למשל חרוז על חבל או סליל אחד של קפיץ (לא אטום ולא מולקולה). כשפולס עובר, כל חלקיק זז רק סביב מצב שיווי המשקל שלו, וחוזר אליו.
+  reject: []
+  lesson: '6.1'

@@ -1,0 +1,19 @@
+# Lesson 6.3 owns the words for the two speeds of a pulse: the uniform medium in which a pulse keeps its speed
+# and shape, and the velocity of a particle of the medium. `wave-speed` is 2.2's; `medium-particle` and
+# `equilibrium-position` are 6.1's; the displacement graphs are 6.2's. 6.3 uses them.
+
+- id: uniform-medium
+  term: תווך אחיד
+  en: uniform medium
+  definition: תווך שתכונותיו זהות בכל מקום, למשל חבל מאותו חומר ובאותו עובי, מתוח באותו כוח לכל אורכו. בתווך אחיד פולס נע במהירות קבועה, וכל חלקי הצורה שלו נעים באותה מהירות, ולכן הצורה נשמרת.
+  reject: [תווך הומוגני]
+  lesson: '6.3'
+
+- id: particle-velocity
+  term: מהירות של חלקיק בתווך
+  en: particle velocity
+  symbol: v_y
+  unit: m/s
+  definition: 'המהירות שבה חלקיק של התווך זז, בפולס רוחב ניצב לכיוון ההתקדמות. היא שונה ממהירות הפולס v: היא משתנה מחלקיק לחלקיק ומרגע לרגע. על צלע ישרה של הפולס |v_y| = v·|m|, כש־m השיפוע של הצלע, ולכן היא יכולה להיות גדולה מ־v, קטנה ממנו או אפס.'
+  reject: []
+  lesson: '6.3'

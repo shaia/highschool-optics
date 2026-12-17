@@ -54,6 +54,15 @@ Bagrut-style questions. The whole chapter uses one sign convention, "real is pos
 1/u + 1/v = 1/f and m = −v/u, with f < 0 for a diverging lens and v < 0 for a virtual image. F is always the
 focal point on the object's side and F′ the one beyond the lens. Its physics is `src/physics/lens.ts`.
 
+**Chapter 6 (pulses in a one-dimensional medium) is written in full** to the same standard: five lessons, a
+chapter summary and three Bagrut-style questions. It is the first chapter of the Bagrut waves unit and builds
+on the gentle lessons 2.1 and 2.2 instead of repeating them. Pulses are drawn on a squared grid, as in Bagrut
+questions. All its numbers come from `src/physics/pulse.ts`: piecewise-linear pulse shapes, so every grid
+answer is exact. Its particle velocity is v_y = −dir·v·(slope), averaged across a corner so a node never moves.
+The model also covers superposition, reflection from a fixed or free end ("image" pulses), and partial
+reflection and transmission at a joint between ropes under the same tension. The figures draw the rope and
+grid with `src/sims/core/rope.ts`.
+
 Chapters 3–5 were chapters 2–4 until the 10th-grade chapters were added in front of them; their ids moved
 with them, and saved progress moved to a new storage key.
 

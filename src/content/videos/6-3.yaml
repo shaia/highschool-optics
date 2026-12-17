@@ -1,0 +1,12 @@
+# Curated YouTube clips. Every id was checked with scripts/check-videos.ts (exists, embeddable; title and
+# channel as below) and its length read from the watch page on the `verified` date.
+
+- id: crashcourse-traveling-waves
+  youtubeId: TfYCnOvNnFU
+  title: 'Traveling Waves: Crash Course Physics #17'
+  channel: CrashCourse
+  lang: en
+  captions: []
+  minutes: 8
+  why: פרק שמשתמש בחבלים כדי להסביר איך גלים מתקדמים מעבירים אנרגיה (לפי תיאור הסרטון).
+  verified: '2026-12-17'

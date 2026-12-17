@@ -24,6 +24,8 @@ export interface TextStyle {
   italic?: boolean;
   /** draw with the UI font (default) or the handwriting font */
   hand?: boolean;
+  /** a backing colour behind the text (e.g. the paper), so a label over a grid or a curve stays readable */
+  bg?: string;
 }
 
 /**
@@ -38,7 +40,21 @@ export function label(ctx: CanvasRenderingContext2D, p: Palette, text: string, x
   ctx.textAlign = s.align ?? 'center';
   ctx.textBaseline = s.baseline ?? 'middle';
   ctx.direction = rtl ? 'rtl' : 'ltr';
-  ctx.fillText(rtl ? bidi(text) : text, x, y);
+  const shown = rtl ? bidi(text) : text;
+  if (s.bg) {
+    const m = ctx.measureText(shown);
+    const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    const h = (s.size ?? 13) + 4;
+    // the text's box from its measured extents: x − left … x + right, centred on the line around y
+    const top = ctx.textBaseline === 'middle' ? y - h / 2 : ctx.textBaseline === 'top' ? y - 2 : y - h + 4;
+    const fill = ctx.fillStyle;
+    ctx.fillStyle = s.bg;
+    ctx.globalAlpha = 0.88;
+    ctx.fillRect(x - m.actualBoundingBoxLeft - 3, top, w + 6, h);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = fill;
+  }
+  ctx.fillText(shown, x, y);
   ctx.restore();
 }
 

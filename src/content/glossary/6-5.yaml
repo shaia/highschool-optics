@@ -1,0 +1,29 @@
+# Glossary terms of lesson 6.5. `reject` lists spellings that must not appear in course text.
+
+- id: fixed-end
+  term: קצה קשור
+  en: fixed end
+  definition: קצה של תווך שלא יכול לזוז, כמו חבל שקשור לקיר. ההעתק שלו אפס בכל רגע, ופולס חוזר ממנו הפוך, כתמונת ראי.
+  reject: [קצה סגור]
+  lesson: '6.5'
+
+- id: free-end
+  term: קצה חופשי
+  en: free end
+  definition: קצה של תווך שזז בחופשיות בניצב לחבל, כמו טבעת קלה על מוט חלק. פולס חוזר ממנו ישר, כתמונת ראי, והקצה עולה לרגע לגובה כפול ממשרעת הפולס.
+  reject: []
+  lesson: '6.5'
+
+- id: reflected-pulse
+  term: פולס מוחזר
+  en: reflected pulse
+  definition: הפולס שחוזר מגבול של התווך אל התווך שממנו בא, באותה מהירות. הוא תמונת ראי של הפולס הפוגע, הפוך או ישר לפי סוג הגבול.
+  reject: []
+  lesson: '6.5'
+
+- id: transmitted-pulse
+  term: פולס עובר
+  en: transmitted pulse
+  definition: הפולס שממשיך מהגבול אל התווך השני. הוא תמיד ישר, נמשך אותו זמן כמו הפוגע, ואורכו יחסי למהירות בתווך השני.
+  reject: [פולס נשבר]
+  lesson: '6.5'

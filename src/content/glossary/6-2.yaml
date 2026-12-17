@@ -1,0 +1,26 @@
+# Lesson 6.2 owns the words of describing a pulse by its two graphs: the displacement of a particle of the
+# medium, the displacement–position graph (snapshot) and the displacement–time graph of one point.
+# Amplitude is 2.5's; the equilibrium position and the particle of the medium are 6.1's.
+
+- id: displacement
+  term: העתק
+  en: displacement
+  symbol: y
+  unit: m
+  definition: 'המרחק של חלקיק של התווך ממצב שיווי המשקל שלו, עם סימן: בחבל, חיובי מעל קו המנוחה ושלילי מתחתיו. הוא משתנה כשהפולס עובר בחלקיק, והמקום x של החלקיק לאורך התווך לא משתנה.'
+  reject: []
+  lesson: '6.2'
+
+- id: displacement-position-graph
+  term: גרף העתק־מקום
+  en: displacement–position graph (snapshot)
+  definition: 'גרף של ההעתק y של כל חלקיקי התווך לפי המקום x שלהם, ברגע אחד: צילום רגעי של החבל. ממנו קוראים את המשרעת, את אורך הפולס ואת המקום שלו באותו רגע.'
+  reject: [גרף העתק-מקום, גרף מקום-העתק]
+  lesson: '6.2'
+
+- id: displacement-time-graph
+  term: גרף העתק־זמן
+  en: displacement–time graph (of a point)
+  definition: 'גרף של ההעתק y של נקודה אחת בתווך לפי הזמן t. מה שבחזית הפולס מגיע לנקודה ראשון, ולכן כשהפולס נע בכיוון החיובי הגרף הוא תמונת ראי של צורתו, וכל אורך ℓ בפולס הופך לזמן ℓ/v. הוא לא תמונה של המסלול: הנקודה רק עולה ויורדת.'
+  reject: [גרף העתק-זמן, גרף זמן-העתק]
+  lesson: '6.2'

@@ -1,0 +1,7 @@
+---
+/** Lesson-6.2 figure: <Spread figure={SnapshotHistory} figureProps={{…}}>. */
+import SnapshotHistory, { type SnapshotHistoryProps } from './SnapshotHistory';
+type Props = SnapshotHistoryProps;
+---
+
+<SnapshotHistory client:visible {...Astro.props} />

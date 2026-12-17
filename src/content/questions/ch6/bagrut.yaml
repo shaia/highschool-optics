@@ -1,0 +1,453 @@
+# Chapter 6 exam-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each, in the format of the
+# 5-unit Bagrut questions on pulses: a pulse drawn on a squared grid, its displacement–time graph at a point, the
+# direction and speed of a particle of the medium, superposition, and reflection and transmission at a joint.
+# Parts are auto-graded (mc, numeric) or `open`: the student writes a solution, reveals the model one and ticks
+# the rubric.
+#
+# Every number was computed with src/physics/pulse.ts (triangle, pulse, occupies, passesPoint, historyAt,
+# particleVelocity, overlapTimes, superpose, superposeVelocity, snapshot, reflectionCoefficient,
+# transmissionCoefficient, transmitted, length), not by hand: .shots/bag6.ts. The grid diagrams are drawn from
+# the same vertices.
+# YAML note: never use "…" for TeX.
+
+chapter: 6
+questions:
+  # ------------------------------------------------------------ 1: one pulse, one point
+  - id: Q-6-bagrut-1
+    type: bagrut
+    title: פולס על חבל ונקודה אחת
+    prompt: >-
+      באיור צילום רגעי של חבל מתוח ברגע $t = 0$. כל משבצת היא $1\,\text{cm} \times 1\,\text{cm}$. הפולס נע ימינה
+      במהירות $2\,\text{cm/s}$, והחבל אחיד. הפולס מתחיל ב־$x = 2\,\text{cm}$, עולה לגובה $2\,\text{cm}$ ב־$x = 3\,\text{cm}$,
+      ויורד בהדרגה עד $x = 6\,\text{cm}$. הנקודה P על החבל נמצאת ב־$x = 12\,\text{cm}$.
+    diagramAlt: >-
+      רשת משבצות. קו החבל אופקי, ועליו פולס משולש: עלייה תלולה ממשבצת 2 לגובה 2 משבצות במשבצת 3, וירידה מתונה עד
+      משבצת 6. חץ מעל הפולס מצביע ימינה. נקודה P מסומנת על החבל ב־x = 12.
+    diagram: |
+      <svg viewBox="0 0 440 170" width="440" height="170" font-size="13" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="0.6" opacity="0.25">
+          <line x1="20" y1="26" x2="20" y2="138"/><line x1="48" y1="26" x2="48" y2="138"/><line x1="76" y1="26" x2="76" y2="138"/>
+          <line x1="104" y1="26" x2="104" y2="138"/><line x1="132" y1="26" x2="132" y2="138"/><line x1="160" y1="26" x2="160" y2="138"/>
+          <line x1="188" y1="26" x2="188" y2="138"/><line x1="216" y1="26" x2="216" y2="138"/><line x1="244" y1="26" x2="244" y2="138"/>
+          <line x1="272" y1="26" x2="272" y2="138"/><line x1="300" y1="26" x2="300" y2="138"/><line x1="328" y1="26" x2="328" y2="138"/>
+          <line x1="356" y1="26" x2="356" y2="138"/><line x1="384" y1="26" x2="384" y2="138"/><line x1="412" y1="26" x2="412" y2="138"/>
+          <line x1="20" y1="26" x2="412" y2="26"/><line x1="20" y1="54" x2="412" y2="54"/><line x1="20" y1="82" x2="412" y2="82"/>
+          <line x1="20" y1="110" x2="412" y2="110"/><line x1="20" y1="138" x2="412" y2="138"/>
+        </g>
+        <polyline points="20,110 76,110 104,54 188,110 412,110" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="110" y1="38" x2="170" y2="38" stroke="currentColor" stroke-width="2"/>
+        <polygon points="178,38 168,33 168,43" fill="currentColor"/>
+        <text x="182" y="42" fill="currentColor">v</text>
+        <circle cx="356" cy="110" r="5" fill="currentColor"/>
+        <text x="351" y="100" fill="currentColor">P</text>
+        <text x="16" y="158" fill="currentColor">0</text><text x="70" y="158" fill="currentColor">2</text>
+        <text x="182" y="158" fill="currentColor">6</text><text x="346" y="158" fill="currentColor">12</text>
+        <text x="396" y="158" fill="currentColor">x (cm)</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-6.3-1, OBJ-6.2-2]
+        prompt: באיזה רגע מתחילה הנקודה P לזוז? תנו את התשובה בשניות.
+        answer: 3
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון. החזית של הפולס, ב־$x = 6\,\text{cm}$, צריכה לעבור $6\,\text{cm}$ עד P: $t = \dfrac{6}{2} = 3\,\text{s}$.'
+        wrongFeedback: 'P מתחילה לזוז כשהחזית של הפולס מגיעה אליה. הפולס נע ימינה, ולכן החזית היא הקצה הימני, ב־$x = 6\,\text{cm}$.'
+        commonWrong:
+          - value: 5
+            feedback: 'חישבתם את הזמן מהקצה השמאלי, $x = 2\,\text{cm}$. זה הרגע ש־P **מפסיקה** לזוז. הפולס נע ימינה, ולכן הקצה הימני מגיע ראשון.'
+          - value: 4.5
+            feedback: 'זה הרגע שבו השיא מגיע ל־P. היא מתחילה לזוז קודם, כשהחזית מגיעה.'
+        hints:
+          - 'איזה קצה של הפולס מגיע ל־P ראשון?'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-6.2-2]
+        prompt: כמה זמן בסך הכול הנקודה P בתנועה? תנו את התשובה בשניות.
+        answer: 2
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון. אורך הפולס $\ell = 4\,\text{cm}$, ולכן $\Delta t = \dfrac{\ell}{v} = \dfrac{4}{2} = 2\,\text{s}$: מ־$t = 3\,\text{s}$ עד $t = 5\,\text{s}$.'
+        wrongFeedback: 'P זזה כל עוד חלק כלשהו של הפולס עובר דרכה: מהחזית ועד הקצה האחורי. מה אורך הפולס לאורך החבל?'
+        commonWrong:
+          - value: 8
+            feedback: 'כפלתם את האורך במהירות. הזמן הוא האורך **חלקי** המהירות.'
+          - value: 1.5
+            feedback: 'זה רק החלק הראשון, עד שהשיא מגיע. אחריו P עוד יורדת חזרה.'
+        hints:
+          - '$\Delta t = \dfrac{\ell}{v}$, כאשר $\ell$ הוא אורך הפולס לאורך החבל.'
+
+      - label: ג
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-6.3-2]
+        prompt: לאיזה כיוון נע ברגע $t = 0$ החלקיק של החבל שנמצא ב־$x = 4\,\text{cm}$?
+        choices:
+          - text: למעלה.
+            correct: true
+            feedback: 'נכון. הנקודה נמצאת על הצד הקדמי של הפולס. אם מזיזים את הפולס מעט ימינה, החבל ב־$x = 4\,\text{cm}$ נעשה גבוה יותר.'
+          - text: למטה.
+            feedback: 'כך נעות הנקודות על הצד האחורי, התלול. הזיזו את הפולס מעט ימינה: מה קורה לגובה של החבל ב־$x = 4\,\text{cm}$?'
+          - text: ימינה, יחד עם הפולס.
+            feedback: 'הפולס מתקדם ימינה, אבל חלקיקי החבל נעים רק למעלה ולמטה. זה פולס רוחב.'
+          - text: הוא במנוחה, כי הוא לא בשיא.
+            feedback: 'נקודה בשיא של פולס חלק נמצאת רגע במנוחה. נקודה על השיפוע זזה, כי הגובה של החבל שם משתנה.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-6.3-3]
+        prompt: מה גודל המהירות של אותו חלקיק, ב־$x = 4\,\text{cm}$, ברגע $t = 0$? תנו את התשובה ב־cm/s.
+        answer: 1.33
+        unit: cm/s
+        tolerance: 0.03
+        correctFeedback: 'נכון. השיפוע של הצד הקדמי הוא $\dfrac{2}{3}$ (יורד $2\,\text{cm}$ לאורך $3\,\text{cm}$). $v_y = v \cdot \dfrac{2}{3} = 2 \cdot \dfrac{2}{3} \approx 1.33\,\text{cm/s}$, למעלה.'
+        wrongFeedback: 'בזמן $\Delta t$ הפולס מתקדם $v\,\Delta t$, והחבל בנקודה עולה בשיפוע כפול המרחק הזה. לכן $v_y = v \cdot$ שיפוע.'
+        commonWrong:
+          - value: 2
+            feedback: 'זו מהירות ההתקדמות של הפולס. המהירות של החלקיק היא דבר אחר: היא תלויה בשיפוע של הפולס בנקודה.'
+          - value: 4
+            feedback: 'השתמשתם בשיפוע של הצד האחורי, התלול ($2$). הנקודה $x = 4\,\text{cm}$ נמצאת על הצד הקדמי, המתון.'
+        hints:
+          - 'השיפוע של הצד הקדמי: כמה יורד הפולס לכל סנטימטר?'
+
+      - label: ה
+        type: mc
+        points: 6
+        level: bagrut
+        objectives: [OBJ-6.2-2]
+        prompt: איזה תיאור מתאים לגרף ההעתק־זמן של הנקודה P?
+        choices:
+          - text: 'ההעתק עולה בהדרגה מ־$0$ ל־$2\,\text{cm}$ בין $t = 3\,\text{s}$ ל־$t = 4.5\,\text{s}$, ואז יורד במהירות ל־$0$ עד $t = 5\,\text{s}$.'
+            correct: true
+            feedback: 'נכון. החזית המתונה מגיעה ראשונה ומרימה את P לאט, במשך $1.5\,\text{s}$. הצד התלול עובר אחריה ב־$0.5\,\text{s}$ בלבד. הגרף בזמן הוא תמונת ראי של הצורה במקום.'
+          - text: 'ההעתק עולה במהירות ל־$2\,\text{cm}$ בין $t = 3\,\text{s}$ ל־$t = 3.5\,\text{s}$, ואז יורד בהדרגה עד $t = 5\,\text{s}$.'
+            feedback: 'זו העתקה של הצורה במקום, כמו שהיא נראית בצילום. אבל ל־P מגיע קודם הצד הקדמי של הפולס, שהוא הצד המתון.'
+          - text: 'ההעתק עולה ויורד באותו קצב, עם שיא ב־$t = 4\,\text{s}$.'
+            feedback: 'הפולס לא סימטרי: צד אחד שלו ארוך פי שלושה מהשני. גם הגרף בזמן לא יהיה סימטרי.'
+          - text: 'ההעתק עולה ל־$2\,\text{cm}$ ונשאר שם, כי P נשארת בגובה שאליו הפולס הרים אותה.'
+            feedback: 'פולס לא משאיר את התווך מוזז. אחרי שהפולס עובר, P חוזרת למצב שיווי המשקל שלה.'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-6.2-3]
+        prompt: >-
+          תלמידה אומרת: "הגרף של ההעתק של P לפי הזמן הוא בדיוק הצורה של הפולס, כי זה אותו פולס". הסבירו למה היא
+          טועה, ומה הקשר הנכון בין שתי הצורות.
+        solution:
+          - kind: reasoning
+            text: 'בצילום רגעי הציר האופקי הוא מקום. הצד הימני של הפולס הוא החזית שלו, כי הפולס נע ימינה.'
+          - kind: reasoning
+            text: 'בגרף ההעתק־זמן של P, החלק המוקדם בזמן הוא מה שמגיע ראשון ל־P, כלומר החזית. מה שבצילום נמצא מימין מופיע בגרף הזמן משמאל, בזמנים מוקדמים.'
+          - kind: reasoning
+            text: 'כל סנטימטר לאורך הפולס עובר דרך P בזמן $\dfrac{1}{v} = 0.5\,\text{s}$. לכן ציר הזמן הוא ציר המקום מוכפל ב־$\dfrac{1}{v}$.'
+          - kind: result
+            text: 'הגרף בזמן הוא תמונת ראי של הצורה במקום (ימין ושמאל מתחלפים), ומתוח בגורם $\dfrac{1}{v}$. כאן הצד המתון, הקדמי, מגיע קודם.'
+        rubric:
+          - text: 'מה שמגיע ראשון ל־P הוא החזית של הפולס'
+            weight: 2
+          - text: 'לכן הצורה בזמן היא תמונת ראי של הצורה במקום'
+            weight: 3
+          - text: 'ציר הזמן הוא המרחק חלקי המהירות'
+            weight: 1
+
+  # ------------------------------------------------------------ 2: two pulses meet
+  - id: Q-6-bagrut-2
+    type: bagrut
+    title: שני פולסים נפגשים
+    prompt: >-
+      באיור חבל ארוך ברגע $t = 0$. כל משבצת היא $1\,\text{cm} \times 1\,\text{cm}$. פולס A, משולש שגובהו $2\,\text{cm}$
+      ובסיסו $4\,\text{cm}$, נמצא בין $x = 0$ ל־$x = 4\,\text{cm}$ ונע ימינה. פולס B זהה לו אבל הפוך (שקע בעומק
+      $2\,\text{cm}$), נמצא בין $x = 8\,\text{cm}$ ל־$x = 12\,\text{cm}$ ונע שמאלה. מהירות כל פולס $1\,\text{cm/s}$.
+    diagramAlt: >-
+      רשת משבצות. על קו החבל שני פולסים משולשים. משמאל פולס A כלפי מעלה בין 0 ל־4, עם חץ ימינה. מימין פולס B
+      כלפי מטה בין 8 ל־12, עם חץ שמאלה.
+    diagram: |
+      <svg viewBox="0 0 420 190" width="420" height="190" font-size="13" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="0.6" opacity="0.25">
+          <line x1="30" y1="25" x2="30" y2="155"/><line x1="60" y1="25" x2="60" y2="155"/><line x1="90" y1="25" x2="90" y2="155"/>
+          <line x1="120" y1="25" x2="120" y2="155"/><line x1="150" y1="25" x2="150" y2="155"/><line x1="180" y1="25" x2="180" y2="155"/>
+          <line x1="210" y1="25" x2="210" y2="155"/><line x1="240" y1="25" x2="240" y2="155"/><line x1="270" y1="25" x2="270" y2="155"/>
+          <line x1="300" y1="25" x2="300" y2="155"/><line x1="330" y1="25" x2="330" y2="155"/><line x1="360" y1="25" x2="360" y2="155"/>
+          <line x1="390" y1="25" x2="390" y2="155"/>
+          <line x1="30" y1="25" x2="390" y2="25"/><line x1="30" y1="55" x2="390" y2="55"/><line x1="30" y1="85" x2="390" y2="85"/>
+          <line x1="30" y1="115" x2="390" y2="115"/><line x1="30" y1="145" x2="390" y2="145"/>
+        </g>
+        <polyline points="30,85 90,25 150,85 270,85 330,145 390,85" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="70" y1="12" x2="112" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="120,12 110,7 110,17" fill="currentColor"/>
+        <line x1="350" y1="170" x2="308" y2="170" stroke="currentColor" stroke-width="2"/><polygon points="300,170 310,165 310,175" fill="currentColor"/>
+        <text x="52" y="72" fill="currentColor">A</text><text x="352" y="110" fill="currentColor">B</text>
+        <text x="26" y="182" fill="currentColor">0</text><text x="146" y="182" fill="currentColor">4</text>
+        <text x="206" y="182" fill="currentColor">6</text><text x="266" y="182" fill="currentColor">8</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-6.4-1]
+        prompt: באיזה רגע מתחילים הפולסים לחפוף? תנו את התשובה בשניות.
+        answer: 2
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון. בין החזיתות ($x = 4\,\text{cm}$ ו־$x = 8\,\text{cm}$) יש $4\,\text{cm}$, והן מתקרבות זו לזו ב־$1 + 1 = 2\,\text{cm/s}$: $t = \dfrac{4}{2} = 2\,\text{s}$.'
+        wrongFeedback: 'החפיפה מתחילה כשהחזיתות נוגעות. כמה מרחק יש ביניהן, ובאיזה קצב הוא קטן?'
+        commonWrong:
+          - value: 4
+            feedback: 'חילקתם את המרחק במהירות של פולס אחד בלבד. שני הפולסים נעים, ולכן המרחק ביניהם קטן ב־$2\,\text{cm}$ בכל שנייה.'
+          - value: 6
+            feedback: 'זה הרגע שבו הם מסיימים לעבור זה דרך זה.'
+        hints:
+          - 'המהירות שבה החזיתות מתקרבות היא סכום המהירויות.'
+
+      - label: ב
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-6.4-1]
+        prompt: מה ההעתק של החבל בנקודה $x = 5\,\text{cm}$ ברגע $t = 3.5\,\text{s}$? תנו את התשובה בסנטימטרים, עם סימן.
+        answer: 1
+        unit: cm
+        tolerance: 0.03
+        correctFeedback: 'נכון. A נמצא בין $3.5$ ל־$7.5\,\text{cm}$, וב־$x = 5\,\text{cm}$ הוא נותן $+1.5\,\text{cm}$. B נמצא בין $4.5$ ל־$8.5\,\text{cm}$, ושם הוא נותן $-0.5\,\text{cm}$. הסכום: $+1\,\text{cm}$.'
+        wrongFeedback: 'מצאו איפה כל פולס נמצא ברגע הזה, קראו את ההעתק של כל אחד מהם ב־$x = 5\,\text{cm}$, וחברו עם הסימנים.'
+        commonWrong:
+          - value: 1.5
+            feedback: 'זה ההעתק של A בלבד. גם B כבר הגיע לנקודה הזו, והוא תורם $-0.5\,\text{cm}$.'
+          - value: 2
+            feedback: 'חיברתם את הגדלים בלי הסימנים. B הוא שקע, וההעתק שלו שלילי.'
+        hints:
+          - 'עקרון הסופרפוזיציה: ההעתק של החבל הוא סכום ההעתקים של שני הפולסים.'
+
+      - label: ג
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-6.4-2]
+        prompt: איך נראה החבל ברגע $t = 4\,\text{s}$?
+        choices:
+          - text: ישר לגמרי, בלי שום העתק.
+            correct: true
+            feedback: 'נכון. שני הפולסים חופפים בדיוק, בין $4$ ל־$8\,\text{cm}$. בכל נקודה ההעתק של A וההעתק של B שווים בגודל והפוכים בסימן, וסכומם אפס. זו התאבכות הורסת מלאה.'
+          - text: פולס משולש אחד שגובהו $4\,\text{cm}$.
+            feedback: 'כך היה נראה החבל אילו שני הפולסים היו כלפי מעלה. כאן B הפוך, וההעתקים מתבטלים.'
+          - text: שני הפולסים, כל אחד במקומו, כאילו לא נפגשו.
+            feedback: 'ברגע $t = 4\,\text{s}$ שניהם נמצאים באותו מקום. רואים רק את הסכום שלהם.'
+          - text: החבל נקרע או נעצר, כי הפולסים התנגשו.
+            feedback: 'פולסים לא מתנגשים כמו כדורים. הם עוברים זה דרך זה, וממשיכים כל אחד בדרכו.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-6.4-1, OBJ-6.3-3]
+        prompt: >-
+          ברגע $t = 4\,\text{s}$ החבל ישר, ובכל זאת חלקיקי החבל זזים. מה גודל המהירות של החלקיק ב־$x = 5\,\text{cm}$
+          ברגע הזה? תנו את התשובה ב־cm/s.
+        answer: 2
+        unit: cm/s
+        tolerance: 0.03
+        correctFeedback: 'נכון. החלקיק נמצא על הצד הקדמי של B ועל הצד האחורי של A, ששניהם בשיפוע $1$. כל פולס לבדו היה מזיז אותו למטה ב־$1 \cdot 1 = 1\,\text{cm/s}$. גם המהירויות מתחברות: $2\,\text{cm/s}$, למטה.'
+        wrongFeedback: 'גם המהירויות של החלקיקים מתחברות. לכל פולס: $v_y = v \cdot$ שיפוע, עם כיוון לפי הצד של הפולס שבו נמצאת הנקודה.'
+        commonWrong:
+          - value: 0
+            feedback: 'החבל ישר, אבל ההעתק אפס לא אומר שהמהירות אפס. חשבו מה כל פולס עושה לחלקיק ברגע הזה.'
+          - value: 1
+            feedback: 'זו התרומה של פולס אחד. שני הפולסים מזיזים את החלקיק לאותו כיוון.'
+        hints:
+          - 'לכל פולס: האם הנקודה על הצד הקדמי שלו או על הצד האחורי? לאן הוא מזיז אותה?'
+
+      - label: ה
+        type: mc
+        points: 5
+        level: mid
+        objectives: [OBJ-6.4-2]
+        prompt: איזו נקודה בחבל לא זזה כלל לאורך כל המפגש?
+        choices:
+          - text: '$x = 6\,\text{cm}$'
+            correct: true
+            feedback: 'נכון. זו הנקודה שבאמצע בין הפולסים. בכל רגע מגיעים אליה משני הצדדים חלקים שווים והפוכים של A ושל B, וסכומם אפס. זו נקודת צומת.'
+          - text: '$x = 4\,\text{cm}$'
+            feedback: 'ברגע $t = 3\,\text{s}$, למשל, A מזיז את הנקודה הזו ל־$+1\,\text{cm}$ ו־B עוד לא הגיע אליה.'
+          - text: '$x = 8\,\text{cm}$'
+            feedback: 'גם הנקודה הזו זזה: B עובר דרכה לפני ש־A מגיע.'
+          - text: 'אין נקודה כזו. כל החבל זז.'
+            feedback: 'בפולסים הפוכים זה לזה, שהם תמונת ראי זה של זה, יש נקודה אחת באמצע שלא זזה אף פעם.'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-6.4-3]
+        prompt: >-
+          תלמיד טוען: "ברגע $t = 4\,\text{s}$ הפולסים השמידו זה את זה. החבל ישר, ולכן הם לא יכולים להופיע שוב".
+          הסבירו מה יקרה אחרי $t = 4\,\text{s}$, ותארו את החבל ברגע $t = 8\,\text{s}$.
+        solution:
+          - kind: reasoning
+            text: 'ברגע $t = 4\,\text{s}$ ההעתק אפס בכל מקום, אבל חלקיקי החבל זזים: הם עדיין נושאים אנרגיה (אנרגיית תנועה). המידע על שני הפולסים שמור בתנועה הזו.'
+          - kind: reasoning
+            text: 'לפי עקרון הסופרפוזיציה, כל פולס מתקדם כאילו השני לא קיים. בחפיפה רק רואים את הסכום שלהם.'
+          - kind: result
+            text: 'אחרי המפגש הפולסים יוצאים זה מזה בלי שינוי. ברגע $t = 8\,\text{s}$, A (כלפי מעלה) נמצא בין $8$ ל־$12\,\text{cm}$ ונע ימינה, ו־B (שקע) נמצא בין $0$ ל־$4\,\text{cm}$ ונע שמאלה.'
+        rubric:
+          - text: 'ברגע החבל הישר החלקיקים זזים, והאנרגיה לא נעלמה'
+            weight: 2
+          - text: 'הפולסים עוברים זה דרך זה בלי להשפיע זה על זה'
+            weight: 2
+          - text: 'מיקום וצורה נכונים של שני הפולסים ב־$t = 8\,\text{s}$'
+            weight: 2
+
+  # ------------------------------------------------------------ 3: a light rope, a heavy rope and a wall
+  - id: Q-6-bagrut-3
+    type: bagrut
+    title: חבל קל, חבל כבד וקיר
+    prompt: >-
+      חבל קל קשור לחבל כבד, ושניהם מתוחים באותו כוח. הקצה השני של החבל הכבד קשור לקיר. בחבל הקל פולס מתקדם במהירות
+      $4\,\text{m/s}$, ובחבל הכבד במהירות $2\,\text{m/s}$. הנקודה שבה החבלים מחוברים נמצאת $6\,\text{m}$ מהיד, והקיר
+      $4\,\text{m}$ אחריה. ברגע $t = 0$ היד שולחת פולס כלפי מעלה שאורכו $1.2\,\text{m}$, והחזית שלו יוצאת מהיד.
+    diagramAlt: >-
+      מבט מהצד. משמאל יד. ממנה יוצא חבל דק לאורך 6 מטרים, ועליו פולס כלפי מעלה שנע ימינה. בנקודת החיבור מתחיל
+      חבל עבה באורך 4 מטרים, שקשור לקיר מימין.
+    diagram: |
+      <svg viewBox="0 0 440 140" width="440" height="140" font-size="13" aria-hidden="true">
+        <rect x="8" y="70" width="18" height="26" rx="6" fill="currentColor" opacity="0.5"/>
+        <polyline points="26,90 60,90 82,62 104,90 260,90" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="260" y1="90" x2="410" y2="90" stroke="currentColor" stroke-width="5"/>
+        <circle cx="260" cy="90" r="4" fill="currentColor"/>
+        <line x1="410" y1="40" x2="410" y2="130" stroke="currentColor" stroke-width="3"/>
+        <g stroke="currentColor" stroke-width="1.2"><line x1="410" y1="50" x2="420" y2="42"/><line x1="410" y1="65" x2="420" y2="57"/>
+          <line x1="410" y1="80" x2="420" y2="72"/><line x1="410" y1="95" x2="420" y2="87"/><line x1="410" y1="110" x2="420" y2="102"/>
+          <line x1="410" y1="125" x2="420" y2="117"/></g>
+        <line x1="70" y1="45" x2="102" y2="45" stroke="currentColor" stroke-width="2"/><polygon points="110,45 100,40 100,50" fill="currentColor"/>
+        <text x="120" y="118" fill="currentColor">חבל קל, 6 m</text>
+        <text x="296" y="118" fill="currentColor">חבל כבד, 4 m</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        level: basic
+        objectives: [OBJ-6.3-1]
+        prompt: באיזה רגע מגיעה החזית של הפולס לנקודת החיבור? תנו את התשובה בשניות.
+        answer: 1.5
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון: $t = \dfrac{6}{4} = 1.5\,\text{s}$.'
+        wrongFeedback: 'בחבל הקל המהירות $4\,\text{m/s}$, והמרחק $6\,\text{m}$.'
+        commonWrong:
+          - value: 3
+            feedback: 'השתמשתם במהירות בחבל הכבד. הפולס עדיין בחבל הקל.'
+        hints:
+          - '$t = \dfrac{d}{v}$'
+
+      - label: ב
+        type: mc
+        points: 6
+        level: mid
+        qualitative: true
+        objectives: [OBJ-6.5-2]
+        prompt: חלק מהפולס מוחזר בנקודת החיבור. איך נראה הפולס המוחזר?
+        choices:
+          - text: 'הפוך (כלפי מטה), באורך $1.2\,\text{m}$, ונע שמאלה במהירות $4\,\text{m/s}$.'
+            correct: true
+            feedback: 'נכון. פולס שעובר מחבל קל לחבל כבד מוחזר הפוך, כמו מקצה קשור (אבל קטן יותר). הוא נשאר בחבל הקל, ולכן המהירות והאורך שלו לא משתנים.'
+          - text: 'כלפי מעלה, באורך $1.2\,\text{m}$, ונע שמאלה במהירות $4\,\text{m/s}$.'
+            feedback: 'כך מוחזר פולס שעובר מחבל כבד לחבל קל. כאן הפולס עובר מהקל לכבד, והחבל הכבד מתנהג קצת כמו קיר.'
+          - text: 'הפוך, באורך $0.6\,\text{m}$, ונע שמאלה במהירות $2\,\text{m/s}$.'
+            feedback: 'האורך והמהירות משתנים רק בפולס שעובר לחבל הכבד. הפולס המוחזר נע בחבל הקל.'
+          - text: 'אין פולס מוחזר. כל הפולס עובר לחבל הכבד.'
+            feedback: 'כשהמהירות משתנה בגבול בין תווכים, תמיד חלק מהפולס מוחזר.'
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-6.5-2]
+        prompt: מה אורך הפולס שעובר לחבל הכבד? תנו את התשובה במטרים.
+        answer: 0.6
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. הפולס עובר את נקודת החיבור במשך $\Delta t = \dfrac{1.2}{4} = 0.3\,\text{s}$. באותו זמן החזית בחבל הכבד מתקדמת $2 \cdot 0.3 = 0.6\,\text{m}$. בקיצור: $\ell_2 = \ell_1 \dfrac{v_2}{v_1}$.'
+        wrongFeedback: 'נקודת החיבור זזה למעלה ולמטה במשך הזמן שהפולס עובר דרכה, וזה הזמן שבו נוצר הפולס בחבל הכבד. כמה מתקדם בו פולס בזמן הזה?'
+        commonWrong:
+          - value: 2.4
+            feedback: 'הכפלתם במקום לחלק. בחבל הכבד הפולס איטי יותר, ולכן הוא קצר יותר.'
+          - value: 1.2
+            feedback: 'האורך משתנה, כי המהירות משתנה. משך הזמן שכל נקודה זזה נשאר אותו דבר.'
+        hints:
+          - 'מה לא משתנה במעבר: משך הזמן שהפולס עובר נקודה.'
+
+      - label: ד
+        type: mc
+        points: 5
+        level: mid
+        qualitative: true
+        objectives: [OBJ-6.5-2]
+        prompt: איך נראה הפולס שעובר לחבל הכבד?
+        choices:
+          - text: כלפי מעלה, וגובהו קטן מגובה הפולס המקורי.
+            correct: true
+            feedback: 'נכון. הפולס העובר תמיד באותו כיוון כמו הפולס המקורי. חלק מהאנרגיה הלך לפולס המוחזר, והפולס העובר קטן יותר.'
+          - text: כלפי מטה, כמו הפולס המוחזר.
+            feedback: 'הפולס העובר אף פעם לא מתהפך: נקודת החיבור זזה למעלה, והיא מושכת את החבל הכבד למעלה.'
+          - text: כלפי מעלה, וגובהו גדול מגובה הפולס המקורי.
+            feedback: 'פולס עובר גבוה מהמקורי רק במעבר מחבל כבד לחבל קל. כאן הוא עובר לחבל כבד.'
+          - text: זהה בדיוק לפולס המקורי.
+            feedback: 'החבל הכבד הוא תווך אחר: הפולס בו איטי יותר וקצר יותר, וחלק מהפולס מוחזר.'
+
+      - label: ה
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-6.3-1, OBJ-6.5-2]
+        prompt: באיזה רגע מגיעה החזית של הפולס העובר לקיר? תנו את התשובה בשניות, מהרגע $t = 0$.
+        answer: 3.5
+        unit: s
+        tolerance: 0.02
+        correctFeedback: 'נכון. עד נקודת החיבור: $1.5\,\text{s}$. בחבל הכבד: $\dfrac{4}{2} = 2\,\text{s}$. בסך הכול $3.5\,\text{s}$.'
+        wrongFeedback: 'חלקו את הדרך לשני קטעים, כל אחד עם המהירות שלו.'
+        commonWrong:
+          - value: 2.5
+            feedback: 'השתמשתם במהירות של החבל הקל גם בחבל הכבד.'
+          - value: 2
+            feedback: 'זה רק הזמן בחבל הכבד. הוסיפו את הזמן עד נקודת החיבור.'
+        hints:
+          - '$t = \dfrac{6}{4} + \dfrac{4}{2}$'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-6.5-3]
+        prompt: >-
+          קרן אור עוברת מאוויר לזכוכית. השוו למעבר של הפולס מהחבל הקל לחבל הכבד: ציינו שני דברים דומים ודבר אחד
+          שונה.
+        solution:
+          - kind: reasoning
+            text: 'דומה: בשני המקרים, כשגל מגיע לגבול בין תווכים שבהם מהירותו שונה, חלק ממנו מוחזר וחלק עובר.'
+          - kind: reasoning
+            text: 'דומה: בשני המקרים הגל עובר לתווך שבו הוא איטי יותר (החבל הכבד, הזכוכית). בגלל זה הפולס בחבל הכבד קצר יותר, ובאור אורך הגל בזכוכית קצר יותר.'
+          - kind: result
+            text: 'שונה: האור לא צריך תווך ומתקדם גם בריק, והוא יכול לשנות כיוון במעבר (שבירה) כשהוא פוגע בגבול בזווית. הפולס בחבל חד־ממדי: הוא רק ממשיך או חוזר.'
+        rubric:
+          - text: 'החזרה חלקית ומעבר חלקי בשני המקרים'
+            weight: 2
+          - text: 'בשני המקרים התווך השני איטי יותר, והגל מתקצר בו'
+            weight: 2
+          - text: 'הבדל נכון (אור בלי תווך, שבירה בזווית, או גל דו־ממדי מול חד־ממדי)'
+            weight: 2

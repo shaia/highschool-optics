@@ -1,0 +1,7 @@
+---
+/** Lesson-6.4 figure: <Spread figure={PulseOverlap} figureProps={{…}}>. */
+import PulseOverlap, { type PulseOverlapProps } from './PulseOverlap';
+type Props = PulseOverlapProps;
+---
+
+<PulseOverlap client:visible {...Astro.props} />

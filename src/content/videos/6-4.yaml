@@ -1,0 +1,14 @@
+# Lesson 6.4. Checked with `npx tsx scripts/check-videos.ts JUCLoczzwPo` (exists, embeddable; title and channel as
+# below) and the length read from the watch page ("lengthSeconds":"306") on the `verified` date.
+
+- id: flipping-superposition-intro
+  youtubeId: JUCLoczzwPo
+  title: 'Wave Superposition Introduction'
+  channel: Flipping Physics
+  lang: en
+  captions: []
+  minutes: 5
+  why: >-
+    שתי עגלות לא יכולות לעבור זו דרך זו, אבל שני פולסים בקפיץ עוברים. בסרטון רואים את החפיפה, התאבכות בונה והתאבכות הורסת, ואת
+    הרגע שבו שני פולסים שווים והפוכים מבטלים זה את זה (לפי תיאור הסרטון).
+  verified: '2026-12-17'

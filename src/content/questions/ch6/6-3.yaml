@@ -1,0 +1,383 @@
+# Lesson 6.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/pulse.ts (pulse, triangle, trapezoid, scaled, displacement,
+# particleVelocity, passesPoint) and src/physics/particle-motion.ts (speedFromShift, timeToReach, segments),
+# in the scratch script .shots/6-3-questions.ts. Grid: one square = 1 cm.
+
+chapter: 6
+questions:
+  # ------------------------------------------------- OBJ-6.3-1: the speed of a pulse, a uniform medium
+  - id: Q-6.3-two-snapshots
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      על דף משבצות (כל משבצת $1\,\text{cm}$) מסורטטים שני צילומים של אותו פולס. בצילום הראשון, ב־$t = 0$, השיא של הפולס ב־$x = 3\,\text{cm}$.
+      בצילום השני, ב־$t = 0.5\,\text{s}$, השיא ב־$x = 5\,\text{cm}$, וצורת הפולס לא השתנתה. מה מהירות הפולס?
+    answer: 4
+    unit: cm/s
+    tolerance: 0.01
+    correctFeedback: 'נכון: השיא זז 2 משבצות, $2\,\text{cm}$, בזמן $0.5\,\text{s}$: $v = 2/0.5 = 4\,\text{cm/s}$.'
+    wrongFeedback: 'מצאו כמה זז השיא בין הצילומים, $\Delta x$, וחלקו בזמן שעבר, $\Delta t$.'
+    commonWrong:
+      - value: 10
+        feedback: 'חילקתם את המקום של השיא בצילום השני בזמן. אבל ב־$t = 0$ השיא כבר היה ב־$x = 3\,\text{cm}$: התזוזה היא $5 - 3$.'
+        misconception: MC-speed-from-one-point
+      - value: 0.25
+        feedback: 'חילקתם את הזמן במרחק. מהירות היא מרחק לחלק בזמן.'
+    hints:
+      - 'כמה משבצות זז השיא?'
+
+  - id: Q-6.3-edge-to-edge
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      בצילום הראשון, ב־$t = 0$, פולס תופס את החבל מ־$x = 2\,\text{cm}$ עד $x = 6\,\text{cm}$. בצילום השני, ב־$t = 2\,\text{s}$,
+      אותו פולס, באותה צורה, תופס את החבל מ־$x = 8\,\text{cm}$ עד $x = 12\,\text{cm}$. מה מהירות הפולס?
+    answer: 3
+    unit: cm/s
+    tolerance: 0.01
+    correctFeedback: 'נכון: הקצה האחורי זז מ־$2$ ל־$8$, והקצה הקדמי מ־$6$ ל־$12$. שניהם זזו $6\,\text{cm}$ ב־$2\,\text{s}$: $3\,\text{cm/s}$.'
+    wrongFeedback: 'השוו את אותו קצה בשני הצילומים: קצה אחורי לקצה אחורי, או קצה קדמי לקצה קדמי.'
+    commonWrong:
+      - value: 5
+        feedback: 'מדדתם מהקצה האחורי בצילום הראשון ($x = 2$) עד הקצה הקדמי בשני ($x = 12$). כך נוסף גם אורך הפולס, $4\,\text{cm}$, שאיש לא עבר.'
+        misconception: MC-speed-edge-to-edge
+      - value: 1
+        feedback: 'מדדתם מהקצה הקדמי בצילום הראשון ($x = 6$) עד הקצה האחורי בשני ($x = 8$). זה מרחק בין שתי נקודות שונות של הצורה.'
+        misconception: MC-speed-edge-to-edge
+    hints:
+      - 'איפה הקצה הימני בכל אחד מהצילומים?'
+
+  - id: Q-6.3-shape-speed
+    type: mc
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    prompt: >-
+      באותו חבל אחיד שולחים שני פולסים בזה אחר זה. הראשון גבוה וצר, כי היד זזה מהר. השני נמוך ורחב. מה נכון לגבי מהירויות ההתקדמות שלהם?
+    choices:
+      - text: הם מתקדמים באותה מהירות, והמרחק ביניהם לא משתנה.
+        correct: true
+        feedback: נכון. מהירות ההתקדמות נקבעת על ידי התווך, ושניהם באותו חבל.
+      - text: הגבוה מהיר יותר, כי יש בו יותר אנרגיה.
+        feedback: הגובה לא משנה את מהירות ההתקדמות. אנרגיה רבה יותר הופכת את תנועת החלקיקים למעלה ולמטה לגדולה יותר, לא את הפולס למהיר יותר.
+        misconception: MC-bigger-wave-faster
+      - text: הצר מהיר יותר, כי היד שיצרה אותו זזה מהר.
+        feedback: מהירות היד קובעת את צורת הפולס, לא את המהירות שבה הוא רץ לאורך החבל.
+        misconception: MC-hand-speed-sets-wave-speed
+      - text: הרחב מהיר יותר, כי הוא "נמתח" קדימה.
+        feedback: בתווך אחיד כל חלקי הפולס זזים באותה מהירות, ולכן הוא לא נמתח, וכל הפולסים בחבל מתקדמים באותה מהירות.
+        misconception: MC-pulse-top-faster
+
+  - id: Q-6.3-shape-kept
+    type: twotier
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      פולס משולש נע בחבל אחיד וארוך. אם נצלם אותו עכשיו ושוב אחרי $3\,\text{s}$ (ונניח שאין חיכוך), איך ייראה הפולס בצילום השני?
+    choices:
+      - text: באותה צורה ובאותו גודל, רק במקום אחר.
+        correct: true
+        feedback: נכון. בתווך אחיד הצורה נשמרת.
+      - text: השיא יקדים את הקצוות, והפולס ייטה קדימה.
+        feedback: השיא לא מהיר מהקצוות. בתווך אחיד כל פינה של הפולס זזה אותו מרחק.
+        misconception: MC-pulse-top-faster
+      - text: רחב יותר, כי הפולס מאט עם הזמן.
+        feedback: 'פולס לא מאט בחבל אחיד: מרחקים שווים בזמנים שווים. בחבל אמיתי הוא רק נחלש מעט.'
+        misconception: MC-pulse-slows-down
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: בתווך אחיד כל חלקי הצורה נעים באותה מהירות, ולכן כל פינה זזה אותו מרחק.
+        correct: true
+        feedback: בדיוק. אילו חלק אחד היה מהיר מאחר, הצורה הייתה משתנה.
+      - text: החלקיקים בשיא נעים הכי מהר, ולכן השיא מתקדם מהר יותר.
+        feedback: מהירות החלקיקים למעלה ולמטה לא קשורה למהירות ההתקדמות לאורך החבל. וחוץ מזה, בשיא החלקיק לא נע מהר.
+        misconception: MC-displaced-means-moving
+      - text: הפולס מאבד אנרגיה, ולכן הוא מאט ונמרח.
+        feedback: אובדן אנרגיה מקטין את הגובה מעט, אבל המהירות נקבעת על ידי החבל, והחבל לא השתנה.
+        misconception: MC-pulse-slows-down
+
+  - id: Q-6.3-arrival
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: bagrut
+    prompt: >-
+      ב־$t = 0$ פולס באורך $6\,\text{cm}$ נמצא על החבל כך שהקצה הקדמי שלו ב־$x = 4\,\text{cm}$. הפולס נע ימינה במהירות $1.5\,\text{cm/s}$.
+      באיזה רגע הנקודה $x = 16\,\text{cm}$ חוזרת למנוחה?
+    answer: 12
+    unit: s
+    tolerance: 0.01
+    correctFeedback: >-
+      נכון. הקצה האחורי נמצא ב־$x = 4 - 6 = -2\,\text{cm}$, והנקודה חוזרת למנוחה כשהוא מגיע אליה: $t = \dfrac{16 - (-2)}{1.5} = 12\,\text{s}$.
+      אפשר גם כך: הקצה הקדמי מגיע ב־$8\,\text{s}$, והפולס עובר דרך הנקודה עוד $\ell/v = 4\,\text{s}$.
+    wrongFeedback: 'הנקודה זזה כל עוד חלק כלשהו של הפולס נמצא בה. היא חוזרת למנוחה כשהקצה **האחורי** עובר אותה.'
+    commonWrong:
+      - value: 8
+        feedback: 'זה הרגע שבו הקצה **הקדמי** מגיע לנקודה, והיא מתחילה לזוז. היא חוזרת למנוחה רק אחרי שכל הפולס עבר בה.'
+      - value: 4
+        feedback: '$\ell/v = 4\,\text{s}$ הוא רק משך הזמן שבו הנקודה זזה. צריך להוסיף את הזמן עד שהפולס מגיע אליה.'
+    hints:
+      - 'איפה הקצה האחורי ב־$t = 0$?'
+
+  # ------------------------------------------------- OBJ-6.3-2: the direction of a point
+  - id: Q-6.3-front-up
+    type: mc
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    prompt: >-
+      פולס בצורת טרפז נע **ימינה**. הצד הימני שלו תלול: הוא יורד $2\,\text{cm}$ לאורך $1\,\text{cm}$. הנקודה P נמצאת באמצע הצד הימני. לאן P זזה ברגע זה?
+    choices:
+      - text: למעלה.
+        correct: true
+        feedback: נכון. הצד הימני הוא החזית. מזיזים את הפולס מעט ימינה, והחבל במקום של P גבוה יותר.
+      - text: למטה, כי הצד הימני יורד.
+        feedback: P לא מחליקה במורד. החזית מתקרבת אליה ומרימה אותה. הזיזו את הפולס מעט ימינה ובדקו.
+        misconception: MC-point-slides-down-slope
+      - text: ימינה, יחד עם הפולס.
+        feedback: בפולס רוחב החלקיקים זזים רק למעלה ולמטה. הצורה זזה ימינה, לא החבל.
+        misconception: MC-particle-moves-with-pulse
+      - text: אי אפשר לדעת מצילום אחד.
+        feedback: צילום לבדו לא מספיק, אבל כאן ידוע גם כיוון ההתקדמות, וזה מספיק.
+    hints:
+      - 'שרטטו את הפולס עוד רגע קט, מוזז מעט ימינה.'
+
+  - id: Q-6.3-back-down
+    type: vector
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      פולס משולש, סימטרי, נע **שמאלה** בחבל מתוח לאורך ציר $x$. הנקודה Q נמצאת באמצע הצד הימני של המשולש. מה כיוון המהירות של Q ברגע זה? (ימין במפה הוא $+x$, ולמעלה הוא כיוון הבליטה של הפולס.)
+    answer: s
+    correctFeedback: 'נכון. הפולס נע שמאלה, ולכן הצד הימני הוא הגב שלו. בגב החבל חוזר לקו שיווי המשקל: Q יורדת.'
+    wrongFeedback: 'הזיזו את המשולש מעט **שמאלה** והשוו את גובה החבל במקום של Q לפני ואחרי.'
+    wrong:
+      - dir: w
+        feedback: 'Q לא נעה עם הפולס. בפולס רוחב החלקיקים זזים רק למעלה ולמטה.'
+        misconception: MC-particle-moves-with-pulse
+      - dir: n
+        feedback: 'כך היה אילו הפולס נע ימינה. אותו צילום עם כיוון התקדמות הפוך הופך את כיוון התנועה של כל נקודה.'
+        misconception: MC-snapshot-shows-direction
+      - dir: zero
+        feedback: 'Q נמצאת על צלע משופעת, והגובה של החבל במקומה משתנה. רק על חלק שטוח החלקיק במנוחה.'
+
+  - id: Q-6.3-flat-top
+    type: mc
+    objectives: [OBJ-6.3-2, OBJ-6.3-3]
+    qualitative: true
+    prompt: >-
+      פולס בצורת טרפז נע ימינה. הנקודה C נמצאת על החלק העליון והשטוח שלו, בגובה המרבי. מה נכון לגבי C ברגע זה?
+    choices:
+      - text: C במנוחה.
+        correct: true
+        feedback: נכון. אם מזיזים את הפולס מעט, החבל במקום של C נשאר באותו גובה.
+      - text: C זזה הכי מהר מכל הנקודות, כי היא הכי גבוהה.
+        feedback: העתק גדול לא אומר מהירות גדולה. המהירות תלויה בשיפוע של הפולס במקום הנקודה, וכאן הוא אפס.
+        misconception: MC-displaced-means-moving
+      - text: C עולה, כמו כל הנקודות שבתוך הפולס.
+        feedback: לא כל הנקודות בתוך הפולס עולות. בחזית הן עולות, בגב הן יורדות, ועל חלק שטוח הן במנוחה.
+        misconception: MC-whole-pulse-rises
+      - text: C זזה ימינה יחד עם הפולס.
+        feedback: החלקיקים לא זזים לאורך החבל. רק הצורה זזה.
+        misconception: MC-particle-moves-with-pulse
+
+  - id: Q-6.3-which-way
+    type: twotier
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: bagrut
+    prompt: >-
+      בצילום (כל משבצת $1\,\text{cm}$) פולס משולש: הקצה השמאלי ב־$(2, 0)$, השיא ב־$(4, 2)$ והקצה הימני ב־$(8, 0)$. ידוע שהנקודה K, שב־$x = 3\,\text{cm}$, **עולה** ברגע הצילום. לאן נע הפולס?
+    choices:
+      - text: שמאלה.
+        correct: true
+        feedback: נכון. K עולה, ולכן היא על החזית. היא על הצד השמאלי, ולכן החזית משמאל.
+      - text: ימינה.
+        feedback: אילו הפולס נע ימינה, הצד השמאלי היה הגב, ו־K הייתה יורדת. בדקו ברוח.
+        misconception: MC-snapshot-shows-direction
+      - text: אי אפשר לדעת, כי זה צילום של רגע אחד.
+        feedback: מהצילום לבדו אי אפשר, אבל כאן נתון גם איך K זזה, וזה קובע את הכיוון.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: אם מזיזים את הפולס מעט שמאלה, החבל ב־$x = 3$ גבוה יותר, כמו שקורה ל־K.
+        correct: true
+        feedback: 'בדיוק. הזזה ימינה הייתה נותנת שם חבל נמוך יותר.'
+      - text: K נמצאת על צלע שעולה ימינה, ונקודה עולה תמיד במעלה המדרון.
+        feedback: נקודות לא נעות לאורך המדרון. מה שקובע הוא לאן זזה הצורה כולה.
+        misconception: MC-point-slides-down-slope
+      - text: בכל פולס החלקיקים בצד השמאלי עולים.
+        feedback: זה תלוי בכיוון ההתקדמות. בפולס שנע ימינה החלקיקים בצד השמאלי יורדים.
+        misconception: MC-snapshot-shows-direction
+
+  - id: Q-6.3-reverse
+    type: mc
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בצילום פולס שבולט למעלה נע ימינה, והנקודה P על הצד השמאלי שלו יורדת. מצלמים פולס זהה, באותו מקום בדיוק, אבל הוא נע **שמאלה**. מה עושה P עכשיו?
+    choices:
+      - text: עולה.
+        correct: true
+        feedback: נכון. עכשיו הצד השמאלי הוא החזית. היפוך כיוון ההתקדמות הופך את כיוון התנועה של כל נקודה.
+      - text: יורדת, כי הצילום זהה.
+        feedback: הצילום זהה, אבל הרוח מוזזת עכשיו לצד השני. צילום לבדו לא קובע לאן זזה נקודה.
+        misconception: MC-snapshot-shows-direction
+      - text: נעה שמאלה עם הפולס.
+        feedback: החלקיקים זזים רק למעלה ולמטה. הצורה היא שזזה שמאלה.
+        misconception: MC-particle-moves-with-pulse
+      - text: במנוחה, כי שני הכיוונים מבטלים זה את זה.
+        feedback: יש כאן פולס אחד, שנע לכיוון אחד. P על צלע משופעת, ולכן היא זזה.
+
+  - id: Q-6.3-dip-front
+    type: mc
+    objectives: [OBJ-6.3-2]
+    level: mid
+    prompt: >-
+      פולס **הפוך**, שקע בעומק $2\,\text{cm}$, נע ימינה. הנקודה R נמצאת על הצד הימני שלו, בהעתק $-1\,\text{cm}$. לאן R זזה ברגע זה?
+    choices:
+      - text: למטה.
+        correct: true
+        feedback: נכון. הצד הימני הוא החזית. בחזית החלקיקים מתרחקים מקו שיווי המשקל, ובשקע זה למטה.
+      - text: למעלה, כי בחזית החלקיקים תמיד עולים.
+        feedback: הכלל "החזית עולה" נכון לפולס שבולט למעלה. בשקע החזית מורידה את החלקיקים. בדקו ברוח.
+        misconception: MC-front-always-rises
+      - text: למעלה, כי היא מתחת לקו וחוזרת אליו.
+        feedback: היא תחזור לקו, אבל רק אחרי שהשקע כולו יעבור. ברגע זה החזית מורידה אותה עוד.
+        misconception: MC-whole-pulse-rises
+      - text: ימינה, עם הפולס.
+        feedback: החלקיקים זזים רק למעלה ולמטה.
+        misconception: MC-particle-moves-with-pulse
+
+  - id: Q-6.3-select-up
+    type: multi
+    objectives: [OBJ-6.3-2]
+    level: bagrut
+    prompt: >-
+      פולס בצורת טרפז נע **שמאלה** (כל משבצת $1\,\text{cm}$). פינותיו ב־$(4, 0)$, $(8, 2)$, $(10, 2)$ ו־$(11, 0)$. סמנו את **כל** הנקודות שעולות ברגע זה.
+    choices:
+      - text: הנקודה ב־$x = 5\,\text{cm}$
+        correct: true
+        feedback: 'נכון: היא על הצד השמאלי, החזית של פולס שנע שמאלה.'
+      - text: הנקודה ב־$x = 7\,\text{cm}$
+        correct: true
+        feedback: 'נכון: גם היא על החזית, בגובה $1.5\,\text{cm}$. על אותה צלע כל הנקודות זזות באותה מהירות.'
+      - text: הנקודה ב־$x = 9\,\text{cm}$
+        feedback: 'היא על החלק השטוח, במנוחה.'
+        misconception: MC-whole-pulse-rises
+      - text: הנקודה ב־$x = 10.5\,\text{cm}$
+        feedback: 'היא על הצד הימני, הגב, ויורדת. כך היה אילו הפולס נע ימינה.'
+        misconception: MC-snapshot-shows-direction
+      - text: הנקודה ב־$x = 12\,\text{cm}$
+        feedback: 'הפולס כבר עבר בה, והיא במנוחה.'
+    hints:
+      - 'איזה צד של הפולס הוא החזית כשהוא נע שמאלה?'
+
+  # ------------------------------------------------- OBJ-6.3-3: pulse speed vs particle velocity
+  - id: Q-6.3-vy-front
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: mid
+    prompt: >-
+      פולס נע במהירות $3\,\text{cm/s}$. החזית שלו היא צלע ישרה שעולה $2\,\text{cm}$ לאורך $1\,\text{cm}$ של החבל. מה מהירות החלקיקים שעל החזית?
+    answer: 6
+    unit: cm/s
+    tolerance: 0.01
+    correctFeedback: 'נכון: $m = 2$, ולכן $|v_y| = v\cdot|m| = 3\cdot2 = 6\,\text{cm/s}$. פי שניים ממהירות הפולס.'
+    wrongFeedback: 'החזית עוברת דרך חלקיק בזמן $1/3\,\text{s}$, ובזמן הזה החלקיק עולה $2\,\text{cm}$. או בקיצור: $|v_y| = v\cdot|m|$.'
+    commonWrong:
+      - value: 3
+        feedback: 'זו מהירות הפולס לאורך החבל. החלקיקים נעים ניצב לחבל, ובמהירות שתלויה גם בשיפוע.'
+        misconception: MC-particle-speed-is-wave-speed
+      - value: 1.5
+        feedback: 'חילקתם את $v$ בשיפוע. בצלע תלולה החלקיק מהיר יותר, לא איטי יותר: כופלים.'
+    hints:
+      - 'כמה זמן לוקח לחזית לעבור דרך נקודה אחת?'
+
+  - id: Q-6.3-faster-than-pulse
+    type: mc
+    objectives: [OBJ-6.3-3]
+    qualitative: true
+    prompt: >-
+      האם חלקיק של חבל יכול לנוע מהר יותר מהפולס שעובר בו?
+    choices:
+      - text: כן, כשהצלע שהוא נמצא עליה תלולה, ששיפועה גדול מ־1.
+        correct: true
+        feedback: 'נכון. $|v_y| = v\cdot|m|$, ובצלע ששיפועה $3$ החלקיק מהיר פי שלושה מהפולס.'
+      - text: לא. החלקיקים נעים תמיד בדיוק במהירות הפולס.
+        feedback: 'מהירות החלקיק תלויה בשיפוע. היא יכולה להיות גדולה מ־$v$, קטנה ממנו או אפס.'
+        misconception: MC-particle-speed-is-wave-speed
+      - text: לא. מהירות הפולס היא הגבול העליון לכל תנועה בחבל.
+        feedback: 'אין גבול כזה. שתי המהירויות בכיוונים שונים, ומודדות דברים שונים.'
+        misconception: MC-particle-speed-is-wave-speed
+      - text: כן, אבל רק בשיא של הפולס, שם החלקיק הכי גבוה.
+        feedback: 'בשיא, או על חלק שטוח, החלקיק דווקא במנוחה ברגע זה. גובה גדול לא אומר מהירות גדולה.'
+        misconception: MC-displaced-means-moving
+
+  - id: Q-6.3-hand-faster
+    type: twotier
+    objectives: [OBJ-6.3-3, OBJ-6.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דנה שולחת פולס בגובה $2\,\text{cm}$ בחבל. אחר כך היא שולחת עוד פולס, באותו גובה, אבל מזיזה את היד מהר פי שניים, והפולס יוצא צר פי שניים.
+      מה השתנה בפולס השני?
+    choices:
+      - text: החלקיקים בו זזים מהר פי שניים, והפולס מתקדם באותה מהירות.
+        correct: true
+        feedback: נכון. הצלעות תלולות פי שניים, ולכן $v_y$ גדלה פי שניים. $v$ לא תלויה ביד.
+      - text: הפולס מתקדם מהר פי שניים, והחלקיקים זזים באותה מהירות.
+        feedback: היד לא משנה את התווך, ולכן לא את מהירות ההתקדמות. היא משנה את הצורה, ולכן את מהירות החלקיקים.
+        misconception: MC-hand-speed-sets-wave-speed
+      - text: גם הפולס וגם החלקיקים מהירים פי שניים.
+        feedback: מהירות ההתקדמות נקבעת רק על ידי החבל. רק מהירות החלקיקים השתנתה.
+        misconception: MC-hand-speed-sets-wave-speed
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: '$v$ נקבעת על ידי החבל, ו־$|v_y| = v\cdot|m|$: באותו גובה ובחצי רוחב השיפוע כפול.'
+        correct: true
+        feedback: 'בדיוק. למשל ב־$v = 2\,\text{cm/s}$: צלע של $2\,\text{cm}$ לאורך $2\,\text{cm}$ נותנת $2\,\text{cm/s}$, ולאורך $1\,\text{cm}$ נותנת $4\,\text{cm/s}$.'
+      - text: החלקיקים נעים תמיד במהירות הפולס, ולכן אם אחד גדל, גם השני גדל.
+        feedback: אלה שתי מהירויות שונות, והן לא שוות זו לזו.
+        misconception: MC-particle-speed-is-wave-speed
+      - text: יד מהירה דוחפת את הפולס חזק יותר, ולכן הוא מתקדם מהר יותר.
+        feedback: היד רק מתחילה את הפולס. אחר כך כל חלק של החבל מעביר את ההפרעה לשכן שלו, בקצב שהחבל קובע.
+        misconception: MC-hand-speed-sets-wave-speed
+
+  - id: Q-6.3-rank-speeds
+    type: rank
+    objectives: [OBJ-6.3-3]
+    level: mid
+    prompt: >-
+      פולס בצורת טרפז נע ימינה במהירות $2\,\text{cm/s}$. החזית שלו עולה $2\,\text{cm}$ לאורך $1\,\text{cm}$, החלק העליון שטוח, והגב יורד $2\,\text{cm}$ לאורך $4\,\text{cm}$.
+      סדרו מהגדולה לקטנה את גודל המהירויות.
+    items:
+      - { id: front, label: 'חלקיק על החזית' }
+      - { id: pulse, label: 'הפולס עצמו, לאורך החבל' }
+      - { id: back, label: 'חלקיק על הגב' }
+      - { id: top, label: 'חלקיק על החלק השטוח' }
+    order: [front, pulse, back, top]
+    correctFeedback: 'נכון: $4$, $2$, $1$ ו־$0\,\text{cm/s}$. על החזית $|v_y| = 2\cdot2$, על הגב $|v_y| = 2\cdot0.5$, ועל החלק השטוח אפס.'
+    wrongFeedback: 'חשבו לכל צלע $|v_y| = v\cdot|m|$, והשוו ל־$v = 2\,\text{cm/s}$.'
+
+  - id: Q-6.3-rise-speed
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: bagrut
+    prompt: >-
+      פולס משולש נע ימינה במהירות $2\,\text{cm/s}$. גובהו $1.5\,\text{cm}$. הצלע הימנית שלו באורך $3\,\text{cm}$ לאורך החבל, והצלע השמאלית באורך $2\,\text{cm}$.
+      באיזו מהירות עולה נקודה של החבל כשהפולס מגיע אליה?
+    answer: 1
+    unit: cm/s
+    tolerance: 0.01
+    correctFeedback: 'נכון. מה שמגיע ראשון הוא הצלע הימנית, החזית: היא עוברת דרך הנקודה ב־$3/2 = 1.5\,\text{s}$, והנקודה עולה בזמן הזה $1.5\,\text{cm}$: $1\,\text{cm/s}$. או: $2\cdot\tfrac{1.5}{3} = 1\,\text{cm/s}$.'
+    wrongFeedback: 'הפולס נע ימינה, ולכן החזית היא הצלע הימנית. חשבו את השיפוע שלה וכפלו ב־$v$.'
+    commonWrong:
+      - value: 2
+        feedback: 'זו מהירות הפולס. החלקיק עולה במהירות אחרת, שתלויה בשיפוע של החזית.'
+        misconception: MC-particle-speed-is-wave-speed
+      - value: 1.5
+        feedback: 'זו המהירות על הצלע **השמאלית**, הגב, שבה הנקודה יורדת. הפולס נע ימינה, ולכן החזית היא הצלע הימנית.'
+        misconception: MC-snapshot-shows-direction
+    hints:
+      - 'איזו צלע פוגשת את הנקודה ראשונה?'
