@@ -1,0 +1,15 @@
+# Lesson 7.5. Checked with `npx tsx scripts/check-videos.ts DUPLRe5PHvE` (exists, embeddable; title and channel as
+# below) and the length read from the watch page ("lengthSeconds":"691") on the `verified` date.
+
+- id: flipping-standing-waves-intro
+  youtubeId: DUPLRe5PHvE
+  title: 'Standing Waves Introduction'
+  channel: Flipping Physics
+  lang: en
+  captions: []
+  minutes: 11.5
+  why: >-
+    מיתר קשור בשני קצותיו מנוענע במרטט בחמש תדירויות, ועל הצילום מונחת הנפשה: הגל שיוצא מהמרטט, הגל המוחזר מהקצה הקשור,
+    והסכום שרואים. הסרטון מסביר צמתים ובטנים כהתאבכות הורסת ובונה, ולמה רק תדירויות שבהן נכנס מספר שלם של חצאי אורך גל יוצרות
+    גל עומד (לפי תיאור הסרטון).
+  verified: '2026-12-17'

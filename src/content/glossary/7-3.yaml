@@ -1,0 +1,11 @@
+# Lesson 7.3 owns the phase difference between two points of a periodic wave. Phase, in phase and opposite phase
+# are 7.1's; the displacement–position and displacement–time graphs are 6.2's.
+
+- id: phase-difference
+  term: הפרש מופע
+  en: phase difference
+  symbol: '\Delta\varphi'
+  unit: rad
+  definition: 'בכמה חלק של מחזור תנודה אחת מקדימה תנודה אחרת באותה תדירות. בגל מחזורי, בין שתי נקודות במרחק Δx זו מזו: Δφ = 2πΔx/λ ברדיאנים, או Δx/λ מחזורים, והפיגור בזמן Δx/v. נקודות במרחק של אורך גל שלם הן באותו מופע, ובמרחק של חצי אורך גל במופע מנוגד. הנקודה שהגל מגיע אליה קודם מקדימה.'
+  reject: [הפרש פאזה, הפרש פזה]
+  lesson: '7.3'

@@ -71,6 +71,14 @@ The model also covers superposition, reflection from a fixed or free end ("image
 reflection and transmission at a joint between ropes under the same tension. The figures draw the rope and
 grid with `src/sims/core/rope.ts`.
 
+**Chapter 7 (periodic waves in a one-dimensional medium) is written in full** to the same standard: six lessons,
+a chapter summary and three Bagrut-style questions. It treats a periodic wave as a pulse repeated every period,
+so every chapter-6 tool applies, and goes on to v = fλ, later snapshots and phase difference, superposition and
+path difference (the bridge to interference of light in chapter 9), standing waves on a string tied at both
+ends, and Melde's experiment as a lab with a straight-line fit. Its shared physics is `src/physics/harmonic.ts`:
+one harmonic wave with exact crest, trough and rest-point positions for grid answers, phase helpers,
+superposition, standing waves, the allowed frequencies of a string, and Melde's relations.
+
 Chapters 3–5 were chapters 2–4 until the 10th-grade chapters were added in front of them; their ids moved
 with them, and saved progress moved to a new storage key.
 

@@ -1,0 +1,11 @@
+# Lesson 7.2 owns one word: the name of the relation v = fλ, which the lesson derives in two ways (one period,
+# one wavelength; a point sees f crests a second, each λ behind the last). Frequency, wavelength, wave speed and
+# period are 2.5's (and 2.2's); dispersion is 4.6's; the medium is 4.1's.
+
+- id: wave-equation
+  term: משוואת הגלים
+  en: wave equation (v = fλ)
+  symbol: 'v = f\lambda'
+  definition: 'הקשר v = fλ = λ/T בין מהירות של גל מחזורי, התדירות שלו ואורך הגל שלו: בזמן מחזור אחד הגל מתקדם אורך גל אחד. הוא נכון לכל גל מחזורי, אבל לא אומר מי קובע מה: את f קובע המקור, את v קובע התווך, ו־λ נובע משניהם.'
+  reject: []
+  lesson: '7.2'

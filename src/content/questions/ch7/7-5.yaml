@@ -1,0 +1,392 @@
+# Lesson 7.5 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/harmonic.ts (standingAt, standingParts, standingAmplitudeAt, nodesIn,
+# antinodesIn, nodeSpacing, harmonicWavelength, harmonicFrequency, fundamental, modeOf) and
+# src/physics/standing-string.ts (standingRelation, flatMoments, fromSuccessive, halfWavelengthsIn), in the scratch
+# script .shots/7-5-numbers.ts.
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.5-1: the standing wave, nodes and antinodes
+  - id: Q-7.5-what-standing
+    type: mc
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    prompt: >-
+      איזה משפט מתאר נכון גל עומד בחבל?
+    choices:
+      - text: הסכום של שני גלים זהים שנעים בחבל בכיוונים מנוגדים. הצורה שלו לא מתקדמת, ויש בו נקודות שלא זזות אף פעם.
+        correct: true
+        feedback: נכון. כל חלקיק מתנודד במקום שלו, במשרעת שתלויה במקום, והצמתים קבועים.
+      - text: גל שנע לאט מאוד לאורך החבל, ולכן נראה כאילו הוא עומד.
+        feedback: >-
+          הצורה של גל עומד לא נעה בכלל. הרכסים עולים ויורדים באותן נקודות, והצמתים נשארים באותן משבצות בכל רגע.
+        misconception: MC-standing-wave-travels
+      - text: גל שבו כל החלקיקים מתנודדים באותה משרעת, אבל בזמנים שונים.
+        feedback: >-
+          זה תיאור של גל מתקדם. בגל עומד המשרעת תלויה במקום: אפס בצמתים, 2A בבטנים.
+        misconception: MC-standing-phase-gradual
+      - text: גל שנוצר כשהמקור מפסיק לזוז, והחבל נשאר בצורה האחרונה שלו.
+        feedback: 'גל עומד הוא תנועה: החלקיקים בין הצמתים עולים ויורדים כל הזמן, בזמן המחזור של שני הגלים.'
+    hints:
+      - 'חשבו על איור 7.5א: מה עשו שני הגלים, ומה עשה הסכום שלהם?'
+
+  - id: Q-7.5-node-spacing
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      בגל עומד בחבל המרחק בין הצומת הראשון לצומת החמישי הוא $24\,\text{cm}$. מה אורך הגל?
+    answer: 12
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. מהצומת הראשון לחמישי יש ארבעה מרווחים של $\lambda/2$: $4 \cdot \dfrac{\lambda}{2} = 24$, ולכן $\lambda = 12\,\text{cm}$.'
+    wrongFeedback: 'ספרו מרווחים, לא צמתים, וזכרו שבין צמתים שכנים יש חצי אורך גל.'
+    commonWrong:
+      - value: 6
+        feedback: 'בין צמתים שכנים יש **חצי** אורך גל, לא אורך גל שלם. המרווח $6\,\text{cm}$ הוא $\lambda/2$.'
+        misconception: MC-nodes-lambda-apart
+      - value: 9.6
+        feedback: 'ספרתם חמישה מרווחים. בין הצומת הראשון לחמישי יש ארבעה.'
+      - value: 4.8
+        feedback: 'גם ספרתם חמישה מרווחים, וגם הנחתם שכל מרווח הוא אורך גל שלם. מרווח הוא $\lambda/2$, ויש ארבעה.'
+        misconception: MC-nodes-lambda-apart
+    hints:
+      - 'שרטטו חמש נקודות על קו. כמה רווחים ביניהן?'
+
+  - id: Q-7.5-node-antinode
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    prompt: >-
+      אורך הגל של שני הגלים שיוצרים גל עומד הוא $20\,\text{cm}$. מה המרחק מצומת לבטן הקרובה אליו?
+    answer: 5
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. הבטן באמצע בין שני צמתים שכנים, ולכן רבע אורך גל מכל אחד: $20/4 = 5\,\text{cm}$.'
+    wrongFeedback: 'בין צמתים שכנים יש $\lambda/2$, והבטן באמצע ביניהם.'
+    commonWrong:
+      - value: 10
+        feedback: '$10\,\text{cm}$ הוא המרחק בין שני צמתים שכנים. הבטן באמצע, $5\,\text{cm}$ מכל צומת.'
+      - value: 20
+        feedback: 'אורך גל שלם הוא המרחק בין צומת לצומת שאחרי השכן. מצומת לבטן יש רבע ממנו.'
+        misconception: MC-nodes-lambda-apart
+
+  - id: Q-7.5-antinode-amp
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    prompt: >-
+      שני גלים זהים, כל אחד במשרעת $1.5\,\text{cm}$, נעים זה לקראת זה בחבל ויוצרים גל עומד. מה המשרעת של חלקיק בבטן?
+    answer: 3
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. בבטן שני הגלים תמיד באותו מופע, וההעתקים מתחברים: $2A = 3\,\text{cm}$.'
+    wrongFeedback: 'בבטן הרכס של גל אחד מגיע תמיד יחד עם הרכס של השני. חברו את ההעתקים.'
+    commonWrong:
+      - value: 1.5
+        feedback: 'זו המשרעת של כל גל לבד. בבטן שני הגלים מתחברים בהתאבכות בונה: $1.5 + 1.5$.'
+        misconception: MC-antinode-amplitude-A
+      - value: 0
+        feedback: 'אפס היא המשרעת בצומת. בבטן החלקיק זז הכי הרבה.'
+
+  - id: Q-7.5-same-loop
+    type: mc
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל עומד בחבל הצמתים ב־$x = 0$, $4$, $8\,\text{cm}$ וכן הלאה ($\lambda = 8\,\text{cm}$). החלקיק P ב־$x = 1\,\text{cm}$ והחלקיק Q ב־$x = 3\,\text{cm}$.
+      איך Q נע ביחס ל־P?
+    choices:
+      - text: 'יחד איתו: שניהם עולים יחד, מגיעים לשיא באותו רגע ויורדים יחד.'
+        correct: true
+        feedback: נכון. שניהם באותה לולאה, בין הצמתים $0$ ו־$4$, וכל חלקיקי לולאה אחת נעים באותו מופע. במקרה הזה גם המשרעות שלהם שוות.
+      - text: 'Q מגיע לשיא רבע מחזור אחרי P, כי הוא רבע אורך גל ממנו.'
+        feedback: >-
+          כך זה בגל מתקדם. בגל עומד אין "השהיה" בתוך לולאה: כל החלקיקים שלה מגיעים לשיא באותו רגע.
+        misconception: MC-standing-phase-gradual
+      - text: 'הפוך: כש־P עולה, Q יורד.'
+        feedback: כך נעים חלקיקים בלולאות שכנות, למשל P ו־$x = 5\,\text{cm}$. P ו־Q באותה לולאה.
+      - text: Q לא זז, כי הוא בבטן.
+        feedback: בבטן החלקיק זז **הכי** הרבה. מי שלא זז הוא החלקיק שבצומת.
+    hints:
+      - 'באיזו לולאה נמצא כל אחד מהם?'
+
+  - id: Q-7.5-in-phase
+    type: multi
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל עומד בחבל הצמתים ב־$x = 0$, $4$, $8$, $12\,\text{cm}$ וכן הלאה. החלקיק P ב־$x = 1\,\text{cm}$. אילו מהחלקיקים הבאים נעים באותו מופע עם P?
+    choices:
+      - text: '$x = 3\,\text{cm}$'
+        correct: true
+        feedback: נכון. באותה לולאה כמו P.
+      - text: '$x = 9\,\text{cm}$'
+        correct: true
+        feedback: נכון. הלולאה השלישית ($8$ עד $12$), שתי לולאות מהלולאה של P.
+      - text: '$x = 5\,\text{cm}$'
+        feedback: הלולאה השנייה ($4$ עד $8$), השכנה של P. לולאות שכנות נעות במופע מנוגד.
+      - text: '$x = 4\,\text{cm}$'
+        feedback: זה צומת. החלקיק שם לא זז בכלל, ולכן הוא לא באותו מופע עם אף אחד.
+      - text: '$x = 13\,\text{cm}$'
+        feedback: 'הלולאה הרביעית ($12$ עד $16$), שלוש לולאות מ־P, מספר אי־זוגי: מופע מנוגד.'
+    hints:
+      - 'סמנו את הלולאות: $0$–$4$, $4$–$8$, $8$–$12$, $12$–$16$. לולאות במרחק זוגי נעות יחד.'
+
+  - id: Q-7.5-flat
+    type: twotier
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגל עומד בחבל יש רגעים שבהם החבל ישר לגמרי. מה נכון לגבי החלקיקים שבין הצמתים באותו רגע?
+    choices:
+      - text: הם נעים, וכל אחד מהם נע באותו רגע הכי מהר שהוא נע אי פעם.
+        correct: true
+        feedback: נכון. כל אחד עובר באותו רגע במצב שיווי המשקל שלו, ושם מהירותו הגדולה ביותר.
+      - text: כולם עומדים, כי החבל ישר.
+        feedback: חבל ישר שכל חלקיקיו עומדים היה נשאר ישר לתמיד. אבל רגע אחר כך החבל שוב מתכופף.
+        misconception: MC-flat-rope-at-rest
+      - text: רק החלקיקים שבבטנים נעים; כל השאר עומדים.
+        feedback: כל החלקיקים שבין הצמתים נעים. בבטנים הם נעים הכי מהר, וקרוב לצמתים לאט יותר.
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'החבל ישר כשכל החלקיקים עוברים יחד במצב שיווי המשקל: שם ההעתק אפס והמהירות הגדולה ביותר, וכל האנרגיה היא אנרגיית תנועה.'
+        correct: true
+        feedback: בדיוק. זה החבל הישר של שיעור 6.4, שחוזר פעמיים בכל מחזור.
+      - text: ברגע הזה שני הגלים ביטלו זה את זה, והאנרגיה שלהם נעלמה.
+        feedback: האנרגיה לא נעלמת. ברגע הזה אין מתיחה בחבל, וכל האנרגיה בתנועת החלקיקים.
+        misconception: MC-energy-destroyed
+      - text: חלקיק שההעתק שלו אפס לא זז.
+        feedback: העתק אפס לא אומר מהירות אפס. חלקיק שמתנודד עובר באפס דווקא הכי מהר.
+        misconception: MC-flat-rope-at-rest
+
+  - id: Q-7.5-energy
+    type: mc
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    prompt: >-
+      בחבל יש גל עומד. מה נכון לגבי האנרגיה שלו?
+    choices:
+      - text: היא לא עוברת לאורך החבל. האנרגיה של כל לולאה נשארת בה, ועוברת בתוכה בין תנועה למתיחה.
+        correct: true
+        feedback: נכון. החלקיקים בצמתים לא זזים, ולכן לא מעבירים אנרגיה לשכנים שלהם.
+      - text: היא עוברת לאורך החבל מהמקור אל הקצה, כמו בכל גל.
+        feedback: >-
+          בגל מתקדם כן. בגל עומד שני הגלים מעבירים אנרגיה בכיוונים מנוגדים באותו קצב, והמעבר נטו אפס.
+        misconception: MC-standing-wave-carries-energy
+      - text: אין לו אנרגיה, כי הוא לא מתקדם.
+        feedback: לחלקיקים שמתנודדים יש אנרגיה, ולחבל המתוח והמכופף יש אנרגיית מתיחה. היא פשוט לא זזה לאורך החבל.
+      - text: כל האנרגיה מרוכזת בצמתים.
+        feedback: בצמתים החלקיקים לא זזים. רוב האנרגיה דווקא סביב הבטנים, שם התנועה הגדולה ביותר.
+
+  # ------------------------------------------------- OBJ-7.5-2: λn and fn on a string tied at both ends
+  - id: Q-7.5-lambda-n
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      במיתר באורך $90\,\text{cm}$, קשור בשני קצותיו, יש גל עומד בן שלוש לולאות. מה אורך הגל?
+    answer: 60
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. כל לולאה חצי אורך גל: $3 \cdot \dfrac{\lambda}{2} = 90$, ולכן $\lambda = \dfrac{2L}{n} = 60\,\text{cm}$.'
+    wrongFeedback: 'במיתר קשור בשני קצותיו $L = n\dfrac{\lambda}{2}$.'
+    commonWrong:
+      - value: 30
+        feedback: 'לולאה היא חצי אורך גל, לא אורך גל שלם: $\lambda = 2L/n$, לא $L/n$.'
+        misconception: MC-lambda-is-L-over-n
+      - value: 270
+        feedback: 'כפלתם במקום לחלק. ככל שיש יותר לולאות, אורך הגל קצר יותר.'
+      - value: 180
+        feedback: '$180\,\text{cm}$ הוא $2L$, אורך הגל בתדירות היסודית, עם לולאה אחת. כאן יש שלוש.'
+
+  - id: Q-7.5-fn
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      התדירות היסודית של מיתר היא $110\,\text{Hz}$. באיזו תדירות יהיו בו ארבע לולאות?
+    answer: 440
+    unit: Hz
+    tolerance: 0.01
+    correctFeedback: 'נכון. ארבע לולאות הן ההרמוניה הרביעית: $f_4 = 4 f_1 = 440\,\text{Hz}$.'
+    wrongFeedback: 'במיתר קשור בשני קצותיו $f_n = n f_1$, ו־n הוא מספר הלולאות.'
+    commonWrong:
+      - value: 27.5
+        feedback: 'יותר לולאות פירושן אורך גל קצר יותר, ולכן תדירות **גבוהה** יותר: $f_4 = 4 f_1$.'
+      - value: 220
+        feedback: 'ב־$220\,\text{Hz}$ יש שתי לולאות. מספר הלולאות שווה ל־n.'
+        misconception: MC-lambda-is-L-over-n
+
+  - id: Q-7.5-speed
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    level: bagrut
+    prompt: >-
+      מיתר באורך $50\,\text{cm}$ קשור בשני קצותיו. כשמנענעים אותו בתדירות $200\,\text{Hz}$ נוצר בו גל עומד בן שתי לולאות. מה מהירות
+      הגלים במיתר?
+    answer: 100
+    unit: m/s
+    tolerance: 0.01
+    correctFeedback: 'נכון. $\lambda = \dfrac{2L}{n} = \dfrac{2 \cdot 0.5}{2} = 0.5\,\text{m}$, ו־$v = f\lambda = 200 \cdot 0.5 = 100\,\text{m/s}$.'
+    wrongFeedback: 'מצאו קודם את אורך הגל מתוך מספר הלולאות, ואז $v = f\lambda$.'
+    commonWrong:
+      - value: 50
+        feedback: 'לקחתם $\lambda = L/2$, כאילו כל לולאה היא אורך גל שלם. שתי לולאות הן אורך גל **אחד**: $\lambda = 0.5\,\text{m}$.'
+        misconception: MC-lambda-is-L-over-n
+      - value: 200
+        feedback: 'לקחתם $\lambda = 2L$, אורך הגל של לולאה אחת. כאן יש שתיים.'
+      - value: 10000
+        feedback: 'בדקו יחידות: $50\,\text{cm} = 0.5\,\text{m}$.'
+    hints:
+      - 'כמה לולאות יש באורך גל אחד?'
+
+  - id: Q-7.5-successive
+    type: numeric
+    objectives: [OBJ-7.5-2]
+    level: bagrut
+    prompt: >-
+      מגדילים לאט את התדירות של מקור שמנענע מיתר קשור בשני קצותיו. גל עומד נוצר ב־$420\,\text{Hz}$, ובפעם הבאה ב־$560\,\text{Hz}$.
+      מה התדירות היסודית של המיתר?
+    answer: 140
+    unit: Hz
+    tolerance: 0.01
+    correctFeedback: 'נכון. התדירויות המותרות הן $n f_1$, וההפרש בין שתיים סמוכות הוא $f_1 = 560 - 420 = 140\,\text{Hz}$. ב־$420\,\text{Hz}$ יש שלוש לולאות.'
+    wrongFeedback: 'מה ההפרש בין $n f_1$ ל־$(n+1) f_1$?'
+    commonWrong:
+      - value: 420
+        feedback: '$420\,\text{Hz}$ היא רק הראשונה שמצאו בתחום שבדקו. ההפרש בין שתי תדירויות סמוכות הוא $f_1$.'
+      - value: 70
+        feedback: 'חילקתם את ההפרש בשתיים. ההפרש בין שתי הרמוניות סמוכות הוא $f_1$ עצמו.'
+      - value: 280
+        feedback: '$280 = 560/2$: הנחתם ש־$560\,\text{Hz}$ היא ההרמוניה השנייה. אבל אז $420\,\text{Hz}$ הייתה "הרמוניה 1.5".'
+        misconception: MC-any-frequency-fits
+
+  - id: Q-7.5-rank-f1
+    type: rank
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      ארבעה מיתרים קשורים בשני קצותיהם. דרגו אותם לפי התדירות היסודית, מהגבוהה לנמוכה.
+    items:
+      - { id: a, label: 'אורך $0.5\,\text{m}$, מהירות גל $100\,\text{m/s}$' }
+      - { id: b, label: 'אורך $1\,\text{m}$, מהירות גל $100\,\text{m/s}$' }
+      - { id: c, label: 'אורך $0.5\,\text{m}$, מהירות גל $200\,\text{m/s}$' }
+      - { id: d, label: 'אורך $1\,\text{m}$, מהירות גל $300\,\text{m/s}$' }
+    order: [c, d, a, b]
+    correctFeedback: 'נכון. $f_1 = \dfrac{v}{2L}$: $200$, $150$, $100$ ו־$50\,\text{Hz}$.'
+    wrongFeedback: 'חשבו לכל מיתר $f_1 = v/2L$. מיתר ארוך יותר נותן תדירות נמוכה יותר, ומהירות גדולה יותר נותנת גבוהה יותר.'
+
+  - id: Q-7.5-half-length
+    type: mc
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    prompt: >-
+      נגן לוחץ באצבע על אמצע מיתר של גיטרה, כך שרק חצי ממנו רוטט. המתיחות של המיתר לא משתנה. מה קורה לתדירות היסודית של החלק שרוטט?
+    choices:
+      - text: היא גדלה פי שניים.
+        correct: true
+        feedback: נכון. $f_1 = v/2L$; המהירות לא השתנתה, והאורך קטן פי שניים.
+      - text: היא קטנה פי שניים.
+        feedback: מיתר קצר יותר נותן אורך גל קצר יותר, ולכן תדירות **גבוהה** יותר באותה מהירות.
+      - text: היא לא משתנה, כי זה אותו מיתר.
+        feedback: >-
+          המהירות לא משתנה, אבל אורך הגל של הלולאה האחת הוא $2L$, והוא קטן פי שניים.
+        misconception: MC-lambda-is-L-over-n
+      - text: היא גדלה פי ארבעה.
+        feedback: התדירות היסודית הפוכה לאורך, לא לריבוע שלו.
+
+  # ------------------------------------------------- OBJ-7.5-3: boundary conditions choose the frequencies
+  - id: Q-7.5-why-allowed
+    type: twotier
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מנענעים מיתר ששני קצותיו קשורים, ומשנים לאט את התדירות. גל עומד נוצר רק בתדירויות מסוימות. באילו?
+    choices:
+      - text: באלה שבהן נכנס במיתר מספר שלם של חצאי אורך גל.
+        correct: true
+        feedback: נכון. $L = n\lambda/2$, ולכן $f_n = nv/2L$.
+      - text: בכל תדירות, אבל רק בחלק מהן רואים את זה.
+        feedback: בתדירות שאינה מותרת אין גל עומד בכלל. המיתר כמעט לא זז.
+        misconception: MC-any-frequency-fits
+      - text: באלה שבהן נכנס במיתר מספר שלם של אורכי גל.
+        feedback: גם חצי אורך גל אפשרי, למשל לולאה אחת בתדירות היסודית.
+        misconception: MC-lambda-is-L-over-n
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: כל קצה קשור הוא צומת, והמרחק בין צמתים שכנים הוא חצי אורך גל.
+        correct: true
+        feedback: 'בדיוק. אלה תנאי השפה: הם בוחרים את אורכי הגל, ובעזרת $v = f\lambda$ את התדירויות.'
+      - text: המיתר משנה את מהירות הגל בו לפי התדירות, עד שהגל מתאים לאורכו.
+        feedback: את המהירות קובע התווך, המיתר והמתיחות שלו. היא לא תלויה בתדירות.
+      - text: בתדירויות אחרות המקור לא מספיק חזק.
+        feedback: גם מקור חזק לא יצור גל עומד בתדירות שאינה מותרת. העניין הוא בקצוות, לא בעוצמה.
+        misconception: MC-any-frequency-fits
+
+  - id: Q-7.5-which-f
+    type: multi
+    objectives: [OBJ-7.5-3]
+    level: mid
+    prompt: >-
+      מיתר באורך $0.8\,\text{m}$ קשור בשני קצותיו, ומהירות הגלים בו $64\,\text{m/s}$. באילו מהתדירויות הבאות ייווצר בו גל עומד?
+    choices:
+      - text: '$40\,\text{Hz}$'
+        correct: true
+        feedback: 'נכון. זו התדירות היסודית: $f_1 = \dfrac{64}{2 \cdot 0.8} = 40\,\text{Hz}$, לולאה אחת.'
+      - text: '$60\,\text{Hz}$'
+        feedback: '$60/40 = 1.5$: "לולאה וחצי" הייתה דורשת בטן בקצה קשור.'
+        misconception: MC-any-frequency-fits
+      - text: '$80\,\text{Hz}$'
+        correct: true
+        feedback: נכון. $2 f_1$, שתי לולאות.
+      - text: '$100\,\text{Hz}$'
+        feedback: '$100/40 = 2.5$, לא מספר שלם.'
+        misconception: MC-any-frequency-fits
+      - text: '$120\,\text{Hz}$'
+        correct: true
+        feedback: נכון. $3 f_1$, שלוש לולאות.
+      - text: '$200\,\text{Hz}$'
+        correct: true
+        feedback: נכון. $5 f_1$, חמש לולאות.
+    hints:
+      - 'חשבו קודם את $f_1 = v/2L$, ובדקו לכל תדירות אם היא כפולה שלמה שלה.'
+
+  - id: Q-7.5-not-allowed
+    type: mc
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    prompt: >-
+      במיתר קשור בשני קצותיו $f_2 = 200\,\text{Hz}$ ו־$f_3 = 300\,\text{Hz}$. מנענעים אותו בתדירות $250\,\text{Hz}$. מה קורה?
+    choices:
+      - text: לא נוצר גל עומד. הגלים שחוזרים מהקצוות לא מתאימים זה לזה, והמיתר כמעט לא זז.
+        correct: true
+        feedback: נכון. גל באורך הזה עם צומת בקצה אחד נופל בקצה השני על בטן, והקצה הקשור לא יכול לזוז.
+      - text: נוצר גל עומד בן שתיים וחצי לולאות.
+        feedback: חצי לולאה פירושו בטן בקצה. קצה קשור חייב להיות צומת, ולכן מספר הלולאות שלם.
+        misconception: MC-any-frequency-fits
+      - text: נוצר גל עומד בן שלוש לולאות, כי המיתר "מעגל" לתדירות הקרובה.
+        feedback: המיתר לא משנה את התדירות. אותה תדירות שבה המקור מנענע עוברת לכל המיתר.
+      - text: נוצר גל עומד, אבל הצמתים לא בקצוות.
+        feedback: 'הקצוות קשורים, ולכן הם לא זזים: אם יש גל עומד, יש צומת בכל קצה.'
+
+  - id: Q-7.5-ends-node
+    type: mc
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    prompt: >-
+      בגל עומד במיתר ששני קצותיו קשורים, מה יש בכל אחד מהקצוות, ולמה?
+    choices:
+      - text: צומת, כי הקצה הקשור לא יכול לזוז.
+        correct: true
+        feedback: 'נכון. זה תנאי השפה של קצה קשור. כמו בשיעור 6.5: בקיר הגל הפוגע והמוחזר מבטלים זה את זה בכל רגע.'
+      - text: בטן, כי שם הגל מוחזר ומתחבר עם עצמו.
+        feedback: >-
+          הגל אכן מוחזר, אבל מקצה קשור הוא חוזר הפוך, ובקצה ההעתקים מבטלים זה את זה. בטן יש בקצה חופשי, וזה מעבר לבגרות.
+      - text: תלוי בתדירות. בחלק מהתדירויות צומת ובחלק בטן.
+        feedback: בקצה קשור תמיד צומת. מה שתלוי בתדירות הוא האם בכלל נוצר גל עומד.
+        misconception: MC-any-frequency-fits
+      - text: רכס, כי משם יוצא הגל.
+        feedback: קצה קשור לא עולה ולא יורד. רכס של גל עומד נמצא בבטן, באמצע בין צמתים.

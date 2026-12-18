@@ -1,0 +1,7 @@
+---
+/** Lesson-7.6 figure: <Spread figure={MeldeBench} figureProps={{…}}>. */
+import MeldeBench, { type MeldeBenchProps } from './MeldeBench';
+type Props = MeldeBenchProps;
+---
+
+<MeldeBench client:visible {...Astro.props} />

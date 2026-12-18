@@ -1,0 +1,42 @@
+# Misconceptions of lesson 7.2 (v = fλ; the source sets f, the medium sets v; a wave in a new medium). Each is
+# detected by at least one distractor in src/content/questions/ch7/7-2.yaml and has a remedy in the lesson.
+# Reused from earlier lessons as distractor tags: MC-high-f-travels-faster, MC-hand-speed-sets-wave-speed,
+# MC-frequency-changes-in-water, MC-amplitude-sets-wavelength, MC-bigger-wave-faster, MC-unit-not-converted,
+# MC-lambda-crest-to-trough, MC-period-is-frequency, MC-inverse-is-straight-line, MC-transmitted-same-length,
+# MC-wave-carries-medium.
+
+- id: MC-crests-counted-as-periods
+  title: כל רכס שעבר הוא מחזור
+  belief: 'אם הרכס הראשון עבר בנקודה ב־t = 0 והרכס ה־21 ב־t = 2 s, עברו 21 מחזורים, ולכן f = 21/2 הרץ.'
+  truth: 'בין הרכס הראשון לרכס ה־21 יש 20 רווחים, ולכן עברו 20 מחזורים: f = 20/2 = 10 הרץ. סופרים רווחים בין רכסים, לא רכסים.'
+  remedy: { lesson: '7.2', anchor: crests-per-second, label: 'איור 7.2א: נקודה רואה f רכסים בשנייה' }
+
+- id: MC-wave-advances-particle-path
+  title: בכל מחזור הגל מתקדם כמו הדרך של חלקיק
+  belief: 'בזמן מחזור אחד הגל מתקדם את הדרך שחלקיק עובר למעלה ולמטה, 4A, ולכן גל במשרעת גדולה יותר מתקדם יותר בכל מחזור.'
+  truth: 'בזמן מחזור אחד הגל מתקדם אורך גל אחד, λ, כי המקור בונה בכל מחזור קטע אחד של גל וכל התבנית זזה קדימה. הדרך של חלקיק, 4A, היא תנועה למעלה ולמטה במקום, ולא קשורה למהירות הגל.'
+  remedy: { lesson: '7.2', anchor: v-from-period, label: 'איור 7.2א: הקטע של כל מחזור זז אורך גל אחד קדימה' }
+
+- id: MC-speed-never-depends-on-f
+  title: בשום תווך המהירות לא תלויה בתדירות
+  belief: 'מהירות של גל תלויה רק בתווך, ולכן בכל תווך, כולל זכוכית, כל התדירויות נעות באותה מהירות בדיוק.'
+  truth: 'בחבל, בקול באוויר ובאור בריק כל התדירויות נעות באותה מהירות. אבל יש תווכים עם נפיצה, שבהם המהירות תלויה מעט בתדירות: בזכוכית אור סגול איטי מאור אדום, וגם גלי מים הם כאלה. בבגרות, אם לא נאמר אחרת, מניחים תווך בלי נפיצה.'
+  remedy: { lesson: '7.2', anchor: dispersion, label: 'איור 7.2ב: מתי המהירות לא תלויה בתדירות' }
+
+- id: MC-slow-medium-slow-oscillation
+  title: תווך איטי, תנודה איטית
+  belief: 'כשגל עובר לתווך שבו הוא איטי יותר, החלקיקים שם מתנודדים לאט יותר, ולכן התדירות קטנה; בתווך מהיר יותר היא גדלה.'
+  truth: 'הקשר בין שני התווכים מתנודד בקצב של הגל הפוגע ומושך את התווך השני באותו קצב, ורכסים לא נערמים בגבול ולא נעלמים בו. לכן התדירות לא משתנה. מה שאיטי בתווך האיטי הוא הגל: הוא מתקדם פחות בכל מחזור, ואורך הגל קצר יותר.'
+  remedy: { lesson: '7.2', anchor: same-f, label: 'איור 7.2ג: P ו־Q מתנודדות באותו זמן מחזור משני צידי הקשר' }
+
+- id: MC-colour-follows-wavelength
+  title: אור שאורך הגל שלו התקצר משנה צבע
+  belief: 'כשאור אדום נכנס למים או לזכוכית אורך הגל שלו מתקצר, ולכן הוא נעשה כחול יותר.'
+  truth: 'הצבע שהעין רואה נקבע לפי התדירות, והיא לא משתנה במעבר. "אור כחול של 476 ננומטר" הוא שם לתדירות, לפי אורך הגל בריק. לייזר אדום נשאר אדום גם מתחת למים.'
+  remedy: { lesson: '7.2', anchor: light-glass, label: 'איור 7.2ג: אור לייזר אדום במים ובזכוכית' }
+
+- id: MC-steeper-lambda-line-slower
+  title: קו תלול יותר, גל איטי יותר
+  belief: 'בגרף של λ מול 1/f השיפוע הוא 1/v או f, ולכן הקו התלול יותר שייך לתווך שבו הגל איטי יותר.'
+  truth: 'λ = v·(1/f), ולכן השיפוע של λ מול 1/f הוא v עצמו. הקו התלול יותר שייך לתווך המהיר יותר: באותה תדירות אורך הגל שם גדול יותר.'
+  remedy: { lesson: '7.2', anchor: two-media, label: 'איור 7.2ד: שני קפיצים, שני שיפועים' }

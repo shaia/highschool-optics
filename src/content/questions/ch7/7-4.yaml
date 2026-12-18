@@ -1,0 +1,375 @@
+# Lesson 7.4 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/harmonic.ts (harmonic, displacementAt, sumAt, resultantAmplitude,
+# phaseDiff, interferenceKind, cyclesApart, standingParts, nodesIn, nodeSpacing, speedOf), src/physics/two-sources.ts
+# (pathKind, pathCycles, amplitudeFromPaths, constructiveFrequencies, destructiveFrequencies) and
+# src/physics/wave-basics.ts (wavelength, period), in the scratch scripts .shots/s74.ts and .shots/s74b.ts.
+# The grid waves: λ = 8 cm, T = 4 s, v = 2 cm/s; wave 1 has a crest at x = 2 cm at t = 0.
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.4-1: drawing the sum of two periodic waves
+  - id: Q-7.4-sum-is-wave
+    type: mc
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    prompt: >-
+      על חבל נעים ימינה שני גלים מחזוריים באותו אורך גל $\lambda$, במשרעות $A_1$ ו־$A_2$. גל 2 מוזז ביחס לגל 1 בשליש אורך גל. מה
+      נכון לגבי החבל?
+    choices:
+      - text: 'החבל הוא גל באורך גל $\lambda$, שנע ימינה במהירות של כל אחד מהגלים; רק המשרעת שלו תלויה בהזזה.'
+        correct: true
+        feedback: נכון. נקודה אחר נקודה, הסכום של שני סינוסים באותו אורך גל הוא סינוס באותו אורך גל, וההזזה משנה רק את המשרעת.
+      - text: 'החבל הוא גל במשרעת $A_1 + A_2$, בכל הזזה.'
+        feedback: 'המשרעות מתחברות רק כשהרכסים של שני הגלים באותם מקומות. בהזזה של שליש אורך גל המשרעת קטנה יותר.'
+        misconception: MC-amplitudes-always-add
+      - text: 'החבל הוא גל באורך גל חדש, שתלוי בהזזה בין הגלים.'
+        feedback: 'אורך הגל לא משתנה: הסכום חוזר על עצמו כל $\lambda$, כי כל אחד מהגלים חוזר על עצמו כל $\lambda$.'
+        misconception: MC-sum-new-wavelength
+      - text: 'החבל הוא גל שנע במהירות כפולה, כי שני גלים דוחפים אותו.'
+        feedback: 'שני הגלים זזים יחד, באותה מהירות שהחבל קובע, ולכן גם הסכום.'
+        misconception: MC-waves-add-speeds
+    hints:
+      - 'חשבו מה קורה לכל גל, ולכן לסכום, כשמזיזים את x באורך גל שלם.'
+
+  - id: Q-7.4-point-sum
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      שני גלים במשרעת $2\,\text{cm}$ ובאורך גל $8\,\text{cm}$ נעים ימינה על חבל. ברגע $t = 0$ לגל 1 רכס ב־$x = 2\,\text{cm}$, ולגל 2 רכס
+      ב־$x = 4\,\text{cm}$. מה ההעתק של החבל ב־$x = 3\,\text{cm}$ ברגע הזה?
+    answer: 2.83
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: >-
+      נכון. $x = 3$ באמצע בין הרכס של כל גל לבין נקודת המנוחה שלו, ולכן כל גל נותן שם $2\sin 45^\circ = 1.41\,\text{cm}$. הסכום
+      $2.83\,\text{cm}$, וזה גם הרכס של הגל השקול.
+    wrongFeedback: 'מצאו את ההעתק של כל גל ב־$x = 3$: שמינית אורך גל מהרכס של כל אחד מהם. אחר כך חברו.'
+    commonWrong:
+      - value: 4
+        feedback: 'זה היה נכון אילו הרכסים היו באותה נקודה. כאן הם במרחק $2\,\text{cm}$ זה מזה, ואף גל לא ברכס ב־$x = 3$.'
+        misconception: MC-amplitudes-always-add
+      - value: 2
+        feedback: '$2\,\text{cm}$ הוא ההעתק ב־$x = 2$ או ב־$x = 4$, שם אחד הגלים ברכס והשני במנוחה. ב־$x = 3$ שניהם תורמים.'
+      - value: 1.41
+        feedback: '$1.41\,\text{cm}$ מגיע מגל אחד בלבד. גם השני נותן $1.41\,\text{cm}$ באותה נקודה.'
+    hints:
+      - 'כל נקודה שנמצאת שמינית אורך גל מרכס נמצאת בהעתק $A\sin 45^\circ$.'
+
+  - id: Q-7.4-table
+    type: mc
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      על חבל נעים ימינה שני גלים באורך גל $8\,\text{cm}$. ברגע $t = 0$: לגל 1, במשרעת $2\,\text{cm}$, רכס ב־$x = 2$ ושקע ב־$x = 6\,\text{cm}$;
+      לגל 2, במשרעת $1\,\text{cm}$, שקע ב־$x = 2$ ורכס ב־$x = 6\,\text{cm}$. דרך אילו נקודות $(x,\,y)$, בסנטימטרים, עובר החבל ברגע הזה?
+    choices:
+      - text: '$(0,\,0)$, $(2,\,1)$, $(4,\,0)$, $(6,\,-1)$, $(8,\,0)$'
+        correct: true
+        feedback: 'נכון. ב־$x = 2$: $2 + (-1) = 1$; ב־$x = 6$: $-2 + 1 = -1$. גל במשרעת $1\,\text{cm}$, עם הרכסים של הגל הגדול.'
+      - text: '$(0,\,0)$, $(2,\,3)$, $(4,\,0)$, $(6,\,-3)$, $(8,\,0)$'
+        feedback: 'חיברתם את המשרעות בלי הסימנים. ב־$x = 2$ גל 2 בשקע: $2 + (-1)$.'
+        misconception: MC-amplitudes-always-add
+      - text: 'החבל ישר: $y = 0$ בכל הנקודות.'
+        feedback: 'במופע מנוגד המשרעות מתחסרות. ביטול מלא יש רק כשהן שוות, וכאן $2 \neq 1$.'
+        misconception: MC-destructive-always-zero
+      - text: '$(0,\,0)$, $(2,\,-1)$, $(4,\,0)$, $(6,\,1)$, $(8,\,0)$'
+        feedback: 'הסימן הפוך: ב־$x = 2$ הגל הגדול ברכס, ולכן הסכום חיובי שם.'
+    hints:
+      - 'קראו את ההעתק של כל גל ב־$x = 0, 2, 4, 6, 8$ וחברו עם הסימנים.'
+
+  - id: Q-7.4-later
+    type: mc
+    objectives: [OBJ-7.4-1]
+    level: bagrut
+    prompt: >-
+      שני גלים באורך גל $8\,\text{cm}$ ובזמן מחזור $4\,\text{s}$ נעים ימינה על חבל, באותו מופע: במשרעות $2\,\text{cm}$ ו־$1\,\text{cm}$,
+      ולשניהם רכס ב־$x = 2\,\text{cm}$ ברגע $t = 0$. איפה הרכס של החבל, בתחום $0 \le x \le 8\,\text{cm}$, ברגע $t = 1\,\text{s}$, ומה גובהו?
+    choices:
+      - text: 'ב־$x = 4\,\text{cm}$, בגובה $3\,\text{cm}$.'
+        correct: true
+        feedback: 'נכון. $v = \lambda/T = 2\,\text{cm/s}$, ושני הגלים, ואיתם הסכום, זזים $2\,\text{cm}$ ימינה בשנייה.'
+      - text: 'ב־$x = 2\,\text{cm}$, בגובה $3\,\text{cm}$: הסכום לא זז.'
+        feedback: 'הסכום של שני גלים שנעים ימינה גם הוא נע ימינה. רק גלים נגדיים נותנים סכום שלא מתקדם.'
+        misconception: MC-opposite-sum-travels
+      - text: 'ב־$x = 6\,\text{cm}$, בגובה $3\,\text{cm}$: כל גל דוחף את הסכום $2\,\text{cm}$.'
+        feedback: 'שני הגלים לא "מוסיפים מהירות". כל אחד זז $2\,\text{cm}$, והסכום זז איתם $2\,\text{cm}$.'
+        misconception: MC-waves-add-speeds
+      - text: 'ב־$x = 4\,\text{cm}$, בגובה $2\,\text{cm}$.'
+        feedback: 'המקום נכון, אבל הגלים באותו מופע לאורך כל הדרך: הגובה נשאר $2 + 1 = 3\,\text{cm}$.'
+    hints:
+      - 'חשבו את מהירות הגלים, ואת ההזזה $v\,t$.'
+
+  - id: Q-7.4-sum-speed
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    prompt: >-
+      שני גלים באותו אורך גל נעים באותו כיוון על חבל, ומהירות כל אחד מהם $2\,\text{cm/s}$. באיזו מהירות מתקדם הרכס של הגל השקול?
+    answer: 2
+    unit: cm/s
+    tolerance: 0.01
+    correctFeedback: 'נכון. שני הגלים זזים יחד ושומרים על המרחק ביניהם, ולכן הסכום זז איתם, ב־$2\,\text{cm/s}$.'
+    wrongFeedback: 'דמיינו שאתם רצים לצד החבל במהירות של הגלים. מה אתם רואים?'
+    commonWrong:
+      - value: 4
+        feedback: 'מהירויות של גלים לא מתחברות. את מהירות הגל קובע החבל, ושני הגלים נעים בה.'
+        misconception: MC-waves-add-speeds
+      - value: 0
+        feedback: 'סכום שלא מתקדם מתקבל משני גלים **נגדיים**. כאן שניהם באותו כיוון.'
+        misconception: MC-opposite-sum-travels
+
+  # ------------------------------------------------- OBJ-7.4-2: constructive or destructive by the phase difference
+  - id: Q-7.4-in-phase-amp
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    prompt: >-
+      שני גלים באותו אורך גל ובאותו כיוון, במשרעות $3\,\text{cm}$ ו־$1\,\text{cm}$, מוזזים זה ביחס לזה באורך גל שלם. מה משרעת הגל השקול?
+    answer: 4
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. הזזה באורך גל שלם היא הפרש מופע של מחזור שלם, כלומר באותו מופע: $3 + 1 = 4\,\text{cm}$.'
+    wrongFeedback: 'בכמה מחזורים מוזזים הגלים? מחזור שלם הוא כמו בלי הזזה בכלל.'
+    commonWrong:
+      - value: 2
+        feedback: 'הזזה באורך גל שלם לא הופכת את הגל. זה חצי אורך גל שהופך אותו.'
+        misconception: MC-farther-more-out-of-phase
+      - value: 3
+        feedback: 'גם הגל הקטן תורם: הגלים באותו מופע, והמשרעות מתחברות.'
+
+  - id: Q-7.4-opposite-amp
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      שני גלים באותו אורך גל ובאותו כיוון, במשרעות $3\,\text{cm}$ ו־$1\,\text{cm}$, נמצאים במופע מנוגד. מה משרעת הגל השקול?
+    answer: 2
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. במופע מנוגד המשרעות מתחסרות: $3 - 1 = 2\,\text{cm}$, והרכסים במקום הרכסים של הגל הגדול.'
+    wrongFeedback: 'במופע מנוגד, כל רכס של גל אחד יושב על שקע של השני. חברו את ההעתקים עם הסימנים.'
+    commonWrong:
+      - value: 0
+        feedback: 'ביטול מלא יש רק כשהמשרעות שוות. כאן נשאר $3 - 1$.'
+        misconception: MC-destructive-always-zero
+      - value: 4
+        feedback: '$4\,\text{cm}$ מתקבל באותו מופע. במופע מנוגד הגל הקטן מוריד מהגדול.'
+        misconception: MC-amplitudes-always-add
+
+  - id: Q-7.4-which-shift
+    type: multi
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    prompt: >-
+      שני גלים זהים, באורך גל $8\,\text{cm}$, נעים באותו כיוון. גל 2 מוזז קדימה ב־$\Delta x$ ביחס לגל 1. באילו הזזות החבל הוא גל
+      במשרעת כפולה (התאבכות בונה)?
+    choices:
+      - text: '$\Delta x = 8\,\text{cm}$'
+        correct: true
+        feedback: 'נכון. אורך גל שלם: הרכסים שוב באותם מקומות.'
+      - text: '$\Delta x = 16\,\text{cm}$'
+        correct: true
+        feedback: 'נכון. שני אורכי גל: גם זה מספר שלם של מחזורים.'
+      - text: '$\Delta x = 4\,\text{cm}$'
+        feedback: 'חצי אורך גל: מופע מנוגד, והחבל ישר.'
+      - text: '$\Delta x = 12\,\text{cm}$'
+        feedback: '$12 = 1.5 \cdot 8$: אורך גל וחצי, שוב מופע מנוגד והחבל ישר.'
+        misconception: MC-farther-more-out-of-phase
+      - text: '$\Delta x = 2\,\text{cm}$'
+        feedback: 'רבע אורך גל: לא בונה ולא הורסת. המשרעת יוצאת בין אפס לכפולה: פי $1.41$ ממשרעת של גל אחד.'
+    hints:
+      - 'חלקו כל הזזה באורך הגל. מספר שלם: בונה. מספר שלם ועוד חצי: הורסת.'
+
+  - id: Q-7.4-rank-shift
+    type: rank
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      שני גלים באורך גל $8\,\text{cm}$ נעים באותו כיוון, במשרעות $2\,\text{cm}$ ו־$1\,\text{cm}$. דרגו את ההזזות של גל 2 לפי משרעת הגל
+      השקול, מהגדולה לקטנה.
+    items:
+      - { id: s0, label: '$\Delta x = 0$' }
+      - { id: s8, label: '$\Delta x = 8\,\text{cm}$' }
+      - { id: s2, label: '$\Delta x = 2\,\text{cm}$' }
+      - { id: s4, label: '$\Delta x = 4\,\text{cm}$' }
+    order: [[s0, s8], s2, s4]
+    correctFeedback: 'נכון: $3\,\text{cm}$ (באותו מופע, פעמיים), $2.24\,\text{cm}$ (רבע מחזור), $1\,\text{cm}$ (מופע מנוגד).'
+    wrongFeedback: 'חלקו כל הזזה ב־$8\,\text{cm}$. הזזה של $0$ ושל $8\,\text{cm}$ זהות. רבע אורך גל נותן משהו בין $A_1 + A_2$ ל־$A_1 - A_2$.'
+
+  - id: Q-7.4-phase-graph
+    type: mc
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני גלים באותה תדירות מגיעים לנקודה P. בגרף ההעתק־זמן של P, התנודה שגל 2 גורם מגיעה לרכס חצי זמן מחזור אחרי התנודה שגל 1
+      גורם. המשרעות $2\,\text{cm}$ ו־$2\,\text{cm}$. מה קורה ב־P?
+    choices:
+      - text: 'P לא זזה: התנודות במופע מנוגד ומבטלות זו את זו בכל רגע.'
+        correct: true
+        feedback: 'נכון. חצי מחזור הוא מופע מנוגד. כשגל 1 מעלה את P ל־$2\,\text{cm}$, גל 2 מוריד אותה ל־$-2\,\text{cm}$.'
+      - text: 'P רועדת במשרעת $4\,\text{cm}$, כי שני גלים עוברים בה.'
+        feedback: 'המשרעות מתחברות רק כשהתנודות באותו מופע. כאן הן בדיוק הפוכות.'
+        misconception: MC-amplitudes-always-add
+      - text: 'P עומדת חצי זמן מחזור, ורועדת במשרעת $4\,\text{cm}$ בחצי השני.'
+        feedback: 'שני הגלים רועדים כל הזמן. הפרש של חצי מחזור לא "מכבה" אף אחד מהם, אלא הופך אותו ביחס לשני.'
+      - text: 'P רועדת בתדירות כפולה.'
+        feedback: 'הסכום של שתי תנודות באותה תדירות הוא תנודה באותה תדירות. כאן המשרעת שלה אפס.'
+        misconception: MC-sum-new-wavelength
+
+  - id: Q-7.4-path-speakers
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    level: bagrut
+    prompt: >-
+      שני רמקולים שמשמיעים צליל באותו מופע בתדירות $680\,\text{Hz}$. מאזין עומד במרחק $4.00\,\text{m}$ מרמקול A ו־$5.25\,\text{m}$ מרמקול B.
+      מהירות הקול $340\,\text{m/s}$. מה ישמע המאזין?
+    choices:
+      - text: 'צליל חלש מאוד: הוא במקום שקט.'
+        correct: true
+        feedback: 'נכון. $\lambda = 0.5\,\text{m}$, ו־$\Delta d = 1.25\,\text{m} = 2.5\lambda$.'
+      - text: 'צליל חזק: הוא במקום של התאבכות בונה.'
+        feedback: 'חלקו את הפרש הדרכים באורך הגל: $1.25/0.5 = 2.5$, מספר שלם ועוד חצי.'
+        misconception: MC-path-in-metres
+      - text: 'בעיקר את רמקול A, כי הוא קרוב יותר.'
+        feedback: 'שני הרמקולים מגיעים אליו, ומה שקובע הוא ההפרש בין הדרכים ולא כל מרחק לחוד.'
+        misconception: MC-closer-is-louder
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'הפרש הדרכים הוא שניים וחצי אורכי גל, ולכן התנודות מהרמקולים מגיעות במופע מנוגד.'
+        correct: true
+        feedback: 'בדיוק. $\Delta d = (n + \tfrac{1}{2})\lambda$ עם $n = 2$: התאבכות הורסת.'
+      - text: 'הפרש הדרכים $1.25\,\text{m}$ גדול ממטר, ולכן הגלים כבר "יצאו ממופע".'
+        feedback: 'אין גבול כזה. הפרש של $1\,\text{m}$, שני אורכי גל, היה נותן דווקא התאבכות בונה.'
+        misconception: MC-farther-more-out-of-phase
+      - text: 'הגל מ־B נחלש בדרך הארוכה יותר, ולכן הוא מבטל רק חלק מהגל של A.'
+        feedback: 'ההיחלשות עם המרחק קטנה כאן. מה שקובע אם חזק או שקט הוא המופע שבו מגיעים הגלים.'
+        misconception: MC-closer-is-louder
+
+  - id: Q-7.4-path-freq
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: bagrut
+    prompt: >-
+      שני רמקולים משמיעים צליל באותו מופע. מאזין עומד במקום שבו הפרש הדרכים מהרמקולים $1.25\,\text{m}$. מהירות הקול $340\,\text{m/s}$.
+      מה התדירות הנמוכה ביותר שבה המאזין יהיה במקום שקט?
+    answer: 136
+    unit: Hz
+    tolerance: 0.01
+    correctFeedback: 'נכון. הכי נמוך פירושו אורך הגל הכי ארוך: $\Delta d = \tfrac{1}{2}\lambda$, כלומר $\lambda = 2.5\,\text{m}$ ו־$f = 340/2.5 = 136\,\text{Hz}$.'
+    wrongFeedback: 'שקט: $\Delta d = (n + \tfrac{1}{2})\lambda$. התדירות הנמוכה ביותר שייכת ל־$n = 0$.'
+    commonWrong:
+      - value: 272
+        feedback: 'ב־$272\,\text{Hz}$ אורך הגל $1.25\,\text{m}$, כלומר $\Delta d = \lambda$: זו התאבכות בונה, מקום חזק.'
+        misconception: MC-path-in-metres
+      - value: 680
+        feedback: 'ב־$680\,\text{Hz}$ באמת שקט ($\Delta d = 2.5\lambda$), אבל יש תדירות נמוכה יותר: $n = 0$.'
+    hints:
+      - 'חשבו אורך גל שבו $\Delta d$ הוא בדיוק חצי אורך גל.'
+
+  - id: Q-7.4-midline
+    type: mc
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    prompt: >-
+      שני רמקולים שמשמיעים צליל באותו מופע. נקודה P נמצאת על הקו האמצעי ביניהם, באותו מרחק משניהם. מה קורה ב־P כשמשנים את תדירות הצליל?
+    choices:
+      - text: 'בכל תדירות P במקום חזק.'
+        correct: true
+        feedback: 'נכון. $\Delta d = 0 = 0 \cdot \lambda$ בכל אורך גל: הרכסים משני הרמקולים מגיעים יחד.'
+      - text: 'P במקום חזק רק כשהמרחק לכל רמקול הוא מספר שלם של אורכי גל.'
+        feedback: 'המרחק מכל רמקול לחוד לא קובע. שני הגלים עוברים את אותו מרחק, ולכן מגיעים באותו מופע תמיד.'
+        misconception: MC-closer-is-louder
+      - text: 'בתדירויות מסוימות P במקום שקט, באחרות במקום חזק.'
+        feedback: 'זה נכון לנקודות שבהן $\Delta d \neq 0$. כאן אין הפרש דרכים בכלל.'
+        misconception: MC-path-in-metres
+
+  # ------------------------------------------------- OBJ-7.4-3: two identical waves moving toward each other
+  - id: Q-7.4-opp-travel
+    type: mc
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    prompt: >-
+      שני גלים זהים נעים זה לקראת זה על חבל ארוך. מה נכון לגבי הסכום שלהם?
+    choices:
+      - text: 'הוא לא מתקדם: יש בחבל נקודות שלא זזות אף פעם, וביניהן החבל עולה ויורד במקום.'
+        correct: true
+        feedback: 'נכון. כל אחד מהגלים נע, אבל הסכום לא. נקודות הצומת קבועות.'
+      - text: 'הוא גל שנע במהירות כפולה.'
+        feedback: 'המהירויות של שני הגלים הפוכות. הסכום בכלל לא מתקדם.'
+        misconception: MC-opposite-sum-travels
+      - text: 'הם מבטלים זה את זה, והחבל ישר כל הזמן.'
+        feedback: 'החבל ישר רק ברגעים מסוימים, פעמיים בכל זמן מחזור. ברוב הזמן יש בו רכסים ושקעים שגדלים וקטנים במקום.'
+        misconception: MC-destructive-always-zero
+      - text: 'הם מתנגשים ומוחזרים, וכל אחד חוזר לצד שממנו בא.'
+        feedback: 'גלים עוברים זה דרך זה, כמו פולסים (שיעור 6.4). ההעתקים פשוט מתחברים.'
+        misconception: MC-pulses-bounce
+
+  - id: Q-7.4-node-spacing
+    type: numeric
+    objectives: [OBJ-7.4-3]
+    level: mid
+    prompt: >-
+      שני גלים זהים, באורך גל $8\,\text{cm}$, נעים זה לקראת זה. ברגע $t = 0$ הם חופפים, ולשניהם רכס ב־$x = 2\,\text{cm}$ ושקע ב־$x = 6\,\text{cm}$.
+      הנקודה $x = 4\,\text{cm}$ לא זזה אף פעם. מה המרחק ממנה לנקודה הבאה שלא זזה, מימין?
+    answer: 4
+    unit: cm
+    tolerance: 0.01
+    correctFeedback: 'נכון. גם $x = 8\,\text{cm}$ היא נקודה שבה הצורה "הפוכה" משני צדיה (שקע משמאל, רכס מימין). המרחק $4\,\text{cm}$, חצי אורך גל.'
+    wrongFeedback: 'חפשו את הנקודה הבאה שבה ב־$t = 0$ החבל במנוחה, ומשני צדיה רכס ושקע באותו מרחק.'
+    commonWrong:
+      - value: 8
+        feedback: 'גם ב־$x = 12\,\text{cm}$, אורך גל אחד מ־$x = 4$, יש נקודה שלא זזה, אבל יש אחת קרובה יותר: $x = 8\,\text{cm}$, חצי אורך גל בלבד.'
+      - value: 2
+        feedback: 'ב־$x = 6$ יש שקע של שני הגלים: שם הנקודה זזה הכי הרבה, ולא נשארת במקום.'
+
+  - id: Q-7.4-flat-when
+    type: numeric
+    objectives: [OBJ-7.4-3]
+    level: bagrut
+    prompt: >-
+      שני גלים זהים, באורך גל $8\,\text{cm}$ ובמהירות $2\,\text{cm/s}$, נעים זה לקראת זה. ברגע $t = 0$ הם חופפים בדיוק, והחבל הוא גל
+      במשרעת כפולה. מתי, לראשונה, החבל כולו ישר?
+    answer: 1
+    unit: s
+    tolerance: 0.01
+    correctFeedback: 'נכון. כל גל צריך לזוז רבע אורך גל, $2\,\text{cm}$, לכיוון שלו. אז כל רכס של אחד יושב על שקע של השני: $2/2 = 1\,\text{s}$.'
+    wrongFeedback: 'החבל ישר כשרכס של גל אחד פוגש שקע של השני. כמה כל גל צריך לזוז לשם, כשהם זזים לכיוונים מנוגדים?'
+    commonWrong:
+      - value: 2
+        feedback: 'אחרי $2\,\text{s}$ כל גל זז חצי אורך גל: שניהם הפוכים, והם שוב חופפים. החבל במשרעת כפולה, הפוכה.'
+      - value: 4
+        feedback: 'אחרי זמן מחזור שלם החבל שוב בדיוק כמו ב־$t = 0$. הוא היה ישר כבר קודם.'
+    hints:
+      - 'מכיוון שהגלים זזים לכיוונים מנוגדים, המרחק בין רכס של אחד לשקע של השני קטן ב־$2v$.'
+
+  - id: Q-7.4-node-why
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שני גלים זהים נעים זה לקראת זה, ובחבל יש נקודה N שלא זזה אף פעם. מה נכון לגבי N?
+    choices:
+      - text: 'שני הגלים עוברים ב־N כל הזמן.'
+        correct: true
+        feedback: 'נכון. N לא מסתירה את הגלים: הם ממשיכים דרכה, וכל אחד מהם מנדנד אותה.'
+      - text: 'הגלים לא מגיעים ל־N: הם נעצרים לפניה.'
+        feedback: 'גלים לא נעצרים זה מול זה. כל גל לבד היה מזיז את N במשרעת שלו.'
+        misconception: MC-node-no-wave
+      - text: 'N נמצאת תמיד במקום שבו שני הגלים נפגשו לראשונה.'
+        feedback: 'יש הרבה נקודות כאלה, חצי אורך גל זו מזו, ולא רק נקודת המפגש הראשונה.'
+        misconception: MC-node-any-middle
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: 'ב־N שתי התנודות במופע מנוגד בכל רגע, ולכן ההעתקים מבטלים זה את זה תמיד.'
+        correct: true
+        feedback: 'בדיוק. וזה בדיוק מה שמבדיל אותה מנקודה שבה החבל ישר רק לרגע.'
+      - text: 'ב־N הגלים מתנגשים ומוחזרים.'
+        feedback: 'גלים לא מתנגשים: הם עוברים זה דרך זה, וההעתקים מתחברים.'
+        misconception: MC-pulses-bounce
+      - text: 'האנרגיה של הגלים נעלמת ב־N.'
+        feedback: 'שום אנרגיה לא נעלמת. N פשוט לא זזה, ולכן לא מעבירה אנרגיה דרכה.'
+        misconception: MC-energy-destroyed

@@ -1,0 +1,449 @@
+# Chapter 7 exam-style questions: a scenario with lettered parts (א, ב, ג…), 33 points each, in the format of the
+# 5-unit Bagrut questions on periodic waves: a snapshot and a displacement–time graph on a squared grid, v = fλ,
+# a later snapshot and phase difference; two sources and the path difference; Melde's experiment with a fit.
+# Parts are auto-graded (mc, numeric) or `open`: the student writes a solution, reveals the model one and ticks
+# the rubric.
+#
+# Every number was computed with src/physics/harmonic.ts (harmonic, speedOf, featuresAt, motionAt, shiftIn,
+# cyclesApart, phaseDiff, lagTime, displacementAt, resultantAmplitude, interferenceKind, meldeSpeed,
+# harmonicWavelength, massForLoops, meldeLoops, fundamental) and src/physics/graph-lab.ts
+# (bestLineThroughOrigin), not by hand: .shots/bag7.ts. The grid diagram is drawn from the same functions.
+# YAML note: never use "…" for TeX.
+
+chapter: 7
+questions:
+  # ------------------------------------------------------------ 1: a wave on a rope, two graphs
+  - id: Q-7-bagrut-1
+    type: bagrut
+    title: גל על חבל, צילום רגעי וגרף של נקודה
+    prompt: >-
+      גל מחזורי נע ימינה לאורך חבל ארוך ואחיד. באיור העליון צילום רגעי של החבל ברגע $t = 0$. באיור התחתון הגרף של
+      ההעתק של הנקודה P, שנמצאת ב־$x = 10\,\text{cm}$, כפונקציה של הזמן. בשני האיורים כל משבצת אנכית היא
+      $1\,\text{cm}$; באיור העליון כל משבצת אופקית היא $1\,\text{cm}$, ובתחתון $0.05\,\text{s}$.
+    diagramAlt: >-
+      שני גרפים על רשת משבצות. העליון: גל סינוסי לאורך x מ־0 עד 16 ס"מ, משרעת 2 ס"מ; ב־x = 0 החבל בגובה 0 ויורד,
+      שקעים ב־x = 2 וב־x = 10, שיאים ב־x = 6 וב־x = 14. חץ v מצביע ימינה. הנקודה P מסומנת בשקע שב־x = 10.
+      התחתון: ההעתק של P לפי הזמן מ־0 עד 0.8 שניות: מתחיל בשקע (‎−2 ס"מ), מגיע לשיא ב־0.2 שניות, לשקע ב־0.4, לשיא
+      ב־0.6 ולשקע ב־0.8.
+    diagram: |
+      <svg viewBox="0 0 480 340" width="480" height="340" font-size="13" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="0.6" opacity="0.25">
+          <line x1="30" y1="20" x2="30" y2="140"/><line x1="54" y1="20" x2="54" y2="140"/><line x1="78" y1="20" x2="78" y2="140"/><line x1="102" y1="20" x2="102" y2="140"/><line x1="126" y1="20" x2="126" y2="140"/><line x1="150" y1="20" x2="150" y2="140"/><line x1="174" y1="20" x2="174" y2="140"/><line x1="198" y1="20" x2="198" y2="140"/><line x1="222" y1="20" x2="222" y2="140"/><line x1="246" y1="20" x2="246" y2="140"/><line x1="270" y1="20" x2="270" y2="140"/><line x1="294" y1="20" x2="294" y2="140"/><line x1="318" y1="20" x2="318" y2="140"/><line x1="342" y1="20" x2="342" y2="140"/><line x1="366" y1="20" x2="366" y2="140"/><line x1="390" y1="20" x2="390" y2="140"/><line x1="414" y1="20" x2="414" y2="140"/><line x1="30" y1="32" x2="414" y2="32"/><line x1="30" y1="56" x2="414" y2="56"/><line x1="30" y1="80" x2="414" y2="80"/><line x1="30" y1="104" x2="414" y2="104"/><line x1="30" y1="128" x2="414" y2="128"/><line x1="30" y1="190" x2="30" y2="310"/><line x1="54" y1="190" x2="54" y2="310"/><line x1="78" y1="190" x2="78" y2="310"/><line x1="102.00000000000001" y1="190" x2="102.00000000000001" y2="310"/><line x1="126" y1="190" x2="126" y2="310"/><line x1="150" y1="190" x2="150" y2="310"/><line x1="174.00000000000003" y1="190" x2="174.00000000000003" y2="310"/><line x1="198.00000000000003" y1="190" x2="198.00000000000003" y2="310"/><line x1="222" y1="190" x2="222" y2="310"/><line x1="246" y1="190" x2="246" y2="310"/><line x1="270" y1="190" x2="270" y2="310"/><line x1="294" y1="190" x2="294" y2="310"/><line x1="318.00000000000006" y1="190" x2="318.00000000000006" y2="310"/><line x1="342" y1="190" x2="342" y2="310"/><line x1="366.00000000000006" y1="190" x2="366.00000000000006" y2="310"/><line x1="390" y1="190" x2="390" y2="310"/><line x1="414" y1="190" x2="414" y2="310"/><line x1="30" y1="202" x2="414" y2="202"/><line x1="30" y1="226" x2="414" y2="226"/><line x1="30" y1="250" x2="414" y2="250"/><line x1="30" y1="274" x2="414" y2="274"/><line x1="30" y1="298" x2="414" y2="298"/>
+        </g>
+        <polyline points="30.0,80.0 34.0,86.3 38.0,92.4 42.0,98.4 46.0,104.0 50.0,109.2 54.0,113.9 58.0,118.1 62.0,121.6 66.0,124.3 70.0,126.4 74.0,127.6 78.0,128.0 82.0,127.6 86.0,126.4 90.0,124.3 94.0,121.6 98.0,118.1 102.0,113.9 106.0,109.2 110.0,104.0 114.0,98.4 118.0,92.4 122.0,86.3 126.0,80.0 130.0,73.7 134.0,67.6 138.0,61.6 142.0,56.0 146.0,50.8 150.0,46.1 154.0,41.9 158.0,38.4 162.0,35.7 166.0,33.6 170.0,32.4 174.0,32.0 178.0,32.4 182.0,33.6 186.0,35.7 190.0,38.4 194.0,41.9 198.0,46.1 202.0,50.8 206.0,56.0 210.0,61.6 214.0,67.6 218.0,73.7 222.0,80.0 226.0,86.3 230.0,92.4 234.0,98.4 238.0,104.0 242.0,109.2 246.0,113.9 250.0,118.1 254.0,121.6 258.0,124.3 262.0,126.4 266.0,127.6 270.0,128.0 274.0,127.6 278.0,126.4 282.0,124.3 286.0,121.6 290.0,118.1 294.0,113.9 298.0,109.2 302.0,104.0 306.0,98.4 310.0,92.4 314.0,86.3 318.0,80.0 322.0,73.7 326.0,67.6 330.0,61.6 334.0,56.0 338.0,50.8 342.0,46.1 346.0,41.9 350.0,38.4 354.0,35.7 358.0,33.6 362.0,32.4 366.0,32.0 370.0,32.4 374.0,33.6 378.0,35.7 382.0,38.4 386.0,41.9 390.0,46.1 394.0,50.8 398.0,56.0 402.0,61.6 406.0,67.6 410.0,73.7 414.0,80.0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="54" y1="12" x2="102" y2="12" stroke="currentColor" stroke-width="2"/>
+        <polygon points="110,12 100,7 100,17" fill="currentColor"/>
+        <text x="114" y="16" fill="currentColor">v</text>
+        <circle cx="270" cy="128" r="5" fill="currentColor"/><text x="278" y="144" fill="currentColor">P</text>
+        <text x="26" y="158" fill="currentColor">0</text><text x="122" y="158" fill="currentColor">4</text><text x="218" y="158" fill="currentColor">8</text><text x="310" y="158" fill="currentColor">12</text><text x="406" y="158" fill="currentColor">16</text>
+        <text x="420" y="84" fill="currentColor">x (cm)</text><text x="4" y="36" fill="currentColor">2</text><text x="0" y="132" fill="currentColor">−2</text><text x="4" y="14" fill="currentColor">y (cm)</text>
+        <polyline points="30.0,298.0 34.0,297.6 38.0,296.4 42.0,294.3 46.0,291.6 50.0,288.1 54.0,283.9 58.0,279.2 62.0,274.0 66.0,268.4 70.0,262.4 74.0,256.3 78.0,250.0 82.0,243.7 86.0,237.6 90.0,231.6 94.0,226.0 98.0,220.8 102.0,216.1 106.0,211.9 110.0,208.4 114.0,205.7 118.0,203.6 122.0,202.4 126.0,202.0 130.0,202.4 134.0,203.6 138.0,205.7 142.0,208.4 146.0,211.9 150.0,216.1 154.0,220.8 158.0,226.0 162.0,231.6 166.0,237.6 170.0,243.7 174.0,250.0 178.0,256.3 182.0,262.4 186.0,268.4 190.0,274.0 194.0,279.2 198.0,283.9 202.0,288.1 206.0,291.6 210.0,294.3 214.0,296.4 218.0,297.6 222.0,298.0 226.0,297.6 230.0,296.4 234.0,294.3 238.0,291.6 242.0,288.1 246.0,283.9 250.0,279.2 254.0,274.0 258.0,268.4 262.0,262.4 266.0,256.3 270.0,250.0 274.0,243.7 278.0,237.6 282.0,231.6 286.0,226.0 290.0,220.8 294.0,216.1 298.0,211.9 302.0,208.4 306.0,205.7 310.0,203.6 314.0,202.4 318.0,202.0 322.0,202.4 326.0,203.6 330.0,205.7 334.0,208.4 338.0,211.9 342.0,216.1 346.0,220.8 350.0,226.0 354.0,231.6 358.0,237.6 362.0,243.7 366.0,250.0 370.0,256.3 374.0,262.4 378.0,268.4 382.0,274.0 386.0,279.2 390.0,283.9 394.0,288.1 398.0,291.6 402.0,294.3 406.0,296.4 410.0,297.6 414.0,298.0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <text x="26" y="328" fill="currentColor">0</text><text x="116" y="328" fill="currentColor">0.2</text><text x="212" y="328" fill="currentColor">0.4</text><text x="308" y="328" fill="currentColor">0.6</text><text x="404" y="328" fill="currentColor">0.8</text>
+        <text x="420" y="254" fill="currentColor">t (s)</text><text x="4" y="206" fill="currentColor">2</text><text x="0" y="302" fill="currentColor">−2</text><text x="4" y="184" fill="currentColor">y (cm) של P</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.1-1]
+        prompt: מה אורך הגל? תנו את התשובה בסנטימטרים.
+        answer: 8
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: 'נכון. שני שיאים סמוכים, ב־$x = 6\,\text{cm}$ וב־$x = 14\,\text{cm}$, רחוקים $8\,\text{cm}$ זה מזה. כך גם שני שקעים סמוכים, ב־$2$ וב־$10$.'
+        wrongFeedback: 'אורך הגל הוא המרחק בין שתי נקודות סמוכות שנמצאות באותו מופע, למשל שני שיאים סמוכים בצילום הרגעי.'
+        commonWrong:
+          - value: 4
+            feedback: 'זה המרחק בין שיא לשקע הסמוך לו, כלומר חצי אורך גל.'
+          - value: 2
+            feedback: 'זו המשרעת, הגובה של שיא מעל קו שיווי המשקל. אורך הגל נמדד לאורך הציר האופקי.'
+        hints:
+          - 'מצאו שני שיאים סמוכים בצילום העליון.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.1-1]
+        prompt: מה התדירות של הגל? תנו את התשובה בהרץ.
+        answer: 2.5
+        unit: Hz
+        tolerance: 0.02
+        correctFeedback: 'נכון. בגרף התחתון P חוזרת לשקע אחרי $T = 0.4\,\text{s}$ (שמונה משבצות), ולכן $f = \dfrac{1}{T} = \dfrac{1}{0.4} = 2.5\,\text{Hz}$.'
+        wrongFeedback: 'את זמן המחזור קוראים מהגרף התחתון: כמה זמן עובר עד ש־P חוזרת לאותו מצב, למשל משקע לשקע? התדירות היא $f = \dfrac{1}{T}$.'
+        commonWrong:
+          - value: 0.4
+            feedback: 'זה זמן המחזור $T$. התדירות היא ההופכי שלו.'
+          - value: 5
+            feedback: 'קראתם חצי מחזור, משקע לשיא ($0.2\,\text{s}$). מחזור שלם הוא משקע לשקע.'
+          - value: 0.125
+            feedback: 'השתמשתם באורך הגל מהגרף העליון. התדירות נקראת מהגרף של הזמן.'
+        hints:
+          - 'בגרף התחתון: מתי P חוזרת לראשונה לשקע?'
+
+      - label: ג
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-7.2-1]
+        prompt: מה מהירות הגל? תנו את התשובה ב־m/s.
+        answer: 0.2
+        unit: m/s
+        tolerance: 0.02
+        correctFeedback: 'נכון. $v = f\lambda = 2.5\,\text{Hz} \cdot 0.08\,\text{m} = 0.2\,\text{m/s}$, כלומר $20\,\text{cm/s}$.'
+        wrongFeedback: 'השתמשו ב־$v = f\lambda$, עם אורך הגל מסעיף א והתדירות מסעיף ב. שימו לב ליחידות: התשובה במטרים לשנייה.'
+        commonWrong:
+          - value: 20
+            feedback: 'זו המהירות בסנטימטרים לשנייה. המירו למטרים לשנייה.'
+          - value: 0.032
+            feedback: 'כפלתם את אורך הגל בזמן המחזור. $v = \dfrac{\lambda}{T}$: מחלקים בזמן המחזור.'
+        hints:
+          - '$v = f\lambda = \dfrac{\lambda}{T}$.'
+
+      - label: ד
+        type: mc
+        points: 6
+        level: mid
+        qualitative: true
+        objectives: [OBJ-7.3-2]
+        prompt: לאיזה כיוון נע ברגע $t = 0$ החלקיק של החבל שנמצא ב־$x = 4\,\text{cm}$?
+        choices:
+          - text: למטה.
+            correct: true
+            feedback: 'נכון. הגל נע ימינה, ולכן הנקודה ב־$x = 4\,\text{cm}$ תעשה עכשיו את מה שהנקודה שמשמאלה עשתה קודם. משמאלה החבל נמוך יותר (השקע ב־$x = 2\,\text{cm}$ מתקרב), ולכן היא יורדת. אפשר גם להזיז את הצילום מעט ימינה ולראות שהחבל ב־$x = 4\,\text{cm}$ נעשה נמוך יותר.'
+          - text: למעלה.
+            feedback: 'כך היה נע החלקיק אילו הגל נע שמאלה. הזיזו את הצילום מעט **ימינה**: מה קורה לגובה של החבל ב־$x = 4\,\text{cm}$?'
+          - text: הוא במנוחה, כי ההעתק שלו אפס.
+            feedback: 'בנקודה שההעתק בה אפס החלקיק נע הכי מהר. החלקיקים במנוחה רגעית נמצאים בשיאים ובשקעים.'
+          - text: ימינה, יחד עם הגל.
+            feedback: 'הגל מתקדם ימינה, אבל חלקיקי החבל נעים רק למעלה ולמטה. זה גל רוחב.'
+
+      - label: ה
+        type: mc
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.3-1]
+        prompt: היכן נמצאים השיאים של החבל, בין $x = 0$ ל־$x = 16\,\text{cm}$, ברגע $t = 0.1\,\text{s}$?
+        choices:
+          - text: 'ב־$x = 0$, ב־$x = 8\,\text{cm}$ וב־$x = 16\,\text{cm}$.'
+            correct: true
+            feedback: 'נכון. $0.1\,\text{s}$ הם רבע מחזור, ובזמן הזה הגל מתקדם $v\,\Delta t = 20 \cdot 0.1 = 2\,\text{cm}$, רבע אורך גל, ימינה. השיאים שהיו ב־$6$ וב־$14$ עוברים ל־$8$ ול־$16$, ושיא שהיה ב־$-2$ מגיע ל־$0$.'
+          - text: 'ב־$x = 6\,\text{cm}$ וב־$x = 14\,\text{cm}$, כמו ב־$t = 0$.'
+            feedback: 'הגל זז. הצילום חוזר על עצמו רק אחרי מחזור שלם, $0.4\,\text{s}$.'
+          - text: 'ב־$x = 4\,\text{cm}$ וב־$x = 12\,\text{cm}$.'
+            feedback: 'הזזתם את הגל שמאלה. הוא נע ימינה.'
+          - text: 'ב־$x = 2\,\text{cm}$ וב־$x = 10\,\text{cm}$.'
+            feedback: 'שם היו השקעים ב־$t = 0$. בחצי מחזור השקעים הופכים לשיאים, אבל $0.1\,\text{s}$ הם רק רבע מחזור.'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.3-3]
+        prompt: >-
+          הנקודות A ו־B על החבל נמצאות ב־$x = 2\,\text{cm}$ וב־$x = 8\,\text{cm}$. מה הפרש המופע ביניהן, כחלק ממחזור
+          וברדיאנים? כמה זמן אחרי A עושה B את אותה תנועה?
+        solution:
+          - kind: formula
+            text: '$\Delta\varphi = 2\pi\dfrac{\Delta x}{\lambda}$, ובחלקי מחזור $\dfrac{\Delta x}{\lambda}$.'
+          - kind: substitution
+            text: '$\dfrac{\Delta x}{\lambda} = \dfrac{6\,\text{cm}}{8\,\text{cm}} = \dfrac{3}{4}$, ולכן $\Delta\varphi = 2\pi \cdot \dfrac{3}{4} = \dfrac{3\pi}{2}$.'
+          - kind: reasoning
+            text: 'הגל נע ימינה, ולכן הוא מגיע ל־A לפני B: B חוזרת על מה ש־A עשתה, באיחור של הזמן שלוקח לגל לעבור $6\,\text{cm}$.'
+          - kind: substitution
+            text: '$\Delta t = \dfrac{\Delta x}{v} = \dfrac{6\,\text{cm}}{20\,\text{cm/s}} = 0.3\,\text{s}$, שהם $\dfrac{3}{4}T$.'
+          - kind: result
+            text: 'הפרש המופע הוא שלושה רבעים של מחזור, $\dfrac{3\pi}{2}$ רדיאנים. B מאחרת אחרי A ב־$0.3\,\text{s}$.'
+        rubric:
+          - text: 'הפרש מופע $\dfrac{\Delta x}{\lambda} = \dfrac{3}{4}$ מחזור'
+            weight: 2
+          - text: '$\dfrac{3\pi}{2}$ רדיאנים'
+            weight: 1
+          - text: 'B היא שמאחרת, כי הגל נע ימינה'
+            weight: 1
+          - text: 'האיחור $0.3\,\text{s}$'
+            weight: 2
+
+  # ------------------------------------------------------------ 2: two loudspeakers on one line
+  - id: Q-7-bagrut-2
+    type: bagrut
+    title: שני רמקולים על קו אחד
+    prompt: >-
+      שני רמקולים, A ו־B, מחוברים לאותו מחולל ומשמיעים צליל בתדירות $680\,\text{Hz}$, באותו מופע. הרמקולים
+      ומיקרופון M עומדים על קו ישר אחד, ושני הרמקולים פונים אל M. B נמצא מאחורי A, במרחק $d$ ממנו (ראו איור),
+      כך שהקול של B עובר דרך $d$ יותר עד M. מהירות הקול באוויר $340\,\text{m/s}$. כש־A פועל לבדו המשרעת של הגל
+      ב־M היא 3 יחידות, וכש־B פועל לבדו 1 יחידה. אפשר להזיז את B לאורך הקו.
+    diagramAlt: >-
+      קו אופקי. משמאל רמקול B, אחריו במרחק d רמקול A, ומימין רחוק יותר מיקרופון M. שני הרמקולים פונים ימינה אל M.
+      חץ מסומן d בין B ל־A.
+    diagram: |
+      <svg viewBox="0 0 440 120" width="440" height="120" font-size="14" aria-hidden="true">
+        <line x1="20" y1="70" x2="420" y2="70" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+        <rect x="40" y="56" width="16" height="28" fill="currentColor"/>
+        <polygon points="56,62 74,48 74,92 56,78" fill="currentColor"/>
+        <text x="44" y="110" fill="currentColor">B</text>
+        <rect x="180" y="56" width="16" height="28" fill="currentColor"/>
+        <polygon points="196,62 214,48 214,92 196,78" fill="currentColor"/>
+        <text x="184" y="110" fill="currentColor">A</text>
+        <circle cx="390" cy="70" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="390" y1="79" x2="390" y2="96" stroke="currentColor" stroke-width="2.5"/>
+        <text x="384" y="114" fill="currentColor">M</text>
+        <line x1="48" y1="30" x2="188" y2="30" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="48" y1="24" x2="48" y2="36" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="188" y1="24" x2="188" y2="36" stroke="currentColor" stroke-width="1.5"/>
+        <text x="113" y="22" fill="currentColor">d</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.2-1]
+        prompt: מה אורך הגל של הקול? תנו את התשובה במטרים.
+        answer: 0.5
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. $\lambda = \dfrac{v}{f} = \dfrac{340}{680} = 0.5\,\text{m}$.'
+        wrongFeedback: 'מ־$v = f\lambda$: $\lambda = \dfrac{v}{f}$.'
+        commonWrong:
+          - value: 2
+            feedback: 'חילקתם את התדירות במהירות. $\lambda = \dfrac{v}{f}$.'
+        hints:
+          - '$\lambda = \dfrac{v}{f}$.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.4-2]
+        prompt: 'בהתחלה B צמוד ל־A, כלומר $d = 0$. מה המשרעת ב־M כששני הרמקולים פועלים? תנו את התשובה ביחידות.'
+        answer: 4
+        unit: יחידות
+        tolerance: 0.02
+        correctFeedback: 'נכון. שני הגלים עוברים את אותה דרך ויוצאים באותו מופע, ולכן הם מגיעים ל־M באותו מופע ומתאבכים באופן בונה: $3 + 1 = 4$ יחידות.'
+        wrongFeedback: 'אם שני הגלים עוברים את אותה דרך, באיזה מופע הם מגיעים ל־M? בהתאבכות בונה המשרעות מתחברות.'
+        commonWrong:
+          - value: 2
+            feedback: 'זה ההפרש $3 - 1$, המשרעת בהתאבכות הורסת. כאן הדרכים שוות, והגלים מגיעים באותו מופע.'
+          - value: 3.16
+            feedback: 'זה מתאים להפרש מופע של רבע מחזור. כאן הפרש המופע אפס.'
+
+      - label: ג
+        type: numeric
+        points: 6
+        level: mid
+        objectives: [OBJ-7.4-2]
+        prompt: 'מזיזים את B לאט אחורה. מה המרחק $d$ הקטן ביותר שבו העוצמה ב־M מינימלית? תנו את התשובה במטרים.'
+        answer: 0.25
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. התאבכות הורסת כשהפרש הדרכים הוא מספר אי־זוגי של חצאי אורך גל. הקטן ביותר: $d = \dfrac{\lambda}{2} = 0.25\,\text{m}$.'
+        wrongFeedback: 'כאן הפרש הדרכים הוא $d$. מתי הגלים מגיעים ל־M במופע מנוגד?'
+        commonWrong:
+          - value: 0.5
+            feedback: 'בהפרש דרכים של אורך גל שלם הגלים שוב באותו מופע, וזה מקסימום.'
+          - value: 0.125
+            feedback: 'זה רבע אורך גל: הפרש מופע של רבע מחזור, לא מופע מנוגד.'
+        hints:
+          - 'מופע מנוגד: הפרש דרכים של $\dfrac{\lambda}{2}$, $\dfrac{3\lambda}{2}$…'
+
+      - label: ד
+        type: numeric
+        points: 5
+        level: mid
+        objectives: [OBJ-7.4-2]
+        prompt: מה המשרעת ב־M במצב של סעיף ג? תנו את התשובה ביחידות.
+        answer: 2
+        unit: יחידות
+        tolerance: 0.02
+        correctFeedback: 'נכון. במופע מנוגד ההעתקים מתחסרים: $3 - 1 = 2$ יחידות. העוצמה מינימלית אבל לא אפס, כי המשרעות שונות.'
+        wrongFeedback: 'בהתאבכות הורסת ההעתקים של שני הגלים מנוגדים בכל רגע. מה הסכום של 3 ו־$-1$?'
+        commonWrong:
+          - value: 0
+            feedback: 'שקט מלא מתקבל רק כששתי המשרעות שוות. כאן אחת 3 והשנייה 1.'
+
+      - label: ה
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.2-2, OBJ-7.4-2]
+        prompt: 'מכוונים את המחולל ל־$1360\,\text{Hz}$ ומחזירים את B ל־$d = 0$. מה $d$ הקטן ביותר שבו העוצמה ב־M מינימלית עכשיו? תנו את התשובה במטרים.'
+        answer: 0.125
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. המהירות נקבעת בתווך ולא משתנה, לכן אורך הגל קטן פי 2: $\lambda = \dfrac{340}{1360} = 0.25\,\text{m}$, ו־$d = \dfrac{\lambda}{2} = 0.125\,\text{m}$.'
+        wrongFeedback: 'מה קורה לאורך הגל כשהתדירות גדלה פי 2 והמהירות לא משתנה?'
+        commonWrong:
+          - value: 0.25
+            feedback: 'זה אורך הגל החדש. המינימום הראשון הוא בחצי אורך גל.'
+          - value: 0.5
+            feedback: 'חשבתם שאורך הגל גדל עם התדירות. $\lambda = \dfrac{v}{f}$: תדירות כפולה, אורך גל חצי.'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        qualitative: true
+        objectives: [OBJ-7.4-2]
+        prompt: >-
+          במצב של סעיף ג מזיזים את המיקרופון M ימינה, הרחק משני הרמקולים, לאורך אותו קו. האם העוצמה שהוא קולט
+          תעבור בין מקסימום למינימום? הסבירו.
+        solution:
+          - kind: reasoning
+            text: 'הקול של שני הרמקולים נע לאותו כיוון, ימינה, לאורך אותו קו. כשמזיזים את M ימינה, הדרך של כל אחד מהגלים מתארכת באותו שיעור.'
+          - kind: reasoning
+            text: 'לכן הפרש הדרכים נשאר $d = 0.25\,\text{m}$, חצי אורך גל, בכל מקום על הקו מימין ל־A.'
+          - kind: result
+            text: 'לא. בכל נקודה הגלים מגיעים במופע מנוגד, והמשרעת נשארת 2 יחידות (אם מזניחים את ההיחלשות עם המרחק). מה שקובע את סוג ההתאבכות הוא הפרש הדרכים, ולא המרחק עצמו.'
+        rubric:
+          - text: 'הדרכים של שני הגלים מתארכות באותו שיעור'
+            weight: 2
+          - text: 'הפרש הדרכים נשאר חצי אורך גל'
+            weight: 2
+          - text: 'מסקנה: נשאר מינימום, בלי מעבר בין מקסימום למינימום'
+            weight: 2
+
+  # ------------------------------------------------------------ 3: Melde's experiment
+  - id: Q-7-bagrut-3
+    type: bagrut
+    title: ניסוי מלדה ומציאת הצפיפות האורכית
+    prompt: >-
+      בניסוי מלדה מחברים קצה של חוט לרטט שתדירותו $50\,\text{Hz}$. החוט עובר מעל גלגלת שנמצאת במרחק
+      $L = 1.20\,\text{m}$ מהרטט, ובקצה החוט תלויה מסה $m$. משנים את המסה ומחפשים מצבים שבהם נוצר על החוט
+      גל עומד יציב. בטבלה מספר הבטנים $n$ שנוצרו וכל מסה שנמדדה. נתון: $v = \sqrt{\dfrac{F}{\mu}}$, כאשר
+      $F$ הכוח שמותח את החוט ו־$\mu$ הצפיפות האורכית שלו; $g = 9.8\,\text{m/s}^2$.
+
+      $$\begin{array}{c|ccccc} n & 2 & 3 & 4 & 5 & 6 \\ \hline m\,(\text{g}) & 367 & 163 & 92 & 59 & 41 \end{array}$$
+    diagramAlt: >-
+      רטט משמאל מחובר לחוט אופקי. החוט עובר מעל גלגלת מימין, ובקצהו תלויה משקולת. על החוט גל עומד עם שלוש בטנים.
+      בין הרטט לגלגלת מסומן L.
+    diagram: |
+      <svg viewBox="0 0 440 170" width="440" height="170" font-size="14" aria-hidden="true">
+        <rect x="10" y="50" width="36" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="14" y="108" fill="currentColor">רטט</text>
+        <path d="M46,70 Q 106,30 166,70 Q 226,110 286,70 Q 346,30 406,70" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M46,70 Q 106,110 166,70 Q 226,30 286,70 Q 346,110 406,70" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+        <circle cx="414" cy="78" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="423" y1="78" x2="423" y2="128" stroke="currentColor" stroke-width="2"/>
+        <rect x="410" y="128" width="26" height="22" fill="currentColor"/>
+        <text x="392" y="166" fill="currentColor">m</text>
+        <line x1="46" y1="16" x2="406" y2="16" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="46" y1="10" x2="46" y2="22" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="406" y1="10" x2="406" y2="22" stroke="currentColor" stroke-width="1.5"/>
+        <text x="220" y="12" fill="currentColor">L</text>
+      </svg>
+    parts:
+      - label: א
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.5-2]
+        prompt: מה אורך הגל על החוט כשנוצרות 3 בטנים? תנו את התשובה במטרים.
+        answer: 0.8
+        unit: m
+        tolerance: 0.02
+        correctFeedback: 'נכון. כל בטן היא חצי אורך גל, ולכן $L = 3 \cdot \dfrac{\lambda}{2}$ ו־$\lambda = \dfrac{2L}{3} = \dfrac{2 \cdot 1.20}{3} = 0.80\,\text{m}$.'
+        wrongFeedback: 'בין שני צמתים סמוכים יש חצי אורך גל. כמה חצאי אורכי גל נכנסים ב־$L$ כשיש 3 בטנים?'
+        commonWrong:
+          - value: 0.4
+            feedback: 'זה חצי אורך גל, האורך של בטן אחת.'
+          - value: 1.2
+            feedback: 'זה אורך החוט כולו, שלושה חצאי אורכי גל.'
+
+      - label: ב
+        type: numeric
+        points: 5
+        level: basic
+        objectives: [OBJ-7.6-1]
+        prompt: מה מהירות הגל על החוט במצב של 3 בטנים? תנו את התשובה ב־m/s.
+        answer: 40
+        unit: m/s
+        tolerance: 0.02
+        correctFeedback: 'נכון. $v = f\lambda = 50 \cdot 0.80 = 40\,\text{m/s}$. בכלליות: $v = \dfrac{2Lf}{n}$.'
+        wrongFeedback: 'השתמשו ב־$v = f\lambda$ עם אורך הגל מסעיף א. התדירות של הגל היא התדירות של הרטט.'
+        commonWrong:
+          - value: 20
+            feedback: 'השתמשתם בחצי אורך גל. $\lambda = 0.80\,\text{m}$.'
+          - value: 60
+            feedback: 'השתמשתם באורך החוט כאורך הגל.'
+
+      - label: ג
+        type: mc
+        points: 5
+        level: mid
+        objectives: [OBJ-7.6-3]
+        prompt: 'איזה גרף של נתוני הטבלה צפוי להיות קו ישר שעובר בראשית?'
+        choices:
+          - text: '$\dfrac{1}{n}$ כפונקציה של $\sqrt{m}$.'
+            correct: true
+            feedback: 'נכון. $v = \dfrac{2Lf}{n}$ וגם $v = \sqrt{\dfrac{mg}{\mu}}$. משווים: $\dfrac{1}{n} = \dfrac{1}{2Lf}\sqrt{\dfrac{g}{\mu}} \cdot \sqrt{m}$. כל מה שלפני $\sqrt{m}$ קבוע בניסוי.'
+          - text: '$n$ כפונקציה של $m$.'
+            feedback: 'ככל שהמסה גדלה יש פחות בטנים, כך שזה גם לא קו עולה. השוו את שני הביטויים למהירות.'
+          - text: '$\dfrac{1}{n}$ כפונקציה של $m$.'
+            feedback: 'המהירות תלויה בשורש של הכוח, לא בכוח עצמו. לכן $\dfrac{1}{n}$ פרופורציוני ל־$\sqrt{m}$.'
+          - text: '$n$ כפונקציה של $\sqrt{m}$.'
+            feedback: 'המהירות גדלה עם $\sqrt{m}$, ו־$n$ קטן כשהמהירות גדלה: $n$ הפוך ל־$\sqrt{m}$, ולא פרופורציוני לו.'
+
+      - label: ד
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.6-3]
+        prompt: >-
+          שרטטו את הגרף מסעיף ג ומצאו את השיפוע של הקו הישר המתאים ביותר, כשהמסה בקילוגרמים. תנו את התשובה
+          ביחידות $\text{kg}^{-1/2}$.
+        answer: 0.825
+        unit: kg^-1/2
+        tolerance: 0.04
+        correctFeedback: 'נכון. למשל הנקודות $(0.606,\ 0.500)$ ו־$(0.202,\ 0.167)$ נותנות שיפוע $\dfrac{0.500 - 0.167}{0.606 - 0.202} \approx 0.82$, והקו המתאים לכל הנקודות נותן $0.825\,\text{kg}^{-1/2}$.'
+        wrongFeedback: 'חשבו לכל שורה את $\sqrt{m}$ (עם $m$ בקילוגרמים) ואת $\dfrac{1}{n}$, שרטטו, והעבירו קו ישר דרך הראשית.'
+        commonWrong:
+          - value: 0.0261
+            feedback: 'השתמשתם במסה בגרמים. המירו לקילוגרמים לפני השורש.'
+          - value: 1.21
+            feedback: 'זה ההופכי: $\sqrt{m}$ חלקי $\dfrac{1}{n}$. השיפוע הוא השינוי בציר האנכי ($\dfrac{1}{n}$) חלקי השינוי באופקי.'
+        hints:
+          - 'לדוגמה, ל־$n = 2$: $\sqrt{0.367} \approx 0.606$ ו־$\dfrac{1}{n} = 0.500$.'
+
+      - label: ה
+        type: numeric
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.6-3]
+        prompt: מה הצפיפות האורכית של החוט? תנו את התשובה בגרם למטר.
+        answer: 1.0
+        unit: g/m
+        tolerance: 0.05
+        correctFeedback: 'נכון. השיפוע הוא $\dfrac{1}{2Lf}\sqrt{\dfrac{g}{\mu}}$, ולכן, כש־$k$ הוא השיפוע, $\mu = \dfrac{g}{(2Lf\,k)^2} = \dfrac{9.8}{(2 \cdot 1.20 \cdot 50 \cdot 0.825)^2} \approx 1.0 \cdot 10^{-3}\,\text{kg/m}$, כלומר $1.0\,\text{g/m}$.'
+        wrongFeedback: 'בטאו את השיפוע בעזרת $L$, $f$, $g$ ו־$\mu$ (מסעיף ג), ובודדו את $\mu$.'
+        commonWrong:
+          - value: 0.001
+            feedback: 'זו התשובה בקילוגרם למטר. התבקשתם גרם למטר.'
+          - value: 99
+            feedback: 'שכחתם להעלות בריבוע. כש־$k$ הוא השיפוע, $\mu = \dfrac{g}{(2Lf\,k)^2}$.'
+
+      - label: ו
+        type: open
+        points: 6
+        level: bagrut
+        objectives: [OBJ-7.6-2]
+        prompt: >-
+          משאירים את המסה של 163 גרם (3 בטנים) ומקרבים את הגלגלת לרטט, כך ש־$L = 0.80\,\text{m}$. כמה בטנים ייראו
+          עכשיו? נמקו.
+        solution:
+          - kind: reasoning
+            text: 'המסה לא השתנתה, ולכן גם הכוח שמותח את החוט, ולכן מהירות הגל נשארת $v = 40\,\text{m/s}$. גם התדירות של הרטט לא השתנתה, ולכן אורך הגל נשאר $\lambda = 0.80\,\text{m}$.'
+          - kind: formula
+            text: '$n = \dfrac{2L}{\lambda}$'
+          - kind: substitution
+            text: '$n = \dfrac{2 \cdot 0.80}{0.80} = 2$'
+          - kind: result
+            text: 'ייראו 2 בטנים: החוט החדש הוא בדיוק אורך גל אחד, שני חצאי אורך גל.'
+        rubric:
+          - text: 'המהירות והתדירות לא משתנות, ולכן גם אורך הגל'
+            weight: 3
+          - text: 'מספר הבטנים הוא מספר חצאי אורכי הגל ב־$L$'
+            weight: 2
+          - text: 'תשובה: 2 בטנים'
+            weight: 1

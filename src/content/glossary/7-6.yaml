@@ -1,0 +1,40 @@
+# Lesson 7.6: Melde's experiment and strings. `antinode`, `loop`, `node` and the allowed frequencies are defined by
+# lessons 6.4 and 7.5; this file owns only the lab and the string's own quantities.
+
+- id: melde-experiment
+  term: ניסוי מלדה
+  en: Melde's experiment
+  definition: >-
+    ניסוי שבו מרטט בתדירות ידועה מרעיד קצה של מיתר, המיתר עובר מעל גלגלת ומשקולת תלויה בקצהו קובעת את המתיחות. כשבין המרטט
+    לגלגלת נכנס מספר שלם של חצאי אורך גל, נוצר גל עומד יציב של n בטנים, ומהמדידה מוצאים את מהירות הגל: v = 2Lf/n.
+  reject: [ניסוי מלדי]
+  lesson: '7.6'
+
+- id: vibrator
+  term: מרטט
+  en: vibrator
+  definition: >-
+    מכשיר חשמלי שלשון שלו נעה למעלה ולמטה בתדירות קבועה: 50 Hz כשהוא מחובר לרשת החשמל, או כל תדירות שמחולל אותות
+    קובע לו. בניסוי מלדה הוא מקור הגלים במיתר; הוא זז מעט מאוד, ולכן הקצה שלו הוא כמעט צומת.
+  reject: [ויברטור, ויברייטור]
+  lesson: '7.6'
+
+- id: linear-density
+  term: צפיפות אורכית
+  symbol: '\mu'
+  en: linear density (mass per unit length)
+  definition: >-
+    המסה של כל מטר של מיתר או חבל: μ = m/ℓ, ביחידות kg/m. מיתר עבה או כבד יותר הוא בעל צפיפות אורכית גדולה
+    יותר, וגל נע בו לאט יותר באותה מתיחות.
+  reject: [צפיפות קווית, צפיפות ליניארית]
+  lesson: '7.6'
+
+- id: tension
+  term: מתיחות
+  symbol: 'F'
+  en: tension
+  definition: >-
+    הכוח שבו מיתר או חבל מתוח, בניוטון. בניסוי מלדה הוא שווה למשקל המשקולת התלויה, F = mg. מהירות הגל במיתר
+    v = √(F/μ): מתיחות גדולה פי 4 נותנת גל מהיר פי 2.
+  reject: [מתח החוט, מתח המיתר]
+  lesson: '7.6'

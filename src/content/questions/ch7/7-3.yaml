@@ -1,0 +1,359 @@
+# Lesson 7.3 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/harmonic.ts (harmonic, featuresAt, motionAt, phaseDiff, lagTime,
+# inPhase, antiPhase, cyclesApart) and src/physics/periodic-graphs.ts (pictureShift, historyFeaturesAt, leadOf),
+# in scratch scripts (.shots/n73.ts, .shots/n73q.ts). The standard wave: A = 2 cm, λ = 8 cm, T = 4 s, v = 2 cm/s,
+# at t = 0 a crest at x = 2 cm and a trough at x = 6 cm.
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.3-1: the snapshot at a later time
+  - id: Q-7.3-shift-distance
+    type: numeric
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      גל מחזורי נע ימינה על חבל. אורך הגל $8\,\text{cm}$ וזמן המחזור $4\,\text{s}$. כמה סנטימטרים זז כל רכס בזמן $3\,\text{s}$?
+    answer: 6
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: 'נכון. $v = \tfrac{\lambda}{T} = \tfrac{8}{4} = 2\,\text{cm/s}$, ו־$v\,\Delta t = 2 \cdot 3 = 6\,\text{cm}$: שלושה רבעי אורך גל, כי $3\,\text{s}$ הם שלושה רבעי זמן מחזור.'
+    wrongFeedback: 'מצאו קודם את מהירות הגל, $v = \tfrac{\lambda}{T}$. בזמן $\Delta t$ התמונה זזה $v\,\Delta t$.'
+    commonWrong:
+      - value: 3
+        feedback: 'הזזתם סנטימטר לכל שנייה. התמונה זזה $v\,\Delta t$, והמהירות כאן $2\,\text{cm/s}$.'
+        misconception: MC-seconds-as-centimetres
+      - value: 12
+        feedback: 'כפלתם את זמן המחזור בזמן. המהירות היא $\tfrac{\lambda}{T}$, ולא $\lambda$ או $T$ לבד.'
+    hints:
+      - 'איזה חלק מזמן המחזור הם $3\,\text{s}$? אותו חלק של אורך הגל.'
+
+  - id: Q-7.3-half-period-picture
+    type: mc
+    objectives: [OBJ-7.3-1]
+    qualitative: true
+    prompt: >-
+      ברגע $t = 0$ צילמו חבל שגל מחזורי נע עליו. איך נראה החבל אחרי **חצי** זמן מחזור?
+    choices:
+      - text: הצילום הפוך, כמו שיקוף בקו המנוחה. איפה שהיה רכס יש עכשיו שקע, ולהפך.
+        correct: true
+        feedback: 'נכון. בחצי זמן מחזור התמונה זזה חצי אורך גל, וכל רכס מגיע למקום שבו היה שקע.'
+      - text: בדיוק כמו ב־$t = 0$, כי הגל מחזורי.
+        feedback: 'הצילום חוזר להיות אותו דבר רק אחרי זמן מחזור **שלם**, כשהתמונה זזה אורך גל שלם. אחרי חצי זמן מחזור היא זזה חצי אורך גל.'
+        misconception: MC-half-period-same-picture
+      - text: אותה צורה, מוזזת רבע אורך גל בכיוון ההתקדמות.
+        feedback: 'רבע אורך גל הוא ההזזה ברבע זמן מחזור. כל חלק של $T$ מזיז את התמונה באותו חלק של $\lambda$.'
+      - text: החבל ישר, כי כל החלקיקים חוזרים לקו המנוחה באמצע המחזור.
+        feedback: 'החלקיקים לא עוברים בקו המנוחה כולם יחד. כל אחד במופע אחר, ולכן הגל תמיד נראה כגל.'
+
+  - id: Q-7.3-whole-period
+    type: twotier
+    objectives: [OBJ-7.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל מחזורי נע ימינה. צילמו את החבל ברגע $t = 0$ ושוב ברגע $t = 2T$, אחרי שני זמני מחזור. מה ההבדל בין שני הצילומים?
+    choices:
+      - text: אין הבדל, הם זהים.
+        correct: true
+        feedback: 'נכון. בזמן $2T$ התמונה זזה $2\lambda$, ושני אורכי גל לא משנים גל מחזורי.'
+      - text: הצילום השני מוזז שני אורכי גל ימינה, ולכן הוא שונה.
+        feedback: 'התמונה אכן זזה $2\lambda$. אבל כל רכס מגיע למקום שבו היה רכס אחר, וכל שקע למקום של שקע: התמונה נראית אותו דבר.'
+        misconception: MC-whole-lambda-shift-differs
+      - text: הצילום השני הפוך.
+        feedback: 'תמונה הפוכה מתקבלת אחרי חצי זמן מחזור, או אחרי $1\tfrac{1}{2}T$. אחרי מספר שלם של זמני מחזור היא זהה.'
+        misconception: MC-half-period-same-picture
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: בזמן מחזור כל חלקיק עושה תנודה שלמה אחת וחוזר בדיוק למצב שבו היה.
+        correct: true
+        feedback: 'בדיוק. וזה אותו דבר כמו לומר שהתמונה זזה אורך גל שלם.'
+      - text: החלקיקים נסעו עם הגל ימינה, ולכן החבל נמצא במקום אחר.
+        feedback: 'החלקיקים רק עולים ויורדים במקום. הם לא נוסעים עם הגל.'
+        misconception: MC-particle-moves-with-pulse
+      - text: הגל דועך עם הזמן, ולכן הצילום השני נמוך יותר.
+        feedback: 'בגל שאנחנו מתארים אין איבוד אנרגיה, והמשרעת נשארת קבועה. השאלה היא רק על הצורה והמקום.'
+
+  - id: Q-7.3-later-crest-position
+    type: numeric
+    objectives: [OBJ-7.3-1]
+    level: bagrut
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$: ברגע $t = 0$ יש רכס ב־$x = 2\,\text{cm}$. אורך הגל $8\,\text{cm}$, זמן המחזור $4\,\text{s}$, והגל נע ימינה.
+      ברגע $t = 5\,\text{s}$ יש בקטע $0 \le x < 8\,\text{cm}$ רכס אחד בדיוק. איפה הוא?
+    answer: 4
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. $v = 2\,\text{cm/s}$, ההזזה $2 \cdot 5 = 10\,\text{cm} = 1\tfrac{1}{4}\lambda$. אחרי שמורידים אורך גל שלם נשארת הזזה של $2\,\text{cm}$: הרכס מ־$x = 2$ "מופיע" ב־$x = 4$.'
+    wrongFeedback: 'חשבו את ההזזה $v\,\Delta t$, הורידו ממנה אורכי גל שלמים, והזיזו את הרכס במה שנשאר.'
+    commonWrong:
+      - value: 7
+        feedback: 'הזזתם סנטימטר לכל שנייה. ההזזה היא $v\,\Delta t = 10\,\text{cm}$.'
+        misconception: MC-seconds-as-centimetres
+      - value: 0
+        feedback: 'הזזתם את התמונה שמאלה. הגל נע ימינה, ולכן הרכס זז ימינה.'
+      - value: 12
+        feedback: 'זה המקום של הרכס שהיה ב־$x = 2$, וזה נכון, אבל הוא מחוץ לקטע. הרכס שבתוך הקטע הוא זה שהיה ב־$x = -6$.'
+
+  - id: Q-7.3-left-quarter
+    type: mc
+    objectives: [OBJ-7.3-1]
+    level: mid
+    prompt: >-
+      ברגע $t = 0$ יש על החבל רכס ב־$x = 6\,\text{cm}$. אורך הגל $8\,\text{cm}$, זמן המחזור $4\,\text{s}$, והגל נע **שמאלה**. איפה הרכס הזה ברגע $t = 1\,\text{s}$?
+    choices:
+      - text: 'ב־$x = 4\,\text{cm}$.'
+        correct: true
+        feedback: 'נכון. $1\,\text{s}$ הוא רבע זמן מחזור, ולכן הרכס זז רבע אורך גל, $2\,\text{cm}$, שמאלה.'
+      - text: 'ב־$x = 8\,\text{cm}$.'
+        feedback: 'זו הזזה של רבע אורך גל ימינה. הגל נע שמאלה.'
+      - text: 'ב־$x = 5\,\text{cm}$.'
+        feedback: 'הזזתם סנטימטר לשנייה. המהירות $\tfrac{8}{4} = 2\,\text{cm/s}$.'
+        misconception: MC-seconds-as-centimetres
+      - text: 'ב־$x = 6\,\text{cm}$: החלקיקים רק עולים ויורדים, ולכן הרכס נשאר במקום.'
+        feedback: 'החלקיקים באמת רק עולים ויורדים, אבל הרכס הוא צורה, לא חלקיק. החלקיק שב־$x = 6$ יורד, והחלקיק שב־$x = 4$ עולה לרכס.'
+
+  # ------------------------------------------------- OBJ-7.3-2: the history of a point, and where it is moving
+  - id: Q-7.3-direction-rest-point
+    type: mc
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    prompt: >-
+      גל מחזורי נע **ימינה**. הנקודה P נמצאת ברגע זה על קו המנוחה. משמאל לה, רבע אורך גל ממנה, יש רכס, ומימין לה, רבע אורך גל ממנה, יש שקע. מה P עושה ברגע הזה?
+    choices:
+      - text: עולה.
+        correct: true
+        feedback: 'נכון. הגל מגיע ל־P משמאל, ושם החבל גבוה ממנה. P מעתיקה את הנקודה שמאחוריה, ולכן היא עולה.'
+      - text: יורדת, כי החבל במקום שלה יורד ימינה.
+        feedback: 'P לא מתגלגלת במורד החבל. המדרון עצמו נע ימינה, והרכס שמשמאלה מתקרב אליה.'
+        misconception: MC-point-slides-down-slope
+      - text: עומדת, כי ההעתק שלה אפס.
+        feedback: 'על קו המנוחה החלקיק עובר במהירות הגדולה ביותר שלו. הוא נעצר לרגע רק ברכס או בשקע.'
+        misconception: MC-displaced-means-moving
+      - text: זזה ימינה, יחד עם הגל.
+        feedback: 'בגל רוחב החלקיק זז רק למעלה ולמטה. ימינה זזה הצורה.'
+        misconception: MC-particle-moves-with-pulse
+
+  - id: Q-7.3-history-start
+    type: mc
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל נע ימינה, $T = 4\,\text{s}$ ו־$A = 2\,\text{cm}$. ברגע $t = 0$ הנקודה P נמצאת ברכס. איזה תיאור מתאים לגרף העתק־זמן של P?
+    choices:
+      - text: 'מתחיל ב־$2\,\text{cm}$, יורד ל־$0$ ב־$1\,\text{s}$, לשפל $-2\,\text{cm}$ ב־$2\,\text{s}$, וחוזר ל־$2\,\text{cm}$ ב־$4\,\text{s}$.'
+        correct: true
+        feedback: 'נכון. הגרף מתחיל בהעתק של P ברגע הראשון. מהשיא היא יורדת, ורבע מחזור אחר כך היא על קו המנוחה.'
+      - text: 'מתחיל ב־$0$, עולה לשיא ב־$1\,\text{s}$, חוזר ל־$0$ ב־$2\,\text{s}$, ומגיע לשפל ב־$3\,\text{s}$.'
+        feedback: 'זה הגרף של נקודה שמתחילה על קו המנוחה ועולה. P מתחילה ברכס, ולכן הגרף שלה מתחיל בשיא.'
+        misconception: MC-history-starts-at-zero
+      - text: 'מתחיל ב־$2\,\text{cm}$, יורד ל־$0$ ב־$2\,\text{s}$, ומגיע לשפל ב־$4\,\text{s}$.'
+        feedback: 'משיא לשפל עובר **חצי** זמן מחזור, $2\,\text{s}$, ולא מחזור שלם. מחזור שלם הוא משיא לשיא.'
+      - text: 'קו ישר בגובה $2\,\text{cm}$, כי P ברכס נמצאת במנוחה.'
+        feedback: 'ברכס P נעצרת **לרגע** אחד, בין עלייה לירידה. מיד אחר כך היא יורדת.'
+        misconception: MC-displaced-means-moving
+
+  - id: Q-7.3-first-top-time
+    type: numeric
+    objectives: [OBJ-7.3-2]
+    level: mid
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$: ברגע $t = 0$ יש רכסים ב־$x = 2$ וב־$x = 10\,\text{cm}$, ושקע ב־$x = 6\,\text{cm}$. הגל נע ימינה במהירות $2\,\text{cm/s}$. הנקודה P נמצאת ב־$x = 8\,\text{cm}$, על קו המנוחה.
+      באיזה רגע P מגיעה לראשונה לשיא?
+    answer: 3
+    unit: s
+    tolerance: 0.03
+    correctFeedback: 'נכון. הגל נע ימינה, ולכן הוא מגיע ל־P משמאל. הרכס שמאחורי P נמצא ב־$x = 2$, $6\,\text{cm}$ ממנה, ומגיע אליה אחרי $\tfrac{6}{2} = 3\,\text{s}$. עד אז היא יורדת לשפל (ב־$1\,\text{s}$) וחוזרת.'
+    wrongFeedback: 'איזה רכס יגיע ל־P? רק רכס שנמצא **מאחוריה**, בצד שממנו הגל בא. חלקו את המרחק שלו במהירות.'
+    commonWrong:
+      - value: 1
+        feedback: 'לקחתם את הרכס שב־$x = 10$. הוא נמצא **לפני** P ומתרחק ממנה. הרכס שיגיע אליה הוא זה שמשמאלה.'
+        misconception: MC-snapshot-shows-direction
+      - value: 6
+        feedback: 'זה המרחק בסנטימטרים. כדי לקבל זמן מחלקים במהירות.'
+        misconception: MC-seconds-as-centimetres
+
+  - id: Q-7.3-direction-from-motion
+    type: mc
+    objectives: [OBJ-7.3-2]
+    level: bagrut
+    prompt: >-
+      ברגע מסוים יש על החבל רכס ב־$x = 2\,\text{cm}$, נקודת מנוחה ב־$x = 4\,\text{cm}$ ושקע ב־$x = 6\,\text{cm}$. ידוע שהחלקיק שב־$x = 4\,\text{cm}$ **יורד** ברגע זה. לאן נע הגל?
+    choices:
+      - text: שמאלה.
+        correct: true
+        feedback: 'נכון. החלקיק מעתיק את הנקודה שמאחוריו. הוא יורד, ולכן הנקודה שמאחוריו נמוכה ממנו: זה הצד של השקע, מימין. הגל בא מימין ונע שמאלה.'
+      - text: ימינה, כי החבל ב־$x = 4$ יורד ימינה, והחלקיק יורד יחד איתו.
+        feedback: 'החלקיק לא מתגלגל במורד. בגל שנע ימינה הרכס שמשמאלו היה מגיע אליו, והוא היה עולה.'
+        misconception: MC-point-slides-down-slope
+      - text: אי אפשר לדעת מצילום אחד.
+        feedback: 'מצילום לבד באמת אי אפשר. אבל כאן נתון גם כיוון התנועה של חלקיק אחד, וזה מספיק כדי לקבוע את כיוון הגל.'
+      - text: הגל לא נע; החלקיק יורד כי הוא בצד של השקע.
+        feedback: 'גם בצד של השקע יש חלקיקים שעולים, לפי כיוון הגל. הכיוון של החלקיק נקבע מהנקודה שמאחוריו, לא מהשקע שלידו.'
+        misconception: MC-snapshot-shows-direction
+
+  - id: Q-7.3-copy-behind
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל מחזורי נע **שמאלה**. הנקודה K נמצאת ברגע זה על קו המנוחה. משמאל לה, קרוב, יש רכס, ומימין לה, קרוב, יש שקע. מה K עושה ברגע הזה?
+    choices:
+      - text: יורדת.
+        correct: true
+        feedback: 'נכון. הגל בא מימין, ושם החבל נמוך מ־K.'
+      - text: עולה.
+        feedback: 'כך היה אילו הגל נע ימינה: אז הרכס שמשמאל היה מגיע אליה. כאן הגל בא מימין.'
+        misconception: MC-snapshot-shows-direction
+      - text: נעצרת לרגע.
+        feedback: 'נקודה נעצרת לרגע רק ברכס או בשקע. על קו המנוחה היא זזה הכי מהר.'
+        misconception: MC-displaced-means-moving
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: K מעתיקה את הנקודה שמימינה, שממנה הגל בא, והנקודה הזאת נמוכה ממנה.
+        correct: true
+        feedback: 'בדיוק. "מאחור" הוא הצד שממנו הגל בא, וכאן זה הצד הימני.'
+      - text: החבל ב־K יורד ימינה, ו־K מחליקה במורד.
+        feedback: 'החלקיק לא מחליק לאורך החבל. המדרון זז, ו־K רק עולה או יורדת לפי מה שמגיע אליה.'
+        misconception: MC-point-slides-down-slope
+      - text: נקודות על קו המנוחה תמיד עולות אחר כך.
+        feedback: 'חצי מנקודות המנוחה עולות וחצי יורדות. מה שקובע הוא הנקודה שמאחוריהן.'
+        misconception: MC-snapshot-shows-direction
+      - text: K נעה שמאלה עם הגל, לכיוון הרכס.
+        feedback: 'K זזה רק למעלה ולמטה. שמאלה זזה הצורה.'
+        misconception: MC-particle-moves-with-pulse
+
+  # ------------------------------------------------- OBJ-7.3-3: phase difference from the distance
+  - id: Q-7.3-phase-quarter
+    type: numeric
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      אורך הגל על חבל הוא $0.8\,\text{m}$. מה הפרש המופע, **ברדיאנים**, בין שתי נקודות במרחק $0.2\,\text{m}$ זו מזו?
+    answer: 1.5708
+    unit: rad
+    tolerance: 0.02
+    correctFeedback: 'נכון. $\Delta\varphi = 2\pi\dfrac{\Delta x}{\lambda} = 2\pi \cdot \dfrac{0.2}{0.8} = \dfrac{\pi}{2} \approx 1.57\,\text{rad}$: רבע מחזור.'
+    wrongFeedback: 'כמה אורכי גל יש במרחק? כל אורך גל שלם הוא $2\pi$ רדיאנים.'
+    commonWrong:
+      - value: 0.25
+        feedback: 'זה הפרש המופע **במחזורים**, $\tfrac{\Delta x}{\lambda}$. ברדיאנים כופלים ב־$2\pi$.'
+      - value: 90
+        feedback: 'זה במעלות. השאלה ברדיאנים: $\tfrac{\pi}{2} \approx 1.57$.'
+      - value: 0.2
+        feedback: 'זה המרחק במטרים. הפרש מופע הוא המרחק **ביחידות של אורך גל**, כפול $2\pi$.'
+        misconception: MC-phase-from-heights
+
+  - id: Q-7.3-lag-time
+    type: numeric
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      גל נע לאורך חבל במהירות $3\,\text{m/s}$. הנקודה Q נמצאת $1.5\,\text{m}$ אחרי הנקודה P בכיוון ההתקדמות. אחרי כמה זמן Q חוזרת על מה ש־P עושה עכשיו?
+    answer: 0.5
+    unit: s
+    tolerance: 0.03
+    correctFeedback: 'נכון. $\Delta t = \dfrac{\Delta x}{v} = \dfrac{1.5}{3} = 0.5\,\text{s}$: זה הזמן שהגל צריך כדי להגיע מ־P ל־Q.'
+    wrongFeedback: 'מה ש־P עושה עכשיו צריך לנסוע עם הגל עד Q. כמה זמן זה לוקח?'
+    commonWrong:
+      - value: 4.5
+        feedback: 'כפלתם את המרחק במהירות. זמן הוא מרחק לחלק למהירות.'
+      - value: 2
+        feedback: 'חילקתם את המהירות במרחק. בדקו את היחידות: $\tfrac{\text{m/s}}{\text{m}}$ אינו זמן.'
+
+  - id: Q-7.3-who-leads
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    prompt: >-
+      גל נע **ימינה** לאורך חבל. הנקודה P נמצאת ב־$x = 1\,\text{m}$ והנקודה Q ב־$x = 1.5\,\text{m}$, ואורך הגל $2\,\text{m}$. איזו נקודה מקדימה במופע?
+    choices:
+      - text: P, ברבע מחזור.
+        correct: true
+        feedback: 'נכון. הגל מגיע קודם ל־P, ו־Q חוזרת על התנועה שלה מאוחר יותר. $\tfrac{\Delta x}{\lambda} = \tfrac{0.5}{2} = \tfrac{1}{4}$.'
+      - text: Q, כי היא רחוקה יותר בכיוון ההתקדמות.
+        feedback: 'Q "לפני" P במקום, אבל הגל מגיע אליה **אחרי** P. מי שמקבל את ההפרעה קודם מקדים.'
+        misconception: MC-downstream-leads
+      - text: 'תלוי ברגע: מקדימה זו שההעתק שלה גדול יותר עכשיו.'
+        feedback: 'הפרש המופע קבוע ולא משתנה מרגע לרגע. הוא נקבע מהמרחק ביניהן ומכיוון הגל, לא מההעתקים.'
+        misconception: MC-phase-from-heights
+      - text: אף אחת, כי שתיהן עם אותה משרעת ואותו זמן מחזור.
+        feedback: 'הן באמת עושות אותה תנועה, אבל לא באותו זמן. Q מפגרת אחרי P ב־$\tfrac{\Delta x}{v}$.'
+
+  - id: Q-7.3-far-apart
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    prompt: >-
+      על חבל נע גל שאורכו $0.5\,\text{m}$. שתי נקודות נמצאות במרחק $1.5\,\text{m}$ זו מזו. איך התנועות שלהן קשורות?
+    choices:
+      - text: הן זזות יחד לגמרי, באותו מופע.
+        correct: true
+        feedback: 'נכון. $\tfrac{\Delta x}{\lambda} = \tfrac{1.5}{0.5} = 3$: שלושה מחזורים שלמים, ומחזור שלם לא משנה את התנועה.'
+      - text: הן רחוקות מאוד, ולכן התנועות שלהן לא קשורות זו לזו.
+        feedback: 'כל אורך גל במרחק מוסיף מחזור שלם. אחרי שלושה מחזורים שלמים התנועה היא בדיוק אותה תנועה.'
+        misconception: MC-farther-more-out-of-phase
+      - text: 'הן במופע מנוגד, כי הפרש המופע $3\pi$.'
+        feedback: 'הפרש המופע הוא $2\pi \cdot 3 = 6\pi$, ולא $3\pi$. מופע מנוגד מתקבל במרחק של מספר **אי־זוגי** של חצאי אורך גל.'
+      - text: 'הפרש המופע $1.5\,\text{rad}$, לפי המרחק.'
+        feedback: 'הפרש מופע מחשבים מהמרחק **ביחידות של אורך גל**: $2\pi\tfrac{\Delta x}{\lambda}$, ולא מהמרחק במטרים.'
+
+  - id: Q-7.3-same-height
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ברגע מסוים שתי נקודות על חבל נמצאות שתיהן בגובה $1\,\text{cm}$ מעל קו המנוחה. אחת מהן עולה והשנייה יורדת. תלמיד אמר: "הן באותו גובה, ולכן הן באותו מופע". מה נכון?
+    choices:
+      - text: הוא טועה. נקודות באותו מופע זזות יחד, גם באותו כיוון. כאן אחת עולה ואחת יורדת.
+        correct: true
+        feedback: 'נכון. באותו מופע פירושו אותה תנועה בכל רגע: אותו העתק **ואותו כיוון**. רגע אחר כך הן כבר בגבהים שונים.'
+      - text: הוא צודק, כי הפרש המופע הוא ההפרש בין ההעתקים, ותתקבל כאן אפס.
+        feedback: 'הפרש המופע נקבע מהמרחק ביניהן, $2\pi\tfrac{\Delta x}{\lambda}$, ולא מההעתקים ברגע אחד.'
+        misconception: MC-phase-from-heights
+      - text: הוא צודק רק אם הן גם במרחק קטן מאורך גל.
+        feedback: 'המרחק לא מציל כאן: הן זזות בכיוונים הפוכים, ולכן הן לא באותו מופע בשום מרחק.'
+      - text: הוא צודק, כי כל הנקודות על גל אחד באותו מופע.
+        feedback: 'כל הנקודות עושות אותה תנועה, אבל כל אחת בזמן אחר. זה בדיוק הפרש המופע.'
+
+  - id: Q-7.3-opposite-distances
+    type: multi
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      אורך הגל על חבל $8\,\text{cm}$. באילו מהמרחקים הבאים שתי נקודות נמצאות **במופע מנוגד**? (אפשר לבחור יותר מאחת.)
+    choices:
+      - text: '$4\,\text{cm}$'
+        correct: true
+        feedback: 'נכון: חצי אורך גל, $\Delta\varphi = \pi$.'
+      - text: '$12\,\text{cm}$'
+        correct: true
+        feedback: 'נכון: אורך גל וחצי, $\Delta\varphi = 3\pi$, שמתנהג כמו $\pi$.'
+      - text: '$20\,\text{cm}$'
+        correct: true
+        feedback: 'נכון: שניים וחצי אורכי גל, $\Delta\varphi = 5\pi$.'
+      - text: '$8\,\text{cm}$'
+        feedback: 'זה אורך גל שלם, מרכס לרכס, ולכן הנקודות **באותו** מופע. מופע מנוגד הוא חצי אורך גל, מרכס לשקע.'
+        misconception: MC-lambda-crest-to-trough
+      - text: '$2\,\text{cm}$'
+        feedback: 'רבע אורך גל: הפרש מופע של $\tfrac{\pi}{2}$, לא מנוגד ולא אותו מופע.'
+      - text: '$16\,\text{cm}$'
+        feedback: 'שני אורכי גל שלמים: הנקודות באותו מופע, למרות המרחק.'
+        misconception: MC-farther-more-out-of-phase
+
+  - id: Q-7.3-rank-lag
+    type: rank
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      גל נע ימינה במהירות $2\,\text{cm/s}$, ואורך הגל $8\,\text{cm}$. מימין לנקודה P נמצאות ארבע נקודות: D במרחק $2\,\text{cm}$ ממנה, E במרחק $5\,\text{cm}$, F במרחק $9\,\text{cm}$ ו־G במרחק $12\,\text{cm}$. סדרו אותן לפי הזמן שבו כל אחת חוזרת על מה ש־P עושה עכשיו, **מהמאוחרת למוקדמת**.
+    items:
+      - { id: D, label: 'D, במרחק 2 ס"מ' }
+      - { id: E, label: 'E, במרחק 5 ס"מ' }
+      - { id: F, label: 'F, במרחק 9 ס"מ' }
+      - { id: G, label: 'G, במרחק 12 ס"מ' }
+    order: [G, F, E, D]
+    correctFeedback: 'נכון. $\Delta t = \tfrac{\Delta x}{v}$: G אחרי $6\,\text{s}$, F אחרי $4.5\,\text{s}$, E אחרי $2.5\,\text{s}$ ו־D אחרי $1\,\text{s}$. שימו לב: F מפגרת יותר מזמן מחזור שלם, ובגרף שלה זה נראה כמו פיגור של $0.5\,\text{s}$ בלבד.'
+    wrongFeedback: 'הגל צריך להגיע מ־P לכל נקודה. ככל שהיא רחוקה יותר, הוא מגיע אליה מאוחר יותר.'

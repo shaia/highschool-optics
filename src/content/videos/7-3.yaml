@@ -1,0 +1,12 @@
+# Curated YouTube clip for lesson 7.3. Checked against YouTube oEmbed (exists, embeddable; title and channel as
+# below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (321 s).
+
+- id: physicsonline-phase-difference
+  youtubeId: ExZWs64g-PY
+  title: Phase and Phase Difference - A Level Physics
+  channel: Physics Online
+  lang: en
+  captions: [en]
+  minutes: 5.4
+  why: 'לואיס מערוץ Physics Online מסביר מהו המופע של נקודה על גל ולמה מודדים הפרש מופע בחלקים של מחזור, במעלות או ברדיאנים (לפי תיאור הסרטון). מתאים לאיור 7.3ד ולנוסחה Δφ = 2πΔx/λ.'
+  verified: '2026-12-17'

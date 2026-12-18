@@ -1,0 +1,12 @@
+# Curated YouTube clip for lesson 7.1. Checked against YouTube oEmbed (exists, embeddable; title and channel as
+# below) with `npx tsx scripts/check-videos.ts` on the `verified` date; length from the watch page (546 s).
+
+- id: revisionvillage-travelling-wave-graphs
+  youtubeId: 3ERBuAyHDhI
+  title: Travelling Waves - Graphs [IB Physics SL/HL]
+  channel: Revision Village
+  lang: en
+  captions: [en]
+  minutes: 9
+  why: 'Revision Village מסבירים את שני הגרפים של גל נע, לגל רוחבי ולגל אורכי: הגרף של ההעתק לפי המקום (אורך גל ומשרעת), והגרף של ההעתק לפי הזמן (זמן מחזור, תדירות ומשרעת), ואיך קוראים מהם את המהירות (לפי תיאור הסרטון). מתאים לאיורים 7.1ב ו־7.1ג.'
+  verified: '2026-12-17'

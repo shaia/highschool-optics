@@ -1,0 +1,31 @@
+# Lesson 7.1 owns the words of phase: the stage of its oscillation a particle is at, two particles in the same
+# phase and in opposite phase, and the sinusoidal wave. Periodic wave, period, frequency, wavelength and amplitude
+# are 2.5's; the two graphs are 6.2's; the phase difference as a number is 7.3's.
+
+- id: phase
+  term: מופע
+  en: phase
+  definition: 'השלב בתנודה שבו נמצא חלקיק של התווך ברגע מסוים: איפה הוא (ההעתק שלו) ולאן הוא זז. בגל מחזורי כל החלקיקים עושים את אותה תנודה, וכל אחד נמצא במופע אחר לפי המרחק שלו מהמקור.'
+  reject: [פאזה]
+  lesson: '7.1'
+
+- id: in-phase
+  term: באותו מופע
+  en: in phase
+  definition: 'שתי נקודות בתווך נמצאות באותו מופע אם בכל רגע הן באותו העתק וזזות לאותו כיוון. בגל מחזורי אלה נקודות שהמרחק ביניהן הוא מספר שלם של אורכי גל, Δx = nλ. הגרפים של ההעתק שלהן לפי הזמן זהים.'
+  reject: []
+  lesson: '7.1'
+
+- id: opposite-phase
+  term: במופע מנוגד
+  en: in opposite phase (antiphase)
+  definition: 'שתי נקודות בתווך נמצאות במופע מנוגד אם בכל רגע ההעתקים שלהן שווים בגודל והפוכים בסימן, והן זזות בכיוונים מנוגדים. בגל סינוסי אלה נקודות שהמרחק ביניהן הוא מספר אי־זוגי של חצאי אורך גל, Δx = (n + ½)λ.'
+  reject: []
+  lesson: '7.1'
+
+- id: sinusoidal-wave
+  term: גל סינוסי
+  en: sinusoidal (harmonic) wave
+  definition: 'גל מחזורי שהמקור שלו נע כמו סינוס, ולכן גם כל חלקיק בתווך. הצילום הרגעי שלו והגרף של ההעתק של כל נקודה לפי הזמן הם גרפים של סינוס: y = A·sin[2π(t/T − x/λ)] לגל שנע בכיוון x החיובי.'
+  reject: [גל סינוסואידלי]
+  lesson: '7.1'

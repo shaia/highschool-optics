@@ -1,0 +1,14 @@
+# Lesson 7.4. Checked with `npx tsx scripts/check-videos.ts blur0MemUQA` (exists, embeddable; title and channel as
+# below) and the length read from the watch page ("lengthSeconds":"869") on the `verified` date.
+
+- id: khan-wave-interference
+  youtubeId: blur0MemUQA
+  title: 'Wave interference | Mechanical waves and sound | Physics | Khan Academy'
+  channel: khanacademymedicine
+  lang: en
+  captions: []
+  minutes: 14.5
+  why: >-
+    שני גלים שחופפים מחברים ומחסרים את המשרעות שלהם (לפי תיאור הסרטון, מאת David SantoPietro מ־Khan Academy). מתאים לתרגל את
+    הכלל של השיעור: באותו מופע המשרעות מתחברות, במופע מנוגד הן מתחסרות.
+  verified: '2026-12-17'

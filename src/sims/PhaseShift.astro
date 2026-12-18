@@ -1,0 +1,7 @@
+---
+/** Lesson-7.3 figure: <Spread figure={PhaseShift} figureProps={{…}}>. */
+import PhaseShift, { type PhaseShiftProps } from './PhaseShift';
+type Props = PhaseShiftProps;
+---
+
+<PhaseShift client:visible {...Astro.props} />

@@ -1,0 +1,13 @@
+# Curated YouTube clip for lesson 7.2. Checked against YouTube oEmbed (exists, embeddable; title and channel as
+# below) with `npx tsx scripts/check-videos.ts IvsKTTT3pCE` on the `verified` date; length from the watch page
+# (625 s); the content from the video's own description on YouTube and on physicsclassroom.com, where it is embedded.
+
+- id: physicsclassroom-wave-equation
+  youtubeId: IvsKTTT3pCE
+  title: Wavelength-Frequency-Speed Relationship
+  channel: The Physics Classroom
+  lang: en
+  captions: [en]
+  minutes: 10.5
+  why: 'The Physics Classroom מראים את הבסיס ההגיוני של הקשר v = fλ, משתמשים בו בארבע בעיות לדוגמה, ומסבירים ששינוי בתדירות לא משנה את מהירות הגל בתווך אחיד (לפי תיאור הסרטון). מתאים לאיורים 7.2א ו־7.2ב.'
+  verified: '2026-12-17'

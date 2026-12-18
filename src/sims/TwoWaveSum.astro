@@ -1,0 +1,7 @@
+---
+/** Lesson-7.4 figure: <Spread figure={TwoWaveSum} figureProps={{…}}>. */
+import TwoWaveSum, { type TwoWaveSumProps } from './TwoWaveSum';
+type Props = TwoWaveSumProps;
+---
+
+<TwoWaveSum client:visible {...Astro.props} />

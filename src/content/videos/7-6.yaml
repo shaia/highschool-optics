@@ -1,0 +1,14 @@
+# Lesson 7.6. Checked with `npx tsx scripts/check-videos.ts Zk5_en0qgOU` (exists, embeddable; title and channel as
+# below) and the length read from the watch page ("lengthSeconds":"110") on the `verified` date.
+
+- id: physicsonline-melde
+  youtubeId: Zk5_en0qgOU
+  title: "Standing Waves on a String (Melde's Apparatus) - PRACTICAL - A Level Physics"
+  channel: Physics Online
+  lang: en
+  captions: []
+  minutes: 2
+  why: >-
+    הדגמה קצרה של מכשיר מלדה: מיתר בין מרטט שמחובר למחולל אותות לבין משקולת תלויה, וכשמעלים את התדירות מופיעות תבניות יציבות של
+    צמתים ובטנים (לפי תיאור הסרטון). מתאים לספירת בטנים ולבדיקה שהתדירויות הן כפולות של הראשונה.
+  verified: '2026-12-17'

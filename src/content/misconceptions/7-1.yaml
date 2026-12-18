@@ -1,0 +1,40 @@
+# Misconceptions of lesson 7.1 (a periodic wave: λ, A, T and f from the two graphs, phase, the source makes the
+# shape). Each is detected by at least one distractor in src/content/questions/ch7/7-1.yaml and has a remedy in
+# the lesson that refutes it in a figure. Reused from chapter 2: MC-wavelength-is-height, MC-lambda-crest-to-trough,
+# MC-period-is-frequency.
+
+- id: MC-amplitude-peak-to-peak
+  title: המשרעת היא הגובה מהשקע עד הרכס
+  belief: המשרעת של גל היא המרחק האנכי מהשקע עד הרכס.
+  truth: 'המשרעת נמדדת מקו המנוחה (מצב שיווי המשקל) עד הרכס. מהשקע עד הרכס יש פעמיים המשרעת, 2A.'
+  remedy: { lesson: '7.1', anchor: amplitude-wave, label: 'איור 7.1ב: P על רכס, שתי משבצות מעל קו המנוחה' }
+
+- id: MC-lambda-rest-to-rest
+  title: אורך הגל הוא המרחק בין שתי נקודות מנוחה שכנות
+  belief: אורך הגל הוא המרחק בין שתי נקודות שכנות שבהן החבל חוצה את קו המנוחה.
+  truth: 'בין שתי נקודות כאלה יש רק רכס אחד או רק שקע אחד: חצי אורך גל. אורך גל שלם הוא המרחק שאחריו הצורה חוזרת בדיוק, למשל מרכס לרכס.'
+  remedy: { lesson: '7.1', anchor: wavelength-read, label: 'איור 7.1ב: סרגל אורך הגל מרכס לרכס, ומנקודת מנוחה לבאה רק חצי' }
+
+- id: MC-lambda-from-time-graph
+  title: מרכס לרכס בגרף העתק־זמן זה אורך הגל
+  belief: בכל גרף של גל, המרחק בין שני רכסים שכנים הוא אורך הגל.
+  truth: 'בגרף העתק־זמן הציר האופקי הוא זמן, ולכן מרכס לרכס בו הוא זמן המחזור T. את אורך הגל קוראים בצילום רגעי, שבו הציר האופקי הוא מקום.'
+  remedy: { lesson: '7.1', anchor: space-and-time, label: 'איור 7.1ג: אותו גל בצילום ובגרף העתק־זמן' }
+
+- id: MC-same-height-same-phase
+  title: אותו גובה פירושו אותו מופע
+  belief: שתי נקודות שנמצאות באותו גובה ברגע מסוים נמצאות באותו מופע.
+  truth: 'מופע הוא גם איפה החלקיק וגם לאן הוא זז. שתי נקודות משני הצדדים של שקע באותו גובה, אבל אחת עולה והשנייה יורדת. באותו מופע נמצאות רק נקודות במרחק של מספר שלם של אורכי גל.'
+  remedy: { lesson: '7.1', anchor: same-height, label: 'איור 7.1ד: P ו־Q באותו גובה, והגרפים שלהן נפרדים' }
+
+- id: MC-front-is-crest
+  title: גל מחזורי מתחיל תמיד ברכס
+  belief: בחזית של גל מחזורי יש רכס, ולכן כל נקודה שהגל מגיע אליה מתחילה לעלות.
+  truth: 'כל חלקיק מעתיק את תנועת המקור, באיחור. בחזית נמצא מה שהמקור עשה ראשון: אם הוא התחיל למטה, החלקיק בחזית יורד. גם כשהמקור התחיל למעלה, הרכס הראשון נמצא רבע אורך גל מאחורי החזית.'
+  remedy: { lesson: '7.1', anchor: first-down, label: 'איור 7.1א: מקור שמתחיל למטה, והחבל ליד החזית מתחת לקו' }
+
+- id: MC-periodic-means-sine
+  title: כל גל מחזורי הוא סינוס
+  belief: גל מחזורי תמיד נראה כמו סינוס, לא משנה איך המקור זז.
+  truth: 'הצורה של הגל היא תנועת המקור, פרושה לאורך החבל. מקור שעושה גבעה והפסקה יוצר גבעות והפסקות. גם לגל כזה יש זמן מחזור ואורך גל.'
+  remedy: { lesson: '7.1', anchor: source-shape, label: 'איור 7.1א: מקור של גבעה והפסקה, והפסקה ארוכה יותר' }

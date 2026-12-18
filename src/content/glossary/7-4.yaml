@@ -1,0 +1,24 @@
+# Lesson 7.4: superposition of periodic waves. The phase terms (phase, in-phase, opposite-phase, phase-difference)
+# belong to lessons 7.1 and 7.3; interference, constructive/destructive interference and node to lesson 6.4.
+
+- id: resultant-wave
+  term: גל שקול
+  en: resultant wave
+  definition: >-
+    הגל שמתקבל בתווך כששני גלים או יותר נמצאים בו יחד: בכל נקודה ובכל רגע ההעתק שלו הוא סכום ההעתקים של הגלים, לפי עקרון
+    הסופרפוזיציה. שני גלים באותו אורך גל ובאותו כיוון נותנים גל שקול באותו אורך גל ובאותה מהירות, שהמשרעת שלו תלויה בהפרש
+    המופע ביניהם: $A_1 + A_2$ באותו מופע, $|A_1 - A_2|$ במופע מנוגד.
+  reject: [גל תוצאתי, גל מתקבל]
+  lesson: '7.4'
+
+- id: path-difference
+  term: הפרש דרכים
+  en: path difference
+  symbol: '\Delta d'
+  unit: m
+  definition: >-
+    ההפרש בין המרחקים שעוברים שני גלים משני מקורות עד לאותה נקודה, $\Delta d = d_2 - d_1$. כששני המקורות רועדים באותו מופע,
+    הפרש דרכים של מספר שלם של אורכי גל ($\Delta d = n\lambda$) נותן בנקודה התאבכות בונה, ומספר שלם ועוד חצי
+    ($\Delta d = (n + \tfrac{1}{2})\lambda$) התאבכות הורסת. הפרש המופע בנקודה הוא $\Delta\varphi = 2\pi\,\Delta d/\lambda$.
+  reject: [הפרש מסלולים, הפרש מהלכים]
+  lesson: '7.4'

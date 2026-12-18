@@ -1,0 +1,7 @@
+---
+/** Lesson-7.2 figure: <Spread figure={FrequencyMedium} figureProps={{…}}>. */
+import FrequencyMedium, { type FrequencyMediumProps } from './FrequencyMedium';
+type Props = FrequencyMediumProps;
+---
+
+<FrequencyMedium client:visible {...Astro.props} />

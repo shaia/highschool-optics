@@ -1,0 +1,354 @@
+# Lesson 7.1 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/periodic-source.ts (sourceMotion, humpWithPause, wavesOut, frontAt,
+# wavelengthOf, phaseMates, ropeSnapshot, motionOf), src/physics/harmonic.ts (harmonic, displacementAt, motionAt,
+# inPhase, antiPhase, cyclesApart) and src/physics/wave-basics.ts (wavelengthFromCount, frequencyFromCount,
+# frequency, period), in a scratch script (.shots/7-1-q.ts).
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.1-1: A, λ, T, f from the two graphs
+  - id: Q-7.1-amplitude-snapshot
+    type: mc
+    objectives: [OBJ-7.1-1]
+    qualitative: true
+    prompt: >-
+      בצילום רגעי של גל סינוסי על חבל, הרכסים נמצאים $3\,\text{cm}$ מעל קו המנוחה, השקעים $3\,\text{cm}$ מתחתיו, והמרחק בין שני רכסים שכנים הוא $8\,\text{cm}$. מהי המשרעת של הגל?
+    choices:
+      - text: $3\,\text{cm}$
+        correct: true
+        feedback: נכון. המשרעת נמדדת מקו המנוחה ועד הרכס.
+      - text: $6\,\text{cm}$
+        feedback: '$6\,\text{cm}$ הוא המרחק מהשקע עד הרכס, פעמיים המשרעת. המשרעת נמדדת מקו המנוחה.'
+        misconception: MC-amplitude-peak-to-peak
+      - text: $8\,\text{cm}$
+        feedback: '$8\,\text{cm}$ הוא המרחק בין רכסים לאורך החבל: זה אורך הגל, ולא המשרעת.'
+        misconception: MC-wavelength-is-height
+      - text: $4\,\text{cm}$
+        feedback: 'זה חצי מהמרחק בין רכסים, מרחק לאורך החבל. המשרעת נמדדת לרוחב החבל, מקו המנוחה עד הרכס.'
+
+  - id: Q-7.1-lambda-snapshot
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$ משורטט צילום רגעי של גל על חבל. הרכסים נמצאים ב־$x = 3$, $13$ ו־$23\,\text{cm}$, והשקעים ב־$x = 8$ וב־$x = 18\,\text{cm}$. מהו אורך הגל?
+    answer: 10
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. מהרכס הראשון לשלישי יש שני אורכי גל: $\lambda = \tfrac{23 - 3}{2} = 10\,\text{cm}$.'
+    wrongFeedback: 'אורך גל הוא המרחק מרכס לרכס השכן לו, לאורך החבל.'
+    commonWrong:
+      - value: 5
+        feedback: '$5\,\text{cm}$ הוא המרחק מרכס לשקע הסמוך, רק חצי אורך גל.'
+        misconception: MC-lambda-crest-to-trough
+      - value: 20
+        feedback: 'זה המרחק מהרכס הראשון לשלישי, שני אורכי גל. חלקו בשתיים.'
+
+  - id: Q-7.1-which-distance
+    type: mc
+    objectives: [OBJ-7.1-1]
+    qualitative: true
+    prompt: >-
+      בצילום רגעי של גל סינוסי, איזה מהמרחקים הבאים הוא אורך הגל?
+    choices:
+      - text: המרחק לאורך החבל מרכס לרכס השכן לו.
+        correct: true
+        feedback: נכון. אחרי מרחק כזה הצורה חוזרת על עצמה בדיוק.
+      - text: המרחק לאורך החבל בין שתי נקודות שכנות שבהן החבל חוצה את קו המנוחה.
+        feedback: 'בין שתי נקודות כאלה יש רק רכס אחד או רק שקע אחד: זה חצי אורך גל.'
+        misconception: MC-lambda-rest-to-rest
+      - text: המרחק לאורך החבל מרכס לשקע השכן לו.
+        feedback: מרכס לשקע יש רק חצי אורך גל. אורך גל שלם הוא עד הרכס הבא.
+        misconception: MC-lambda-crest-to-trough
+      - text: הגובה של הרכס מעל השקע.
+        feedback: גובה נמדד לרוחב החבל, ואורך הגל לאורכו. הגובה של הרכס מעל קו המנוחה הוא המשרעת.
+        misconception: MC-wavelength-is-height
+
+  - id: Q-7.1-period-history
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      בגרף העתק־זמן של נקודה על חבל, הנקודה נמצאת ברכס ברגעים $t = 0.1$, $0.5$ ו־$0.9\,\text{s}$, ובשקע ברגעים $0.3$ ו־$0.7\,\text{s}$. מהו זמן המחזור?
+    answer: 0.4
+    unit: s
+    tolerance: 0.02
+    correctFeedback: 'נכון. מרכס לרכס בגרף הזה: $T = 0.5 - 0.1 = 0.4\,\text{s}$.'
+    wrongFeedback: 'זמן מחזור הוא הזמן מרכס לרכס הבא בגרף העתק־זמן: אחריו הנקודה חוזרת לאותו מצב.'
+    commonWrong:
+      - value: 0.2
+        feedback: 'מרכס לשקע הסמוך עובר רק חצי מחזור. הנקודה חוזרת לרכס רק אחרי $0.4\,\text{s}$.'
+      - value: 0.5
+        feedback: '$0.5\,\text{s}$ הוא **הרגע** של הרכס השני. זמן המחזור הוא ההפרש בין שני רגעים כאלה.'
+      - value: 2.5
+        feedback: 'זו התדירות, $\tfrac{1}{0.4}$, בהרץ. השאלה היא על זמן המחזור, בשניות.'
+        misconception: MC-period-is-frequency
+
+  - id: Q-7.1-frequency-history
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      בגרף העתק־זמן של נקודה על חבל רואים בדיוק $6$ תנודות שלמות בין $t = 0$ ל־$t = 1.5\,\text{s}$. מהי התדירות של הגל?
+    answer: 4
+    unit: Hz
+    tolerance: 0.02
+    correctFeedback: 'נכון. $f = \tfrac{6}{1.5} = 4\,\text{Hz}$, ו־$T = \tfrac{1}{4} = 0.25\,\text{s}$.'
+    wrongFeedback: 'תדירות היא מספר התנודות בשנייה אחת.'
+    commonWrong:
+      - value: 0.25
+        feedback: '$0.25\,\text{s}$ הוא זמן המחזור, הזמן של תנודה אחת. התדירות היא ההפך שלו.'
+        misconception: MC-period-is-frequency
+      - value: 9
+        feedback: 'כפלתם את מספר התנודות בזמן. התדירות היא תנודות **לחלק** בזמן.'
+
+  - id: Q-7.1-which-graph
+    type: multi
+    objectives: [OBJ-7.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נתון רק גרף העתק־זמן של נקודה אחת על חבל שגל מחזורי עובר בו, על דף משבצות עם קנה מידה. אילו גדלים אפשר לקרוא או לחשב ממנו בלבד? (אפשר לבחור יותר מאחד.)
+    choices:
+      - text: המשרעת.
+        correct: true
+        feedback: נכון. ההעתק הגדול ביותר של הנקודה, על הציר האנכי.
+      - text: זמן המחזור.
+        correct: true
+        feedback: נכון. הזמן מרכס לרכס בגרף.
+      - text: התדירות.
+        correct: true
+        feedback: 'נכון. $f = \tfrac{1}{T}$.'
+      - text: אורך הגל.
+        feedback: 'בגרף הזה הציר האופקי הוא זמן, ולכן המרחק בין רכסים בו הוא זמן ולא אורך. את אורך הגל קוראים מצילום רגעי, או מחשבים בעזרת מהירות הגל.'
+        misconception: MC-lambda-from-time-graph
+      - text: מהירות הגל.
+        feedback: 'הגרף מתאר רק נקודה אחת. כדי לדעת כמה מהר הגל מתקדם צריך לדעת גם מרחק לאורך החבל.'
+
+  - id: Q-7.1-scale
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: bagrut
+    prompt: >-
+      בצילום רגעי של גל, על ציר $x$ כל משבצת היא $5\,\text{cm}$, ועל ציר $y$ כל משבצת היא $1\,\text{cm}$. השרטוט תופס $20$ משבצות לאורך ציר $x$, ונכנסים בו בדיוק $2.5$ אורכי גל. מהו אורך הגל?
+    answer: 40
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. אורך השרטוט $20 \cdot 5 = 100\,\text{cm}$, ו־$\lambda = \tfrac{100}{2.5} = 40\,\text{cm}$.'
+    wrongFeedback: 'מצאו קודם את אורך השרטוט בסנטימטרים, בקנה המידה של ציר $x$, וחלקו במספר אורכי הגל.'
+    commonWrong:
+      - value: 8
+        feedback: '$8$ הוא אורך הגל **במשבצות**. כל משבצת לאורך הציר היא $5\,\text{cm}$.'
+      - value: 50
+        feedback: 'חילקתם בשתיים ולא ב־$2.5$. ספרו גם את חצי אורך הגל.'
+
+  # ------------------------------------------------- OBJ-7.1-2: periodic in space and time; same phase
+  - id: Q-7.1-in-phase-pairs
+    type: multi
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    prompt: >-
+      גל סינוסי נע לאורך חבל, ואורך הגל $6\,\text{cm}$. על החבל מסמנים נקודות ב־$x = 1$, $4$, $7$, $10$ ו־$13\,\text{cm}$. אילו משפטים נכונים? (אפשר לבחור יותר מאחד.)
+    choices:
+      - text: 'הנקודות ב־$x = 7$ וב־$x = 13\,\text{cm}$ באותו מופע כמו הנקודה ב־$x = 1\,\text{cm}$.'
+        correct: true
+        feedback: 'נכון. המרחקים $6$ ו־$12\,\text{cm}$ הם אורך גל אחד ושניים.'
+      - text: 'הנקודות ב־$x = 4$ וב־$x = 10\,\text{cm}$ במופע מנוגד לנקודה ב־$x = 1\,\text{cm}$.'
+        correct: true
+        feedback: 'נכון. המרחקים $3$ ו־$9\,\text{cm}$ הם חצי אורך גל ואורך גל וחצי.'
+      - text: 'הנקודה ב־$x = 4$ באותו מופע כמו הנקודה ב־$x = 10\,\text{cm}$.'
+        correct: true
+        feedback: 'נכון. גם ביניהן אורך גל אחד, $6\,\text{cm}$.'
+      - text: 'הנקודה ב־$x = 13$ במופע מנוגד לנקודה ב־$x = 1\,\text{cm}$, כי היא הכי רחוקה ממנה.'
+        feedback: 'מה שקובע הוא המרחק ביחידות של אורך גל, לא הגודל שלו. $12\,\text{cm} = 2\lambda$, ולכן הן באותו מופע.'
+
+  - id: Q-7.1-opposite
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      אורך הגל על חבל הוא $8\,\text{cm}$. הנקודה P נמצאת ב־$x = 5\,\text{cm}$. מה המקום של הנקודה הקרובה ביותר מימין ל־P שנמצאת במופע מנוגד לה?
+    answer: 9
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. במופע מנוגד: חצי אורך גל, $4\,\text{cm}$, מ־P. $x = 5 + 4 = 9\,\text{cm}$.'
+    wrongFeedback: 'במופע מנוגד פירושו מרחק של חצי אורך גל, או אורך גל וחצי, וכן הלאה.'
+    commonWrong:
+      - value: 13
+        feedback: '$x = 13\,\text{cm}$ רחוקה אורך גל שלם מ־P: היא **באותו** מופע כמו P.'
+      - value: 7
+        feedback: 'זה רבע אורך גל. נקודה ברבע אורך גל לא באותו מופע ולא במופע מנוגד.'
+
+  - id: Q-7.1-same-height
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בצילום רגעי של גל סינוסי, שתי נקודות K ו־L נמצאות שתיהן $1.4\,\text{cm}$ מתחת לקו המנוחה, משני הצדדים של שקע. האם הן באותו מופע?
+    choices:
+      - text: לא.
+        correct: true
+        feedback: נכון. הן באותו גובה רק ברגע הזה.
+      - text: כן.
+        feedback: 'אותו גובה ברגע אחד לא מספיק. אחת מהן עולה והשנייה יורדת, ובעוד רגע הן כבר לא באותו גובה.'
+        misconception: MC-same-height-same-phase
+      - text: אי אפשר לדעת בלי לדעת את אורך הגל.
+        feedback: 'כאן אפשר לדעת: שתי נקודות משני הצדדים של אותו שקע קרובות מחצי אורך גל זו לזו, ולכן הן לא במרחק של אורך גל שלם.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: נקודות באותו מופע צריכות להיות באותו גובה ולזוז לאותו כיוון בכל רגע, וכאן אחת עולה והשנייה יורדת.
+        correct: true
+        feedback: 'בדיוק. מופע הוא איפה החלקיק **ולאן** הוא זז.'
+      - text: נקודות באותו מופע צריכות להיות שתיהן ברכס.
+        feedback: 'גם שתי נקודות בקו המנוחה, או באמצע הדרך, יכולות להיות באותו מופע, אם הן במרחק של אורך גל שלם וזזות לאותו כיוון.'
+      - text: נקודות שמתחת לקו המנוחה אף פעם לא באותו מופע.
+        feedback: 'נכון שכאן הן לא באותו מופע, אבל לא בגלל זה. נקודות במרחק $\lambda$ זו מזו נמצאות יחד מתחת לקו, ויחד מעליו.'
+      - text: הן באותו גובה, ולכן בכל רגע ההעתק שלהן שווה.
+        feedback: 'ההעתק שלהן שווה רק עכשיו. אחת עולה, השנייה יורדת, והגרפים שלהן נפרדים מיד.'
+        misconception: MC-same-height-same-phase
+
+  - id: Q-7.1-periodic-time
+    type: mc
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    prompt: >-
+      מצלמים חבל שגל מחזורי עובר בו, ברגע $t$, ושוב בדיוק שלושה זמני מחזור אחר כך. במה שונים שני הצילומים?
+    choices:
+      - text: הם זהים לגמרי.
+        correct: true
+        feedback: 'נכון. בכל זמן מחזור כל חלקיק חוזר לאותו מצב: הגל מחזורי בזמן.'
+      - text: בשני הרכסים זזו שלושה אורכי גל ימינה, ולכן הצילום נראה אחרת.
+        feedback: 'הרכסים אכן זזו שלושה אורכי גל. אבל במקום כל רכס הגיע רכס אחר, והגל מחזורי במקום: התמונה זהה.'
+      - text: בשני המשרעת קטנה פי שלושה.
+        feedback: המשרעת קבועה כל עוד המקור עושה אותה תנועה. הזמן לא מקטין אותה.
+      - text: הם הפוכים, רכסים במקום שקעים.
+        feedback: 'זה היה נכון אחרי חצי זמן מחזור, או שניים וחצי. אחרי מספר שלם של מחזורים כל חלקיק חוזר למצב שבו היה.'
+
+  - id: Q-7.1-history-anti
+    type: mc
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      שתי נקודות P ו־Q על חבל נמצאות במרחק $2.5\lambda$ זו מזו, והגל סינוסי. איך נראה גרף העתק־זמן של Q לעומת הגרף של P?
+    choices:
+      - text: באותו זמן מחזור ובאותה משרעת, אבל הפוך מעלה־מטה.
+        correct: true
+        feedback: 'נכון. $2.5\lambda$ הוא מספר אי־זוגי של חצאי אורך גל: מופע מנוגד. כש־P ברכס, Q בשקע.'
+      - text: זהה לגרף של P.
+        feedback: 'גרפים זהים יש לנקודות במרחק של מספר **שלם** של אורכי גל. $2.5\lambda$ אינו כזה.'
+      - text: עם זמן מחזור ארוך פי $2.5$.
+        feedback: כל הנקודות בחבל עושות תנודות באותו זמן מחזור, זמן המחזור של המקור.
+      - text: עם משרעת קטנה יותר, כי Q רחוקה יותר.
+        feedback: בחבל אידיאלי המשרעת זהה לאורך כל החבל. המרחק קובע רק את המופע.
+
+  # ------------------------------------------------- OBJ-7.1-3: the source makes the shape
+  - id: Q-7.1-front-direction
+    type: mc
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    prompt: >-
+      מקור בקצה של חבל ארוך מתחיל ברגע $t = 0$ לנוע **למטה**, ומאז עושה תנודות. כשהחזית של הגל מגיעה לנקודה P, לאן P זזה ראשונה?
+    choices:
+      - text: למטה.
+        correct: true
+        feedback: נכון. כל חלקיק מעתיק את תנועת המקור, באיחור. החלקיק בחזית עושה את מה שהמקור עשה ראשון.
+      - text: למעלה, כי גל מחזורי תמיד מתחיל ברכס.
+        feedback: 'החזית של הגל היא מה שהמקור עשה ראשון. מקור שהתחיל למטה שולח קודם שקע, והרכס מגיע רק אחריו.'
+        misconception: MC-front-is-crest
+      - text: זה תלוי במרחק של P מהמקור.
+        feedback: 'כל חלקיק מתחיל מההתחלה של תנועת המקור, קרוב או רחוק. המרחק קובע רק **מתי** הוא מתחיל.'
+      - text: זה תלוי במקום שבו המקור נמצא כשהחזית מגיעה ל־P.
+        feedback: 'מה שהמקור עושה **עכשיו** יגיע ל־P רק בעוד $\tfrac{x}{v}$. מה שמגיע אליה עכשיו הוא מה שהמקור עשה ראשון.'
+
+  - id: Q-7.1-source-start
+    type: mc
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בצילום רגעי של חבל, הגל הגיע עד $x = 14\,\text{cm}$ ומימין לנקודה הזאת החבל ישר. ממש משמאל לה, בין $x = 12$ ל־$x = 14\,\text{cm}$, החבל **מעל** קו המנוחה. המקור נמצא ב־$x = 0$, ועכשיו הוא בשקע. לאיזה כיוון התחיל המקור לנוע?
+    choices:
+      - text: למעלה.
+        correct: true
+        feedback: נכון. החלק של החבל שליד החזית הוא מה שהמקור עשה ראשון.
+      - text: למטה, כי עכשיו הוא בשקע.
+        feedback: 'המקום של המקור **עכשיו** אומר מה הוא עושה עכשיו, לא איך התחיל. את ההתחלה רואים ליד החזית.'
+      - text: אי אפשר לדעת מצילום אחד.
+        feedback: 'אפשר: החלקיקים ליד החזית עושים עכשיו את מה שהמקור עשה ראשון.'
+      - text: למעלה, כי כל גל מתחיל ברכס.
+        feedback: 'התשובה נכונה, הנימוק לא. מקור יכול להתחיל גם למטה, ואז ליד החזית החבל מתחת לקו.'
+        misconception: MC-front-is-crest
+
+  - id: Q-7.1-waves-out
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      מקור בקצה של חבל ארוך מתחיל לבצע תנודות ברגע $t = 0$, בזמן מחזור $0.5\,\text{s}$. כמה אורכי גל יש בין המקור לחזית של הגל ברגע $t = 1.75\,\text{s}$?
+    answer: 3.5
+    unit: אורכי גל
+    tolerance: 0.02
+    correctFeedback: 'נכון. המקור עשה $\tfrac{1.75}{0.5} = 3.5$ תנודות, וכל תנודה מוסיפה לחבל אורך גל אחד.'
+    wrongFeedback: 'כמה תנודות עשה המקור עד הרגע הזה? כל תנודה שלו יוצרת אורך גל אחד על החבל.'
+    commonWrong:
+      - value: 0.875
+        feedback: 'כפלתם את הזמן בזמן המחזור. מספר התנודות הוא הזמן **לחלק** בזמן המחזור.'
+      - value: 1.75
+        feedback: '$1.75$ הוא הזמן בשניות. כל תנודה לוקחת רק חצי שנייה.'
+
+  - id: Q-7.1-first-crest
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      מקור בקצה חבל, ב־$x = 0$, מתחיל ברגע $t = 0$ לנוע **למעלה** ועושה תנודות סינוסיות בזמן מחזור $4\,\text{s}$. הגל נע ימינה במהירות $2\,\text{cm/s}$. ברגע $t = 6\,\text{s}$, היכן נמצא הרכס הקרוב ביותר לחזית?
+    answer: 10
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. החזית ב־$x = 12\,\text{cm}$. הרכס נוצר רבע מחזור, $1\,\text{s}$, אחרי שהמקור התחיל, ולכן הוא $2 \cdot 1 = 2\,\text{cm}$ מאחורי החזית.'
+    wrongFeedback: 'מתי המקור הגיע לגובה המרבי שלו בפעם הראשונה? הרכס הזה יצא מהמקור באותו רגע, ומאז הוא נע ב־$2\,\text{cm/s}$.'
+    commonWrong:
+      - value: 12
+        feedback: '$x = 12\,\text{cm}$ היא החזית. שם החבל רק מתחיל לעלות; הרכס מאחוריה.'
+        misconception: MC-front-is-crest
+      - value: 8
+        feedback: 'זה חצי אורך גל מאחורי החזית. הרכס נוצר אחרי **רבע** מחזור, ולכן הוא רבע אורך גל, $2\,\text{cm}$, מאחוריה.'
+
+  - id: Q-7.1-pause-shape
+    type: mc
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מקור בקצה חבל עושה שוב ושוב "גבעה": עולה וחוזר בשנייה אחת, ואז נח שנייה אחת. מאריכים את ההפסקה לשלוש שניות, והגבעה עצמה לא משתנה. מה קורה לגל על החבל?
+    choices:
+      - text: הגבעות נשארות באותה צורה ובאותו רוחב, אבל המרחק ביניהן ואורך הגל גדלים.
+        correct: true
+        feedback: 'נכון. זמן המחזור גדל מ־$2$ ל־$4\,\text{s}$, ולכן אורך הגל גדל פי שניים. הגבעה נוצרת באותה שנייה, ולכן היא באותו רוחב.'
+      - text: הגל הופך לסינוס, כי כל גל מחזורי הוא סינוס.
+        feedback: 'כל חלקיק מעתיק את תנועת המקור. מקור שעושה גבעה והפסקה יוצר גבעות והפסקות, ולא סינוס.'
+        misconception: MC-periodic-means-sine
+      - text: הגבעות נעשות רחבות יותר, אבל המרחק ביניהן נשאר.
+        feedback: 'רוחב הגבעה נקבע בזמן שהמקור עושה אותה, והוא לא השתנה. מה שהתארך הוא הקטע הישר ביניהן.'
+      - text: שום דבר לא משתנה, כי הגבעה עצמה לא השתנתה.
+        feedback: 'ההפסקה היא חלק מזמן המחזור. מחזור ארוך יותר פירושו אורך גל ארוך יותר.'
+
+  - id: Q-7.1-period-from-snapshot
+    type: numeric
+    objectives: [OBJ-7.1-3, OBJ-7.1-1]
+    level: bagrut
+    prompt: >-
+      מקור בקצה חוט מתחיל לבצע תנודות ברגע $t = 0$. בצילום של החוט ברגע $t = 0.6\,\text{s}$, החזית של הגל נמצאת $1.2\,\text{m}$ מהמקור, ובין המקור לחזית יש בדיוק שלושה אורכי גל. מהו זמן המחזור של המקור?
+    answer: 0.2
+    unit: s
+    tolerance: 0.02
+    correctFeedback: 'נכון. שלושה אורכי גל פירושם שלוש תנודות של המקור ב־$0.6\,\text{s}$: $T = \tfrac{0.6}{3} = 0.2\,\text{s}$.'
+    wrongFeedback: 'כל אורך גל שעל החוט הוא תנודה אחת של המקור. כמה תנודות הוא עשה, ובכמה זמן?'
+    commonWrong:
+      - value: 0.6
+        feedback: 'זה הזמן של **כל** התנודות יחד. על החוט שלושה אורכי גל, כלומר שלוש תנודות.'
+      - value: 5
+        feedback: '$5\,\text{Hz}$ היא התדירות. השאלה היא על זמן המחזור, $\tfrac{1}{f}$.'
+        misconception: MC-period-is-frequency
+      - value: 0.4
+        feedback: '$0.4\,\text{m}$ הוא אורך הגל, $\tfrac{1.2}{3}$. זמן המחזור נמדד בשניות.'

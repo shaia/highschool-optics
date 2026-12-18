@@ -1,0 +1,7 @@
+---
+/** Lesson-7.5 figure: <Spread figure={StandingString} figureProps={{…}}>. */
+import StandingString, { type StandingStringProps } from './StandingString';
+type Props = StandingStringProps;
+---
+
+<StandingString client:visible {...Astro.props} />

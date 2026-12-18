@@ -1,0 +1,7 @@
+---
+/** Lesson-7.1 figure: <Spread figure={PeriodicSnapshot} figureProps={{…}}>. */
+import PeriodicSnapshot, { type PeriodicSnapshotProps } from './PeriodicSnapshot';
+type Props = PeriodicSnapshotProps;
+---
+
+<PeriodicSnapshot client:visible {...Astro.props} />

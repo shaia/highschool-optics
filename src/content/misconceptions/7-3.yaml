@@ -1,0 +1,40 @@
+# Misconceptions of lesson 7.3 (reading and drawing the graphs of a periodic wave). Each is detected by at least
+# one distractor in src/content/questions/ch7/7-3.yaml and has a remedy in the lesson that refutes it in a figure.
+# Reused from chapter 6: MC-seconds-as-centimetres, MC-point-slides-down-slope, MC-snapshot-shows-direction,
+# MC-displaced-means-moving, MC-time-graph-copies-shape, MC-particle-moves-with-pulse, MC-particle-speed-is-wave-speed.
+
+- id: MC-half-period-same-picture
+  title: אחרי חצי זמן מחזור החבל חוזר לאותה צורה
+  belief: גל מחזורי חוזר על עצמו, ולכן אחרי חצי זמן מחזור, או אחרי כל חלק של זמן מחזור, הצילום נראה כמו בהתחלה.
+  truth: 'בחצי זמן מחזור התמונה זזה חצי אורך גל, ורכס מגיע למקום שבו היה שקע: התמונה נראית הפוכה. רק אחרי זמן מחזור שלם, הזזה של אורך גל שלם, היא חוזרת להיות אותה תמונה.'
+  remedy: { lesson: '7.3', anchor: half-period, label: 'איור 7.3א: Δt = T/2, הרכס K מגיע למקום של השקע' }
+
+- id: MC-whole-lambda-shift-differs
+  title: אחרי כמה זמני מחזור החבל נראה אחרת
+  belief: אחרי זמן מחזור שלם, או שניים, הגל כבר התקדם רחוק, ולכן הצילום שונה מהצילום שבהתחלה.
+  truth: 'בזמן T הגל זז אורך גל שלם, וגל מחזורי שזז אורך גל שלם נראה בדיוק אותו דבר: כל רכס תופס את המקום של הרכס שלפניו. כל חלקיק עשה תנודה שלמה וחזר למצבו.'
+  remedy: { lesson: '7.3', anchor: whole-period, label: 'איור 7.3א: Δt = T, הקו המקווקו מתלכד עם הקו המלא' }
+
+- id: MC-history-starts-at-zero
+  title: הגרף של כל נקודה מתחיל באפס ועולה
+  belief: גרף העתק־זמן של נקודה על גל הוא תמיד הסינוס מהספר, שמתחיל ב־y = 0 ועולה, בלי קשר למקום הנקודה.
+  truth: 'הגרף מתחיל בהעתק של הנקודה ברגע הראשון ובכיוון שבו היא זזה באותו רגע. נקודה שנמצאת ברכס ב־t = 0 מתחילה את הגרף בשיא; נקודה על קו המנוחה שיורדת מתחילה ב־0 ויורדת.'
+  remedy: { lesson: '7.3', anchor: history-start, label: 'איור 7.3ב: P על הרכס, והגרף שלה מתחיל בשיא' }
+
+- id: MC-downstream-leads
+  title: הנקודה הרחוקה יותר מקדימה
+  belief: הנקודה שנמצאת רחוק יותר בכיוון ההתקדמות של הגל "לפני" האחרת, ולכן היא מקדימה במופע.
+  truth: 'הנקודה שהגל מגיע אליה קודם, הקרובה יותר למקור, מקדימה. הנקודה הרחוקה חוזרת על התנועה שלה באיחור של Δx/v.'
+  remedy: { lesson: '7.3', anchor: leads, label: 'איור 7.3ד: הגל מגיע קודם ל־P, והגרף של Q מוזז ימינה בזמן' }
+
+- id: MC-phase-from-heights
+  title: הפרש מופע נקרא מההעתקים
+  belief: שתי נקודות שנמצאות עכשיו באותו גובה הן באותו מופע, והפרש המופע הוא ההפרש בין ההעתקים שלהן.
+  truth: 'הפרש המופע נקבע מהמרחק ביניהן לאורך החבל, Δφ = 2πΔx/λ. שתי נקודות באותו גובה יכולות לזוז בכיוונים הפוכים: אחת עולה ואחת יורדת.'
+  remedy: { lesson: '7.3', anchor: phase-from-distance, label: 'איור 7.3ד: הפרש המופע מהמרחק Δx, והגרפים של P ו־Q' }
+
+- id: MC-farther-more-out-of-phase
+  title: נקודות רחוקות יותר רחוקות גם במופע
+  belief: ככל ששתי נקודות רחוקות יותר זו מזו, התנועות שלהן שונות יותר, ונקודות במרחק כמה אורכי גל לא יכולות לזוז יחד.
+  truth: 'כל אורך גל שלם במרחק מוסיף מחזור שלם להפרש המופע, ומחזור שלם לא משנה את התנועה. נקודות במרחק של אורך גל שלם, או כמה אורכי גל, זזות יחד בדיוק, באותו מופע.'
+  remedy: { lesson: '7.3', anchor: whole-lambda-phase, label: 'איור 7.3ד: Q במרחק אורך גל שלם מ־P, והגרפים מתלכדים' }

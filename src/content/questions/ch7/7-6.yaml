@@ -1,0 +1,399 @@
+# Lesson 7.6 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/harmonic.ts (meldeSpeed, harmonicWavelength, muFromMelde, massForLoops,
+# meldeStringSpeed, fundamental, allowedFrequencies, tensionFromMass) and src/physics/melde-lab.ts (RUNS, runFit,
+# runResult, rowSpeed, halfWaves, steadyLoops, speedFromFreqSlope, benchSpeed), in the scratch scripts .shots/s76.ts
+# and .shots/s76b.ts.
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.6-1: v from the loops, f and L
+  - id: Q-7.6-count-loops
+    type: mc
+    objectives: [OBJ-7.6-1]
+    qualitative: true
+    prompt: >-
+      בניסוי מלדה רואים לאורך המיתר שש נקודות שלא זזות: אחת ליד המרטט, אחת על הגלגלת, וארבע ביניהן במרחקים שווים. מה מספר
+      הבטנים $n$ שמציבים ב־$v = \dfrac{2Lf}{n}$?
+    choices:
+      - text: '$n = 5$'
+        correct: true
+        feedback: נכון. בין כל שני צמתים שכנים יש בטן אחד, ושש נקודות בשורה יוצרות חמישה רווחים.
+      - text: '$n = 6$'
+        feedback: 'שש הן הנקודות שלא זזות, כלומר הצמתים. ב־$n$ בטנים יש $n + 1$ צמתים, כי גם שני הקצוות צמתים.'
+        misconception: MC-count-nodes-as-loops
+      - text: '$n = 4$'
+        feedback: 'ארבע הן רק הנקודות שבאמצע. גם המרטט והגלגלת הם צמתים, ובין שש נקודות יש חמישה בטנים.'
+      - text: '$n = 3$'
+        feedback: 'אין סיבה לחלק ב־2. כל לולאה, עם הבטן שבה, היא חצי אורך גל, ו־$n$ סופר חצאי גל, כלומר בטנים: חמישה.'
+    hints:
+      - 'ציירו שש נקודות בשורה וספרו את הרווחים ביניהן.'
+
+  - id: Q-7.6-speed-from-loops
+    type: numeric
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      בניסוי מלדה המרטט רועד ב־$50\,\text{Hz}$, והגלגלת במרחק $1.20\,\text{m}$ ממנו. במיתר ארבעה בטנים יציבים. מהי מהירות הגל
+      במיתר?
+    answer: 30
+    unit: m/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. $\lambda = \dfrac{2L}{n} = 0.60\,\text{m}$, ו־$v = f\lambda = 50 \cdot 0.60 = 30\,\text{m/s}$.'
+    wrongFeedback: 'כל לולאה היא חצי אורך גל. מצאו את $\lambda$ מ־$L = n\dfrac{\lambda}{2}$, ואז $v = f\lambda$.'
+    commonWrong:
+      - value: 15
+        feedback: 'חישבתם $\dfrac{Lf}{n}$, כאילו כל לולאה היא אורך גל שלם. לולאה היא חצי אורך גל: $v = \dfrac{2Lf}{n}$.'
+      - value: 24
+        feedback: 'הצבתם $n = 5$: זה מספר הצמתים בתבנית של ארבעה בטנים, לא מספר הבטנים.'
+        misconception: MC-count-nodes-as-loops
+      - value: 120
+        feedback: 'שכחתם לחלק ב־$n$: $2Lf = 120$ הוא המהירות רק אם יש בטן אחד.'
+    hints:
+      - '$L = 4 \cdot \dfrac{\lambda}{2}$'
+
+  - id: Q-7.6-wavelength
+    type: numeric
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      בין המרטט לגלגלת $0.90\,\text{m}$, ובמיתר שלושה בטנים יציבים. מהו אורך הגל?
+    answer: 0.6
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. שלושה בטנים הם שלושה חצאי גל: $\lambda = \dfrac{2 \cdot 0.90}{3} = 0.60\,\text{m}$.'
+    wrongFeedback: 'כל לולאה היא חצי אורך גל: $\lambda = \dfrac{2L}{n}$.'
+    commonWrong:
+      - value: 0.3
+        feedback: '$0.30\,\text{m}$ הוא אורך של בטן אחד, כלומר חצי אורך גל.'
+      - value: 0.45
+        feedback: 'הצבתם $n = 4$, מספר הצמתים. בשלושה בטנים יש ארבעה צמתים.'
+        misconception: MC-count-nodes-as-loops
+
+  - id: Q-7.6-mu-from-run
+    type: numeric
+    objectives: [OBJ-7.6-1]
+    level: mid
+    prompt: >-
+      מרטט של $50\,\text{Hz}$, גלגלת במרחק $1.40\,\text{m}$, משקולת של $150\,\text{g}$, וארבעה בטנים יציבים. מהי הצפיפות האורכית
+      של המיתר, בגרם למטר? ($g = 9.8\,\text{m/s}^2$; הנוסחה $v = \sqrt{F/\mu}$ נתונה.)
+    answer: 1.2
+    unit: g/m
+    tolerance: 0.03
+    correctFeedback: 'נכון. $v = \dfrac{2 \cdot 1.40 \cdot 50}{4} = 35\,\text{m/s}$, $F = 1.47\,\text{N}$, $\mu = \dfrac{F}{v^2} = 1.2 \cdot 10^{-3}\,\text{kg/m} = 1.2\,\text{g/m}$.'
+    wrongFeedback: 'מצאו קודם את $v$ מהבטנים, את $F = mg$ (בקילוגרמים), ואז $\mu = F/v^2$.'
+    commonWrong:
+      - value: 1.875
+        feedback: 'הצבתם $n = 5$ ($v = 28\,\text{m/s}$). בארבעה בטנים יש חמישה צמתים, אבל $n = 4$.'
+        misconception: MC-count-nodes-as-loops
+      - value: 0.0012
+        feedback: 'זו התשובה ב־$\text{kg/m}$. השאלה מבקשת גרם למטר: $1.2\,\text{g/m}$.'
+      - value: 1200
+        feedback: 'הצבתם את המסה בגרמים ($F = 150 \cdot 9.8$). המתיחות בניוטון: $0.150 \cdot 9.8 = 1.47\,\text{N}$.'
+    hints:
+      - '$\mu = \dfrac{F}{v^2}$'
+
+  - id: Q-7.6-vibrator-node
+    type: twotier
+    objectives: [OBJ-7.6-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי מלדה הלשון של המרטט נעה למעלה ולמטה. ובכל זאת, כשסופרים בטנים, מתייחסים לקצה שליד המרטט כאל צומת. האם זה מוצדק?
+    choices:
+      - text: כן, בקירוב טוב.
+        correct: true
+        feedback: נכון. הלשון זזה, אבל הרבה פחות מהמיתר באמצע כל לולאה.
+      - text: לא; ליד המרטט תמיד יש בטן, כי שם המיתר מקבל את התנודה.
+        feedback: 'אילו היה שם בטן, היה לאורך המיתר מספר לא שלם של חצאי גל, ולא הייתה תבנית יציבה של בטנים שלמים.'
+      - text: כן, כי המרטט לא זז כשיש גל עומד.
+        feedback: 'המרטט כן זז, כל הזמן, באותה משרעת. מה שמשתנה בתבנית יציבה הוא המשרעת של המיתר, שגדלה הרבה מעבר לשלו.'
+    reasons:
+      - text: הלשון זזה מילימטרים ספורים, והמיתר באמצע בטן זז סנטימטרים. לעומת הבטנים, הקצה כמעט לא זז.
+        correct: true
+        feedback: 'בדיוק. באיור 7.6א: $2\,\text{mm}$ לעומת $5\,\text{cm}$, פי $25$.'
+      - text: כל מקור גל הוא צומת לפי ההגדרה.
+        feedback: 'אין הגדרה כזאת. יד שמזיזה חבל בשיעור 2.5 זזה עם החבל. כאן הקצה כמעט צומת רק כי התנודה שלו קטנה לעומת הבטנים.'
+      - text: התדירות של המרטט גבוהה מכדי שהעין תראה אותו זז.
+        feedback: 'גם המיתר רועד באותה תדירות, ואותו העין כן רואה כפס רחב. מה שקובע הוא המשרעת, לא התדירות.'
+
+  # ------------------------------------------------- OBJ-7.6-2: allowed frequencies when L or v changes
+  - id: Q-7.6-more-mass
+    type: mc
+    objectives: [OBJ-7.6-2]
+    qualitative: true
+    prompt: >-
+      בניסוי מלדה עם מרטט של $50\,\text{Hz}$ רואים ארבעה בטנים. מוסיפים משקולת, והמסה התלויה גדלה. מה יקרה לתבנית?
+    choices:
+      - text: הגל יהיה מהיר יותר, אורך הגל יגדל, ותופיע תבנית עם פחות בטנים (אם המסה מתאימה).
+        correct: true
+        feedback: נכון. יותר מתיחות פירושה גל מהיר יותר, ובאותה תדירות אורך גל ארוך יותר. פחות חצאי גל נכנסים לאותו אורך.
+      - text: המיתר מתוח יותר, ולכן יתחלק ליותר בטנים.
+        feedback: 'זה הפוך. מתיחות גדולה מגדילה את המהירות ואת אורך הגל, ולכן יש פחות בטנים. באיור 7.6ב: $600\,\text{g}$ נותנים שני בטנים.'
+        misconception: MC-more-mass-more-loops
+      - text: התבנית לא תשתנה, כי המרטט קובע אותה.
+        feedback: 'המרטט קובע את התדירות. את המהירות, ולכן את אורך הגל, קובע המיתר: המתיחות והצפיפות האורכית.'
+        misconception: MC-hand-speed-sets-wave-speed
+      - text: יהיו אותם ארבעה בטנים, אבל גבוהים יותר.
+        feedback: 'גובה הבטנים לא קשור למתיחות כאן. מה שמשתנה הוא אורך הגל, ואיתו מספר הבטנים.'
+    hints:
+      - '$v = \sqrt{F/\mu}$, ו־$\lambda = v/f$.'
+
+  - id: Q-7.6-mass-ratio
+    type: numeric
+    objectives: [OBJ-7.6-2]
+    level: mid
+    prompt: >-
+      עם משקולת של $150\,\text{g}$ רואים ארבעה בטנים. איזו מסה, בגרם, תיתן שני בטנים, בלי לשנות את המרטט, את המיתר ואת מקום הגלגלת?
+    answer: 600
+    unit: g
+    tolerance: 0.02
+    correctFeedback: 'נכון. שני בטנים פירושם אורך גל כפול, כלומר מהירות כפולה. $v \propto \sqrt{F}$, ולכן צריך פי $4$ מתיחות: $600\,\text{g}$.'
+    wrongFeedback: 'כמה פעמים צריכה המהירות לגדול? והמהירות יחסית לשורש של המתיחות.'
+    commonWrong:
+      - value: 300
+        feedback: 'הכפלתם את המסה כדי להכפיל את המהירות. אבל $v = \sqrt{F/\mu}$: פי $2$ מתיחות נותנת רק פי $\sqrt2$ מהירות.'
+        misconception: MC-speed-proportional-tension
+      - value: 37.5
+        feedback: '$37.5\,\text{g}$ נותנים שמונה בטנים. פחות בטנים דורשים מסה **גדולה** יותר.'
+        misconception: MC-more-mass-more-loops
+      - value: 75
+        feedback: 'הקטנתם את המסה. כדי שיהיו פחות בטנים הגל צריך להיות מהיר יותר, כלומר מתיחות גדולה יותר.'
+        misconception: MC-more-mass-more-loops
+
+  - id: Q-7.6-tension-double
+    type: mc
+    objectives: [OBJ-7.6-2]
+    level: mid
+    prompt: >-
+      מכפילים את המתיחות של מיתר, בלי לשנות את אורכו ואת המיתר עצמו. פי כמה גדלות התדירויות המותרות שלו?
+    choices:
+      - text: 'פי $\sqrt{2} \approx 1.41$'
+        correct: true
+        feedback: 'נכון. $f_n = \dfrac{n}{2L}\sqrt{\dfrac{F}{\mu}}$, ולכן כל התדירויות יחסיות ל־$\sqrt{F}$.'
+      - text: 'פי $2$'
+        feedback: 'המהירות לא יחסית ישר למתיחות אלא לשורש שלה. כדי להכפיל את התדירויות צריך פי $4$ מתיחות.'
+        misconception: MC-speed-proportional-tension
+      - text: 'פי $4$'
+        feedback: 'זה היחס של המתיחות שמכפיל את התדירויות, לא התוצאה של הכפלת המתיחות.'
+      - text: 'הן לא משתנות, כי האורך לא השתנה.'
+        feedback: 'האורך קובע את אורכי הגל המותרים, אבל המהירות גדלה, ו־$f = v/\lambda$ גדלה איתה.'
+
+  - id: Q-7.6-shorter
+    type: numeric
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      התדירות היסודית של מיתר בגיטרה, שאורכו החופשי $0.65\,\text{m}$, היא $110\,\text{Hz}$. לוחצים את המיתר על סריג, והחלק שרוטט
+      מתקצר ל־$0.52\,\text{m}$. מהי התדירות היסודית עכשיו?
+    answer: 137.5
+    unit: Hz
+    tolerance: 0.02
+    correctFeedback: 'נכון. $v$ לא השתנה, ו־$f_1 = \dfrac{v}{2L}$ הפוכה לאורך: $110 \cdot \dfrac{0.65}{0.52} = 137.5\,\text{Hz}$.'
+    wrongFeedback: 'אותו מיתר, אותה מתיחות, ולכן אותה מהירות. $f_1 = \dfrac{v}{2L}$: מה קורה כש־$L$ קטן?'
+    commonWrong:
+      - value: 88
+        feedback: 'הכפלתם ביחס האורכים במקום לחלק. מיתר קצר יותר נותן צליל **גבוה** יותר.'
+        misconception: MC-shorter-string-lower
+
+  - id: Q-7.6-vibrator-change
+    type: mc
+    objectives: [OBJ-7.6-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מרטט מחובר למחולל אותות. במיתר ארבעה בטנים. מעלים את התדירות של המרטט עד שמופיעים חמישה בטנים. מה השתנה בתדירויות
+      המותרות של המיתר?
+    choices:
+      - text: שום דבר. המרטט רק הגיע לתדירות המותרת הבאה של אותו מיתר.
+        correct: true
+        feedback: נכון. התדירויות המותרות נקבעות על ידי האורך, המתיחות והצפיפות האורכית, ואף אחד מהם לא השתנה.
+      - text: כולן גדלו, כי המרטט רועד מהר יותר.
+        feedback: 'המרטט לא משנה את המיתר. הוא בוחר תדירות; אם היא אחת המותרות, רואים תבנית.'
+        misconception: MC-allowed-set-by-vibrator
+      - text: מהירות הגל גדלה, ולכן כל התדירויות המותרות גדלו.
+        feedback: 'את מהירות הגל קובע המיתר, לא המקור. באותו מיתר ובאותה מתיחות $v$ לא משתנה.'
+        misconception: MC-hand-speed-sets-wave-speed
+      - text: הן קטנו, כי עכשיו יש יותר בטנים.
+        feedback: 'יותר בטנים פירושם אורך גל קצר יותר באותה מהירות, כלומר תדירות גבוהה יותר. אבל סולם התדירויות המותרות לא זז.'
+
+  - id: Q-7.6-rank-strings
+    type: rank
+    objectives: [OBJ-7.6-2]
+    level: mid
+    prompt: >-
+      חמישה מיתרים, שני קצותיהם קשורים. דרגו אותם לפי התדירות היסודית, מהגבוהה לנמוכה ($L$ האורך, $F$ המתיחות, $\mu$ הצפיפות
+      האורכית).
+    items:
+      - { id: a, label: '$L = 0.65\,\text{m}$, $F = 60\,\text{N}$, $\mu = 1\,\text{g/m}$' }
+      - { id: b, label: '$L = 0.65\,\text{m}$, $F = 240\,\text{N}$, $\mu = 1\,\text{g/m}$' }
+      - { id: c, label: '$L = 0.325\,\text{m}$, $F = 60\,\text{N}$, $\mu = 1\,\text{g/m}$' }
+      - { id: d, label: '$L = 0.65\,\text{m}$, $F = 60\,\text{N}$, $\mu = 4\,\text{g/m}$' }
+      - { id: e, label: '$L = 1.3\,\text{m}$, $F = 240\,\text{N}$, $\mu = 1\,\text{g/m}$' }
+    order: [[b, c], [a, e], d]
+    correctFeedback: >-
+      נכון: $f_1 = \dfrac{1}{2L}\sqrt{\dfrac{F}{\mu}}$ נותנת $377\,\text{Hz}$ ל־b ול־c, $188\,\text{Hz}$ ל־a ול־e, ו־$94\,\text{Hz}$ ל־d.
+      פי $4$ מתיחות שווה לחצי אורך.
+    wrongFeedback: 'השוו כל מיתר ל־a: פי $4$ מתיחות מכפילה את $f_1$, חצי אורך מכפיל אותה, פי $4$ צפיפות אורכית מחלקת אותה ב־$2$.'
+
+  - id: Q-7.6-guitar-multi
+    type: multi
+    objectives: [OBJ-7.6-2]
+    qualitative: true
+    prompt: >-
+      אילו מהפעולות האלה מעלות את התדירות היסודית של מיתר בגיטרה?
+    choices:
+      - text: לסובב את המפתח כך שהמיתר יהיה מתוח יותר.
+        correct: true
+        feedback: 'נכון. מתיחות גדולה יותר: גל מהיר יותר, תדירות גבוהה יותר.'
+      - text: ללחוץ את המיתר על סריג, כך שהחלק שרוטט קצר יותר.
+        correct: true
+        feedback: 'נכון. $f_1 = \dfrac{v}{2L}$: אורך קצר יותר, תדירות גבוהה יותר.'
+      - text: להחליף למיתר עבה וכבד יותר באותה מתיחות.
+        feedback: 'במיתר כבד יותר הגל איטי יותר, והתדירות **יורדת**. לכן מיתרי הבס עבים.'
+        misconception: MC-heavy-rope-faster
+      - text: לפרוט חזק יותר.
+        feedback: 'פריטה חזקה מגדילה את המשרעת: צליל חזק יותר, לא גבוה יותר.'
+        misconception: MC-bigger-shake-faster
+      - text: לשחרר את הלחיצה על הסריג, כך שכל המיתר רוטט.
+        feedback: 'מיתר ארוך יותר נותן תדירות **נמוכה** יותר.'
+        misconception: MC-shorter-string-lower
+
+  # ------------------------------------------------- OBJ-7.6-3: the graph of f against n
+  - id: Q-7.6-slope-meaning
+    type: mc
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    prompt: >-
+      בניסוי מלדה עם מחולל אותות משרטטים את התדירות $f$ שבה מופיעה כל תבנית יציבה, כפונקציה של מספר הבטנים $n$. $L$ והמתיחות
+      קבועים. מה המשמעות של השיפוע?
+    choices:
+      - text: 'התדירות היסודית $\dfrac{v}{2L}$; מהירות הגל היא $2L$ כפול השיפוע.'
+        correct: true
+        feedback: 'נכון. $f = \dfrac{v}{2L}\,n$: קו ישר דרך הראשית, והשיפוע $\dfrac{v}{2L}$, ביחידות $\text{Hz}$.'
+      - text: מהירות הגל במיתר.
+        feedback: 'השיפוע ביחידות $\text{Hz}$, לא $\text{m/s}$. הוא $\dfrac{v}{2L}$, ומהירות הגל היא $2L$ כפול השיפוע.'
+        misconception: MC-slope-is-the-answer
+      - text: אורך הגל.
+        feedback: 'אורך הגל משתנה משורה לשורה ($\lambda = 2L/n$). השיפוע קבוע, והוא $\dfrac{v}{2L}$.'
+      - text: לשיפוע אין משמעות; רק הנקודות עצמן חשובות.
+        feedback: 'השיפוע מאחד את כל המדידות למספר אחד, $\dfrac{v}{2L}$, ומבטל חלק מהפיזור. זה בדיוק הערך של גרף.'
+
+  - id: Q-7.6-slope-to-v
+    type: numeric
+    objectives: [OBJ-7.6-3]
+    level: mid
+    prompt: >-
+      בגרף של $f$ מול $n$ בניסוי מלדה, קו המגמה עובר דרך הראשית ושיפועו $15\,\text{Hz}$. הגלגלת במרחק $1.20\,\text{m}$ מהמרטט. מהי
+      מהירות הגל במיתר?
+    answer: 36
+    unit: m/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. $v = 2L \cdot \text{slope} = 2 \cdot 1.20 \cdot 15 = 36\,\text{m/s}$.'
+    wrongFeedback: 'השיפוע הוא $\dfrac{v}{2L}$. בודדו את $v$.'
+    commonWrong:
+      - value: 15
+        feedback: 'זה השיפוע עצמו, ביחידות $\text{Hz}$. המהירות היא $2L$ כפול השיפוע.'
+        misconception: MC-slope-is-the-answer
+      - value: 18
+        feedback: 'הכפלתם רק ב־$L$. השיפוע הוא $\dfrac{v}{2L}$, ולכן $v = 2L \cdot \text{slope}$.'
+      - value: 6.25
+        feedback: 'חילקתם ב־$2L$ במקום להכפיל.'
+
+  - id: Q-7.6-outlier-row
+    type: mc
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      טבלת מדידות מניסוי מלדה ($L = 1.40\,\text{m}$, מסה קבועה). איזו שורה חשודה?
+
+      $$
+      \begin{array}{c|cccccc}
+      n & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+      f\ (\text{Hz}) & 12.4 & 24.7 & 37.9 & 50.2 & 50.0 & 74.8
+      \end{array}
+      $$
+    choices:
+      - text: 'השורה $n = 5$: התדירות שלה שווה כמעט לזו של $n = 4$, כנראה ספרו חמישה צמתים בתבנית של ארבעה בטנים.'
+        correct: true
+        feedback: 'נכון. כל שאר השורות נותנות $v = 2Lf/n$ בין $34.6$ ל־$35.4\,\text{m/s}$, והשורה הזאת $28\,\text{m/s}$.'
+      - text: 'השורה $n = 6$, כי לה התדירות הגדולה ביותר.'
+        feedback: 'נקודה חריגה היא לא הגדולה ביותר אלא הרחוקה מהקו של השאר. $74.8\,\text{Hz}$ הוא בדיוק בערך $6 \cdot 12.5$.'
+        misconception: MC-outlier-is-extreme-value
+      - text: 'השורה $n = 1$, כי קשה לראות בטן אחד.'
+        feedback: '$12.4\,\text{Hz}$ מתאים לקו של השאר. בטן אחד אולי קשה להשיג, אבל המדידה הזאת סבירה.'
+      - text: 'אין שורה חשודה; $50.0$ ו־$50.2$ הן שתי מדידות של אותו דבר.'
+        feedback: 'שתי שורות שונות עם אותה תדירות אבל $n$ שונה לא יכולות שתיהן להיות נכונות: $f$ יחסית ישר ל־$n$.'
+        misconception: MC-count-nodes-as-loops
+    hints:
+      - 'חשבו $v = \dfrac{2Lf}{n}$ לכל שורה.'
+
+  - id: Q-7.6-through-origin
+    type: twotier
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בגרף של $f$ מול $n$ בניסוי מלדה ($L$ ומתיחות קבועים), דרך איזו נקודה צריך לעבור קו המגמה, לפי התאוריה?
+    choices:
+      - text: 'דרך הראשית, $(0,\,0)$.'
+        correct: true
+        feedback: נכון. התדירויות המותרות הן כפולות שלמות של התדירות היסודית, בלי איבר קבוע.
+      - text: 'דרך הנקודה $(1,\,f_1)$, ולא בהכרח דרך הראשית.'
+        feedback: 'הקו עובר גם דרך $(1,\,f_1)$, אבל לפי $f_n = n f_1$ הוא עובר גם דרך הראשית.'
+      - text: אין נקודה מיוחדת; כל קו שקרוב לנקודות טוב באותה מידה.
+        feedback: 'התאוריה צופה חיתוך אפס. חיתוך רחוק מאפס הוא סימן לטעות, למשל שורה שנספרה לא נכון.'
+    reasons:
+      - text: '$f_n = \dfrac{v}{2L}\,n$: ב־$n = 0$ גם $f = 0$.'
+        correct: true
+        feedback: 'בדיוק. ולכן חיתוך של $1.6\,\text{Hz}$ בגרף עם השורה החשודה הוא רמז שמשהו לא בסדר.'
+      - text: כי גם המרטט מתחיל מאפס הרץ.
+        feedback: 'המרטט לא "מתחיל" מאפס; הוא פשוט לא נמדד ב־$n = 0$. הנימוק הוא הנוסחה $f_n = n f_1$.'
+      - text: כי כל גרף של מדידות עובר דרך הראשית.
+        feedback: 'לא כל קשר הוא יחס ישר. כאן הוא כן, כי $f_n = n f_1$.'
+
+  - id: Q-7.6-any-f
+    type: mc
+    objectives: [OBJ-7.6-3]
+    qualitative: true
+    prompt: >-
+      בספסל של השיעור ($L = 1.40\,\text{m}$, $150\,\text{g}$, $v = 35\,\text{m/s}$) מכוונים את המחולל ל־$44\,\text{Hz}$, בין השורות
+      $n = 3$ ($37.5\,\text{Hz}$) ו־$n = 4$ ($50\,\text{Hz}$) של הגרף. מה רואים?
+    choices:
+      - text: אין תבנית יציבה; המיתר רק רועד מעט.
+        correct: true
+        feedback: 'נכון. $\dfrac{2Lf}{v} \approx 3.52$: לא מספר שלם של חצאי גל. בין התדירויות המותרות אין גל עומד.'
+      - text: שלושה וחצי בטנים יציבים.
+        feedback: 'אין חצי בטן במיתר ששני קצותיו קשורים: בשני הקצוות חייבים להיות צמתים.'
+        misconception: MC-any-setting-steady
+      - text: ארבעה בטנים, כי זו התדירות הקרובה.
+        feedback: 'תבנית יציבה מופיעה רק בחלון צר, כ־$\pm 0.3\,\text{Hz}$ סביב $50\,\text{Hz}$. $44\,\text{Hz}$ רחוקה ממנו.'
+        misconception: MC-any-setting-steady
+
+  - id: Q-7.6-graph-bagrut
+    type: numeric
+    objectives: [OBJ-7.6-3]
+    level: bagrut
+    prompt: >-
+      בטבלה מדידות של ניסוי מלדה, $L = 1.40\,\text{m}$ ומסה קבועה. שרטטו $f$ מול $n$, הוציאו את הנקודה החריגה, העבירו קו מגמה ומצאו
+      ממנו את מהירות הגל במיתר.
+
+      $$
+      \begin{array}{c|cccccc}
+      n & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+      f\ (\text{Hz}) & 12.4 & 24.7 & 37.9 & 50.2 & 50.0 & 74.8
+      \end{array}
+      $$
+    answer: 35
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: 'נכון. בלי השורה $n = 5$ השיפוע $12.5\,\text{Hz}$, ו־$v = 2 \cdot 1.40 \cdot 12.5 = 35\,\text{m/s}$.'
+    wrongFeedback: 'מצאו את הנקודה הרחוקה מהקו של השאר, הוציאו אותה, ואז $v = 2L \cdot \text{slope}$.'
+    commonWrong:
+      - value: 32
+        feedback: 'השארתם את השורה $n = 5$ בקו המגמה, והיא מורידה את השיפוע ל־$11.4\,\text{Hz}$.'
+        misconception: MC-count-nodes-as-loops
+      - value: 12.5
+        feedback: 'זה השיפוע, לא המהירות. $v = 2L \cdot \text{slope}$.'
+        misconception: MC-slope-is-the-answer
+      - value: 17.5
+        feedback: 'הכפלתם רק ב־$L$. השיפוע הוא $\dfrac{v}{2L}$.'

@@ -1,0 +1,368 @@
+# Lesson 7.2 question bank. Strings may hold $inline$ / $$display$$ TeX and **bold**; they are
+# rendered at build time, so a broken formula fails the build with the question id.
+# YAML note: plain and single-quoted strings keep backslashes literally; never use "…" for TeX.
+# Every number was computed with src/physics/wave-basics.ts (waveSpeed, wavelength, frequencyOf, SOUND),
+# src/physics/harmonic.ts (harmonic, speedOf, wavelengthInNewMedium), src/physics/frequency-medium.ts
+# (lightWavelengthIn, crestTimes) and C from src/physics/light-basics.ts, in a scratch script (.shots/7-2-numbers.ts).
+
+chapter: 7
+questions:
+  # ------------------------------------------------- OBJ-7.2-1: derive v = fλ and use it in three directions
+  - id: Q-7.2-one-period
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    prompt: >-
+      מקור מניע קצה של חבל ארוך, ולאורך החבל נע גל מחזורי. איזה מרחק מתקדם הגל בזמן מחזור אחד של המקור?
+    choices:
+      - text: אורך גל אחד, $\lambda$.
+        correct: true
+        feedback: 'נכון. בכל מחזור המקור בונה קטע אחד של גל, וכל התבנית זזה אורך גל אחד קדימה. לכן $v = \lambda/T = f\lambda$.'
+      - text: '$4A$: הדרך שחלקיק של החבל עובר למעלה ולמטה בזמן מחזור.'
+        feedback: 'זו הדרך של חלקיק, שעולה ויורד במקום. הגל, התבנית, מתקדם בזמן הזה אורך גל אחד, והמשרעת לא קשורה לזה.'
+        misconception: MC-wave-advances-particle-path
+      - text: חצי אורך גל, מרכס עד השקע הבא.
+        feedback: 'מרכס לשקע יש רק חצי אורך גל. אחרי מחזור שלם החבל נראה בדיוק כמו קודם, ולכן הגל זז אורך גל שלם.'
+        misconception: MC-lambda-crest-to-trough
+      - text: 'תלוי במשרעת: גל גבוה יותר מתקדם יותר בכל מחזור.'
+        feedback: 'באותו חבל גלים גבוהים ונמוכים נעים באותה מהירות. המשרעת לא נכנסת לקשר $v = f\lambda$.'
+        misconception: MC-bigger-wave-faster
+
+  - id: Q-7.2-point-view
+    type: twotier
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ליד נקודה קבועה על חבל עוברים $3$ רכסים בכל שנייה, והמרחק בין רכסים שכנים $0.5\,\text{m}$. מהי מהירות הגל?
+    choices:
+      - text: '$1.5\,\text{m/s}$'
+        correct: true
+        feedback: 'נכון. $v = f\lambda = 3 \cdot 0.5 = 1.5\,\text{m/s}$.'
+      - text: '$6\,\text{m/s}$'
+        feedback: 'חילקתם $f$ ב־$\lambda$. בדיקת יחידות: $\text{Hz}/\text{m}$ היא לא יחידה של מהירות.'
+      - text: '$0.17\,\text{m/s}$'
+        feedback: 'חילקתם $\lambda$ ב־$f$. אבל $\lambda/f$ הוא $\lambda \cdot T$, ויחידותיו $\text{m}\cdot\text{s}$.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: בכל שנייה עובר בנקודה גל באורך של שלושה אורכי גל, וזה המרחק שהגל עובר בשנייה.
+        correct: true
+        feedback: בדיוק. כל רכס נמצא אורך גל אחד אחרי הקודם, ולכן שלושה רכסים בשנייה הם קטע של $3\lambda$ בשנייה.
+      - text: החלקיק שבנקודה נע עם הגל, ובכל שנייה הוא עובר שלושה אורכי גל.
+        feedback: 'החלקיק לא נוסע לאורך החבל: הוא עולה ויורד במקום. מה שעובר לידו הוא הגל.'
+        misconception: MC-wave-carries-medium
+      - text: ככל שעוברים יותר רכסים בשנייה, הגל מהיר יותר, ולכן מכפילים.
+        feedback: 'באותו חבל, תדירות גבוהה יותר פירושה רכסים צפופים יותר, באותה מהירות. מכפילים כי $3$ רכסים כפול $0.5\,\text{m}$ הם המרחק שעבר בשנייה.'
+        misconception: MC-high-f-travels-faster
+
+  - id: Q-7.2-ultrasound
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    prompt: >-
+      מתמר אולטרסאונד רפואי עובד בתדירות $5.0\,\text{MHz}$. מהירות הקול ברקמה רכה $1540\,\text{m/s}$. מהו אורך הגל ברקמה, **במילימטרים**?
+    answer: 0.308
+    unit: mm
+    tolerance: 0.02
+    correctFeedback: 'נכון. $\lambda = \dfrac{1540}{5.0\cdot10^{6}} = 3.08\cdot10^{-4}\,\text{m} = 0.308\,\text{mm}$.'
+    wrongFeedback: 'המירו קודם $\text{MHz}$ ל־$\text{Hz}$: $5.0\,\text{MHz} = 5.0\cdot10^{6}\,\text{Hz}$. אחר כך $\lambda = v/f$, והמירו מטרים למילימטרים.'
+    commonWrong:
+      - value: 308000
+        feedback: 'הצבתם $f = 5$ בלי התחילית, וקיבלתם $308\,\text{m}$. מגה פירושו $10^{6}$.'
+        misconception: MC-unit-not-converted
+      - value: 0.000308
+        feedback: 'זה אורך הגל במטרים. השאלה ביקשה מילימטרים: $1\,\text{m} = 1000\,\text{mm}$.'
+        misconception: MC-unit-not-converted
+
+  - id: Q-7.2-radio
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    prompt: >-
+      אורך הגל של תחנת רדיו הוא $2.8\,\text{m}$. גלי רדיו נעים במהירות האור, $3\cdot10^{8}\,\text{m/s}$. באיזו תדירות משדרת התחנה, **ב־MHz**?
+    answer: 107
+    unit: MHz
+    tolerance: 0.02
+    correctFeedback: 'נכון. $f = \dfrac{3\cdot10^{8}}{2.8} = 1.07\cdot10^{8}\,\text{Hz} = 107\,\text{MHz}$.'
+    wrongFeedback: 'מבודדים את $f$ מתוך $v = f\lambda$: $f = v/\lambda$. אחר כך ממירים הרץ למגה־הרץ.'
+    commonWrong:
+      - value: 840
+        feedback: 'כפלתם את $c$ ב־$\lambda$. בדיקת יחידות: $\text{m/s}\cdot\text{m}$ היא לא תדירות. $f = v/\lambda$.'
+      - value: 107000000
+        feedback: 'זו התדירות בהרץ. ב־$\text{MHz}$ מחלקים ב־$10^{6}$.'
+        misconception: MC-unit-not-converted
+
+  - id: Q-7.2-count-crests
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      במיכל גלים, הרכס הראשון עובר בפקק צף ברגע $t = 0$, והרכס ה־21 עובר בו ברגע $t = 2.0\,\text{s}$. המרחק בין רכסים שכנים $2.5\,\text{cm}$. מהי מהירות הגלים, **ב־cm/s**?
+    answer: 25
+    unit: cm/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. בין הרכס הראשון לרכס ה־21 עברו $20$ מחזורים: $f = 20/2.0 = 10\,\text{Hz}$, ו־$v = 10 \cdot 2.5 = 25\,\text{cm/s}$.'
+    wrongFeedback: 'כמה מחזורים שלמים עברו בין הרכס הראשון לרכס ה־21? מזה מוצאים את $f$, ואז $v = f\lambda$.'
+    commonWrong:
+      - value: 26.25
+        feedback: 'ספרתם $21$ מחזורים. בין $21$ רכסים יש רק $20$ רווחים, ולכן $20$ מחזורים.'
+        misconception: MC-crests-counted-as-periods
+      - value: 0.25
+        feedback: 'זו המהירות במטרים לשנייה. השאלה ביקשה סנטימטרים לשנייה.'
+        misconception: MC-unit-not-converted
+
+  - id: Q-7.2-from-graphs
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: bagrut
+    prompt: >-
+      בצילום רגעי של גל בחבל, על דף משבצות של $1\,\text{cm}$, יש רכס ב־$x = 2\,\text{cm}$ והשקע הסמוך לו ב־$x = 8\,\text{cm}$.
+      בגרף העתק־זמן של נקודה בחבל, הנקודה עוברת באמצע ועולה ב־$t = 0$, ושוב באמצע ועולה, בפעם הבאה, ב־$t = 0.6\,\text{s}$.
+      מהי מהירות הגל, **ב־cm/s**?
+    answer: 20
+    unit: cm/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. מרכס לשקע חצי אורך גל, ולכן $\lambda = 2 \cdot 6 = 12\,\text{cm}$. $T = 0.6\,\text{s}$, ו־$v = \lambda/T = 12/0.6 = 20\,\text{cm/s}$.'
+    wrongFeedback: 'קראו את $\lambda$ מהצילום (בין שתי נקודות באותו מצב) ואת $T$ מהגרף של הנקודה, ואז $v = \lambda/T$.'
+    commonWrong:
+      - value: 10
+        feedback: 'לקחתם את המרחק מרכס לשקע, $6\,\text{cm}$, כאורך גל. זה רק חצי אורך גל.'
+        misconception: MC-lambda-crest-to-trough
+      - value: 7.2
+        feedback: 'כפלתם $\lambda$ ב־$T$. המהירות היא $\lambda$ חלקי $T$, או $\lambda$ כפול $f = 1/T$.'
+        misconception: MC-period-is-frequency
+
+  # ------------------------------------------------- OBJ-7.2-2: the source sets f, the medium sets v, λ follows
+  - id: Q-7.2-triple-f
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    prompt: >-
+      באותו חבל, המקור מגדיל את התדירות שלו פי 3. מה קורה למהירות הגל ולאורך הגל?
+    choices:
+      - text: המהירות לא משתנה, ואורך הגל קטן פי 3.
+        correct: true
+        feedback: 'נכון. החבל, התווך, קובע את $v$. אורך הגל נובע: $\lambda = v/f$ קטן פי 3.'
+      - text: המהירות גדלה פי 3, ואורך הגל לא משתנה.
+        feedback: 'כך קוראים את $v = f\lambda$ כאילו $\lambda$ קבוע. אבל את $v$ קובע החבל, והוא לא השתנה.'
+        misconception: MC-high-f-travels-faster
+      - text: המהירות גדלה פי 3, ואורך הגל קטן פי 3.
+        feedback: 'אם גם $f$ גדל פי 3 וגם $\lambda$ קטן פי 3, המכפלה $f\lambda$ לא משתנה, ולכן גם $v$ לא. והמקור ממילא לא משנה את החבל.'
+        misconception: MC-hand-speed-sets-wave-speed
+      - text: שום דבר לא משתנה, כי זה אותו חבל.
+        feedback: 'אותו חבל פירושו אותה מהירות. אבל הרכסים יוצאים מהמקור פי 3 יותר תכופות, ולכן הם קרובים פי 3.'
+
+  - id: Q-7.2-amplitude
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    prompt: >-
+      המקור ממשיך לנוע באותו קצב, אבל עולה ויורד פי 2 יותר גבוה. מה קורה לגל בחבל?
+    choices:
+      - text: הרכסים גבוהים פי 2; התדירות, המהירות ואורך הגל לא משתנים.
+        correct: true
+        feedback: 'נכון. המשרעת היא כמה גבוה המקור עולה. היא לא נכנסת ל־$v = f\lambda$.'
+      - text: אורך הגל גדל פי 2.
+        feedback: 'המשרעת נמדדת לרוחב החבל, ואורך הגל לאורכו. המקור באותו קצב והחבל אותו חבל, ולכן $\lambda = v/f$ לא השתנה.'
+        misconception: MC-amplitude-sets-wavelength
+      - text: הגל נע מהר יותר, כי המקור עושה תנועה גדולה יותר.
+        feedback: 'באותו חבל גלים גבוהים ונמוכים נעים באותה מהירות.'
+        misconception: MC-bigger-wave-faster
+      - text: התדירות קטנה לחצי, כי לוקח יותר זמן לעלות גבוה יותר.
+        feedback: 'המקור באותו קצב, כלומר באותה תדירות. הוא פשוט נע מהר יותר בכל תנודה.'
+
+  - id: Q-7.2-tension
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      מקור בתדירות $0.25\,\text{Hz}$ שולח גל לאורך חבל, ואורך הגל $8\,\text{cm}$. מותחים את החבל חזק יותר, ומהירות הגל בו גדלה ל־$3\,\text{cm/s}$. המקור לא משתנה. מהו אורך הגל עכשיו, **ב־cm**?
+    answer: 12
+    unit: cm
+    tolerance: 0.02
+    correctFeedback: 'נכון. התדירות של המקור לא השתנתה, ולכן $\lambda = v/f = 3/0.25 = 12\,\text{cm}$. קודם המהירות הייתה $8 \cdot 0.25 = 2\,\text{cm/s}$.'
+    wrongFeedback: 'מה השתנה, המקור או התווך? מה שלא השתנה הוא $f$. מכאן $\lambda = v/f$ במהירות החדשה.'
+    commonWrong:
+      - value: 8
+        feedback: 'השארתם את אורך הגל ושיניתם את התדירות. אבל את התדירות קובע המקור, והוא לא השתנה; החבל המתוח לא מאיץ את התנודות.'
+        misconception: MC-slow-medium-slow-oscillation
+      - value: 5.33
+        feedback: 'הקטנתם את אורך הגל. במהירות גדולה יותר, באותה תדירות, כל רכס מספיק להתרחק **יותר** לפני שהבא יוצא.'
+
+  - id: Q-7.2-rank-lambda
+    type: rank
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ארבעה גלים, כל אחד בתווך אחר. סדרו אותם לפי אורך הגל, **מהגדול לקטן**.
+    items:
+      - { id: A, label: 'A: f = 2 Hz, v = 4 m/s' }
+      - { id: B, label: 'B: f = 1 Hz, v = 3 m/s' }
+      - { id: C, label: 'C: f = 4 Hz, v = 4 m/s' }
+      - { id: D, label: 'D: f = 0.5 Hz, v = 0.75 m/s' }
+    order: [B, A, D, C]
+    correctFeedback: 'נכון. $\lambda = v/f$: B $3\,\text{m}$, A $2\,\text{m}$, D $1.5\,\text{m}$, C $1\,\text{m}$.'
+    wrongFeedback: 'אורך הגל לא נקבע לפי $f$ לבד או לפי $v$ לבד, אלא לפי שניהם: חשבו $\lambda = v/f$ לכל גל.'
+
+  - id: Q-7.2-dispersion
+    type: mc
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      איזה משפט על מהירות של גלים בתדירויות שונות **באותו תווך** נכון?
+    choices:
+      - text: 'באוויר צלילים גבוהים ונמוכים נעים באותה מהירות, אבל בזכוכית אור סגול איטי מעט מאור אדום.'
+        correct: true
+        feedback: 'נכון. אוויר (לקול) הוא תווך בלי נפיצה. זכוכית (לאור) היא תווך עם נפיצה, וזו הסיבה שמנסרה מפרקת אור לבן, כמו בשיעור 4.6.'
+      - text: 'בכל תווך גל בתדירות גבוהה יותר מהיר יותר, כי $v = f\lambda$.'
+        feedback: 'הקשר $v = f\lambda$ לא אומר מי קובע מה. כשמגדילים את $f$, אורך הגל קטן, ובחבל או באוויר המכפלה לא משתנה.'
+        misconception: MC-high-f-travels-faster
+      - text: 'בשום תווך המהירות לא תלויה בתדירות, כי את המהירות קובע רק התווך.'
+        feedback: 'זה נכון בחבל ובקול באוויר, אבל לא בכל תווך. בזכוכית לכל צבע מהירות קצת אחרת: זו הנפיצה.'
+        misconception: MC-speed-never-depends-on-f
+      - text: 'בכל תווך גל בתדירות גבוהה יותר איטי יותר, כי הוא צריך לעשות יותר תנודות.'
+        feedback: 'גם בחבל וגם באוויר כל התדירויות נעות באותה מהירות. מספר התנודות לא "מעייף" את הגל.'
+
+  - id: Q-7.2-graph-slope
+    type: mc
+    objectives: [OBJ-7.2-2]
+    level: bagrut
+    prompt: >-
+      תלמידים מדדו את אורך הגל בשני חבלים, באותן תדירויות, ושרטטו את $\lambda$ כפונקציה של $1/f$. התקבלו שני קווים ישרים דרך הראשית: השיפוע של קו A הוא $3\,\text{m/s}$, ושל קו B הוא $1.5\,\text{m/s}$. מה נכון?
+    choices:
+      - text: 'בחבל A הגל מהיר פי 2, ובאותה תדירות אורך הגל בו גדול פי 2.'
+        correct: true
+        feedback: 'נכון. $\lambda = v\cdot\dfrac{1}{f}$, ולכן השיפוע הוא $v$. באותה תדירות, $\lambda$ יחסי ל־$v$.'
+      - text: 'בחבל B הגל מהיר יותר, כי קו תלול פירושו גל איטי.'
+        feedback: 'השיפוע של $\lambda$ מול $1/f$ הוא $v$ עצמו, לא $1/v$. הקו התלול יותר הוא של הגל המהיר.'
+        misconception: MC-steeper-lambda-line-slower
+      - text: 'השיפוע הוא התדירות, ולכן בחבל A התדירות כפולה.'
+        feedback: 'התדירויות זהות בשני החבלים: אותו מחולל. השיפוע מתאר את החבל, לא את המחולל.'
+        misconception: MC-steeper-lambda-line-slower
+      - text: 'גם גרף של $\lambda$ מול $f$ היה נותן שני קווים ישרים, ששיפועיהם $v$.'
+        feedback: 'מול $f$ הנקודות יורדות בעקומה, כי $\lambda$ ב־יחס הפוך ל־$f$. קו ישר מתקבל רק מול $1/f$.'
+        misconception: MC-inverse-is-straight-line
+
+  # ------------------------------------------------- OBJ-7.2-3: a wave crossing into a medium where its speed differs
+  - id: Q-7.2-joint-why
+    type: twotier
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גל מחזורי עובר מחבל קל לחבל כבד, שבו מהירותו קטנה פי 2. מה קורה לתדירות של הגל בחבל הכבד?
+    choices:
+      - text: היא לא משתנה.
+        correct: true
+        feedback: 'נכון. ולכן אורך הגל קטן פי 2, באותו יחס כמו המהירות.'
+      - text: היא קטנה פי 2.
+        feedback: 'אילו התדירות הייתה קטנה, רכסים היו נערמים בקשר: מגיעים אליו יותר רכסים בשנייה ממה שיוצאים ממנו.'
+        misconception: MC-slow-medium-slow-oscillation
+      - text: היא גדלה פי 2.
+        feedback: 'אין שום דבר בחבל הכבד שמוסיף תנודות. הקשר מתנודד בקצב של הגל הפוגע.'
+    reasonPrompt: ומה הנימוק?
+    reasons:
+      - text: הקשר שייך לשני החבלים. הגל הפוגע מניע אותו, והוא מניע את החבל הכבד באותו קצב, כמו מקור.
+        correct: true
+        feedback: בדיוק. מבחינת החבל הכבד, הקשר הוא המקור.
+      - text: בחבל איטי החלקיקים מתנודדים לאט יותר.
+        feedback: 'החלקיקים של החבל הכבד מתנודדים בקצב של מי שמושך אותם, הקשר. מה שאיטי שם הוא הגל: הוא מתקדם פחות בכל מחזור.'
+        misconception: MC-slow-medium-slow-oscillation
+      - text: הגל שומר על הצורה שלו במעבר, ולכן גם על אורך הגל.
+        feedback: 'במעבר נשמר המשך, לא האורך: בחבל האיטי כל "פולס" של הגל קצר יותר, כמו בשיעור 6.5.'
+        misconception: MC-transmitted-same-length
+
+  - id: Q-7.2-air-water
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    prompt: >-
+      רמקול מנגן צליל של $500\,\text{Hz}$ ליד בריכה. באוויר אורך הגל $0.68\,\text{m}$. מהירות הקול באוויר $340\,\text{m/s}$ ובמים $1500\,\text{m/s}$. מהו אורך הגל של הצליל במים, **במטרים**?
+    answer: 3
+    unit: m
+    tolerance: 0.02
+    correctFeedback: 'נכון. התדירות נשארת $500\,\text{Hz}$, ולכן $\lambda = 1500/500 = 3.0\,\text{m}$: אורך הגל גדל פי $1500/340$, כמו המהירות.'
+    wrongFeedback: 'מה לא משתנה כשהקול נכנס למים? מכאן $\lambda = v/f$ עם המהירות במים.'
+    commonWrong:
+      - value: 0.68
+        feedback: 'השארתם את אורך הגל. אבל במים המהירות גדולה פי $4.4$, ואת התדירות קבע הרמקול: אורך הגל חייב לגדול.'
+        misconception: MC-frequency-changes-in-water
+      - value: 0.154
+        feedback: 'הפכתם את היחס. בתווך מהיר יותר, באותה תדירות, אורך הגל **גדול** יותר: $\lambda_2 = \lambda_1 \cdot v_2/v_1$.'
+
+  - id: Q-7.2-light-glass
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    level: mid
+    prompt: >-
+      אורך הגל של אור ירוק־צהוב בריק הוא $600\,\text{nm}$. מהו אורך הגל שלו בזכוכית שמקדם השבירה שלה $1.5$, **בננומטרים**?
+    answer: 400
+    unit: nm
+    tolerance: 0.02
+    correctFeedback: 'נכון. התדירות לא משתנה, והמהירות קטנה פי $n$: $\lambda = \lambda_0/n = 600/1.5 = 400\,\text{nm}$.'
+    wrongFeedback: 'בזכוכית $v = c/n$, והתדירות של האור לא משתנה. לכן גם אורך הגל קטן פי $n$.'
+    commonWrong:
+      - value: 900
+        feedback: 'הכפלתם ב־$n$. האור איטי יותר בזכוכית, ולכן אורך הגל **קצר** יותר.'
+      - value: 600
+        feedback: 'השארתם את אורך הגל. אבל המהירות קטנה פי $1.5$ ואת התדירות קבע המקור, ולכן אורך הגל חייב לקטון.'
+        misconception: MC-frequency-changes-in-water
+
+  - id: Q-7.2-colour
+    type: mc
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    prompt: >-
+      צוללן מכוון לייזר אדום מתחת למים. במים אורך הגל של האור קצר פי $1.33$ מבאוויר. איזה צבע רואה צוללן אחר, שהאור פוגע בעין שלו מתחת למים?
+    choices:
+      - text: אדום, כי הצבע נקבע לפי התדירות, והיא לא השתנתה.
+        correct: true
+        feedback: 'נכון. העין מגיבה לתדירות של האור. אורך הגל משתנה בכל תווך, התדירות לא.'
+      - text: כחול יותר, כי אורך הגל התקצר.
+        feedback: '"אור כחול" פירושו אור שאורך הגל שלו **בריק** קצר. כאן אורך הגל התקצר רק בגלל המים, והתדירות נשארה של אור אדום.'
+        misconception: MC-colour-follows-wavelength
+      - text: אדום, כי אורך הגל של אור לא משתנה במים.
+        feedback: 'התשובה נכונה, אבל הנימוק לא: במים אורך הגל **כן** מתקצר, פי $1.33$. מה שלא משתנה הוא התדירות.'
+        misconception: MC-frequency-changes-in-water
+      - text: אדום כהה יותר, כי במים האור איטי יותר.
+        feedback: 'המהירות לא קובעת את הצבע. הצבע נקבע לפי התדירות, והיא לא השתנתה.'
+
+  - id: Q-7.2-heavy-light
+    type: multi
+    objectives: [OBJ-7.2-3]
+    level: mid
+    prompt: >-
+      גל מחזורי עובר מחבל כבד לחבל קל, שבו מהירותו גדולה פי 2. אילו מהמשפטים נכונים לגבי הגל בחבל הקל? (אפשר לבחור יותר מאחד.)
+    choices:
+      - text: התדירות שווה לתדירות בחבל הכבד.
+        correct: true
+        feedback: 'נכון. הקשר מניע את החבל הקל בקצב של הגל הפוגע.'
+      - text: אורך הגל גדול פי 2.
+        correct: true
+        feedback: 'נכון. $\lambda_2/\lambda_1 = v_2/v_1 = 2$.'
+      - text: כל רכס מתקדם בזמן מחזור מרחק גדול פי 2 מבחבל הכבד.
+        correct: true
+        feedback: 'נכון. בזמן מחזור הגל מתקדם אורך גל אחד, ואורך הגל כאן כפול.'
+      - text: חלקיקי החבל הקל מתנודדים פי 2 יותר מהר, כי החבל מהיר יותר.
+        feedback: 'החלקיקים מתנודדים בקצב של הקשר. מה שמהיר יותר בחבל הקל הוא הגל, לא התנודות.'
+        misconception: MC-slow-medium-slow-oscillation
+      - text: אורך הגל לא משתנה, כי זה אותו גל.
+        feedback: 'במעבר נשמרת התדירות, לא אורך הגל. בתווך המהיר אורך הגל גדול יותר.'
+        misconception: MC-transmitted-same-length
+
+  - id: Q-7.2-speed-from-lambda
+    type: numeric
+    objectives: [OBJ-7.2-3, OBJ-7.2-1]
+    level: bagrut
+    prompt: >-
+      גל מחזורי נע בחבל 1 במהירות $3\,\text{cm/s}$, והמרחק בין רכסים שכנים בו $6\,\text{cm}$. הגל עובר לחבל 2. בצילום של חבל 2 נכנסים בדיוק חמישה אורכי גל שלמים בקטע של $50\,\text{cm}$. מהי מהירות הגל בחבל 2, **ב־cm/s**?
+    answer: 5
+    unit: cm/s
+    tolerance: 0.02
+    correctFeedback: 'נכון. $f = v_1/\lambda_1 = 3/6 = 0.5\,\text{Hz}$, ונשארת בחבל 2. $\lambda_2 = 50/5 = 10\,\text{cm}$, ולכן $v_2 = 0.5 \cdot 10 = 5\,\text{cm/s}$.'
+    wrongFeedback: 'מה משותף לשני החבלים? מצאו אותו מחבל 1, מצאו את $\lambda_2$ מהצילום, ואז $v_2 = f\lambda_2$.'
+    commonWrong:
+      - value: 1.8
+        feedback: 'הפכתם את היחס. באותה תדירות $v$ יחסית ל־$\lambda$: אורך גל גדול יותר פירושו מהירות גדולה יותר.'
+      - value: 3
+        feedback: 'השארתם את המהירות של חבל 1. אבל אורך הגל השתנה ואת התדירות קבע המקור, ולכן המהירות בחבל 2 שונה.'
+        misconception: MC-frequency-changes-in-water

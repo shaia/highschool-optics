@@ -1,0 +1,415 @@
+# Workbook for lesson 7.3: ten practice problems and two sourced challenge problems.
+# Every number recomputed with src/physics/harmonic.ts (harmonic, featuresAt, motionAt, displacementAt, speedOf,
+# phaseDiff, cyclesApart, lagTime, reducedPhase, wavelengthInNewMedium) and src/physics/periodic-graphs.ts
+# (pictureShift, historyFeaturesAt, leadOf). Scratch scripts: .shots/n73.ts, .shots/n73w.ts.
+# Grid drawings are described in words: crests, troughs and rest points at exact x (or t) values.
+
+lesson: '7.3'
+practice:
+  - id: W-7.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      על דף משבצות של $1\,\text{cm}$ משורטט חבל בין $x = 0$ ל־$x = 24\,\text{cm}$ ברגע $t = 0$. גל נע עליו ימינה. אורך הגל $8\,\text{cm}$, זמן המחזור $4\,\text{s}$, והמשרעת $2\,\text{cm}$. ב־$t = 0$ יש רכסים ב־$x = 2$, $10$ ו־$18\,\text{cm}$, ושקעים ב־$x = 6$, $14$ ו־$22\,\text{cm}$.
+
+      (א) איפה הרכסים ברגע $t = 1\,\text{s}$?
+
+      (ב) איפה הרכסים ברגע $t = 2\,\text{s}$? במה התמונה הזאת דומה לתמונה של $t = 0$?
+
+      (ג) איך ייראה החבל ברגע $t = 4\,\text{s}$, ואיך ברגע $t = 9\,\text{s}$? הסבירו בלי לחשב כל רכס מחדש.
+    answer: >-
+      (א) $x = 4$, $12$, $20\,\text{cm}$. (ב) $x = 6$, $14$, $22\,\text{cm}$: התמונה של $t = 0$ הפוכה. (ג) ב־$4\,\text{s}$ כמו ב־$t = 0$; ב־$9\,\text{s}$ כמו ב־$1\,\text{s}$.
+    solution:
+      - kind: given
+        text: >-
+          $\lambda = 8\,\text{cm}$, $T = 4\,\text{s}$, גל נע ימינה, ולכן $v = \tfrac{\lambda}{T} = 2\,\text{cm/s}$.
+      - kind: reasoning
+        text: >-
+          (א) $1\,\text{s} = \tfrac{T}{4}$, ולכן התמונה זזה $\tfrac{\lambda}{4} = 2\,\text{cm}$ ימינה: כל רכס זז שתי משבצות.
+      - kind: reasoning
+        text: >-
+          (ב) $2\,\text{s} = \tfrac{T}{2}$: הזזה של $4\,\text{cm}$, חצי אורך גל. כל רכס מגיע למקום שבו היה שקע, ולכן התמונה נראית כמו התמונה של $t = 0$ הפוכה.
+      - kind: reasoning
+        text: >-
+          (ג) $4\,\text{s} = T$: הזזה של אורך גל שלם, והתמונה זהה לזו של $t = 0$. $9\,\text{s} = 2T + 1\,\text{s}$: מורידים שני מחזורים שלמים, ונשארת הזזה של רבע אורך גל, כמו ב־(א).
+      - kind: result
+        text: >-
+          (א) רכסים ב־$4$, $12$, $20\,\text{cm}$. (ב) רכסים ב־$6$, $14$, $22\,\text{cm}$, שקעים ב־$2$, $10$, $18\,\text{cm}$: התמונה הפוכה. (ג) $t = 4\,\text{s}$: כמו ב־$t = 0$. $t = 9\,\text{s}$: כמו ב־$t = 1\,\text{s}$.
+
+  - id: W-7.3-02
+    level: basic
+    qualitative: false
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      גל בתדירות $2.5\,\text{Hz}$ נע לאורך חבל, ואורך הגל $1.6\,\text{m}$.
+
+      (א) מה הפרש המופע בין שתי נקודות במרחק $0.4\,\text{m}$ זו מזו, כחלק מזמן מחזור וברדיאנים? באיזה פיגור בזמן הרחוקה מהמקור חוזרת על תנועת הקרובה?
+
+      (ב) ומה בין שתי נקודות במרחק $2.4\,\text{m}$? איך הן זזות זו ביחס לזו?
+    answer: >-
+      (א) $\tfrac{1}{4}$ מחזור, $\tfrac{\pi}{2}\,\text{rad}$, $0.1\,\text{s}$. (ב) $1\tfrac{1}{2}$ מחזורים, $3\pi\,\text{rad}$, פיגור $0.6\,\text{s}$: הן במופע מנוגד.
+    solution:
+      - kind: given
+        text: >-
+          $f = 2.5\,\text{Hz}$, $\lambda = 1.6\,\text{m}$.
+      - kind: formula
+        text: >-
+          $\Delta\varphi = 2\pi\dfrac{\Delta x}{\lambda}$, $\quad v = f\lambda$, $\quad \Delta t = \dfrac{\Delta x}{v}$.
+      - kind: substitution
+        text: >-
+          $v = 2.5 \cdot 1.6 = 4\,\text{m/s}$. (א) $\dfrac{0.4}{1.6} = \dfrac{1}{4}$, $\Delta\varphi = \dfrac{\pi}{2}\,\text{rad}$, $\Delta t = \dfrac{0.4}{4} = 0.1\,\text{s}$.
+      - kind: substitution
+        text: >-
+          (ב) $\dfrac{2.4}{1.6} = 1.5$, $\Delta\varphi = 3\pi\,\text{rad}$, $\Delta t = \dfrac{2.4}{4} = 0.6\,\text{s}$. אחרי שמורידים מחזור שלם נשאר חצי מחזור: $3\pi - 2\pi = \pi$.
+      - kind: result
+        text: >-
+          (א) $\Delta\varphi = \tfrac{\pi}{2}\,\text{rad}$ (רבע מחזור), פיגור $0.1\,\text{s}$. (ב) $\Delta\varphi = 3\pi\,\text{rad}$, פיגור $0.6\,\text{s}$; הנקודות במופע מנוגד: ההעתקים שלהן תמיד הפוכים.
+
+  - id: W-7.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      ברגע מסוים יש על חבל רכס ב־$x = 2\,\text{cm}$ ושקע ב־$x = 6\,\text{cm}$, והחבל חוצה את קו המנוחה ב־$x = 0$, $4$ ו־$8\,\text{cm}$. הגל נע **שמאלה**.
+
+      (א) לאן זזות ברגע זה הנקודות שב־$x = 1$, $2$, $3$, $4$ ו־$8\,\text{cm}$?
+
+      (ב) מה התשובות אילו הגל היה נע ימינה?
+    answer: >-
+      (א) $x = 1$: עולה; $x = 2$: נעצרת לרגע; $x = 3$ ו־$x = 4$: יורדות; $x = 8$: עולה. (ב) כל הכיוונים מתהפכים, ו־$x = 2$ עדיין נעצרת לרגע.
+    solution:
+      - kind: reasoning
+        text: >-
+          הגל נע שמאלה, ולכן הוא מגיע לכל נקודה מימין: כל נקודה מעתיקה את הנקודה שמימינה.
+      - kind: reasoning
+        text: >-
+          $x = 1$: מימינה הרכס, גבוה ממנה: עולה. $x = 2$: ברכס, נעצרת לרגע. $x = 3$ ו־$x = 4$: מימינן החבל יורד לשקע שב־$x = 6$: יורדות. $x = 8$: מימינה החבל עולה לרכס הבא, ב־$x = 10$: עולה.
+      - kind: reasoning
+        text: >-
+          בגל שנע ימינה כל נקודה מעתיקה את הנקודה שמשמאלה, ולכן כל כיוון מתהפך. ברכס הנקודה נעצרת לרגע בכל מקרה.
+      - kind: result
+        text: >-
+          (א) עולה, נעצרת, יורדת, יורדת, עולה. (ב) יורדת, נעצרת, עולה, עולה, יורדת.
+
+  - id: W-7.3-04
+    level: mid
+    qualitative: false
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      על דף משבצות שבו כל משבצת $0.5\,\text{m}$ משורטט ברגע $t = 0$ גל על חבל ארוך, בין $x = 0$ ל־$x = 8\,\text{m}$. הגל נע ימינה בתדירות $0.5\,\text{Hz}$. ב־$t = 0$ יש רכסים ב־$x = 1$ וב־$x = 5\,\text{m}$, ושקעים ב־$x = 3$ וב־$x = 7\,\text{m}$.
+
+      (א) מה אורך הגל, זמן המחזור ומהירות הגל?
+
+      (ב) איפה הרכסים והשקעים ברגעים $t = 0.5\,\text{s}$, $t = 1.5\,\text{s}$ ו־$t = 3\,\text{s}$?
+    answer: >-
+      (א) $\lambda = 4\,\text{m}$, $T = 2\,\text{s}$, $v = 2\,\text{m/s}$. (ב) $0.5\,\text{s}$: רכסים ב־$2$, $6\,\text{m}$, שקעים ב־$0$, $4$, $8\,\text{m}$. $1.5\,\text{s}$: רכסים ב־$0$, $4$, $8\,\text{m}$, שקעים ב־$2$, $6\,\text{m}$. $3\,\text{s}$: רכסים ב־$3$, $7\,\text{m}$, שקעים ב־$1$, $5\,\text{m}$.
+    solution:
+      - kind: given
+        text: >-
+          רכסים ב־$1$ וב־$5\,\text{m}$, $f = 0.5\,\text{Hz}$, גל נע ימינה.
+      - kind: formula
+        text: >-
+          $T = \dfrac{1}{f}$, $\quad v = f\lambda$, $\quad \Delta x = v\,\Delta t$.
+      - kind: substitution
+        text: >-
+          $\lambda = 5 - 1 = 4\,\text{m}$, $T = \dfrac{1}{0.5} = 2\,\text{s}$, $v = 0.5 \cdot 4 = 2\,\text{m/s}$.
+      - kind: substitution
+        text: >-
+          $t = 0.5\,\text{s} = \tfrac{T}{4}$: $\Delta x = 1\,\text{m}$, שתי משבצות. $t = 1.5\,\text{s} = \tfrac{3T}{4}$: $\Delta x = 3\,\text{m}$; הרכס מ־$x = 1$ מגיע ל־$x = 4$, ומ־$x = -3$ ל־$x = 0$. $t = 3\,\text{s} = 1\tfrac{1}{2}T$: $\Delta x = 6\,\text{m} = 1\tfrac{1}{2}\lambda$, כמו חצי אורך גל: התמונה של $t = 0$ הפוכה.
+      - kind: result
+        text: >-
+          (א) $\lambda = 4\,\text{m}$, $T = 2\,\text{s}$, $v = 2\,\text{m/s}$. (ב) $0.5\,\text{s}$: רכסים $2$, $6\,\text{m}$. $1.5\,\text{s}$: רכסים $0$, $4$, $8\,\text{m}$. $3\,\text{s}$: רכסים $3$, $7\,\text{m}$, שקעים $1$, $5\,\text{m}$.
+
+  - id: W-7.3-05
+    level: mid
+    qualitative: false
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      ברגע $t = 0$ יש על חבל רכסים ב־$x = 3$ וב־$x = 15\,\text{cm}$ ושקע ב־$x = 9\,\text{cm}$, והמשרעת $3\,\text{cm}$. הגל נע ימינה במהירות $3\,\text{cm/s}$. הנקודה P נמצאת ב־$x = 11\,\text{cm}$, **לא** על רכס, שקע או נקודת מנוחה.
+
+      (א) מה זמן המחזור?
+
+      (ב) לאן זזה P ברגע $t = 0$?
+
+      (ג) מתי, בין $t = 0$ ל־$t = 4\,\text{s}$, P בשפל, מתי בשיא, ומתי היא חוצה את קו המנוחה? תארו את הגרף שלה.
+    answer: >-
+      (א) $T = 4\,\text{s}$. (ב) יורדת. (ג) שפל ב־$\tfrac{2}{3}\,\text{s} \approx 0.67\,\text{s}$, קו המנוחה (עולה) ב־$1.67\,\text{s}$, שיא ב־$2.67\,\text{s}$, קו המנוחה (יורדת) ב־$3.67\,\text{s}$.
+    solution:
+      - kind: given
+        text: >-
+          $\lambda = 15 - 3 = 12\,\text{cm}$, $v = 3\,\text{cm/s}$ ימינה, $x_P = 11\,\text{cm}$.
+      - kind: formula
+        text: >-
+          $T = \dfrac{\lambda}{v}$; כל צורה שנמצאת $d$ מאחורי P מגיעה אליה אחרי $\dfrac{d}{v}$.
+      - kind: substitution
+        text: >-
+          (א) $T = \dfrac{12}{3} = 4\,\text{s}$.
+      - kind: reasoning
+        text: >-
+          (ב) הגל נע ימינה, ולכן "מאחורי" P זה משמאלה. משמאל ל־P, ב־$x = 9$, יש שקע: הנקודה שמאחוריה נמוכה ממנה, ולכן P יורדת. ההעתק שלה עכשיו $-1.5\,\text{cm}$, חצי מהמשרעת, על הצלע שבין השקע לנקודת המנוחה שב־$x = 12$.
+      - kind: substitution
+        text: >-
+          (ג) השקע ב־$x = 9$, $2\,\text{cm}$ מאחורי P: מגיע אחרי $\tfrac{2}{3}\,\text{s}$. נקודת המנוחה ב־$x = 6$, $5\,\text{cm}$ מאחוריה: $\tfrac{5}{3} \approx 1.67\,\text{s}$. הרכס ב־$x = 3$, $8\,\text{cm}$: $\tfrac{8}{3} \approx 2.67\,\text{s}$. נקודת המנוחה ב־$x = 0$, $11\,\text{cm}$: $\tfrac{11}{3} \approx 3.67\,\text{s}$.
+      - kind: result
+        text: >-
+          (א) $4\,\text{s}$. (ב) יורדת. (ג) הגרף מתחיל ב־$-1.5\,\text{cm}$ ויורד, שפל $-3\,\text{cm}$ ב־$0.67\,\text{s}$, $0$ ב־$1.67\,\text{s}$, שיא $3\,\text{cm}$ ב־$2.67\,\text{s}$, $0$ ב־$3.67\,\text{s}$, וב־$4\,\text{s}$ חוזר לערך ההתחלתי.
+
+  - id: W-7.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      גל שאורכו $8\,\text{cm}$ נע ימינה. על החבל שש נקודות: A ב־$x = 1$, B ב־$x = 3$, C ב־$x = 5$, D ב־$x = 9$, E ב־$x = 13$ ו־F ב־$x = 17\,\text{cm}$.
+
+      (א) אילו נקודות זזות תמיד בדיוק כמו A?
+
+      (ב) אילו נקודות זזות תמיד הפוך מ־A?
+
+      (ג) ברגע מסוים A ו־B נמצאות שתיהן בגובה $1.41\,\text{cm}$, ו־A יורדת. האם B באותו מופע כמו A? מי משתיהן מקדימה, ובכמה?
+    answer: >-
+      (א) D ו־F. (ב) C ו־E. (ג) לא: B עולה. הפרש המופע $\tfrac{\pi}{2}$ (רבע מחזור), ו־A מקדימה.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) באותו מופע: מרחק של מספר שלם של אורכי גל. D במרחק $8\,\text{cm}$ מ־A ו־F במרחק $16\,\text{cm}$.
+      - kind: reasoning
+        text: >-
+          (ב) במופע מנוגד: מרחק של מספר אי־זוגי של חצאי אורך גל. C במרחק $4\,\text{cm}$ ($\tfrac{\lambda}{2}$) ו־E במרחק $12\,\text{cm}$ ($1\tfrac{1}{2}\lambda$).
+      - kind: reasoning
+        text: >-
+          (ג) $\Delta x = 2\,\text{cm} = \tfrac{\lambda}{4}$, ולכן $\Delta\varphi = \tfrac{\pi}{2}$. אותו גובה ברגע אחד לא אומר אותו מופע: באותו רגע A יורדת ו־B עולה. הגל נע ימינה, ולכן הוא מגיע קודם ל־A, השמאלית, והיא מקדימה.
+      - kind: result
+        text: >-
+          (א) D, F. (ב) C, E. (ג) B לא באותו מופע (היא עולה כש־A יורדת); A מקדימה ברבע מחזור, $\Delta\varphi = \tfrac{\pi}{2}\,\text{rad}$.
+
+  - id: W-7.3-07
+    level: mid
+    qualitative: false
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      גל נע **שמאלה** במהירות $3\,\text{cm/s}$. נתון גרף העתק־זמן של הנקודה P שב־$x = 10\,\text{cm}$: ב־$t = 0$ היא בשיא $1\,\text{cm}$, ב־$0.5\,\text{s}$ על קו המנוחה, ב־$1\,\text{s}$ בשפל, ב־$1.5\,\text{s}$ על קו המנוחה, וב־$2\,\text{s}$ שוב בשיא.
+
+      (א) מה אורך הגל?
+
+      (ב) איפה הרכסים והשקעים ברגע $t = 0$, בין $x = 0$ ל־$x = 18\,\text{cm}$?
+
+      (ג) ואיפה הם ברגע $t = 0.5\,\text{s}$?
+    answer: >-
+      (א) $\lambda = 6\,\text{cm}$. (ב) רכסים ב־$4$, $10$, $16\,\text{cm}$, שקעים ב־$1$, $7$, $13\,\text{cm}$. (ג) רכסים ב־$2.5$, $8.5$, $14.5\,\text{cm}$, שקעים ב־$5.5$, $11.5$, $17.5\,\text{cm}$.
+    solution:
+      - kind: given
+        text: >-
+          מהגרף: $T = 2\,\text{s}$, $A = 1\,\text{cm}$, P בשיא ב־$t = 0$. $v = 3\,\text{cm/s}$ שמאלה.
+      - kind: formula
+        text: >-
+          $\lambda = vT$, $\quad \Delta x = v\,\Delta t$.
+      - kind: substitution
+        text: >-
+          (א) $\lambda = 3 \cdot 2 = 6\,\text{cm}$.
+      - kind: reasoning
+        text: >-
+          (ב) ב־$t = 0$ P בשיא, ולכן יש רכס ב־$x = 10$. משם כל $\tfrac{\lambda}{2} = 3\,\text{cm}$ מתחלפים רכס ושקע: רכסים ב־$4$, $10$, $16$, שקעים ב־$1$, $7$, $13$. בדיקה: הגל נע שמאלה, ולכן השקע שמימין ל־P, ב־$x = 13$, מגיע אליה אחרי $\tfrac{3}{3} = 1\,\text{s}$, כשהגרף בשפל.
+      - kind: substitution
+        text: >-
+          (ג) $0.5\,\text{s} = \tfrac{T}{4}$: הזזה של $3 \cdot 0.5 = 1.5\,\text{cm}$ **שמאלה**.
+      - kind: result
+        text: >-
+          (א) $6\,\text{cm}$. (ב) רכסים $4$, $10$, $16\,\text{cm}$; שקעים $1$, $7$, $13\,\text{cm}$. (ג) רכסים $2.5$, $8.5$, $14.5\,\text{cm}$; שקעים $5.5$, $11.5$, $17.5\,\text{cm}$.
+
+  - id: W-7.3-08
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-7.3-1, OBJ-7.3-2, OBJ-7.3-3]
+    prompt: >-
+      גל נע ימינה לאורך חבל בתדירות $10\,\text{Hz}$, במשרעת $5\,\text{cm}$. ברגע $t = 0$ החבל חוצה את קו המנוחה ב־$x = 0$, יורד לשקע ב־$x = 0.15\,\text{m}$, חוצה את קו המנוחה ב־$x = 0.3\,\text{m}$, עולה לרכס ב־$x = 0.45\,\text{m}$ וחוצה שוב ב־$x = 0.6\,\text{m}$. על החבל שלוש נקודות: K ב־$x = 0.15\,\text{m}$, L ב־$x = 0.3\,\text{m}$ ו־M ב־$x = 0.6\,\text{m}$.
+
+      (א) מה אורך הגל, זמן המחזור ומהירות הגל?
+
+      (ב) לאן זזה L ברגע $t = 0$?
+
+      (ג) תארו את גרף העתק־זמן של L בין $t = 0$ ל־$t = 0.2\,\text{s}$.
+
+      (ד) מה הפרש המופע בין K ל־M, ואיזו מהן מקדימה ובכמה זמן?
+
+      (ה) איפה הרכסים והשקעים ברגע $t = 0.025\,\text{s}$, בין $x = 0$ ל־$x = 0.9\,\text{m}$?
+    answer: >-
+      (א) $\lambda = 0.6\,\text{m}$, $T = 0.1\,\text{s}$, $v = 6\,\text{m/s}$. (ב) יורדת. (ג) $0$ ויורדת, שפל ב־$0.025$, $0$ ב־$0.05$, שיא ב־$0.075$, $0$ ב־$0.1\,\text{s}$, ושוב. (ד) $\tfrac{3\pi}{2}\,\text{rad}$; K מקדימה ב־$0.075\,\text{s}$. (ה) רכסים ב־$0$ וב־$0.6\,\text{m}$, שקעים ב־$0.3$ וב־$0.9\,\text{m}$.
+    solution:
+      - kind: given
+        text: >-
+          $f = 10\,\text{Hz}$, גל נע ימינה. שקע ב־$0.15\,\text{m}$, רכס ב־$0.45\,\text{m}$.
+      - kind: formula
+        text: >-
+          $T = \dfrac{1}{f}$, $\quad v = f\lambda$, $\quad \Delta\varphi = 2\pi\dfrac{\Delta x}{\lambda}$, $\quad \Delta t = \dfrac{\Delta x}{v}$.
+      - kind: substitution
+        text: >-
+          (א) מנקודת מנוחה ב־$0$ עד נקודת המנוחה המקבילה ב־$0.6\,\text{m}$ יש גל שלם: $\lambda = 0.6\,\text{m}$. $T = 0.1\,\text{s}$, $v = 10 \cdot 0.6 = 6\,\text{m/s}$.
+      - kind: reasoning
+        text: >-
+          (ב) משמאל ל־L, בצד שממנו הגל בא, יש שקע ב־$x = 0.15$: הנקודה שמאחוריה נמוכה ממנה, ולכן L יורדת.
+      - kind: substitution
+        text: >-
+          (ג) השקע נמצא $0.15\,\text{m}$ מאחורי L ומגיע אחרי $\tfrac{0.15}{6} = 0.025\,\text{s}$. אחריו, כל $\tfrac{T}{4} = 0.025\,\text{s}$: קו המנוחה ב־$0.05$, שיא $5\,\text{cm}$ ב־$0.075$, קו המנוחה ב־$0.1\,\text{s}$. במחזור השני: שפל ב־$0.125$, שיא ב־$0.175$, ו־$0$ ב־$0.2\,\text{s}$.
+      - kind: substitution
+        text: >-
+          (ד) $\Delta x = 0.6 - 0.15 = 0.45\,\text{m}$, $\dfrac{\Delta x}{\lambda} = 0.75$, $\Delta\varphi = 2\pi \cdot 0.75 = \dfrac{3\pi}{2}\,\text{rad}$. הגל מגיע קודם ל־K: $\Delta t = \dfrac{0.45}{6} = 0.075\,\text{s}$.
+      - kind: substitution
+        text: >-
+          (ה) $0.025\,\text{s} = \tfrac{T}{4}$: הזזה של $6 \cdot 0.025 = 0.15\,\text{m}$ ימינה. הרכס מ־$0.45$ עובר ל־$0.6$, והרכס מ־$-0.15$ ל־$0$. השקע מ־$0.15$ עובר ל־$0.3$, ומ־$0.75$ ל־$0.9$.
+      - kind: result
+        text: >-
+          (א) $0.6\,\text{m}$, $0.1\,\text{s}$, $6\,\text{m/s}$. (ב) L יורדת. (ג) שפלים ב־$0.025$ וב־$0.125\,\text{s}$, שיאים ב־$0.075$ וב־$0.175\,\text{s}$. (ד) $\tfrac{3\pi}{2}\,\text{rad}$, K מקדימה ב־$0.075\,\text{s}$. (ה) רכסים $0$, $0.6\,\text{m}$; שקעים $0.3$, $0.9\,\text{m}$.
+
+  - id: W-7.3-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.3-3, OBJ-7.3-2]
+    prompt: >-
+      על חבל מתוח שתי נקודות, P ו־Q, ו־Q נמצאת $0.3\,\text{m}$ מימין ל־P. נתונים גרפי העתק־זמן של שתיהן: אותה משרעת, זמן מחזור $0.2\,\text{s}$, והגרף של Q זהה לגרף של P, מוזז $0.05\,\text{s}$ ימינה (Q מגיעה לכל שיא $0.05\,\text{s}$ אחרי P). ידוע שהמרחק בין P ל־Q קטן מאורך גל אחד, ושהגל מגיע אליהן מאותו צד.
+
+      (א) לאן נע הגל? נמקו.
+
+      (ב) מה מהירות הגל ומה אורך הגל?
+
+      (ג) הראו שבלי הנתון "המרחק קטן מאורך גל" היו אפשריות גם מהירויות אחרות, ותנו שתיים מהן.
+    answer: >-
+      (א) ימינה, מ־P ל־Q. (ב) $v = 6\,\text{m/s}$, $\lambda = 1.2\,\text{m}$. (ג) פיגור של $0.25\,\text{s}$ או $0.45\,\text{s}$ נראה באותו גרף: $v = 1.2\,\text{m/s}$ או $v \approx 0.67\,\text{m/s}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (א) Q חוזרת על כל מה ש־P עושה מאוחר יותר. מקדימה הנקודה שהגל מגיע אליה קודם, ולכן הגל מגיע קודם ל־P, השמאלית: הוא נע ימינה.
+      - kind: formula
+        text: >-
+          $\Delta t = \dfrac{\Delta x}{v}$, $\quad \lambda = vT$.
+      - kind: substitution
+        text: >-
+          (ב) כש־$\Delta x < \lambda$ הפיגור קטן מ־$T$, ולכן הוא בדיוק $0.05\,\text{s}$: $v = \dfrac{0.3}{0.05} = 6\,\text{m/s}$, $\lambda = 6 \cdot 0.2 = 1.2\,\text{m}$. בדיקה: $\tfrac{\Delta x}{\lambda} = \tfrac{0.3}{1.2} = \tfrac{1}{4}$, ו־$\tfrac{0.05}{0.2} = \tfrac{1}{4}$.
+      - kind: reasoning
+        text: >-
+          (ג) גרף מוזז $0.05\,\text{s}$ נראה בדיוק כמו גרף מוזז $0.05 + 0.2 = 0.25\,\text{s}$ או $0.45\,\text{s}$, כי מחזור שלם לא משנה אותו. פיגור של $0.25\,\text{s}$ נותן $v = \tfrac{0.3}{0.25} = 1.2\,\text{m/s}$ ו־$\lambda = 0.24\,\text{m}$, ופיגור של $0.45\,\text{s}$ נותן $v \approx 0.67\,\text{m/s}$ ו־$\lambda \approx 0.13\,\text{m}$. בשני המקרים $\lambda < 0.3\,\text{m}$, ולכן הנתון שבשאלה פוסל אותם.
+      - kind: result
+        text: >-
+          (א) ימינה. (ב) $v = 6\,\text{m/s}$, $\lambda = 1.2\,\text{m}$. (ג) למשל $1.2\,\text{m/s}$ ו־$0.67\,\text{m/s}$: הגרפים לא מבחינים בין פיגורים שנבדלים במחזורים שלמים.
+
+  - id: W-7.3-10
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      שני צילומים של אותו חבל, על דף משבצות של $1\,\text{cm}$: הראשון ברגע $t = 0$ והשני ברגע $t = 0.1\,\text{s}$. בשניהם אורך הגל $12\,\text{cm}$. בצילום הראשון יש רכסים ב־$x = 3$ וב־$x = 15\,\text{cm}$, ובשני רכסים ב־$x = 6$ וב־$x = 18\,\text{cm}$.
+
+      (א) ידוע שהגל נע ימינה ושזמן המחזור ארוך מ־$0.1\,\text{s}$. מה מהירות הגל, זמן המחזור והתדירות?
+
+      (ב) ידוע רק שהגל נע **שמאלה** ושזמן המחזור ארוך מ־$0.1\,\text{s}$. מה עכשיו המהירות והתדירות?
+
+      (ג) אם ידוע רק שהגל נע ימינה, אילו מהירויות אפשריות? תנו את שלוש הקטנות.
+    answer: >-
+      (א) $v = 30\,\text{cm/s}$, $T = 0.4\,\text{s}$, $f = 2.5\,\text{Hz}$. (ב) $v = 90\,\text{cm/s}$, $f = 7.5\,\text{Hz}$. (ג) $30$, $150$, $270\,\text{cm/s}$.
+    solution:
+      - kind: given
+        text: >-
+          $\lambda = 12\,\text{cm}$, $\Delta t = 0.1\,\text{s}$. בצילום השני הרכסים $3\,\text{cm}$ ימינה מהרכסים בראשון, או $9\,\text{cm}$ שמאלה מהם.
+      - kind: formula
+        text: >-
+          $v = \dfrac{\Delta x}{\Delta t}$, $\quad T = \dfrac{\lambda}{v}$, $\quad f = \dfrac{1}{T}$.
+      - kind: reasoning
+        text: >-
+          (א) $T > 0.1\,\text{s}$ פירושו שבזמן $\Delta t$ הגל עבר פחות מאורך גל. בגל שנע ימינה ההזזה היחידה שקטנה מ־$\lambda$ ומתאימה לצילומים היא $3\,\text{cm}$.
+      - kind: substitution
+        text: >-
+          (א) $v = \dfrac{3}{0.1} = 30\,\text{cm/s}$, $T = \dfrac{12}{30} = 0.4\,\text{s}$, $f = 2.5\,\text{Hz}$. (ב) שמאלה ההזזה היא $12 - 3 = 9\,\text{cm}$: $v = \dfrac{9}{0.1} = 90\,\text{cm/s}$, $T = \dfrac{12}{90} \approx 0.13\,\text{s}$ (ארוך מ־$0.1\,\text{s}$, כנדרש), $f = 7.5\,\text{Hz}$.
+      - kind: substitution
+        text: >-
+          (ג) בלי מגבלה על $T$, ההזזה ימינה יכולה להיות $3$, $15$, $27\,\text{cm}$ וכו': כל פעם אורך גל נוסף, ואותה תמונה. $v = \dfrac{3}{0.1}$, $\dfrac{15}{0.1}$, $\dfrac{27}{0.1}$.
+      - kind: result
+        text: >-
+          (א) $30\,\text{cm/s}$, $0.4\,\text{s}$, $2.5\,\text{Hz}$. (ב) $90\,\text{cm/s}$, $7.5\,\text{Hz}$. (ג) $30$, $150$, $270\,\text{cm/s}$.
+
+challenge:
+  - id: W-7.3-c1
+    stars: 1
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      שני מקורות נקודתיים, A ו־B, משדרים גלים מכניים באותה תדירות ובאותו אורך גל $\lambda$. המקור B מתנודד בהפרש מופע של $\pi$ רדיאנים מ־A: כש־A בשיא, B בשפל. נקודה P נמצאת במרחק $3\lambda$ מ־A ובמרחק $5\lambda$ מ־B.
+
+      (א) נניח לרגע ששני המקורות מתנודדים יחד. מה הפרש המופע בין שני הגלים שמגיעים ל־P, רק בגלל ההבדל במרחקים?
+
+      (ב) מה הפרש המופע בין שני הגלים ב־P כשמביאים בחשבון גם את הפרש המופע בין המקורות? בחרו מבין: $0$, $\tfrac{\pi}{2}$, $2\pi$, $3\pi$, $4\pi$ רדיאנים.
+
+      (ג) כשמורידים מחזורים שלמים, מה נשאר מהפרש המופע? מה זה אומר על שתי התנודות ש־P מקבלת?
+
+      (ד) אורך הגל $0.2\,\text{m}$ ומהירות הגלים $2\,\text{m/s}$. כמה זמן אחרי שרכס שיצא מ־A מגיע ל־P, מגיע אליה רכס שיצא מ־B באותו רגע?
+    answer: >-
+      (א) $4\pi\,\text{rad}$ (שני מחזורים). (ב) $3\pi\,\text{rad}$. (ג) $\pi$: שתי התנודות ב־P במופע מנוגד. (ד) $0.2\,\text{s}$.
+    solution:
+      - kind: formula
+        text: >-
+          $\Delta\varphi = 2\pi\dfrac{\Delta x}{\lambda}$, $\quad \Delta t = \dfrac{\Delta x}{v}$.
+      - kind: substitution
+        text: >-
+          (א) $\Delta x = 5\lambda - 3\lambda = 2\lambda$, ולכן $\Delta\varphi = 2\pi \cdot 2 = 4\pi\,\text{rad}$: הגל מ־B מפגר בשני מחזורים שלמים.
+      - kind: reasoning
+        text: >-
+          (ב) B מקדים את A ב־$\pi$ כבר במקור, והדרך הארוכה מפגרת אותו ב־$4\pi$. ביחד הגל מ־B מפגר ב־$4\pi - \pi = 3\pi$ אחרי הגל מ־A.
+      - kind: reasoning
+        text: >-
+          (ג) $3\pi - 2\pi = \pi$: חצי מחזור. כשהגל מ־A מביא ל־P שיא, הגל מ־B מביא שפל. בשיעור 7.4 נראה מה קורה כששתי תנודות כאלה מתחברות.
+      - kind: substitution
+        text: >-
+          (ד) $\Delta x = 2\lambda = 0.4\,\text{m}$, ו־$\Delta t = \dfrac{0.4}{2} = 0.2\,\text{s}$. בדיקה: $T = \tfrac{\lambda}{v} = 0.1\,\text{s}$, ו־$0.2\,\text{s}$ הם שני מחזורים, כמו ב־(א).
+      - kind: result
+        text: >-
+          (א) $4\pi\,\text{rad}$. (ב) $3\pi\,\text{rad}$. (ג) נשאר $\pi$: מופע מנוגד. (ד) $0.2\,\text{s}$.
+    source:
+      name: CAP High School Prize Exam (Canadian Association of Physicists)
+      year: 2007
+      problem: 'Part A, Question 2'
+      url: https://research-groups.usask.ca/physics-high-school-outreach/documents/cap_exam07_english.pdf
+      verified: '2026-12-17'
+      adapted: true
+
+  - id: W-7.3-c2
+    stars: 2
+    objectives: [OBJ-7.3-1, OBJ-7.3-3]
+    prompt: >-
+      אור בצבע אחד, באורך גל $\lambda_0 = 600\,\text{nm}$ בריק, נע משמאל לימין לאורך ציר $x$, ופוגע בניצב בלבנת זכוכית שעובייה $d = 3.0\,\mu\text{m}$ ומקדם השבירה שלה $n = 1.5$. אחרי הלבנה הוא ממשיך בריק. מהירות האור בריק $c = 3.0 \cdot 10^{8}\,\text{m/s}$, ובזכוכית $\tfrac{c}{n}$.
+
+      (א) שרטטו צילום רגעי של הגל ("משרעת לפי מקום"): לפני הלבנה, בתוכה ואחריה. מה משתנה בין שלושת האזורים ומה לא? הזניחו את האור שמוחזר מהפאות.
+
+      (ב) כמה אורכי גל נכנסים בעובי הלבנה? וכמה היו נכנסים באותו מרחק בריק?
+
+      (ג) מה הפרש המופע בין התנודה בפאה שבה האור נכנס לתנודה בפאה שבה הוא יוצא? בכמה הפרש המופע הזה גדול מזה שהיה בלי הלבנה, ומה נשאר ממנו אחרי שמורידים מחזורים שלמים?
+
+      (ד) כמה זמן לוקח לאור לעבור את הלבנה, וכמה לעבור את אותו מרחק בריק? בכמה זמני מחזור מפגר האור שעבר בלבנה?
+    answer: >-
+      (א) אותה תדירות ואותה משרעת; בזכוכית $\lambda = 400\,\text{nm}$, ואחריה שוב $600\,\text{nm}$. (ב) $7.5$; בריק $5$. (ג) $15\pi\,\text{rad}$; גדול ב־$5\pi$, ונשאר $\pi$. (ד) $1.5 \cdot 10^{-14}\,\text{s}$ לעומת $1.0 \cdot 10^{-14}\,\text{s}$: פיגור של $2.5$ זמני מחזור.
+    solution:
+      - kind: given
+        text: >-
+          $\lambda_0 = 600\,\text{nm}$, $n = 1.5$, $d = 3.0\,\mu\text{m} = 3000\,\text{nm}$, $c = 3.0 \cdot 10^{8}\,\text{m/s}$.
+      - kind: formula
+        text: >-
+          התדירות נקבעת במקור ולא משתנה, ולכן $\lambda = \dfrac{v}{f}$ קטן פי $n$ בזכוכית: $\lambda_1 = \dfrac{\lambda_0}{n}$. $\quad \Delta\varphi = 2\pi\dfrac{d}{\lambda}$, $\quad t = \dfrac{d}{v}$.
+      - kind: reasoning
+        text: >-
+          (א) בכל שלושת האזורים אותה תדירות, והמשרעת (בלי ההחזרות) לא משתנה. בתוך הלבנה הגל "נדחס": אותה משרעת, אבל $\lambda_1 = \tfrac{600}{1.5} = 400\,\text{nm}$, ובשרטוט רכסים צפופים יותר. אחרי הלבנה $\lambda$ חוזר ל־$600\,\text{nm}$. הצילום רציף בפאות: החבל לא נקרע, וכך גם הגל.
+      - kind: substitution
+        text: >-
+          (ב) $\dfrac{d}{\lambda_1} = \dfrac{3000}{400} = 7.5$ אורכי גל בזכוכית, ו־$\dfrac{3000}{600} = 5$ בריק.
+      - kind: substitution
+        text: >-
+          (ג) $\Delta\varphi = 2\pi \cdot 7.5 = 15\pi\,\text{rad}$ בין פאת הכניסה לפאת היציאה. בריק היה $2\pi \cdot 5 = 10\pi$. ההפרש $5\pi$, ואחרי שמורידים שני מחזורים שלמים ($4\pi$) נשאר $\pi$: האור שעבר בלבנה יוצא במופע מנוגד לאור שהיה עובר באותו מרחק בריק.
+      - kind: substitution
+        text: >-
+          (ד) $t_1 = \dfrac{d}{c/n} = \dfrac{3.0 \cdot 10^{-6}}{2.0 \cdot 10^{8}} = 1.5 \cdot 10^{-14}\,\text{s}$, $t_0 = \dfrac{3.0 \cdot 10^{-6}}{3.0 \cdot 10^{8}} = 1.0 \cdot 10^{-14}\,\text{s}$. זמן המחזור $T = \dfrac{\lambda_0}{c} = 2.0 \cdot 10^{-15}\,\text{s}$, והפיגור $\dfrac{0.5 \cdot 10^{-14}}{2.0 \cdot 10^{-15}} = 2.5$ זמני מחזור, אותם $5\pi$ מ־(ג).
+      - kind: result
+        text: >-
+          (א) $600\,\text{nm}$, $400\,\text{nm}$ בזכוכית, ושוב $600\,\text{nm}$; תדירות ומשרעת קבועות. (ב) $7.5$ ו־$5$. (ג) $15\pi\,\text{rad}$, יותר ב־$5\pi$ מבריק, נשאר $\pi$. (ד) $1.5 \cdot 10^{-14}\,\text{s}$ ו־$1.0 \cdot 10^{-14}\,\text{s}$; פיגור של $2.5\,T$.
+    source:
+      name: CAP High School Prize Exam (Canadian Association of Physicists)
+      year: 2009
+      problem: 'Part B, Question 4'
+      url: https://cap.phas.ubc.ca/CAPexams/2009e.pdf
+      verified: '2026-12-17'
+      adapted: true
